@@ -1,0 +1,2 @@
+% upmendex-Stildatei für deutsche UTF-8-Sortierung (Ä nach A, Ö nach O, Ü nach U, ß = ss)
+icu_locale "de"

@@ -6,7 +6,7 @@ $lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -synctex=1 %O %S';
 set_tex_cmds( '-interaction=nonstopmode -halt-on-error -synctex=1 %O %S' );
 $out_dir = 'build';
 $bibtex_use = 0;
-$makeindex = 'makeindex %O -o %D %S';
+$makeindex = 'upmendex -s style/lehrgang.ist %O -o %D %S';
 
 # Sauberes Aufräumen bei latexmk -c
 $clean_ext .= ' synctex.gz idx ind ilg run.xml nav snm';
