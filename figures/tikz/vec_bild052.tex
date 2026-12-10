@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Axes
+  \draw[lehrgang axis] (-3.2,0) -- (3.6,0) node[below left, font=\footnotesize] {$x$};
+  \draw[lehrgang axis] (0,-0.35) -- (0,2.2) node[below left, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+  % Graph y = x^0 (two rays pointing toward (0,1))
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.5mm]}] (-3.2,1.05) -- (0,1.05);
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.5mm]}] (3.4,1.05) -- (0,1.05);
+  \node[above, font=\footnotesize] at (2.95,1.08) {$y = x^0$};
+\end{tikzpicture}
+\end{document}

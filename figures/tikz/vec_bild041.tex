@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.60cm, y=0.48cm]
+  % Axes
+  \draw[lehrgang axis] (-5.7,0) -- (4.85,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-8.0) -- (0,8.8) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-5,-4,-3,-2,-1,1,2,3,4} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.18) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8} {
+    \draw[lehrgang tick] (0,\y) -- (0.15,\y);
+  }
+  \node[right, font=\footnotesize] at (0.15,-5) {$-5$};
+  \node[right, font=\footnotesize] at (0.15,5) {$5$};
+
+  % Upper parabola: y = x^2 - 4x + 5
+  \draw[lehrgang thick, smooth, samples=100, domain=-0.68:4.68] plot (\x, {\x*\x - 4*\x + 5});
+  \node[lehrgang openpt] at (2,1) {};
+  \node[below right, font=\footnotesize] at (2.0,1.0) {$S(2;\,1)$};
+  \node[right, font=\footnotesize] at (3.95,4.3) {$y = x^2 - 4x + 5$};
+
+  % Lower parabola: y = x^2 + 5x - 1
+  \draw[lehrgang thick, smooth, samples=100, domain=-5.45:0.45] plot (\x, {\x*\x + 5*\x - 1});
+  \node[lehrgang openpt] at (-2.5,-7.25) {};
+  \node[below right, font=\footnotesize] at (-3.1,-7.35) {$S(-2,5;\,-7,25)$};
+  \node[font=\tiny] at (-2.5,-3.6) {$y = x^2 + 5x - 1$};
+\end{tikzpicture}
+\end{document}

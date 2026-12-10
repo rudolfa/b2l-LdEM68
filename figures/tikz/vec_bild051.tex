@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.68cm, y=0.56cm]
+  % Axes
+  \draw[lehrgang axis] (-3.3,0) -- (4.0,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-5.3) -- (0,5.8) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-3,-2,-1} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.15);
+    \node[above, font=\footnotesize] at (\x,0.08) {$\x$};
+  }
+  \foreach \x in {1,2,3} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.15) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} {
+    \draw[lehrgang tick] (0,\y) -- (0.14,\y);
+  }
+  \node[right, font=\footnotesize] at (0.14,5) {$5$};
+
+  % Curves: y = x^{-1} (solid), y = x^{-3} (dashed), y = x^{-5} (dotted)
+  \draw[lehrgang thick, smooth, samples=100, domain=0.21:3.6] plot (\x, {1/\x});
+  \draw[lehrgang thick, smooth, samples=100, domain=-3.2:-0.21] plot (\x, {1/\x});
+
+  \draw[lehrgang thick, dashed, smooth, samples=100, domain=0.585:2.8] plot (\x, {1/(\x*\x*\x)});
+  \draw[lehrgang thick, dashed, smooth, samples=100, domain=-2.8:-0.585] plot (\x, {1/(\x*\x*\x)});
+
+  \draw[lehrgang thick, dotted, smooth, samples=100, domain=0.725:2.1] plot (\x, {1/(\x*\x*\x*\x*\x)});
+  \draw[lehrgang thick, dotted, smooth, samples=100, domain=-2.1:-0.725] plot (\x, {1/(\x*\x*\x*\x*\x)});
+
+  % Points P1 and P3
+  \node[lehrgang openpt] at (1,1) {};
+  \node[above right, font=\footnotesize] at (1.02,1.0) {$P_1$};
+  \node[lehrgang openpt] at (-1,-1) {};
+  \node[below left, font=\footnotesize] at (-1.02,-1.0) {$P_3$};
+
+  % Legend in 4th quadrant
+  \draw[lehrgang thick] (0.8,-2.0) -- (2.15,-2.0) node[right, font=\footnotesize] {$y = x^{-1}$};
+  \draw[lehrgang thick, dashed] (0.8,-2.55) -- (2.15,-2.55) node[right, font=\footnotesize] {$y = x^{-3}$};
+  \draw[lehrgang thick, dotted] (0.8,-3.1) -- (2.15,-3.1) node[right, font=\footnotesize] {$y = x^{-5}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm, y=0.38cm]
+  % Axes
+  \draw[lehrgang axis] (-2.4,0) -- (7.0,0) node[right, font=\small] {$x$};
+  \draw[lehrgang axis] (0,-5.5) -- (0,13.2) node[right, font=\small] {$y$};
+
+  % X-axis ticks
+  \foreach \x in {-2,-1,1,2,3,4,5,6} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.32);
+  }
+  \node[below left, font=\footnotesize] at (-0.05,-0.05) {$0$};
+  \node[below, font=\footnotesize] at (5,-0.32) {$5$};
+
+  % Y-axis ticks
+  \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10,11,12} {
+    \draw[lehrgang tick] (0,\y) -- (0.32,\y);
+  }
+  \node[right, font=\footnotesize] at (0.32,-5) {$-5$};
+  \node[right, font=\footnotesize] at (0.32,5) {$5$};
+  \node[right, font=\footnotesize] at (0.32,10) {$10$};
+
+  % Parabola y = x^2 - 5x + 4
+  \draw[lehrgang thick, domain=-1.15:6.15, samples=80, smooth] plot (\x, {\x*\x - 5*\x + 4});
+
+  % Integer points on the parabola
+  \foreach \x/\y in {-1/10, 0/4, 1/0, 2/-2, 3/-2, 4/0, 5/4, 6/10} {
+    \node[lehrgang openpt] at (\x,\y) {};
+  }
+
+  % Function label
+  \node[font=\footnotesize, rotate=78, anchor=south] at (5.3,7.3) {$y = x^2 - 5x + 4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\L{8.8}
+
+  % Row 1: e_x = m * x
+  \begin{scope}[yshift=5.2cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot x$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \foreach \x/\lbl in {0/0, 0.1/{0,1}, 0.2/{0,2}, 0.3/{0,3}, 0.4/{0,4}, 0.5/{0,5}, 0.6/{0,6}, 0.7/{0,7}, 0.8/{0,8}, 0.9/{0,9}, 1.0/{1,0}} {
+      \draw[lehrgang tick] ({\L*\x},0) -- ({\L*\x},-0.14) node[below, font=\scriptsize] {$\lbl$};
+    }
+  \end{scope}
+
+  % Row 2: e_x = m * x^2
+  \begin{scope}[yshift=4.15cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot x^2$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \foreach \x in {0.1, 0.2, 0.3, 0.4} {
+      \draw[lehrgang tick] ({\L*\x*\x},0) -- ({\L*\x*\x},-0.10);
+    }
+    \foreach \x/\lbl in {0/0, 0.5/{0,5}, 0.6/{0,6}, 0.7/{0,7}, 0.8/{0,8}, 0.9/{0,9}, 1.0/{1,0}} {
+      \draw[lehrgang tick] ({\L*\x*\x},0) -- ({\L*\x*\x},-0.14) node[below, font=\scriptsize] {$\lbl$};
+    }
+  \end{scope}
+
+  % Row 3: e_x = m * sqrt(x)
+  \begin{scope}[yshift=3.1cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot \sqrt{x}$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \foreach \x/\lbl in {0/0, 0.1/{0,1}, 0.2/{0,2}, 0.3/{0,3}, 0.4/{0,4}, 0.5/{0,5}, 0.6/{0,6}, 0.7/{0,7}, 0.8/{0,8}, 0.9/{0,9}, 1.0/{1,0}} {
+      \draw[lehrgang tick] ({\L*sqrt(\x)},0) -- ({\L*sqrt(\x)},-0.14) node[below, font=\scriptsize] {$\lbl$};
+    }
+  \end{scope}
+
+  % Row 4: e_x = m * cbrt(x)
+  \begin{scope}[yshift=2.05cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot \sqrt[3]{x}$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \foreach \x in {0.6, 0.7, 0.8, 0.9} {
+      \draw[lehrgang tick] ({\L*(\x^(1/3))},0) -- ({\L*(\x^(1/3))},-0.10);
+    }
+    \foreach \x/\lbl in {0/0, 0.1/{0,1}, 0.2/{0,2}, 0.3/{0,3}, 0.4/{0,4}, 0.5/{0,5}, 1.0/{1,0}} {
+      \draw[lehrgang tick] ({\L*(\x^(1/3))},0) -- ({\L*(\x^(1/3))},-0.14) node[below, font=\scriptsize] {$\lbl$};
+    }
+  \end{scope}
+
+  % Row 5: e_x = m * 1/x
+  \begin{scope}[yshift=1.0cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot \dfrac{1}{x}$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \draw[lehrgang tick] (0,0) -- (0,-0.14) node[below, font=\scriptsize] {$\infty$};
+    \foreach \x in {6,7,8,9} {
+      \draw[lehrgang tick] ({\L/\x},0) -- ({\L/\x},-0.10);
+    }
+    \foreach \x in {20, 10, 5, 4, 3, 2, 1} {
+      \draw[lehrgang tick] ({\L/\x},0) -- ({\L/\x},-0.14) node[below, font=\scriptsize] {$\x$};
+    }
+  \end{scope}
+
+  % Row 6: e_x = m * lg x
+  \begin{scope}[yshift=0cm]
+    \node[anchor=east, font=\footnotesize] at (-0.35, 0) {$e_x = m \cdot \lg x$};
+    \draw[lehrgang thick] (0,0) -- (\L,0);
+    \foreach \x in {1,2,3,4,5,6,7,8,9,10} {
+      \draw[lehrgang tick] ({\L*log10(\x)},0) -- ({\L*log10(\x)},-0.14) node[below, font=\scriptsize] {$\x$};
+    }
+  \end{scope}
+\end{tikzpicture}
+\end{document}

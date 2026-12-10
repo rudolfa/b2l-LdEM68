@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=1.05, yscale=0.25]
+  % Axes
+  \draw[lehrgang axis] (-2.1,0) -- (2.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[lehrgang axis] (0,-0.8) -- (0,24.2) node[right, font=\footnotesize] {$y$};
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-2,-1,1,2} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.45) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {1,2,...,23} {
+    \draw[lehrgang tick] (0,\y) -- (0.07,\y);
+  }
+  \foreach \y in {5,10,15,20} {
+    \draw[lehrgang tick] (0,\y) -- (0.12,\y) node[right, font=\footnotesize] {$\y$};
+  }
+
+  % Curves
+  % y = 2^x
+  \draw[lehrgang thick, domain=-2.0:2.28, samples=100, smooth] plot (\x, {2^\x});
+  \node[below right, font=\footnotesize] at (1.85, 4.1) {$y = 2^x$};
+
+  % y = 10^x
+  \draw[lehrgang thick, dashed, domain=-1.5:1.33, samples=100, smooth] plot (\x, {10^\x});
+  \node[right, font=\footnotesize] at (1.30, 20.5) {$y = 10^x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.82]
+  % Axes
+  \draw[lehrgang axis] (-2.6,0) -- (2.95,0) node[right, font=\small] {$x$};
+  \draw[lehrgang axis] (0,-3.8) -- (0,5.35) node[right, font=\small] {$y$};
+
+  % X-axis ticks
+  \foreach \x in {-2,-1,1,2} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.18);
+  }
+  \node[below, font=\footnotesize] at (-1,-0.18) {$-1$};
+  \node[below left, font=\footnotesize] at (-0.04,-0.04) {$0$};
+  \node[below, font=\footnotesize] at (1,-0.18) {$1$};
+  \node[below, font=\footnotesize] at (2,-0.18) {$2$};
+
+  % Y-axis ticks
+  \foreach \y in {-3,-2,-1,1,2,3,4} {
+    \draw[lehrgang tick] (0,\y) -- (0.18,\y);
+  }
+  \node[right, font=\footnotesize] at (0.18,-1) {$-1$};
+  \node[right, font=\footnotesize] at (0.18,1) {$1$};
+  \node[right, font=\footnotesize] at (0.18,2) {$2$};
+  \node[right, font=\footnotesize] at (0.18,3) {$3$};
+  \node[right, font=\footnotesize] at (0.18,4) {$4$};
+
+  % Line 1: y = 2x + 3
+  \draw[lehrgang thick] (-2.45,-1.9) -- (1.2,5.4);
+  \node[font=\footnotesize, rotate=63.4, anchor=south] at (-1.05,1.5) {$y = 2x + 3$};
+
+  % Slope triangle for y = 2x + 3
+  \draw[lehrgang aux] (0,3) -- (1.35,3);
+  \draw[lehrgang aux] (1,2.6) -- (1,5);
+  \draw[lehrgang aux] (1,5) -- (1.35,5);
+  \draw[lehrgang dim] (0,2.68) -- (1,2.68)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$1$};
+  \draw[lehrgang dim] (1.28,3) -- (1.28,5)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$2$};
+
+  % Line 2: y = -0,75x - 1,25
+  \draw[lehrgang thick] (-2.1,0.325) -- (3.05,-3.5375);
+  \node[font=\tiny, rotate=-36.9, anchor=north] at (2.25,-2.98) {$y = -0,75x - 1,25$};
+
+  % Slope triangle for y = -0,75x - 1,25
+  \draw[lehrgang aux] (0,-1.25) -- (1.42,-1.25);
+  \draw[lehrgang aux] (1,-1.25) -- (1,-2);
+  \draw[lehrgang aux] (1,-2) -- (1.42,-2);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (1.36,-0.82) -- (1.36,-1.25);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (1.36,-2.43) -- (1.36,-2.0);
+  \node[font=\tiny, rotate=90] at (1.58,-1.625) {$-0,75$};
+
+  % Open points
+  \node[lehrgang openpt] (P) at (0,3) {};
+  \node[left=3pt, font=\footnotesize] at (P) {$P$};
+  \node[lehrgang openpt] (Q) at (1,5) {};
+  \node[above left=1pt, font=\footnotesize] at (Q) {$Q$};
+
+  \node[lehrgang openpt] (P1) at (0,-1.25) {};
+  \node[left=3pt, font=\footnotesize] at (P1) {$P_1$};
+  \node[lehrgang openpt] (Q1) at (1,-2) {};
+  \node[below left=1pt, font=\footnotesize] at (Q1) {$Q_1$};
+\end{tikzpicture}
+\end{document}

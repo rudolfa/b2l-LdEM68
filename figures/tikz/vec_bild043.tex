@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.64cm, y=0.52cm]
+  % Axes
+  \draw[lehrgang axis] (-4.3,0) -- (4.35,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-3.6) -- (0,10.9) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-4,-3,-2,-1,1,2,3} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.16) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {-3,-2,-1,1,2,3,4,5,6,7,8,9,10} {
+    \draw[lehrgang tick] (0,\y) -- (0.14,\y);
+  }
+  \node[right, font=\footnotesize] at (0.14,5) {$5$};
+  \node[right, font=\footnotesize] at (0.14,10) {$10$};
+
+  % Parabola y = x^2
+  \draw[lehrgang thick, smooth, samples=100, domain=-3.0:3.0] plot (\x, {\x*\x});
+  \node[right, font=\footnotesize] at (2.15,4.3) {$y = x^2$};
+
+  % Line y = -x + 2
+  \draw[lehrgang thick, domain=-4.0:3.85] plot (\x, {-\x + 2});
+  \node[font=\scriptsize, rotate=-39, anchor=north] at (2.45,-0.55) {$y = -x + 2$};
+
+  % Line y = -x - 2
+  \draw[lehrgang thick, domain=-3.9:3.1] plot (\x, {-\x - 2});
+  \node[right, font=\footnotesize] at (1.3,-3.05) {$y = -x - 2$};
+
+  % Intersections
+  \node[lehrgang openpt] at (-2,4) {};
+  \node[lehrgang openpt] at (1,1) {};
+\end{tikzpicture}
+\end{document}

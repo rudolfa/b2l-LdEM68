@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=0.28, yscale=0.65]
+  % Axes
+  \draw[lehrgang axis] (-0.8,0) -- (20.2,0) node[right, font=\footnotesize] {$x$};
+  \draw[lehrgang axis] (0,-3.4) -- (0,3.8) node[right, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {1,2,...,19} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.14);
+  }
+  \foreach \x in {5,10,15} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.22) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {-3,-2,-1,1,2,3} {
+    \draw[lehrgang tick] (0,\y) -- (0.35,\y);
+  }
+  \foreach \y in {1,2,3} {
+    \node[right, font=\footnotesize] at (0.35,\y) {$\y$};
+  }
+
+  % Curves
+  % y = +sqrt(x)
+  \draw[lehrgang thick, domain=0:12, samples=120, smooth] plot (\x, {sqrt(\x)});
+  \node[right, font=\footnotesize] at (12.1, {sqrt(12)}) {$y = +\sqrt{x}$};
+
+  % y = +4th root(x)
+  \draw[lehrgang thick, dashed, domain=0:18, samples=120, smooth] plot (\x, {\x^0.25});
+  \node[below, font=\footnotesize] at (18.2, {18^0.25 - 0.05}) {$y = +\sqrt[4]{x}$};
+
+  % y = -4th root(x)
+  \draw[lehrgang thick, dotted, domain=0:17, samples=120, smooth] plot (\x, {-\x^0.25});
+  \node[right, font=\footnotesize] at (17.1, {-17^0.25}) {$y = -\sqrt[4]{x}$};
+
+  % y = -sqrt(x)
+  \draw[lehrgang thick, dash pattern=on 6pt off 2.5pt on 1.2pt off 2.5pt, domain=0:11, samples=120, smooth] plot (\x, {-sqrt(\x)});
+  \node[right, font=\footnotesize] at (11.1, {-sqrt(11)}) {$y = -\sqrt{x}$};
+\end{tikzpicture}
+\end{document}

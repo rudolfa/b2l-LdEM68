@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm, y=0.38cm]
+  % Axes
+  \draw[lehrgang axis] (-4.9,0) -- (5.3,0) node[right, font=\small] {$x$};
+  \draw[lehrgang axis] (0,-5.3) -- (0,13.6) node[right, font=\small] {$y$};
+
+  % X-axis ticks
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.32);
+  }
+  \node[below right, font=\footnotesize] at (0,-0.05) {$0$};
+  \node[below, font=\footnotesize] at (1,-0.32) {$1$};
+  \node[below, font=\footnotesize] at (-1,-0.32) {$-1$};
+
+  % Y-axis ticks
+  \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10,11,12} {
+    \draw[lehrgang tick] (0,\y) -- (0.32,\y);
+  }
+  \node[right, font=\footnotesize] at (0.32,-5) {$-5$};
+  \node[right, font=\footnotesize] at (0.32,5) {$5$};
+  \node[right, font=\footnotesize] at (0.32,10) {$10$};
+
+  % Line y = 2x + 3
+  \draw[lehrgang thick] (-4.4,-5.8) -- (5.3,13.6);
+
+  % Integer points on the line
+  \foreach \x in {-4,-3,-2,-1,0,1,2,3,4,5} {
+    \pgfmathsetmacro{\y}{2*\x+3}
+    \node[lehrgang openpt] at (\x,\y) {};
+  }
+
+  % Point P(-2,5; -2) — 3. Quadrant, links von der Geraden
+  \node[lehrgang openpt, inner sep=1.5pt] (P) at (-2.5,-2) {};
+  \node[left=2pt, font=\scriptsize] at (P) {$P(-2,5;\,-2)$};
+
+  % Point Q(0,5; -1) — Beschriftung tiefer, Achsenwert 1 bleibt frei
+  \node[lehrgang openpt] (Q) at (0.5,-1) {};
+  \node[below right, font=\scriptsize, xshift=1pt, yshift=-2pt] at (Q) {$Q(0,5;\,-1)$};
+
+  % Function label
+  \node[font=\footnotesize, rotate=59, anchor=north] at (3.2,8.4) {$y = 2x + 3$};
+\end{tikzpicture}
+\end{document}

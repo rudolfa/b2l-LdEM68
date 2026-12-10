@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.052cm, y=0.9cm]
+  % Shift origin to (680, 96)
+  % Axes
+  \draw[lehrgang axis] (0,0) -- (142,0) node[right, font=\footnotesize] {$\dfrac{p}{\mathrm{Torr}}$};
+  \draw[lehrgang axis] (0,0) -- (0,5.7) node[right=2pt, yshift=-6pt, font=\footnotesize] {$\dfrac{t}{{^\circ}\mathrm{C}}$};
+
+  % X-axis minor ticks (every 10 Torr)
+  \foreach \x in {10,30,40,50,60,80,90,100,110} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.12);
+  }
+  % X-axis major ticks and labels
+  \foreach \x/\lbl in {0/680, 20/700, 70/750, 120/800} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.20) node[below, font=\footnotesize] {$\lbl$};
+  }
+
+  % Y-axis minor ticks (every 0.5 C)
+  \foreach \y in {0.5,1.5,2.5,3.5,4.5} {
+    \draw[lehrgang tick] (0,\y) -- (-1.8,\y);
+  }
+  % Y-axis major ticks and labels
+  \foreach \y/\lbl in {0/96, 1/97, 2/98, 3/99, 4/100, 5/101} {
+    \draw[lehrgang tick] (0,\y) -- (-3.0,\y) node[left, font=\footnotesize] {$\lbl$};
+  }
+
+  % Curve
+  \draw[lehrgang thick] plot[smooth] coordinates {
+    (0,0.88)
+    (10,1.29)
+    (20,1.69)
+    (30,2.09)
+    (40,2.48)
+    (50,2.87)
+    (60,3.25)
+    (70,3.63)
+    (80,4.00)
+    (90,4.37)
+    (100,4.73)
+    (110,5.09)
+    (120,5.44)
+  };
+
+  % Data points
+  \foreach \p in {
+    (0,0.88),(10,1.29),(20,1.69),(30,2.09),(40,2.48),(50,2.87),
+    (60,3.25),(70,3.63),(80,4.00),(90,4.37),(100,4.73),(110,5.09),(120,5.44)
+  } {
+    \node[lehrgang openpt] at \p {};
+  }
+\end{tikzpicture}
+\end{document}

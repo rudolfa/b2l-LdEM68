@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.68cm, y=0.32cm]
+  % Axes
+  \draw[lehrgang axis] (-3.25,0) -- (4.45,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-1.2) -- (0,20.2) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-3,-2,-1,1,2,3,4} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.32) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {1,2,...,19} {
+    \draw[lehrgang tick] (0,\y) -- (0.14,\y);
+  }
+  \node[right, font=\footnotesize] at (0.14,5) {$5$};
+  \node[right, font=\footnotesize] at (0.14,10) {$10$};
+  \node[right, font=\footnotesize] at (0.14,15) {$15$};
+
+  % Curves
+  \draw[lehrgang thick, smooth, samples=100, domain=-3.55:4.15] plot (\x, {\x*\x});
+  \draw[lehrgang thick, dashed, smooth, samples=100, domain=-2.05:2.05] plot (\x, {\x*\x*\x*\x});
+  \draw[lehrgang thick, dotted, smooth, samples=100, domain=-1.60:1.60] plot (\x, {\x*\x*\x*\x*\x*\x});
+
+  % Points P1 and P2
+  \node[lehrgang openpt] at (1,1) {};
+  \node[right, font=\footnotesize] at (1.08,0.8) {$P_1$};
+  \node[lehrgang openpt] at (-1,1) {};
+  \node[left, font=\footnotesize] at (-1.08,0.8) {$P_2$};
+
+  % Curve labels
+  \node[above, font=\footnotesize] at (4.0,17.2) {$y = x^2$};
+  \node[above, font=\footnotesize] at (2.25,18.2) {$y = x^4$};
+  \node[above left, font=\footnotesize] at (1.75,16.5) {$y = x^6$};
+\end{tikzpicture}
+\end{document}

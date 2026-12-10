@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.42cm, y=0.42cm]
+  % Axes
+  \draw[lehrgang axis] (-6.3,0) -- (6.9,0) node[right, font=\small] {$x$};
+  \draw[lehrgang axis] (0,-7.3) -- (0,8.7) node[right, font=\small] {$y$};
+
+  % X-axis ticks
+  \foreach \x in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.28);
+  }
+  \node[below, font=\footnotesize] at (-5,-0.28) {$-5$};
+  \node[below, font=\footnotesize] at (5,-0.28) {$5$};
+
+  % Y-axis ticks
+  \foreach \y in {-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7} {
+    \draw[lehrgang tick] (0,\y) -- (0.28,\y);
+  }
+  \node[right, font=\footnotesize] at (0.28,-5) {$-5$};
+  \node[right, font=\footnotesize] at (0.28,5) {$5$};
+
+  % Family of lines through origin
+  \begin{scope}
+    \clip (-6.2,-7.1) rectangle (6.2,7.6);
+    \foreach \m in {4, 2, 1, 0.75, 0.5, 0.25, -0.25, -0.5, -0.75, -1, -2, -4} {
+      \draw[lehrgang thick] (-6.5,{-6.5*\m}) -- (6.5,{6.5*\m});
+    }
+  \end{scope}
+
+  % Origin circle
+  \node[lehrgang openpt, inner sep=2.2pt] at (0,0) {};
+
+  % Labels
+  \node[above, font=\footnotesize] at (2.0,7.6) {$y = 4x$};
+  \node[right, font=\footnotesize] at (3.7,7.4) {$y = 2x$};
+  \node[right, font=\footnotesize] at (6.2,6.2) {$y = x$};
+  \node[right, font=\footnotesize] at (6.2,4.65) {$y = \tfrac{3}{4}x$};
+  \node[right, font=\footnotesize] at (6.2,3.1) {$y = \tfrac{1}{2}x$};
+  \node[right, font=\footnotesize] at (6.2,1.55) {$y = \tfrac{1}{4}x$};
+
+  \node[right, font=\footnotesize] at (6.2,-1.65) {$y = -\tfrac{1}{4}x$};
+  \node[right, font=\footnotesize] at (6.2,-3.25) {$y = -\tfrac{1}{2}x$};
+  \node[right, font=\footnotesize] at (6.2,-4.75) {$y = -\tfrac{3}{4}x$};
+  \node[below right, font=\footnotesize] at (5.9,-6.0) {$y = -x$};
+  \node[right, font=\footnotesize] at (3.4,-6.8) {$y = -2x$};
+  \node[below, font=\footnotesize] at (1.9,-7.1) {$y = -4x$};
+\end{tikzpicture}
+\end{document}

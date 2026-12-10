@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.85cm, y=0.62cm]
+  % Axes
+  \draw[lehrgang axis] (-0.55,0) -- (3.95,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-0.3) -- (0,9.5) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below left, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {1,2,3} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.15) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % y-axis ticks
+  \foreach \y in {1,2,...,8} {
+    \draw[lehrgang tick] (0,\y) -- (0.14,\y);
+  }
+  \node[right, font=\footnotesize] at (0.14,5) {$5$};
+
+  % Parabola y = x^2
+  \draw[lehrgang thick, smooth, samples=100, domain=-0.6:3.08] plot (\x, {\x*\x});
+
+  % Horizontal dashed helper lines
+  \draw[lehrgang aux] (1,1) -- (2.6,1);
+  \draw[lehrgang aux] (2,4) -- (3.65,4);
+  \draw[lehrgang aux] (3,9) -- (3.65,9);
+
+  % Vertical dimension arrows with rotated labels
+  \draw[lehrgang dim] (1.45,0) -- (1.45,1)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$1$};
+  \draw[lehrgang dim] (2.4,1) -- (2.4,4)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$3$};
+  \draw[lehrgang dim] (3.5,4) -- (3.5,9)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$5$};
+
+  % Open points on parabola
+  \node[lehrgang openpt] at (1,1) {};
+  \node[lehrgang openpt] at (2,4) {};
+  \node[lehrgang openpt] at (3,9) {};
+\end{tikzpicture}
+\end{document}

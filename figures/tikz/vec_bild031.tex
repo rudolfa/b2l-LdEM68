@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.15]
+  % Axes
+  \draw[lehrgang axis] (-0.6,0) -- (3.3,0) node[right, font=\small] {$x$};
+  \draw[lehrgang axis] (0,-0.5) -- (0,3.3) node[right, font=\small] {$y$};
+
+  % Line y = mx
+  \draw[lehrgang thick] (-0.42,-0.504) -- (2.55,3.06) node[right, font=\small] {$y = mx$};
+
+  % Point P(x; y)
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (2.05,2.46);
+  \coordinate (Px) at (2.05,0);
+
+  % Dashed helper lines
+  \draw[lehrgang aux] (P) -- (2.05,-0.38);
+  \draw[lehrgang aux] (P) -- (2.42,2.46);
+
+  % Dimension arrows for x and y
+  \draw[lehrgang dim] (0,-0.32) -- (2.05,-0.32)
+    node[midway, fill=white, inner sep=2pt, font=\small] {$x$};
+  \draw[lehrgang dim] (2.35,0) -- (2.35,2.46)
+    node[midway, fill=white, inner sep=2pt, font=\small, rotate=90] {$y$};
+
+  % Angle alpha
+  \draw[lehrgang dim] (0.75,0) arc (0:50.19:0.75);
+  \node[fill=white, inner sep=1pt, font=\small] at (25:0.75) {$\alpha$};
+
+  % Open points
+  \node[lehrgang openpt] at (O) {};
+  \node[lehrgang openpt] at (P) {};
+  \node[right=3pt, yshift=2pt, font=\small] at (P) {$P(x;\,y)$};
+\end{tikzpicture}
+\end{document}

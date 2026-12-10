@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=2.8cm, y=2.6cm]
+  % Axes
+  \draw[lehrgang axis] (-1.12,0) -- (1.22,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-1.12) -- (0,1.25) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % Ticks
+  \draw[lehrgang tick] (-1,0) -- (-1,-0.04) node[below, font=\footnotesize] {$-1$};
+  \draw[lehrgang tick] (1,0) -- (1,-0.04) node[below, font=\footnotesize] {$1$};
+  \draw[lehrgang tick] (0,1) -- (0.04,1) node[right, font=\footnotesize] {$1$};
+
+  % Curves
+  % y = x (long dashed)
+  \draw[line width=0.8pt, dash pattern=on 6pt off 3.5pt, domain=-1.08:1.14] plot (\x, {\x});
+  % y = x^2 (thick solid)
+  \draw[line width=1.4pt, smooth, samples=100, domain=-1:1] plot (\x, {\x*\x});
+  % y = x^3 (dash-dot)
+  \draw[line width=0.8pt, dash pattern=on 5pt off 2pt on 1pt off 2pt, smooth, samples=100, domain=-1:1] plot (\x, {\x*\x*\x});
+  % y = x^4 (short dashed)
+  \draw[line width=0.8pt, dash pattern=on 2.5pt off 2pt, smooth, samples=100, domain=-1:1] plot (\x, {\x*\x*\x*\x});
+  % y = x^5 (thin solid)
+  \draw[line width=0.7pt, smooth, samples=100, domain=-1:1] plot (\x, {\x*\x*\x*\x*\x});
+  % y = x^6 (dash-dot-dot)
+  \draw[line width=0.8pt, dash pattern=on 5pt off 2pt on 1pt off 2pt on 1pt off 2pt, smooth, samples=100, domain=-1:1] plot (\x, {\x*\x*\x*\x*\x*\x});
+
+  % Points P1, P2, P3
+  \node[lehrgang openpt] at (1,1) {};
+  \node[right, font=\footnotesize] at (1.03,0.98) {$P_1$};
+  \node[lehrgang openpt] at (-1,1) {};
+  \node[right, font=\footnotesize] at (-0.96,0.98) {$P_2$};
+  \node[lehrgang openpt] at (-1,-1) {};
+  \node[below right, font=\footnotesize] at (-0.99,-1.0) {$P_3$};
+
+  % Legend in 4th quadrant
+  \draw[line width=0.8pt, dash pattern=on 6pt off 3.5pt] (0.26,-0.28) -- (0.64,-0.28) node[right, font=\footnotesize] {$y = x$};
+  \draw[line width=1.4pt] (0.26,-0.39) -- (0.64,-0.39) node[right, font=\footnotesize] {$y = x^2$};
+  \draw[line width=0.8pt, dash pattern=on 5pt off 2pt on 1pt off 2pt] (0.26,-0.50) -- (0.64,-0.50) node[right, font=\footnotesize] {$y = x^3$};
+  \draw[line width=0.8pt, dash pattern=on 2.5pt off 2pt] (0.26,-0.61) -- (0.64,-0.61) node[right, font=\footnotesize] {$y = x^4$};
+  \draw[line width=0.7pt] (0.26,-0.72) -- (0.64,-0.72) node[right, font=\footnotesize] {$y = x^5$};
+  \draw[line width=0.8pt, dash pattern=on 5pt off 2pt on 1pt off 2pt on 1pt off 2pt] (0.26,-0.83) -- (0.64,-0.83) node[right, font=\footnotesize] {$y = x^6$};
+\end{tikzpicture}
+\end{document}

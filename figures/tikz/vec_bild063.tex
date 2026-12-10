@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=1.0, yscale=0.85]
+  \def\D{5.6} % cm per decade
+
+  % Bottom ruler (1..15)
+  \pgfmathsetmacro{\xbotend}{\D*log10(15.5)}
+  \draw[lehrgang thick] (-0.5,-0.95) -- (-0.5,0) -- (\xbotend,0);
+  \draw[lehrgang thick] (-0.5,-0.95) -- (\xbotend,-0.95);
+  \draw[lehrgang thick] (\xbotend,0) .. controls (\xbotend+0.12,-0.25) and (\xbotend-0.12,-0.7) .. (\xbotend,-0.95);
+
+  \foreach \x in {1,2,3,4,5,6,7,8,9,10,15} {
+    \draw[lehrgang tick] ({\D*log10(\x)},0) -- ({\D*log10(\x)},-0.18) node[below, font=\scriptsize] {$\x$};
+  }
+  \foreach \x in {11,12,13,14} {
+    \draw[lehrgang tick] ({\D*log10(\x)},0) -- ({\D*log10(\x)},-0.12);
+  }
+
+  % Top ruler (shifted by lg 2, showing 1..7)
+  \pgfmathsetmacro{\xshift}{\D*log10(2)}
+  \pgfmathsetmacro{\xtopend}{\xshift + \D*log10(10.5)}
+  \draw[lehrgang thick] (\xshift-0.25,0.95) -- (\xshift-0.25,0.05) -- (\xtopend,0.05);
+  \draw[lehrgang thick] (\xshift-0.25,0.95) -- (\xtopend,0.95);
+  \draw[lehrgang thick] (\xtopend,0.95) .. controls (\xtopend+0.12,0.7) and (\xtopend-0.12,0.3) .. (\xtopend,0.05);
+
+  \foreach \x in {1,2,3,4,5,6,7} {
+    \draw[lehrgang tick] ({\xshift + \D*log10(\x)},0.05) -- ({\xshift + \D*log10(\x)},0.22)
+      node[above, font=\scriptsize] {$\x$};
+  }
+
+  % Vertical dashed lines
+  \draw[lehrgang aux] (0,0) -- (0,2.2);
+  \draw[lehrgang aux] (\xshift,0.65) -- (\xshift,1.6);
+  \draw[lehrgang aux] (\D,0.65) -- (\D,2.2);
+
+  % Dimension arrows
+  \draw[lehrgang dim] (0,1.45) -- (\xshift,1.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$a$};
+  \draw[lehrgang dim] (\xshift,1.45) -- (\D,1.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$b$};
+  \draw[lehrgang dim] (0,2.0) -- (\D,2.0)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$c = a + b$};
+\end{tikzpicture}
+\end{document}

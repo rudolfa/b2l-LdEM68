@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.58cm, y=0.56cm]
+  % Axes
+  \draw[lehrgang axis] (-3.0,0) -- (6.5,0) node[right, font=\footnotesize\itshape] {$x$};
+  \draw[lehrgang axis] (0,-5.35) -- (0,6.0) node[right, font=\footnotesize\itshape] {$y$};
+
+  % Origin label
+  \node[below right, font=\footnotesize] at (0,0) {$0$};
+
+  % x-axis ticks
+  \foreach \x in {-3,-2,-1,1,2,3,4,5,6} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.16);
+  }
+  \node[below, font=\footnotesize] at (5,-0.16) {$5$};
+
+  % y-axis ticks
+  \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5} {
+    \draw[lehrgang tick] (0,\y) -- (0.15,\y);
+  }
+  \node[right, font=\footnotesize] at (0.15,-5) {$-5$};
+  \node[right, font=\footnotesize] at (0.15,5) {$5$};
+
+  % Parabola y = -1/2 x^2 + 2x + 3
+  \draw[lehrgang thick, smooth, samples=100, domain=-2.35:6.2] plot (\x, {-0.5*\x*\x + 2*\x + 3});
+
+  % Open points at integer x
+  \foreach \x/\y in {-2/-3, -1/0.5, 0/3, 1/4.5, 2/5, 3/4.5, 4/3, 5/0.5, 6/-3} {
+    \node[lehrgang openpt] at (\x,\y) {};
+  }
+
+  % Equation label
+  \node[font=\footnotesize] at (3.0,-2.4) {$y = -\dfrac{1}{2}\,x^2 + 2x + 3$};
+\end{tikzpicture}
+\end{document}

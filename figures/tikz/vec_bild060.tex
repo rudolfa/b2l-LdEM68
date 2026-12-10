@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\L{8.2}
+
+  % Main logarithmic scale 1..10
+  \draw[lehrgang thick] (0,0) -- (\L,0);
+  \foreach \x in {1,2,3,4,5,6,7,8,9,10} {
+    \draw[lehrgang tick] ({\L*log10(\x)},0) -- ({\L*log10(\x)},-0.14) node[below, font=\footnotesize] {$\x$};
+  }
+
+  % Vertical dashed helper lines
+  \draw[lehrgang aux] (0,0) -- (0,2.25);
+  \draw[lehrgang aux] ({\L*log10(2)},0) -- ({\L*log10(2)},0.45);
+  \draw[lehrgang aux] ({\L*log10(3)},0) -- ({\L*log10(3)},0.85);
+  \draw[lehrgang aux] ({\L*log10(4)},0) -- ({\L*log10(4)},1.25);
+  \draw[lehrgang aux] ({\L*log10(5)},0) -- ({\L*log10(5)},1.65);
+  \draw[lehrgang aux] (\L,0) -- (\L,2.25);
+
+  % Dimension arrows
+  \draw[lehrgang dim] (0,0.35) -- ({\L*log10(2)},0.35)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$0,301$};
+  \draw[lehrgang dim] (0,0.75) -- ({\L*log10(3)},0.75)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$0,477$};
+  \draw[lehrgang dim] (0,1.15) -- ({\L*log10(4)},1.15)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$0,602$};
+  \draw[lehrgang dim] (0,1.55) -- ({\L*log10(5)},1.55)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$0,778$};
+  \draw[lehrgang dim] (0,2.05) -- (\L,2.05)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$1,000$};
+\end{tikzpicture}
+\end{document}
