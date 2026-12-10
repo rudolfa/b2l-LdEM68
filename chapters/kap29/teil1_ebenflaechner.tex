@@ -1,0 +1,1408 @@
+% Original S. 349--376: 29.1. Berechnungsgrundlagen & 29.2. Ebenflächner
+% Aufgaben 544--645
+
+\section{Berechnungsgrundlagen}
+
+Die Hauptaufgabe der Stereometrie\index{Stereometrie} besteht in der \textit{Berechnung der Oberfläche und des Volumens} der Körper. Dazu sind vergleichende Betrachtungen mit den üblichen Raum- und Flächeneinheiten durchzuführen.
+
+Das \textit{Maß für die Flächeneinheit}\index{Flächeneinheit} ist das \textit{Einheitsquadrat} mit $1\,\text{m}$ oder $1\,\text{dm}$ oder $1\,\text{cm}$ oder $1\,\text{mm}$ Seitenlänge. Es gilt
+\[
+  1\,\text{m}^2 = 10^2\,\text{dm}^2 = 10^4\,\text{cm}^2 = 10^6\,\text{mm}^2.
+\]
+
+Das \textit{Maß für die Raumeinheit}\index{Raumeinheit} ist der \textit{Einheitswürfel} mit $1\,\text{m}$ oder $1\,\text{dm}$ oder $1\,\text{cm}$ oder $1\,\text{mm}$ Kantenlänge. Es gilt
+\[
+  1\,\text{m}^3 = 10^3\,\text{dm}^3 = 10^6\,\text{cm}^3 = 10^9\,\text{mm}^3.
+\]
+
+Meist läßt die Form der zu berechnenden Körper das direkte Ausmessen mit diesen Einheitsgrößen nicht zu. Deshalb läuft die Lösung der Hauptaufgabe der Stereometrie darauf hinaus, durch geometrische Überlegungen Formeln zu finden, die für einen bestimmten Körper \textit{allgemeingültige Aussagen} über sein Volumen und seine Oberfläche bei verschiedenen Abmessungen zulassen.
+
+Die Formeln für die Körperoberflächen können mit den Mitteln der Planimetrie ohne weiteres abgeleitet werden. Die Formeln für die Körpervolumen werden in zwei Schritten ermittelt:
+\begin{quote}\vspace{-3pt}
+Erstens ermittelt man die Volumenformel für das gerade Prisma.\\
+Zweitens untersucht man den Zusammenhang zwischen den Volumen grundflächen- und höhengleicher Körper beliebiger Form und leitet aus diesem Zusammenhang die Volumenformeln für die anderen Körper ab.
+\vspace{-3pt}\end{quote}
+Der erste Schritt bildet den Inhalt der beiden nächsten Abschnitte.\\
+Der zweite Schritt führt zum Satz des \person{Cavalieri}\index{Cavalierisches Prinzip}\index{Satz des Cavalieri} (\person{Cavalieri}, 1598 bis 1647, Mathematiker in Bologna, Schüler des \person{Galilei}), der in 29.2.3. behandelt wird.
+
+\section{Ebenflächner}\index{Ebenflächner}
+
+\subsection{Rechtkant und Würfel}\index{Rechtkant}\index{Quader}\index{Würfel}
+
+\begin{formelmerksatz}[Volumen des Rechtkantes:]
+\begin{equation}\label{eq:kap29_rechtkant_V}
+  \kastenformel{V = abc}
+\end{equation}
+{\footnotesize\textit{$a$, $b$ und $c$ sind die Kanten des Rechtkantes.}}
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\beweis Die drei senkrecht in der Ecke $A$ zusammenstoßenden Kanten $a$, $b$ und $c$ des Rechtkantes (Bild~\ref{fig:bild325}) sollen beispielsweise mit dem gemeinsamen Maß $\text{cm}$ meßbar sein. Dann können längs der Kante $a = 5\,\text{cm}$ $5 \cdot 1\,\text{cm}^3$ gelegt werden. Die Grundfläche $a \cdot b = 15\,\text{cm}^2$ bedecken $5 \cdot 3 \cdot 1\,\text{cm}^3$ und das Volumen $a \cdot b \cdot c = 60\,\text{cm}^3$ füllen $5 \cdot 3 \cdot 4 \cdot 1\,\text{cm}^3$ restlos aus. Folglich ist das Volumen des Rechtkantes $V = 5 \cdot 3 \cdot 4 \cdot 1\,\text{cm}^3$ oder allgemein und damit unabhängig vom gewählten gemeinsamen Maß
+\[
+  V = abc.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild325}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild325.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Oberfläche des Rechtkantes:]
+\begin{equation}\label{eq:kap29_rechtkant_O}
+  \kastenformel{O = 2(ab + ac + bc)}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Alle Seitenflächen sind Rechteckflächen, folglich gilt
+\begin{align*}
+  O &= 2ab + 2ac + 2bc \\
+\text{oder}\qquad O &= 2(ab + ac + bc).
+\end{align*}
+
+\begin{formelmerksatz}[Raumdiagonale des Rechtkantes:]\index{Raumdiagonale}
+\begin{equation}\label{eq:kap29_rechtkant_d}
+  \kastenformel{d = \sqrt{a^2 + b^2 + c^2}}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Nach dem Satz des \person{Pythagoras} (Bild~\ref{fig:bild326}) ergeben sich
+\begin{align*}
+  d^2 &= f^2 + c^2 \\
+\text{und}\qquad f^2 &= a^2 + b^2. \\
+\text{Also ist}\qquad d &= \sqrt{a^2 + b^2 + c^2}.
+\end{align*}
+
+Für den Würfel als Sonderfall des Rechtkantes ist $a = b = c$ (Bild~\ref{fig:bild327}). Damit erhält man aus (\ref{eq:kap29_rechtkant_V})
+
+\begin{formelmerksatz}[Volumen des Würfels:]
+\begin{equation}\label{eq:kap29_wuerfel_V}
+  \kastenformel{V = a^3},
+\end{equation}
+\end{formelmerksatz}
+aus (\ref{eq:kap29_rechtkant_O})
+\begin{formelmerksatz}[Oberfläche des Würfels:]
+\begin{equation}\label{eq:kap29_wuerfel_O}
+  \kastenformel{O = 6a^2}
+\end{equation}
+\end{formelmerksatz}
+und aus (\ref{eq:kap29_rechtkant_d})
+\begin{formelmerksatz}[Raumdiagonale des Würfels:]
+\begin{equation}\label{eq:kap29_wuerfel_d}
+  \kastenformel{d = a\sqrt{3}}
+\end{equation}
+\end{formelmerksatz}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild326}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild326.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild327}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild327.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.33\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild328}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild328.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\begin{beispiele}
+1. \textit{Berechne das Volumen $V$ der vier prismatischen Restkörper, die entstehen, wenn aus einem Würfel ein Rechtkant derart herausgearbeitet wird, daß die Ecken des Rechtkantes mit den Mitten der Würfelkanten zusammenfallen (Bild~\ref{fig:bild328}).}
+
+\begin{align*}
+  \text{\textbf{Lösung:}} && V &= V_{\text{W}} - V_{\text{R}} \\
+  \text{Für } V_{\text{W}} \text{ folgt:} && V_{\text{W}} &= a^3. \\
+  \text{Für } V_{\text{R}} \text{ folgt:} && V_{\text{R}} &= ab^2 \qquad \text{oder mit} \qquad b^2 = \frac{a^2}{2} \\
+  && V_{\text{R}} &= \frac{a^3}{2}. \\
+  \text{Somit wird} && V &= a^3 - \frac{a^3}{2} \\
+  && & \doppelunter{V = \frac{a^3}{2}}.
+\end{align*}
+
+2. \textit{Von einem Rechtkant sind die Raumdiagonale $d$ und die Kanten $a$ der quadratischen Seitenflächen bekannt (Bild~\ref{fig:bild329}). Drücke sein Volumen $V$ durch $d$ und $a$ aus.}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\begin{align*}
+  \text{\textbf{Lösung:}} && V &= abc \qquad \text{und mit} \qquad c = a \\
+  && V &= a^2 b. \\
+  \text{Für } b \text{ folgt} && b^2 &= f^2 - a^2 \qquad \text{und mit} \qquad f^2 = d^2 - a^2 \\
+  && b^2 &= d^2 - 2a^2. \\
+  \text{Somit wird} && & \doppelunter{V = a^2\sqrt{d^2 - 2a^2}}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild329}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild329.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{beispiele}
+
+\begin{aufgabenblock}{544}{571}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Drücke das Volumen $V$ eines Würfels durch seine Oberfläche $O$ aus.
+
+\aufgabe Drücke die Oberfläche $O$ und das Volumen $V$ eines Würfels durch seine Raumdiagonale $d$ aus.
+
+\aufgabe Die Kanten eines Rechtkantes stehen im Verhältnis $a : b : c = x : y : z = 1 : 3 : 5$. Berechne Volumen $V$ und Oberfläche $O$, wenn $a = 6\,\text{cm}$ gegeben ist.
+
+\aufgabe Die Oberfläche eines Würfels mit der Kantenlänge $k = 5\,\text{cm}$ soll der eines Rechtkantes mit den Kanten $a = 5\,\text{cm}$ und $b = 2\,\text{cm}$ gleich sein. Berechne die dritte Kante $c$ des Rechtkantes.
+
+\aufgabe Die dritte Kante $c$ eines Rechtkantes soll die mittlere Proportionale zu den beiden anderen $a$ und $b$ sein. Wie groß ist das Volumen $V$ des Rechtkantes, wenn $a = 4\,\text{cm}$ und $b = 9\,\text{cm}$ gegeben sind?
+
+\noindent
+\begin{minipage}[t]{0.42\linewidth}
+\aufgabe Die Raumdiagonale $d$ eines Rechtkantes soll $m = 3\text{mal}$ so groß sein wie die entsprechende Flächendiagonale $f$ (Bild~\ref{fig:bild330}). Berechne die Kanten $b$ und $c$ für $a = 3\,\text{cm}$ und $f = 4\,\text{cm}$.
+
+\aufgabe Von einem Rechtkant sind der Umfang $U$ des schraffierten Diagonalschnittes und die Diagonale $d = 10\,\text{cm}$ dieses Schnittes gegeben (Bild~\ref{fig:bild331}). Berechne die Kanten $a$ und $b$ für $U = 28\,\text{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild330}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild330.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild331}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild331.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein Rechtkant mit den Kanten $a$ und $b$ soll einem Würfel mit der Kante $k$ volumengleich sein. Berechne die Kante $c$ des Rechtkantes für $a = 2\,\text{cm}$, $b = 3\,\text{cm}$ und $k = 6$.
+
+\aufgabe Wie lang ist die Kante $k$ eines Stahlwürfels mit der Masse $655\,\text{g}$? ($\varrho = 7,85\,\text{g/cm}^3$)
+
+\aufgabe Berechne die Masse $m$ eines aus Grauguß gefertigten Werkstückes mit $\varrho = 7,1\,\text{g/cm}^3$ (Bild~\ref{fig:bild332}).
+
+\aufgabe Aus einer Baugrube mit senkrecht aufeinanderstehenden Wänden und rechteckigem Grundriß von $4\,\text{m}$ Breite und $8,5\,\text{m}$ Länge sind bisher $96\,\text{m}^3$ Erdreich ausgeschachtet worden. Berechne die augenblickliche Tiefe $h_1$ der Grube. Welches Volumen $V$ ist noch auszuheben, damit die Grube ihre endgültige Tiefe $h = 4,3\,\text{m}$ erhält?
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\aufgabe Das Mauerwerk eines Transformatorenhauses hat die Form eines Rechtkantes von $3,8\,\text{m}$ Breite, $4,2\,\text{m}$ Länge und $8\,\text{m}$ Höhe einschließlich des Fundamentes von $80\,\text{cm}$ Höhe. Für die Tür wird eine Aussparung von $1,3\,\text{m}$ Breite und $2,1\,\text{m}$ Höhe vorgesehen. Berechne das Volumen $V$ des Mauerwerkes für eine Wanddicke von $25\,\text{cm}$.
+
+\aufgabe Aus einem Stück Rundstahl von $18\,\text{cm}$ Länge und $7\,\text{cm}$ Durchmesser soll ein größtmögliches Vierkant mit quadratischem Querschnitt herausgefräst werden. Berechne die Anstelltiefe $a$ des Fräsers und das Volumen $V$ des entstehenden Werkstückes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild332}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild332.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Welche lichte Höhe $h$ muß ein Wasserbehälter mit quadratischem Boden haben, wenn er $3,6\,\text{m}^3$ fassen soll, die Außenkanten des Bodens $80\,\text{cm}$ lang sind und zu seiner Herstellung Blech von $8\,\text{mm}$ Dicke verwendet wird?
+
+\aufgabe In eine rechteckige Stahlplatte von $12\,\text{cm}$ Breite, $8\,\text{cm}$ Länge und $5\,\text{cm}$ Höhe wird eine Längsnut eingefräst, die die Form eines gleichschenklig-rechtwinkligen Dreiecks mit der Hypotenusenlänge $2,5\,\text{cm}$ hat. Berechne die Masse $m$ der fertigen Platte. ($\varrho = 7,85\,\text{g/cm}^3$)
+
+\aufgabe Berechne das Volumen $V$ und die Oberfläche $O$ eines mehrfach ausgesparten Werkstückes (Bild~\ref{fig:bild333}).
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\aufgabe Ein rechteckiger Blechkasten, dessen Boden eine Breite von $65\,\text{cm}$ und eine Länge von $38\,\text{cm}$ hat, schwimmt auf dem Wasser. Berechne seine Eintauchtiefe $h$ bei einer Wasserverdrängung von $12$ Litern.
+
+\aufgabe Eine Stahlschiene mit rechteckigem Querschnitt ist $3,1\,\text{cm}$ breit, $2,6\,\text{cm}$ hoch und $1,28\,\text{m}$ lang. Sie wird mit einer Motorsäge in $8$ Einzelteile zerschnitten. Berechne deren Gesamtmasse $m$ bei einer Sägeblattbreite von $1,8\,\text{mm}$. ($\varrho = 7,85\,\text{g/cm}^3$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild333}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild333.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein rechteckiger Holzkasten hat außen eine Breite von $72\,\text{cm}$, eine Länge von $68\,\text{cm}$ und eine Höhe von $86\,\text{cm}$. Die Wanddicke soll $26\,\text{mm}$ betragen. Berechne den Holzbedarf $V$ für $30$ solcher allseits geschlossenen Kästen, wenn mit einem Schnittverlust von $12\%$ gerechnet wird.
+
+\aufgabe Ein $60$ Liter fassendes Gefäß von der Form eines Würfels soll durch ein rechteckiges Gefäß ersetzt werden, dessen Boden $50\,\text{cm}$ breit und $60\,\text{cm}$ lang ist. Berechne seine Höhe $h$ bei gleichem Fassungsvermögen und unter Vernachlässigung der Blechdicke.
+
+\aufgabe Aus einem Festmeter sollen Bretter von rechteckigem Querschnitt mit $18\,\text{mm}$ Dicke und $22\,\text{cm}$ Breite geschnitten werden. Wieviel laufende Meter $l$ erhält man daraus bei einem Schnittverlust von $15\%$?
+
+\aufgabe In eine rechteckige Küvette, die innen $26\,\text{cm}$ breit, $28\,\text{cm}$ lang und $18\,\text{cm}$ hoch ist, soll ein senkrecht auf den Seitenwänden und dem Boden stehendes Diaphragma (poröse Trennwand) von $8\,\text{mm}$ Dicke so eingesetzt werden, daß die beiden dadurch gebildeten Räume im Verhältnis $2 : 3$ stehen. Berechne die Volumen $V_1$ und $V_2$ dieser Räume.
+
+\aufgabe Eine quadratische Stahlschiene ($\varrho = 7,85\,\text{g/cm}^3$) mit der Kantenlänge $14\,\text{mm}$ und der Oberfläche $892\,\text{cm}^2$ soll künftig durch eine Aluminiumschiene ($\varrho = 2,7\,\text{g/cm}^3$) mit doppeltem und quadratischem Querschnitt und gleicher Länge ersetzt werden. Welche Masseneinsparung $m$ ergibt sich dadurch?
+
+\aufgabe In ein würfelförmiges Gefäß, das innen die Kantenlänge $50\,\text{cm}$ hat, werden $18$ Liter Flüssigkeit gefüllt. Berechne den Flüssigkeitsstand $h$.
+
+\aufgabe Zu Anschauungszwecken sollen drei Würfel mit der gleichen Masse $m = 100\,\text{g}$ aus Stahl ($\varrho = 7,85\,\text{g/cm}^3$), Kupfer ($\varrho = 8,9\,\text{g/cm}^3$) und Aluminium ($\varrho = 2,7\,\text{g/cm}^3$) gefertigt werden. Berechne die Kantenlängen $a_{\text{St}}$, $a_{\text{Cu}}$ und $a_{\text{Al}}$.
+
+\aufgabe Ein quadratischer Holzbalken von $6\,\text{m}$ Länge hat die Masse $38\,\text{kg}$. Berechne seine Breite $b$. ($\varrho = 0,65\,\text{g/cm}^3$)
+
+\aufgabe Eine rechteckige Stahlplatte von $28\,\text{mm}$ Breite, $24\,\text{mm}$ Höhe und $140\,\text{mm}$ Länge soll in einen Quadratstahl gleicher Länge umgeschmiedet werden. Berechne die Quadratseite $a$ ohne Berücksichtigung des Abbrandes.
+
+\aufgabe Ein quadratischer Bleiriegel mit der Kantenlänge $36\,\text{cm}$ und der Länge $62\,\text{cm}$ soll in einen gleich langen Riegel mit rechteckigem Querschnitt umgegossen werden. Wie ist die Höhe $h$ des neuen Riegels zu wählen, wenn eine Breite von $5,5\,\text{cm}$ gefordert wird?
+\end{aufgabenblock}
+
+\subsection{Gerades Prisma}\index{Prisma!gerades}
+
+\begin{formelmerksatz}[Volumen des geraden Prismas:]
+\begin{equation}\label{eq:kap29_prisma_V}
+  \kastenformel{V = Ah}
+\end{equation}
+{\footnotesize\textit{$A$ ist die Grundfläche, $h$ die Höhe des geraden Prismas.}}
+\end{formelmerksatz}
+
+\beweis Jedes gerade Prisma mit einem rechtwinkligen Dreieck als Grundfläche kann durch ein zweites Prisma gleicher Form und gleicher Abmessungen zu einem Rechtkant ergänzt werden (Bild~\ref{fig:bild334}). Sind $V_{\text{R}}$ und $V$ die Volumen vom Rechtkant und vom geraden Prisma und $A_{\text{R}}$ und $A$ ihre Grundflächen, dann gilt
+
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+\begin{align*}
+  && V &= \frac{V_{\text{R}}}{2}. & \text{(I)} \\
+  \text{Für } V_{\text{R}} \text{ folgt nach (\ref{eq:kap29_rechtkant_V})} && V_{\text{R}} &= A_{\text{R}} h, \\
+  \text{und wegen} && A_{\text{R}} &= 2A \\
+  \text{auch} && V_{\text{R}} &= 2Ah \\
+  \text{und mit (I)} && V &= Ah.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild334}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild334.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild335}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild335.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Diese Formel ist für jedes gerade Prisma mit beliebiger Grundfläche gültig. Zum Beweis zeigt man, daß sie auch für ein Prisma mit einem schiefwinkligen Dreieck als Grundfläche stimmt, denn jedes gerade Prisma mit einem beliebigen Vieleck als Grundfläche läßt sich in solche zerlegen und damit berechnen.
+
+Ein gerades Prisma (Bild~\ref{fig:bild335}) wird durch einen Schnitt derart zerlegt, daß zwei Prismen mit rechtwinkligen Dreiecken als Grundflächen entstehen. Da beiden die Höhe $h$ gemeinsam ist, gilt
+\begin{align*}
+  && V &= V_1 + V_2 = A_1 h + A_2 h = (A_1 + A_2)h \\
+  \text{oder mit}\qquad A_1 + A_2 &= A \\
+  \text{wieder}\qquad V &= Ah.
+\end{align*}
+
+\begin{formelmerksatz}[Oberfläche des geraden Prismas:]
+\begin{equation}\label{eq:kap29_prisma_O}
+  \kastenformel{O = 2A + M}
+\end{equation}
+{\footnotesize\textit{$2A$ ist die Summe der Grund- und Deckfläche, $M$ der Mantel des geraden Prismas.}}
+\end{formelmerksatz}
+
+\begin{beispiele}
+1. \textit{Bestimme die Höhe $h$ eines regelmäßigen dreiseitigen geraden Prismas mit der Grundkante $a$ und dem Volumen $V = a^3\sqrt{3}$.}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\begin{align*}
+  \text{\textbf{Lösung:}\ Mit} && A &= \frac{a^2}{4}\sqrt{3} \\
+  \text{folgt aus} && V &= Ah \\
+  && a^3\sqrt{3} &= \frac{a^2}{4}\sqrt{3}\,h \\
+  \text{und hieraus} && & \doppelunter{h = 4a}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild336}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild336.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+2. \textit{Berechne das Volumen $V$ und die Oberfläche $O$ eines regelmäßigen sechsseitigen geraden Prismas mit der Grundkante $a$ und der Höhe $h = 4a$.}
+
+\loesung
+\begin{align*}
+  \text{Mit} && A &= \frac{3}{2}a^2\sqrt{3} & \text{Für } 2A \text{ folgt} && 2A &= 3a^2\sqrt{3}. \\
+  \text{folgt aus} && V &= Ah & \text{Für } M \text{ folgt} && M &= 6ah \\
+  && V &= \frac{3}{2}a^2\sqrt{3}\cdot 4a & \text{und mit} && h &= 4a \\
+  && & & \doppelunter{V = 6a^3\sqrt{3}}. & \text{ergibt sich} && M = 24a^2. \\
+  &&&& \text{Damit wird} && & \doppelunter{O = 3a^2(8 + \sqrt{3})}.
+\end{align*}
+
+3. \textit{Die Raumdiagonalen $d_1$ und $d_2$ eines regelmäßigen sechsseitigen geraden Prismas mit der Höhe $h$ und der Grundkante $a$ sind zu bestimmen (Bild~\ref{fig:bild336}).}
+
+\begin{align*}
+  \text{\textbf{Lösung:}\ Für } d_1 \text{ folgt} && d_1^2 &= (2a)^2 + h^2 & \text{Für } d_2 \text{ folgt} && d_2^2 &= \overline{AB}^2 + h^2 \\
+  && & & \doppelunter{d_1 = \sqrt{4a^2 + h^2}}. & \text{und mit} && \overline{AB} = a\sqrt{3} \\
+  &&&& \text{ergibt sich} && & \doppelunter{d_2 = \sqrt{3a^2 + h^2}}.
+\end{align*}
+\end{beispiele}
+
+\begin{aufgabenblock}{572}{594}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Von einem regelmäßigen vierseitigen geraden Prisma sind das Volumen $V = 20\,\text{cm}^3$ und die Höhe $h = 5\,\text{cm}$ bekannt. Berechne die Grundkante $a$.
+
+\aufgabe Wie groß ist die Höhe $h$ eines regelmäßigen dreiseitigen geraden Prismas mit der Oberfläche $O = 20\,\text{cm}^2$ und der Grundkante $a = 2\,\text{cm}$?
+
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\aufgabe Der Umfang des schraffiert gezeichneten Diagonalschnittes (Bild~\ref{fig:bild337}) eines regelmäßigen sechsseitigen geraden Prismas sei $U = 20\,\text{cm}$, die Diagonale des Schnittes $d = 8\,\text{cm}$. Wie groß sind die Höhe $h$ des Prismas und der Radius $r$ des Umkreises der Grundfläche?
+
+\aufgabe Wie groß ist die Masse $m$ der Schneide einer Balkenwaage, deren Profil ein gleichschenkliges Dreieck mit der Basis $6\,\text{mm}$ und den Schenkeln $14\,\text{mm}$ ist? Die Schneidenlänge beträgt $20\,\text{mm}$. ($\varrho = 7,85\,\text{g/cm}^3$)
+
+\aufgabe Ein regelmäßiger sechseckiger Profilstahl ist $3\,\text{m}$ lang. Die Kantenlänge des Sechsecks beträgt $2\,\text{cm}$. Berechne das Volumen $V$ des Stahles.
+
+\aufgabe Der Querschnitt einer $1,5\,\text{m}$ langen Schiene ist ein gleichschenkliges Trapez mit den Grundlinien $4\,\text{cm}$ und $5\,\text{cm}$. Berechne die Höhe $h$ der Schiene bei einem Volumen von $3,5\,\text{dm}^3$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild337}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild337.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe In eine Stahlplatte von $45\,\text{mm}$ Breite, $250\,\text{mm}$ Länge und $30\,\text{mm}$ Höhe ist in der Längsrichtung eine schwalbenschwanzförmige Nut von $10\,\text{mm}$ Tiefe eingefräst. Der Nutquerschnitt ist ein gleichschenkliges Trapez mit der kleineren Grundlinie $20\,\text{mm}$. Die beiden Trapezschenkel schließen mit der größeren Grundlinie einen Winkel von $60^\circ$ ein. Berechne Volumen $V$ und Oberfläche $O$ der Platte.
+
+\aufgabe Zur Herstellung von $100$ Spachteln (Bild~\ref{fig:bild338}) wird Blech von $1,6\,\text{mm}$ Dicke verwendet. Berechne ihre Masse $m$. ($\varrho = 7,85\,\text{g/cm}^3$)
+
+\aufgabe Gib die Volumen $V_1$, $V_2$ und $V_3$ der Balken 1, 2 und 3 an (Bild~\ref{fig:bild339}). Nimm an, daß alle drei Balken eine Breite von $100\,\text{mm}$ haben.
+
+\aufgabe Wieviel laufende Meter Holzleisten (Bild~\ref{fig:bild340}) ergeben einen Festmeter?
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.22\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild338}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild338.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild339}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild339.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.22\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild340}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild340.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.22\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild341}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild341.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Der Giebel eines Anbaues (Bild~\ref{fig:bild341}) soll mit $1,5\,\text{cm}$ dickem Putz versehen werden. Der Mörtel wird aus Kalk und Sand im Verhältnis $1 : 4$ gemischt. Berechne die Mindestmengen $V_{\text{K}}$ und $V_{\text{S}}$ für beide Materialien.
+
+\aufgabe Ein Dreikantstahl hat als Querschnitt ein gleichseitiges Dreieck. Die Kantenlänge des Querschnittes beträgt $4\,\text{cm}$, das Volumen des Stahles $700\,\text{cm}^3$. Durch Auswalzen soll die Seitenlänge des Querschnittes auf $2,8\,\text{cm}$ verringert werden. Berechne die Längen $l_1$ und $l_2$ des Stahles vor und nach der Bearbeitung.
+
+\aufgabe Berechne die Masse $m$ des aus zwei Kronglasprismen $\text{Kr}$ und einem Flintglasprisma $\text{Fl}$ zusammengesetzten Geradsichtprismas (Bild~\ref{fig:bild342}). ($\varrho_{\text{Kr}} = 2,8\,\text{g/cm}^3$, $\varrho_{\text{Fl}} = 3,5\,\text{g/cm}^3$)
+
+\aufgabe Für eine Gleisanlage muß ein Damm von $3,4\,\text{km}$ Länge aufgeschüttet werden, dessen Querschnitt ein gleichschenkliges Trapez ist. Die Dammkrone soll $3,5\,\text{m}$ breit werden und $4\,\text{m}$ über der Dammsohle liegen. Die Böschungen schließen mit der Sohle den Böschungswinkel $30^\circ$ ein. Berechne die Erdmenge $V$, die zum Aufschütten des Dammes bewegt werden muß.
+
+\aufgabe Ein Vierkantstahl (Bild~\ref{fig:bild343}) soll durch einen $3\,\text{mm}$ breiten Schnitt in zwei Teile zerlegt werden. Berechne deren Volumen $V_1$ und $V_2$.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.33\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild342}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild342.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild343}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild343.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.27\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild344}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild344.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Ein Gußstück von $65\,\text{cm}$ Länge hat quadratischen Querschnitt. Die Seite des Quadrates mißt $8\,\text{cm}$. Durch Bearbeitung der Längskanten erhält es regelmäßigen achteckigen Querschnitt. Welche Massenverringerung $m$ ergibt sich dadurch? ($\varrho = 7,2\,\text{g/cm}^3$)
+
+\aufgabe Aus einem sehr dünnen Blech von $42\,\text{cm}$ Breite und $54\,\text{cm}$ Länge soll die Wand eines regelmäßigen sechseckigen Gefäßes gebogen werden. An der Nahtstelle ist eine Überlappung von $0,4\,\text{cm}$ vorgesehen. Welche Volumen $V_1$ und $V_2$ schließt das Blech ein, wenn es einmal nach den schmalen und einmal nach den breiten Seiten zusammengebogen wird? Die Blechdicke bleibt unberücksichtigt.
+
+\aufgabe Berechne das Fassungsvermögen eines Flüssigkeitsprismas (Bild~\ref{fig:bild344}).
+
+\aufgabe Der Querschnitt einer $1,2\,\text{m}$ langen Schiene ist ein Parallelogramm, dessen große Seite $47\,\text{mm}$ mißt und die mit der kleinen Seite einen Winkel von $60^\circ$ einschließt. Die Länge der kleinen Seite beträgt $25\,\text{mm}$. Berechne die Masse $m$ der aus Stahl gefertigten Schiene. ($\varrho = 7,85\,\text{g/cm}^3$)
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\aufgabe Wie groß ist die Masse $m$ von $50$ Stück gußeisernen Roststäben, die rhombischen Querschnitt und eine Länge von je $32\,\text{cm}$ haben? Die Diagonalen des Rhombus sind $14\,\text{mm}$ und $22\,\text{mm}$ lang. ($\varrho = 7,2\,\text{g/cm}^3$)
+
+\aufgabe Berechne das Volumen $V$ eines Profilstahles von $178\,\text{mm}$ Länge (Bild~\ref{fig:bild345}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild345}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild345.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein Färbebottich, dessen sich parallel gegenüberstehende Wände die Form eines gleichschenkligen Trapezes mit dem Abstand $2\,\text{m}$ haben, ist mit $2\,\text{m}^3$ Wasser gefüllt. Der Boden des Bottichs ist $1,5\,\text{m}$ und die Flüssigkeitsoberfläche zwischen den schrägen Wänden $1,75\,\text{m}$ breit. Ermittle den Wasserstand $h$.
+
+\aufgabe Aus $350\,\text{cm}^3$ Kunststoff soll ein regelmäßiges sechseckiges Formstück von $6\,\text{cm}$ Höhe gepreßt werden. Berechne die Seite $a$ des Sechsecks.
+\end{aufgabenblock}
+
+\subsection{Satz des \person{Cavalieri}}\index{Cavalierisches Prinzip}\index{Satz des Cavalieri}
+
+\textbf{Satz des \person{Cavalieri}:}
+\begin{merksatz}
+Körper mit inhaltsgleichen Grundflächen und gleichen Höhen sind volumengleich, wenn alle in gleichen Höhen parallel zur Grundfläche geführten Schnitte inhaltsgleich sind.
+\end{merksatz}
+
+Dieser Satz gilt für alle Körper. Er soll hier jedoch nur am Beispiel des geraden und schiefen Prismas\index{Prisma!schiefes} bewiesen werden.
+
+Die inhaltsgleichen Grundflächen $A_1$ und $A_2$ eines geraden und eines schiefen Prismas I und II mit der gemeinsamen Höhe $h$ liegen in der Ebene $E_1$ (Bild~\ref{fig:bild346}).
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild346}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild346.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\linewidth}
+Die zu $E_1$ parallele Ebene $E_2$ schneidet beide Prismen in $A_1'$ und $A_2'$, die wiederum inhaltsgleich sind. Die von $E_2$ um $\Delta h$ entfernte und zu ihr parallele Hilfsebene $E_3$ schließt zwischen sich und $E_2$ die dünnen Körperschichten $\Delta V_1$ und $\Delta V_2$ ein, für die um so genauer $\Delta V_1 = \Delta V_2$ gilt, je kleiner $\Delta h$ gemacht wird.
+
+Durch Einfügen weiterer solcher Hilfsebenen zwischen $E_1$ und $E_2$ können die von $E_1$ und $E_2$ und natürlich auch von $E_1$ und $E_4$ begrenzten Prismen in eine beliebige Anzahl volumengleicher Schichten zerlegt werden, so daß die Summe der Schichten des geraden Prismas I gleich der Summe der Schichten des schiefen Prismas II ist.
+\end{minipage}
+
+Da Prismen mit inhaltsgleichen Grundflächen durch beliebige zu ihren Grundflächen parallele Ebenen immer in inhaltsgleichen Flächen geschnitten werden, ist die Anwendbarkeit des Satzes von \person{Cavalieri} auf Prismen bewiesen. Man findet also:
+
+\begin{merksatz}
+Prismen mit gleichen Höhen und inhaltsgleichen Grundflächen sind volumengleich.
+\end{merksatz}
+
+Demnach ist auch das Volumen des schiefen Prismas mit Formel~(\ref{eq:kap29_prisma_V}),
+\[
+  V = Ah,
+\]
+zu berechnen.
+
+\begin{aufgabenblock}{595}{597}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe In eine Mauer ist ein Rutschschacht eingearbeitet, der bei $A$ und $B$ quadratische Öffnungen hat (Bild~\ref{fig:bild347}).
+\begin{tasks}(1)
+  \task Berechne den Abstand $b$ zwischen der Rutschfläche und der Schachtdecke.
+  \task Wie groß ist die Mauerdicke $d$?
+  \task Welches Volumen $V$ umschließt der Schacht?
+\end{tasks}
+
+\aufgabe Ein schiefes Prisma mit quadratischer Grundfläche (Bild~\ref{fig:bild348}) wurde durch einen von $C$ nach $\overline{AB}$ geführten ebenen Schnitt in zwei Körper zerlegt. Die Schnittebene steht senkrecht auf der Prismengrundfläche.
+\begin{tasks}(1)
+  \task Berechne die Größe der Schnittfläche $A$ für $a = 9,5\,\text{cm}$ und $h = 17,2\,\text{cm}$.
+  \task Welches Volumen $V$ hat das Prisma mit den unter a) genannten Maßen?
+\end{tasks}
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild347}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild347.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild348}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild348.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild349}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild349.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Drücke das Volumen $V$ eines schiefen Prismas mit einem gleichseitigen Dreieck als Grundfläche durch $a$ und $m$ aus (Bild~\ref{fig:bild349}).
+\end{aufgabenblock}
+
+\subsection{Pyramide}\index{Pyramide}
+
+\begin{formelmerksatz}[Volumen jeder beliebigen Pyramide:]
+\begin{equation}\label{eq:kap29_pyramide_V}
+  \kastenformel{V = \frac{1}{3}Ah}
+\end{equation}
+{\footnotesize\textit{$A$ ist die Grundfläche, $h$ die Höhe der Pyramide.}}
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\beweis Zwei Pyramiden mit der gemeinsamen Höhe $h$ und den inhaltsgleichen Grundflächen $A_1$ und $A_2$ stehen auf der Ebene $E_1$ (Bild~\ref{fig:bild350}). Sie werden durch die zu $E_1$ parallele Ebene $E_2$ in den ebenfalls inhaltsgleichen Flächen $A_1'$ und $A_2'$ geschnitten. Auf Grund der Ähnlichkeit der Schnittflächen gilt
+\begin{align*}
+  && \frac{A_1}{A_1'} &= \frac{h^2}{h_1^2} \quad \text{und} \quad \frac{A_2}{A_2'} = \frac{h^2}{h_1^2} \\
+  \text{und wegen} && A_1 &= A_2 \\
+  \text{auch} && A_1' &= A_2'.
+\end{align*}
+Nach dem Satz des \person{Cavalieri} sind also beide Pyramiden und alle anderen, die mit ihnen inhaltsgleiche Grundflächen und gleiche Höhen haben, volumengleich. Somit ist das Pyramidenvolumen $V$ von der Grundfläche $A$ und der Höhe $h$ abhängig.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild350}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild350.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Zur Berechnung des Volumens zerlegt man ein unregelmäßiges dreiseitiges gerades Prisma mit zwei durch die Eckpunkte $ABF$ und $ADF$ bestimmte Schnittebenen in drei Pyramiden mit den Volumen $V_1$, $V_2$ und $V_3$ (Bild~\ref{fig:bild351}).
+
+Die Pyramiden 2 und 3 stimmen in den Dreiecken $ABC$ und $GDF$ als Grundflächen und in den Kanten $CF$ und $AG$ als Höhen überein, folglich
+
+\noindent
+\begin{minipage}[t]{0.54\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild351}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild351.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+\[
+  V_2 = V_3.
+\]
+Die Pyramiden 1 und 2 stimmen in den Dreiecken $ABD$ und $AGD$ als Grundflächen überein. Außerdem haben sie in den vom Eckpunkt $F$ auf diese Grundflächen gefällten Loten gleiche Höhen, folglich
+\[
+  V_1 = V_2
+\]
+und somit auch
+\[
+  V_1 = V_2 = V_3 = V.
+\]
+\end{minipage}
+
+Mit dem Prismenvolumen $V_{\text{Pr}}$ ergibt sich also
+\begin{align*}
+  && V_{\text{Pr}} &= 3V \\
+  \text{und wegen} && V_{\text{Pr}} &= Ah \\
+  \text{durch Gleichsetzen} && V &= \frac{1}{3}Ah.
+\end{align*}
+
+Diese Formel gilt für jede beliebige $n$-seitige Pyramide, denn diese ist nach dem Satz des \person{Cavalieri} auch einer dreiseitigen Pyramide volumengleich, wenn sie nur mit ihr die Höhe und die Grundfläche gemeinsam hat.
+
+\begin{formelmerksatz}[Oberfläche jeder beliebigen Pyramide:]
+\begin{equation}\label{eq:kap29_pyramide_O}
+  \kastenformel{O = A + M}
+\end{equation}
+{\footnotesize\textit{$A$ ist die Grundfläche, $M$ der Mantel der Pyramide.}}
+\end{formelmerksatz}
+
+\begin{beispiele}
+1. \textit{Volumen $V$, Oberfläche $O$, Kantenlänge $k$ und Seitenflächenhöhe $m$ einer regelmäßigen vierseitigen Pyramide mit der Grundkante $a$ und der Höhe $h = 2a$ sind zu berechnen (Bild~\ref{fig:bild352}).}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\begin{align*}
+  \text{\textbf{Lösung:}\ Mit} && A &= a^2 \quad \text{und} \quad h = 2a \\
+  \text{folgt aus} && V &= \frac{1}{3}Ah \\
+  && & \doppelunter{V = \frac{2}{3}a^3}. \\
+  \text{Mit} && \overline{AB} &= \frac{a}{2}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild352}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild352.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+erhält man aus dem schraffierten Dreieck $BAS$
+\begin{align*}
+  && m^2 &= \left(\frac{a}{2}\right)^2 + (2a)^2 \\
+  \text{oder} && & \doppelunter{m = \frac{a}{2}\sqrt{17}}.
+\end{align*}
+Aus Dreieck $SBC$ ergibt sich
+\[
+  k^2 = m^2 + \left(\frac{a}{2}\right)^2 \qquad \text{oder} \qquad \doppelunter{k = \frac{3}{2}a\sqrt{2}}.
+\]
+Ist $A_1$ eine der vier kongruenten Seitenflächen, so folgt
+\begin{align*}
+  \text{mit} && A_1 &= \frac{a^2}{4}\sqrt{17} \\
+  \text{aus} && O &= A + M = A + 4A_1 \\
+  && O &= a^2 + 4\frac{a^2}{4}\sqrt{17} \\
+  \text{oder} && & \doppelunter{O = a^2(1 + \sqrt{17})}.
+\end{align*}
+
+2. \textit{Eine regelmäßige vierseitige und eine regelmäßige sechsseitige Pyramide besitzen gleiche Grundflächen $A = a^2$ und gleiche Höhen $h = a$. Wie groß ist die Grundkante $b$ der sechsseitigen Pyramide, wenn die der vierseitigen $a$ ist? Zeige außerdem, daß sich die Volumen beider Pyramiden mit dem für $b$ gefundenen Wert als gleich groß erweisen.}
+
+\loesung Aus $A_6 = 6\dfrac{b^2}{4}\sqrt{3}$ und $A_4 = a^2$ folgt wegen $A_6 = A_4$
+\begin{align*}
+  && 6\frac{b^2}{4}\sqrt{3} = a^2 \qquad \text{oder} \qquad & \doppelunter{b = \frac{a}{3}\sqrt{2}\sqrt[4]{3}}. \\
+  \text{Mit} && A &= a^2 \quad \text{und} \quad h = a \quad \text{folgt aus} \quad V = \frac{1}{3}Ah \\
+  && V_4 = \frac{1}{3}a^2 a \qquad \text{oder} \qquad & \doppelunter{V_4 = \frac{1}{3}a^3}. \\
+  \text{Mit} && A_6 &= \frac{3}{2}b^2\sqrt{3} = \frac{3}{2}\frac{a^2}{9}\cdot 2\cdot 3 = a^2 \quad \text{folgt aus} \quad V = \frac{1}{3}Ah \\
+  \text{auch} && & \doppelunter{V_6 = \frac{1}{3}a^2 a = \frac{1}{3}a^3}.
+\end{align*}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+3. \textit{Die Seitenflächenhöhe $m$, die Grundkante $k$, die Höhe $h$ und das Volumen $V$ einer regelmäßigen Pyramide mit der Grundfläche $A = a^2\sqrt{3}$ und der Oberfläche $O = 6A$ sind zu bestimmen (Bild~\ref{fig:bild353}).}
+
+\loesung Aus der Grundfläche ergibt sich
+\[
+  A = \frac{b^2}{4}\sqrt{3} = a^2\sqrt{3}
+\]
+und hieraus $b = 2a$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild353}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild353.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Ist $M$ der Mantel und $A_1$ eine Seitenfläche, so wird
+\begin{align*}
+  && M &= O - A = 6A - A = 5A = 5a^2\sqrt{3} \\
+  \text{und} && A_1 &= \frac{M}{3} = \frac{5}{3}a^2\sqrt{3}. \\
+  \text{Da ferner} && A_1 &= \frac{bm}{2} = am,
+\end{align*}
+ergibt sich durch Gleichsetzen
+\[
+  \doppelunter{m = \frac{5}{3}a\sqrt{3}}.
+\]
+Aus dem rechtwinkligen Dreieck $SBC$ erhält man
+\begin{align*}
+  && k^2 &= \left(\frac{b}{2}\right)^2 + m^2 = a^2 + \frac{25}{3}a^2 = \frac{28}{3}a^2 \\
+  && & \doppelunter{k = \frac{2}{3}a\sqrt{21}} \\
+  \text{und aus Dreieck } SAB && h^2 &= m^2 - \overline{AB}^2 \\
+  \text{und wegen} && \overline{AB} &= \frac{1}{3}\frac{b}{2}\sqrt{3} = \frac{1}{3}\frac{2a}{2}\sqrt{3} = \frac{a}{3}\sqrt{3} \\
+  \text{auch} && h^2 &= 8a^2 \\
+  \text{oder} && & \doppelunter{h = 2a\sqrt{2}}.
+\end{align*}
+Damit wird das Volumen
+\begin{align*}
+  V &= \frac{1}{3}Ah = \frac{1}{3}a^2\sqrt{3}\cdot 2a\sqrt{2} \\
+  & \doppelunter{V = \frac{2}{3}a^3\sqrt{6}}.
+\end{align*}
+
+4. \textit{Gesucht sind die Höhe $h$ und der Flächeninhalt $A$ der Grundfläche $ABC$ einer Pyramide, die entsteht, wenn durch die Eckpunkte $A$, $B$ und $C$ eines Würfels mit der Kantenlänge $a$ ein Schnitt geführt wird (Bild~\ref{fig:bild354}). Berechne außerdem das Volumen $V_{\text{R}}$ des Restkörpers.}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\loesung Die Grundkanten der Pyramide sind Diagonalen der Würfelseiten, folglich ist Dreieck $ABC$ gleichseitig. Setzt man $\overline{AB} = \overline{BC} = \overline{CA} = b$, so ergibt sich
+\begin{align*}
+  && A &= \frac{b^2}{4}\sqrt{3} \\
+  \text{und mit} && b^2 &= 2a^2 \\
+  && & \doppelunter{A = \frac{a^2}{2}\sqrt{3}}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild354}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild354.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{align*}
+  \text{Da ferner} && \overline{DF} &= \frac{1}{3}\frac{b}{2}\sqrt{3} = \frac{a}{6}\sqrt{6} \\
+  \text{und} && m &= \frac{b}{2} = \frac{a}{2}\sqrt{2}, \\
+  \text{wird} && h^2 &= m^2 - \overline{DF}^2 = \frac{a^2}{3} \\
+  \text{und} && & \doppelunter{h = \frac{a}{3}\sqrt{3}}. \\
+  \text{Mit} && h &= \frac{a}{3}\sqrt{3}
+\end{align*}
+wird das Volumen $V_{\text{P}}$ der Pyramide
+\[
+  V_{\text{P}} = \frac{1}{3}Ah = \frac{1}{3}\frac{a^2}{2}\sqrt{3}\cdot\frac{a}{3}\sqrt{3} = \frac{a^3}{6}
+\]
+und das Volumen des Restkörpers
+\begin{align*}
+  V_{\text{R}} &= V_{\text{W}} - V_{\text{P}} = a^3 - \frac{a^3}{6} \\
+  & \doppelunter{V_{\text{R}} = \frac{5}{6}a^3}.
+\end{align*}
+Faßt man etwa die Seitenfläche $ABS$ der Pyramide als Grundfläche und die Kante $SC$ als Höhe auf, dann ergibt sich wegen
+\begin{align*}
+  && A_{ABS} &= \frac{a^2}{2} \quad \text{und} \quad \overline{SC} = a \\
+  \text{aus} && V &= \frac{1}{3}Ah \\
+  \text{sofort} && V_{\text{P}} &= \frac{1}{3}A_{ABS}\cdot\overline{SC} = \frac{1}{3}\frac{a^2}{2}a = \frac{a^3}{6}.
+\end{align*}
+\end{beispiele}
+
+\begin{aufgabenblock}{598}{611}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Durch eine regelmäßige vierseitige und eine regelmäßige sechsseitige Pyramide sind derart Schnitte gelegt, daß diese die Symmetrieachsen und die Diagonalen einschließen. Die Schnittfiguren sind gleichseitige Dreiecke mit der Höhe $h = 6\,\text{cm}$. Wie groß sind die Grundkanten $a$, die Volumen $V$ und die Oberflächen $O$ beider Körper?
+
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\aufgabe In welchem Abstand $x$ von der Spitze einer Pyramide muß eine zur Grundfläche parallele Ebene gelegt werden, damit das Volumen der über dem Schnitt liegenden Restpyramide zum Volumen der ganzen Pyramide im Verhältnis $m : n$ steht? Nenne die Pyramidenhöhe $h$.
+
+\aufgabe Durch die zur Grundfläche parallele Ebene wird das Volumen einer Pyramide halbiert. Drücke die entstehende Schnittfläche $A_2$ durch die Pyramidengrundfläche $A_1$ aus.
+
+\aufgabe Die Grundfläche einer Pyramide ist ein gleichschenkliges Trapez mit den Grundlinien $g_1 = 5\,\text{cm}$ und $g_2 = 3\,\text{cm}$. Berechne ihr Volumen, wenn außerdem die Schenkel $g_2/2$ des Trapezes und die Höhe $h = g_1$ der Pyramide gegeben sind.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild355}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild355.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Einer regelmäßigen vierseitigen Pyramide mit der Grundkante $a = 6\,\text{cm}$ und der Höhe $h = 10\,\text{cm}$ ist ein regelmäßiges vierseitiges Prisma mit der Grundkante $b$ einbeschrieben (Bild~\ref{fig:bild355}). Drücke das Volumen $V$ des Prismas durch $a$ und $h$ für den Fall aus, daß $a : b = m : n = 3 : 2$.
+
+\aufgabe Die Grundflächen zweier Pyramiden sind rechtwinklige Dreiecke mit den Katheten $a = 3\,\text{cm}$ und $b = 4\,\text{cm}$. Die Höhe $h = 5\,\text{cm}$ der Pyramide steht
+\begin{tasks}(1)
+  \task senkrecht auf dem Scheitel des Rechten der Grundfläche,
+  \task senkrecht auf der Mitte der Hypotenuse der Grundfläche.
+\end{tasks}
+Berechne
+\begin{tasks}(1)
+  \task die dritte Grundkante $c$, die beiden anderen Seitenflächenkanten $e$ und $d$ und das Volumen $V$,
+  \task die dritte Grundkante $c$, die drei Seitenflächenkanten $e$, $d$ und $f$ und das Volumen $V$.
+\end{tasks}
+
+\aufgabe Eine Pyramide wird durch einen zur Grundfläche parallelen Schnitt derart geteilt, daß sich die Abschnitte der Höhe $h$, von der Spitze aus gerechnet, wie $m : n$ verhalten. In welchem Verhältnis stehen dann das Volumen $V_{\text{P}}$ der ganzen Pyramide zum Volumen $V_{\text{R}}$ der über der Schnittfläche gelegenen Restpyramide?
+
+\aufgabe Der Turm eines alten Gebäudes hat die Form einer regelmäßigen achtseitigen Pyramide mit der Höhe $h = 4\,\text{m}$ und der Grundkante $a = 0,8\,\text{m}$. Er soll neu mit Dachpappe belegt werden. Berechne den Materialbedarf $A$ bei einem Verschnitt von $15\%$.
+
+\aufgabe Aus einem Rechtkantstahl von $4\,\text{cm}$ Breite, $12\,\text{cm}$ Länge und $5\,\text{cm}$ Höhe soll ein Werkstück von der Form einer regelmäßigen dreiseitigen Pyramide geschmiedet werden. Welche Höhe $h$ bekommt diese, wenn sie eine Grundkante von $3\,\text{cm}$ haben soll?
+
+\aufgabe Ein Bleiwürfel von $5\,\text{cm}$ Kantenlänge soll in eine regelmäßige vierseitige Pyramide von $8\,\text{cm}$ Höhe umgegossen werden. Berechne deren Grundkante $a$.
+
+\aufgabe Aus drei dünnen Blechen, die die Form gleichschenkliger Dreiecke mit der Basis $4\,\text{cm}$ und der Höhe $12\,\text{cm}$ haben, ist eine regelmäßige Pyramide zusammenzusetzen. Berechne deren Höhe $h$.
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\aufgabe Zwei gleiche Rhomben mit den Diagonalen $e = 4\,\text{cm}$ und $f = 7\,\text{cm}$ werden längs der Diagonalen $e$ zerschnitten und zum Mantel einer vierseitigen Pyramide zusammengesetzt. Welches Volumen $V$ schließen sie ein?
+
+\aufgabe Ein Vierkantstahl wird an einer Stirnseite abgeflacht (Bild~\ref{fig:bild356}). Berechne den Materialverlust $V$.
+
+\aufgabe Aus einem Würfel mit $8\,\text{cm}$ Kantenlänge soll eine Pyramide herausgearbeitet werden, deren Grundfläche mit der Grundfläche des Würfels übereinstimmt und deren Seitenflächen mit der Grundfläche je einen Winkel von $60^\circ$ einschließen. Um welchen Betrag $V$ verringert sich das Würfelvolumen?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild356}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild356.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{aufgabenblock}
+
+\subsection{Pyramidenstumpf}\index{Pyramidenstumpf}
+
+\begin{formelmerksatz}[Volumen jedes beliebigen Pyramidenstumpfes:]
+\begin{equation}\label{eq:kap29_pyramidenstumpf_V}
+  \kastenformel{V = \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right)}
+\end{equation}
+{\footnotesize\textit{$A_1$ und $A_2$ sind die Grund- und Deckfläche, $h$ die Höhe des Stumpfes.}}
+\end{formelmerksatz}
+
+\beweis Für die Grundfläche $A_1$ und die Deckfläche $A_2$ des Pyramidenstumpfes (Bild~\ref{fig:bild357}) gelten
+\begin{align*}
+  2A_1 &= a_1 h_1 \\
+  2A_2 &= a_2 h_2.
+\end{align*}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+Durch Division ergibt sich
+\[
+  \frac{A_1}{A_2} = \frac{a_1 h_1}{a_2 h_2}. \tag{I}
+\]
+Aus den Strahlensätzen folgt weiter
+\[
+  \frac{a_1}{a_2} = \frac{h_1}{h_2} = \frac{h + x}{x}.
+\]
+Damit erhält man aus (I) sofort
+\[
+  \frac{A_1}{A_2} = \frac{(h + x)^2}{x^2}
+\]
+und hieraus als Höhe $x$ der Ergänzungspyramide
+\[
+  x = \frac{h\sqrt{A_2}}{\sqrt{A_1} - \sqrt{A_2}}. \tag{II}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild357}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild357.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Das Volumen $V$ des Stumpfes ist
+\begin{align*}
+  && V &= \frac{1}{3}A_1(x + h) - \frac{1}{3}A_2 x \\
+  \text{und mit (II)} && V &= \frac{1}{3}\left(A_1\frac{h\sqrt{A_2}}{\sqrt{A_1} - \sqrt{A_2}} + A_1 h - A_2\frac{h\sqrt{A_2}}{\sqrt{A_1} - \sqrt{A_2}}\right) \\
+  \text{oder} && V &= \frac{h}{3}\left[A_1 + \sqrt{A_2}\left(\sqrt{A_1} + \sqrt{A_2}\right)\right] \\
+  \text{und schließlich} && V &= \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right).
+\end{align*}
+
+\begin{formelmerksatz}[Oberfläche jedes beliebigen Pyramidenstumpfes:]
+\begin{equation}\label{eq:kap29_pyramidenstumpf_O}
+  \kastenformel{O = A_1 + A_2 + M}
+\end{equation}
+{\footnotesize\textit{$A_1$ und $A_2$ sind die Grund- und Deckfläche, $M$ der Mantel des Stumpfes.}}
+\end{formelmerksatz}
+
+\begin{beispiele}
+1. \textit{Berechne das Volumen $V$ und die Oberfläche $O$ eines geraden Pyramidenstumpfes, dessen Grundflächen zwei gleichseitige Dreiecke mit den Seiten $a$ und $b$ sind und dessen Seitenkanten mit $k$ bezeichnet werden (Bild~\ref{fig:bild358}).}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\loesung Aus dem rechtwinkligen Dreieck $CDH$ folgt
+\[
+  h^2 = k^2 - \overline{DH}^2
+\]
+und wegen
+\begin{align*}
+  \overline{DH} &= \overline{AD} - \overline{BC} = \frac{2}{3}\cdot\frac{a}{2}\sqrt{3} - \frac{2}{3}\cdot\frac{b}{2}\sqrt{3} \\
+  &= \frac{1}{3}(a - b)\sqrt{3}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild358}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild358.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{align*}
+  \text{ergibt sich} && h^2 &= k^2 - \left(\frac{1}{3}(a - b)\sqrt{3}\right)^2 \\
+  \text{oder} && h &= \sqrt{k^2 - \frac{1}{3}(a - b)^2}.
+\end{align*}
+Für das Volumen erhält man somit aus
+\begin{align*}
+  && V &= \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right) \\
+  \text{mit} && A_1 &= \frac{a^2}{4}\sqrt{3}, \qquad A_2 = \frac{b^2}{4}\sqrt{3} \qquad \text{und} \qquad \sqrt{A_1 A_2} = \frac{ab}{4}\sqrt{3} \\
+  && V &= \frac{1}{3}\sqrt{k^2 - \frac{1}{3}(a - b)^2}\left(\frac{a^2}{4}\sqrt{3} + \frac{ab}{4}\sqrt{3} + \frac{b^2}{4}\sqrt{3}\right) \\
+  && & \doppelunter{V = \frac{\sqrt{3}}{12}(a^2 + ab + b^2)\sqrt{k^2 - \frac{1}{3}(a - b)^2}}.
+\end{align*}
+Für die Oberfläche $O$ folgt
+\[
+  O = A_1 + A_2 + 3A_3.
+\]
+Die Seitenfläche $A_3$ ist ein gleichschenkliges Trapez mit der Höhe $m$. Für $m$ erhält man
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\begin{align*}
+  && m^2 &= h^2 + \overline{GL}^2 \\
+  \text{und wegen} && \overline{GL} &= \overline{AG} - \overline{BP} = \frac{1}{3}\cdot\frac{a}{2}\sqrt{3} - \frac{1}{3}\cdot\frac{b}{2}\sqrt{3} \\
+  && &= \frac{1}{6}(a - b)\sqrt{3} \\
+  \text{auch} && m^2 &= k^2 - \frac{1}{3}(a - b)^2 + \frac{1}{12}(a - b)^2 \\
+  \text{und} && m &= \frac{1}{2}\sqrt{4k^2 - (a - b)^2}.
+\end{align*}
+Damit wird die Seitenfläche
+\begin{align*}
+  A_3 &= \frac{a + b}{2}m = \frac{a + b}{2}\frac{1}{2}\sqrt{4k^2 - (a - b)^2} \\
+  A_3 &= \frac{a + b}{4}\sqrt{4k^2 - (a - b)^2}
+\end{align*}
+und die Oberfläche
+\[
+  \doppelunter{O = \frac{1}{4}\left[(a^2 + b^2)\sqrt{3} + 3(a + b)\sqrt{4k^2 - (a - b)^2}\right]}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild359}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild359.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+2. \textit{Berechne die Raumdiagonale $d$ eines regelmäßigen vierseitigen Pyramidenstumpfes, dessen Grundflächen $A_1 = a^2$ und $A_2 = \dfrac{a^2}{4}$ und dessen Volumen mit $V = a^3$ gegeben sind (Bild~\ref{fig:bild359}).}
+
+\loesung Aus
+\[
+  V = \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right)
+\]
+ergibt sich für $h$
+\[
+  h = \frac{3V}{A_1 + \sqrt{A_1 A_2} + A_2}
+\]
+und mit $\sqrt{A_1 A_2} = \dfrac{a^2}{2}$ und den gegebenen Werten
+\begin{align*}
+  h &= \frac{3a^3}{a^2 + \dfrac{a^2}{2} + \dfrac{a^2}{4}} \\
+  h &= \frac{12}{7}a.
+\end{align*}
+Aus dem rechtwinkligen Dreieck $ACH$ folgt für die Raumdiagonale $d$
+\begin{align*}
+  && d^2 &= h^2 + \overline{AC}^2 \\
+  \text{und mit} && \overline{AC} &= \overline{AB} + \overline{GH} = \frac{a}{2}\sqrt{2} + \frac{a}{4}\sqrt{2} = \frac{3}{4}a\sqrt{2} \\
+  \text{ergibt sich} && d^2 &= \left(\frac{12}{7}a\right)^2 + \left(\frac{3}{4}a\sqrt{2}\right)^2 = \frac{1593}{392}a^2 \\
+  && & \doppelunter{d = \frac{3}{28}a\sqrt{354}}.
+\end{align*}
+\end{beispiele}
+
+\textit{Näherungsformel für das Volumen des Pyramidenstumpfes:}
+\[
+  \kastenformel{V \approx \frac{A_1 + A_2}{2}h}
+  \tag{\ref{eq:kap29_pyramidenstumpf_V}a}\label{eq:kap29_pyramidenstumpf_V_naeh}
+\]
+
+Formel~(\ref{eq:kap29_pyramidenstumpf_V}) ist für den praktischen Gebrauch unbequem. Formel~(\ref{eq:kap29_pyramidenstumpf_V_naeh}) läßt erkennen, daß der Stumpf näherungsweise durch ein Prisma ersetzt wird, dessen Grundfläche $A$ gleich dem arithmetischen Mittel $\dfrac{A_1 + A_2}{2}$ der Grund- und Deckfläche des Pyramidenstumpfes ist.
+
+Formel~(\ref{eq:kap29_pyramidenstumpf_V_naeh}) liefert um so genauere Ergebnisse, je weniger der Stumpf vom Prisma abweicht, d.\,h., je weniger $A_1$ und $A_2$ voneinander verschieden sind. Im Falle $A_1 = A_2$ gilt die Formel genau.
+
+Je mehr dagegen $A_2$ gegen Null geht, um so mehr nähert sich der Stumpf einer Pyramide. Für den Grenzfall mit $A_2 = 0$ gilt:
+\[
+  \frac{A_1 + A_2}{2}h = \frac{A_1}{2}h,
+\]
+so daß gegenüber dem genauen Wert $\dfrac{A_1}{3}h$ ein um $50\%$ größeres Ergebnis herauskommt.
+
+Folglich darf Formel~(\ref{eq:kap29_pyramidenstumpf_V_naeh}) nur angewendet werden, wenn $A_1$ und $A_2$ nur wenig voneinander abweichen. Das Ergebnis ist aber auf jeden Fall immer größer als das genaue nach~(\ref{eq:kap29_pyramidenstumpf_V}) berechnete, wie auch nachstehende Beispiele zeigen:
+
+\begin{beispiele}
+3. \textit{Berechne das Volumen $V$ eines Pyramidenstumpfes mit der Höhe $h = 3\,\text{cm}$ und den Grundflächen $A_1 = 3\,\text{cm}^2$ und $A_2 = 1\,\text{cm}^2$. Geforderte Genauigkeit $1\%$.}
+
+\textbf{Lösung nach (\ref{eq:kap29_pyramidenstumpf_V_naeh}):}
+\begin{align*}
+  V &\approx \frac{A_1 + A_2}{2}h \\
+  V &\approx \frac{3\,\text{cm}^2 + 1\,\text{cm}^2}{2}\cdot 3\,\text{cm} \\
+  V &\approx 6\,\text{cm}^3
+\end{align*}
+
+\textbf{Lösung nach (\ref{eq:kap29_pyramidenstumpf_V}):}
+\begin{align*}
+  V &= \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right) \\
+  V &= \frac{3\,\text{cm}}{3}\left(3\,\text{cm}^2 + \sqrt{3\,\text{cm}^2\cdot 1\,\text{cm}^2} + 1\,\text{cm}^2\right) \\
+  & \doppelunter{V = 5,732\,\text{cm}^3}
+\end{align*}
+Die Abweichung vom genauen Ergebnis beträgt etwa $5\%$. Formel~(\ref{eq:kap29_pyramidenstumpf_V_naeh}) kann also nicht angewendet werden.
+
+4. \textit{Berechne das Volumen $V$ eines Pyramidenstumpfes mit der Höhe $h = 3\,\text{cm}$ und den Grundflächen $A_1 = 3\,\text{cm}^2$ und $A_2 = 2\,\text{cm}^2$. Geforderte Genauigkeit $1\%$.}
+
+\textbf{Lösung nach (\ref{eq:kap29_pyramidenstumpf_V_naeh}):}
+\begin{align*}
+  V &\approx \frac{A_1 + A_2}{2}h \\
+  V &\approx \frac{3\,\text{cm}^2 + 2\,\text{cm}^2}{2}\cdot 3\,\text{cm} \\
+  & \doppelunter{V \approx 7,5\,\text{cm}^3}
+\end{align*}
+
+\textbf{Lösung nach (\ref{eq:kap29_pyramidenstumpf_V}):}
+\begin{align*}
+  V &= \frac{h}{3}\left(A_1 + \sqrt{A_1 A_2} + A_2\right) \\
+  V &= \frac{3\,\text{cm}}{3}\left(3\,\text{cm}^2 + \sqrt{3\,\text{cm}^2\cdot 2\,\text{cm}^2} + 2\,\text{cm}^2\right) \\
+  & \doppelunter{V = 7,449\,\text{cm}^3}
+\end{align*}
+Die Abweichung vom genauen Ergebnis beträgt etwa $0,7\%$. Formel~(\ref{eq:kap29_pyramidenstumpf_V_naeh}) kann ohne weiteres angewendet werden.
+\end{beispiele}
+
+\begin{aufgabenblock}{612}{625}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Ein regelmäßiger vierseitiger Pyramidenstumpf mit den Grundkanten $a = 4\,\text{cm}$ und $b = 3\,\text{cm}$ ist höhen- und volumengleich einer regelmäßigen vierseitigen Pyramide. Wie groß ist deren Grundkante $c$?
+
+\aufgabe Von einem regelmäßigen vierseitigen geraden Pyramidenstumpf sind die Grundkante $a = 4\,\text{cm}$ und die Seitenkante $k = 6\,\text{cm}$ bekannt (Bild~\ref{fig:bild360}). Berechne die Höhe $h$, die Grundkante $b$ und das Volumen $V$ für $\overline{AP} = \dfrac{d}{5}$.
+
+\aufgabe Aus dem Achsenschnitt eines regelmäßigen vierseitigen geraden Pyramidenstumpfes (Bild~\ref{fig:bild361}), der durch die Mitten einander gegenüberliegender Grundkanten geführt ist, ist das Volumen $V$ zu berechnen. Der Radius der dem Stumpf einbeschriebenen Kugel ist $r = 10\,\text{cm}$ und die obere Deckkante ist $b = r$ gemacht.
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\aufgabe Drücke den Mittelschnitt $A_{\text{m}}$ eines Pyramidenstumpfes (Bild~\ref{fig:bild362}) durch die Grundfläche $A_1$ und die Deckfläche $A_2$ aus.
+
+\aufgabe Berechne die Masse $m$ des aus Stahl gefertigten Einsatzambosses (Bild~\ref{fig:bild363}). ($\varrho = 7,85\,\text{g/cm}^3$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild360}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild360.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild361}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild361.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Berechne das Fassungsvermögen $V$ und den Materialbedarf $A$ eines aus Stahlblech hergestellten oben offenen Kohlenbunkers (Bild~\ref{fig:bild364}). Die Blechdicke bleibt unberücksichtigt.
+
+\aufgabe Gib die Masse $m$ der gußeisernen Platte (Bild~\ref{fig:bild365}) an. ($\varrho = 7,2\,\text{g/cm}^3$)
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild362}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild362.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild363}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild363.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.21\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild364}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild364.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.27\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild365}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild365.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Aus $10\,\text{m}^3$ Beton werden drei Fundamente gegossen, die die Form regelmäßiger vierseitiger gerader Pyramidenstümpfe haben! Berechne die Höhe $h$ eines dieser Fundamente, dessen Grundkante $0,8\,\text{m}$ und dessen Deckkante $0,5\,\text{m}$ mißt.
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\aufgabe Ein Werkstück (Bild~\ref{fig:bild366}) soll an seinem verjüngten Ende so weit abgeschliffen werden, daß es die durch Strichlinien gekennzeichnete Form erhält. Berechne den entstehenden Materialverlust $V$.
+
+\aufgabe Bei Ausgrabungen wurde eine regelmäßige achtseitige Pyramide gefunden, deren Spitze jedoch abgeschlagen war. Berechne ihre ursprüngliche Höhe $h$, wenn für die Höhe des erhalten gebliebenen Stumpfes $1,2\,\text{m}$, für seine Grundkante $30\,\text{cm}$ und für seine Deckkante $10\,\text{cm}$ gemessen werden.
+
+\aufgabe Ein Auffülltrichter (Bild~\ref{fig:bild367}) soll außen gespritzt werden. Gib die dafür erforderliche Farbmasse $m$ an, wenn erfahrungsgemäß $150\,\text{g}$ Farbe je $\text{m}^2$ benötigt werden.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild366}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild366.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild367}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild367.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein Kunststoffpreßling hat die Form eines regelmäßigen sechsseitigen Pyramidenstumpfes mit der Grundkante $a = 4\,\text{cm}$, der Deckkante $b = 3\,\text{cm}$ und der Höhe $h = 5\,\text{cm}$. Er soll in einen gleich hohen Stumpf mit der Grundkante $a_1 = 5\,\text{cm}$ umgepreßt werden. Berechne dessen Deckkante $b_1$.
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\aufgabe Durch einen regelmäßigen vierseitigen Pyramidenstumpf ist ein achsenparalleler Schnitt durch zwei sich gegenüberliegende Seitenkanten geführt. Der Schnitt stellt ein gleichschenkliges Trapez mit den Grundlinien $g_1 = 4,8\,\text{cm}$ und $g_2 = 2,4\,\text{cm}$ dar. Die Schenkel sind $c = 6,5\,\text{cm}$ lang. Berechne das Volumen $V$ und die Oberfläche $O$ des Stumpfes.
+
+\aufgabe Berechne die Schnittfläche $A$ und die Volumen $V_1$ und $V_2$ des regelmäßigen dreiseitigen Pyramidenstumpfes (Bild~\ref{fig:bild368}). Setze für $a = 6,1\,\text{cm}$, $b = 2,7\,\text{cm}$ und $h = 3,8\,\text{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild368}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild368.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{aufgabenblock}
+
+\subsection{Prismatoid}\index{Prismatoid}\index{Simpsonsche Regel}
+
+\begin{formelmerksatz}[Volumen des Prismatoides:]
+\begin{equation}\label{eq:kap29_prismatoid_V}
+  \kastenformel{V = \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right)}
+\end{equation}
+{\footnotesize\textit{$A_1$ und $A_2$ sind die Grund- und Deckfläche, $A_{\text{m}}$ der Mittelschnitt und $h$ die Höhe des Prismatoides.}}
+\end{formelmerksatz}
+
+\beweis Auf dem Mittelschnitt $A_{\text{m}}$ eines Prismatoides (Bild~\ref{fig:bild369}) wird ein Punkt $M$ gewählt und mit den Eckpunkten $A$, $B$, $C$, $D$, $F$, $G$, $H$, $K$ und $L$ verbunden. Dadurch werden die Pyramiden $\dot{M}ABC$ und $\dot{M}DFGH$ mit den Volumen
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\begin{align*}
+  && V_{\dot{M}ABC} &= \frac{1}{3}A_2\cdot\frac{h}{2} = A_2\cdot\frac{h}{6} & \text{(I)} \\
+  \text{und} && V_{\dot{M}DFGH} &= \frac{1}{3}A_1\cdot\frac{h}{2} = A_1\cdot\frac{h}{6} & \text{(II)}
+\end{align*}
+bestimmt. (Die markierten Punkte sind jeweils die Spitzen der Teilpyramiden.)
+
+Das Volumen der Pyramide $\dot{C}MKL$ ergibt sich aus
+\[
+  V_{\dot{C}MKL} = \frac{1}{3}A_{MKL}\cdot\frac{h}{2} = A_{MKL}\cdot\frac{h}{6}.
+\]
+Da aber einerseits nach dem zweiten Strahlensatz
+\begin{align*}
+  && \overline{KL} &= \frac{1}{2}\overline{HF} \\
+  \text{und somit} && \frac{A_{CKL}}{A_{CHF}} &= \frac{1}{4}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild369}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild369.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+und andererseits die Pyramiden $\dot{M}CKL$ und $\dot{M}CHF$ die gleiche auf $A_{CHF}$ senkrecht stehende und durch die gemeinsame Spitze $M$ gehende Höhe haben, folgt weiterhin
+\begin{align*}
+  && V_{\dot{M}CKL} &= \frac{1}{4}V_{\dot{M}CHF} \\
+  \text{und wegen} && V_{\dot{M}CKL} &= V_{\dot{C}MKL} \\
+  \text{auch} && V_{\dot{M}CHF} &= 4V_{\dot{C}MKL} = \frac{2}{3}A_{MKL}\cdot h.
+\end{align*}
+Das ist aber das Volumen einer der Pyramiden, von denen sich noch weitere in den Raum zwischen die Pyramiden $\dot{M}ABC$ und $\dot{M}DFGH$ einfügen lassen. Ihre Grundflächen stellen in jedem Falle einen Teil des Mittelschnittes $A_{\text{m}}$ dar und sind von der Art wie $A_{MKL}$. Deshalb kann ihr Gesamtvolumen durch
+\[
+  V_{A_{\text{m}}} = \frac{2}{3}A_{\text{m}}\cdot h \tag{III}
+\]
+ausgedrückt werden.
+
+Somit ergibt sich das Volumen des Prismatoides durch Addition von (I), (II) und (III) und wird
+\begin{align*}
+  V &= V_{\dot{M}ABC} + V_{\dot{M}DFGH} + V_{A_{\text{m}}} \\
+  V &= A_1\cdot\frac{h}{6} + A_2\cdot\frac{h}{6} + \frac{2}{3}A_{\text{m}}\cdot h \\
+  V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right).
+\end{align*}
+
+\begin{beispiele}
+1. \textit{Es ist das Volumen $V$ des Pontons (Bild~\ref{fig:bild370}) zu berechnen.}
+
+\loesung Aus
+\begin{align*}
+  && V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right) \\
+  \text{folgt mit} && A_1 &= ab, \quad A_2 = cd \quad \text{und} \quad A_{\text{m}} = xy = \frac{b + d}{2}\cdot\frac{a + c}{2} \\
+  && V &= \frac{h}{6}\left(ab + 4\frac{b + d}{2}\cdot\frac{a + c}{2} + cd\right) \\
+  && & \doppelunter{V = \frac{h}{6}\left[2(ab + cd) + ad + bc\right]}.
+\end{align*}
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild370}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild370.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild371}%
+  \includegraphics[width=0.76\linewidth]{figures/scans/bild371.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+2. \textit{Es ist das Volumen $V$ des Keiles (Bild~\ref{fig:bild371}) zu berechnen.}
+
+\loesung Aus
+\begin{align*}
+  && V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right) \\
+  \text{folgt mit} && A_1 &= ab, \quad A_2 = 0 \quad \text{und} \quad A_{\text{m}} = xy = \frac{a}{2}\cdot\frac{b + c}{2} \\
+  && V &= \frac{h}{6}\left(ab + 4\frac{a}{2}\cdot\frac{b + c}{2}\right) \\
+  && & \doppelunter{V = \frac{ah}{6}(2b + c)}. \\
+  \text{Für} && b &= c \\
+  \text{ergibt sich} && & \doppelunter{V = \frac{h}{2}ab}.
+\end{align*}
+
+3. \textit{Bestimme das Volumen $V$ eines Prismatoides mit der Höhe $h$, dessen Grundfläche ein Rhombus mit den Diagonalen $a$ und $b$ ist (Bild~\ref{fig:bild372}). Die Schneide $c$ ($A_2 = 0$) ist der Diagonalen $a$ parallel, und die Streckenhalbierungspunkte von $a$ und $c$ liegen senkrecht übereinander.}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\loesung Die Strecke $AB$ zerlegt den Mittelschnitt $A_{\text{m}}$ in zwei kongruente Trapeze $ABDC$ und $ABHG$ mit den gemeinsamen Grundlinien
+\[
+  \overline{AB} = \frac{a + c}{2} \qquad \text{und} \qquad \overline{CD} = \frac{c}{2}
+\]
+und der Höhe
+\[
+  \overline{FD} = \frac{b}{4}.
+\]
+Somit ergibt sich für den Mittelschnitt $A_{\text{m}}$:
+\[
+  A_{\text{m}} = 2\frac{\dfrac{a + c}{2} + \dfrac{c}{2}}{2}\cdot\frac{b}{4} = \frac{b}{8}(a + 2c)
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild372}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild372.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+und weiterhin in Verbindung mit $A_1 = \dfrac{ab}{2}$ und $A_2 = 0$ aus
+\begin{align*}
+  V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right) \\
+  V &= \frac{h}{6}\left[\frac{ab}{2} + 4\frac{b}{8}(a + 2c)\right] \\
+  & \doppelunter{V = \frac{bh}{6}(a + c)}.
+\end{align*}
+
+4. \textit{Es soll das Volumen $V$ eines Prismatoides mit der Höhe $h$ bestimmt werden, dessen Grund- und Deckfläche von zwei kongruenten und um $45^\circ$ zueinander versetzten Quadraten gebildet werden (Bild~\ref{fig:bild373}). Die Schnittpunkte der Diagonalen der Grundflächen stehen senkrecht übereinander, ihre Seite ist $a$.}
+
+\loesung Die Strecken $DA$ und $FG$ zerlegen den Mittelschnitt $A_{\text{m}}$ in zwei kongruente Trapeze $ABCD$ und $FKLG$ und in ein Rechteck $ADFG$. Für den Flächeninhalt $A_{\text{T}}$ des Trapezes gilt:
+\[
+  A_{\text{T}} = \frac{\overline{DA} + \overline{CB}}{2}\cdot\overline{BH} = \frac{\dfrac{a + a\sqrt{2}}{2} + \dfrac{a}{2}}{2}\cdot\frac{a}{4}\sqrt{2} = \frac{a^2}{8}\left(1 + \sqrt{2}\right).
+\]
+Für den Flächeninhalt $A_{\text{R}}$ des Rechteckes gilt:
+\[
+  A_{\text{R}} = \overline{GA}\cdot\overline{DA} = \frac{a}{2}\cdot\frac{a + a\sqrt{2}}{2} = \frac{a^2}{4}\left(1 + \sqrt{2}\right).
+\]
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild373}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild373.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild374}%
+  \includegraphics[width=0.76\linewidth]{figures/scans/bild374.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Damit folgt für den Mittelschnitt $A_{\text{m}}$:
+\begin{align*}
+  A_{\text{m}} &= 2A_{\text{T}} + A_{\text{R}} = 2\frac{a^2}{8}\left(1 + \sqrt{2}\right) + \frac{a^2}{4}\left(1 + \sqrt{2}\right) \\
+  A_{\text{m}} &= \frac{a^2}{2}\left(1 + \sqrt{2}\right).
+\end{align*}
+Schließlich erhält man wegen $A_1 = A_2 = a^2$ aus
+\begin{align*}
+  V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right) \\
+  V &= \frac{h}{6}\left(a^2 + 4\frac{a^2}{2}\left(1 + \sqrt{2}\right) + a^2\right) \\
+  & \doppelunter{V = \frac{h}{3}a^2\left(2 + \sqrt{2}\right)}.
+\end{align*}
+
+5. \textit{Berechne das Volumen $V$ eines Prismatoides mit der Höhe $h$, dessen Grundfläche ein regelmäßiges Sechseck mit der Seite $a$ und der großen Diagonale $d$ ist. Die Schneide $b$ ($A_2 = 0$) steht senkrecht zu $d$, die Streckenhalbierungspunkte von $b$ und $d$ liegen senkrecht übereinander (Bild~\ref{fig:bild374}).}
+
+\loesung Durch die Strecken $AB$ und $FG$ wird der Mittelschnitt $A_{\text{m}}$ in zwei kongruente Trapeze $ABCD$ und $FGKL$ und in ein Rechteck $ABGF$ zerlegt.
+
+Für den Flächeninhalt $A_{\text{T}}$ des Trapezes gilt:
+\[
+  A_{\text{T}} = \frac{\overline{AB} + \overline{DC}}{2}\cdot\overline{DH} = \frac{a + \dfrac{a}{2}}{2}\cdot\frac{a}{4}\sqrt{3} = \frac{3}{16}a^2\sqrt{3}.
+\]
+Für den Flächeninhalt $A_{\text{R}}$ des Rechteckes gilt:
+\[
+  A_{\text{R}} = \overline{AB}\cdot\overline{BG} = a\frac{b}{2} = \frac{ab}{2}.
+\]
+Damit folgt für den Mittelschnitt $A_{\text{m}}$:
+\[
+  A_{\text{m}} = 2A_{\text{T}} + A_{\text{R}} = 2\cdot\frac{3}{16}a^2\sqrt{3} + \frac{ab}{2} = \frac{a}{8}\left(3a\sqrt{3} + 4b\right).
+\]
+Weiterhin erhält man wegen $A_1 = \dfrac{3}{2}a^2\sqrt{3}$ und $A_2 = 0$ aus
+\begin{align*}
+  V &= \frac{h}{6}\left(A_1 + 4A_{\text{m}} + A_2\right) \\
+  V &= \frac{h}{6}\left(\frac{3}{2}a^2\sqrt{3} + 4\cdot\frac{a}{8}\left(3a\sqrt{3} + 4b\right)\right) \\
+  & \doppelunter{V = \frac{ah}{6}\left(3a\sqrt{3} + 2b\right)}.
+\end{align*}
+\end{beispiele}
+
+\begin{aufgabenblock}{626}{640}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Wie groß ist das Volumen $V$ eines Prismatoides, dessen Grund- und Deckfläche zwei kongruente, um $60^\circ$ zueinander verdrehte gleichseitige Dreiecke mit den Seiten $a = 6\,\text{cm}$ sind (Bild~\ref{fig:bild375})? Die Höhe des Prismatoides sei $h = 10\,\text{cm}$.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild375}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild375.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.24\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild376}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild376.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild377}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild377.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.24\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild378}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild378.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Wie groß ist das Volumen $V$ eines Prismatoides (Bild~\ref{fig:bild376}), wenn $a = 6\,\text{cm}$, $b = 10\,\text{cm}$ und $h = 20\,\text{cm}$ gegeben sind?
+
+\aufgabe Ein Prismatoid mit der Höhe $h = 8\,\text{cm}$ hat als Grund- und Deckfläche zwei um $60^\circ$ zueinander verdrehte gleichseitige Dreiecke mit den Seiten $a = 5\,\text{cm}$ und $b = 3\,\text{cm}$ (Bild~\ref{fig:bild377}). Berechne sein Volumen $V$.
+
+\aufgabe Ein Prismatoid von der Höhe $h = 4\,\text{cm}$ (Bild~\ref{fig:bild378}) hat zwei um $45^\circ$ zueinander verdrehte Quadrate mit den Seiten $a = 5\,\text{cm}$ und $b = 3\,\text{cm}$ als Grund- und Deckfläche. Gib sein Volumen $V$ an.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild379}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild379.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild380}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild380.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Gib eine Formel für das Volumen $V$ des Pontons (Bild~\ref{fig:bild379}) an.
+
+\aufgabe Berechne das Volumen $V$ des Pontons (Bild~\ref{fig:bild380}) für $a = 3\,\text{m}$, $b = 0,6\,\text{m}$, $c = 5\,\text{m}$, $d = 0,9\,\text{m}$ und $h = 2\,\text{m}$.
+
+\aufgabe Aus der Draufsicht eines Prismatoides (Bild~\ref{fig:bild381}) mit der Höhe $h$ ist eine Formel für sein Volumen $V$ zu entwickeln.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.29\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild381}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild381.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.33\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild382}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild382.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild383}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild383.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Welches Volumen $V$ schließt das Walmdach (Bild~\ref{fig:bild382}) ein?
+
+\aufgabe Gib eine Formel für das Volumen $V$ des Keiles (Bild~\ref{fig:bild383}) an.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild384}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild384.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild385}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild385.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild386}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild386.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Berechne das Volumen $V$ eines Prismatoides mit $a = 4\,\text{cm}$ (Bild~\ref{fig:bild384}).
+
+\aufgabe Wie groß ist das Volumen $V$ eines Keiles (Bild~\ref{fig:bild385})?
+
+\noindent
+\begin{minipage}[t]{0.27\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild387}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild387.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild388}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild388.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}
+  \aufgabe Wie lautet die Formel für das Volumen $V$ eines Prismatoides mit rechteckiger Grund- und quadratischer Deckfläche (Bild~\ref{fig:bild386})?
+
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild389}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild389.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Grund- und Deckfläche eines Prismatoides (Bild~\ref{fig:bild387}) sind zwei gleichschenklige Trapeze mit den Grundlinien $a$ und $b$ und den Seiten $c$. Die Grundlinien beider Trapeze liegen parallel zueinander. Gib eine Formel für das Volumen dieses Körpers an.
+
+\aufgabe Aus der Draufsicht eines Prismatoides (Bild~\ref{fig:bild388}) mit der Höhe $h$ ist eine Formel für sein Volumen $V$ zu entwickeln.
+
+\aufgabe Berechne das Volumen $V$ eines Formstückes (Bild~\ref{fig:bild389}).
+\end{aufgabenblock}

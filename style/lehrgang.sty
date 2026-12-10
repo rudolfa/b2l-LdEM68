@@ -1,0 +1,464 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/lehrgang}[2026/12/10 Originalgetreuer Buchsatz fuer Lehrgang der Elementarmathematik (1968)]
+
+% -----------------------------------------------------------------------------
+% Paketoptionen
+% -----------------------------------------------------------------------------
+\newif\iflehrgang@afive
+\lehrgang@afivefalse
+\DeclareOption{afive}{\lehrgang@afivetrue}
+\ProcessOptions\relax
+
+% -----------------------------------------------------------------------------
+% Sprache, Schriften, Mathematik (LuaLaTeX)
+% -----------------------------------------------------------------------------
+\RequirePackage[german]{babel} % Traditionelle deutsche Rechtschreibung (1968)
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{empheq}
+\RequirePackage{cancel}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+
+% TeX Gyre Schola entspricht typografisch der historischen Century-Antiqua (1968)
+% Scale=0.94 kalibriert die Laufweite exakt auf die originale 1968er Satzdichte
+\setmainfont{TeX Gyre Schola}[
+  Ligatures=TeX,
+  Numbers=Lining,
+  Scale=0.94
+]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+
+% Deutsches Dezimalkomma im Mathemodus (kein Abstand bei 0,27; normaler Abstand bei 1, 2, 3)
+\RequirePackage{icomma}
+
+\RequirePackage[protrusion=true,expansion=true]{microtype}
+
+% -----------------------------------------------------------------------------
+% Seitenformat & Satzspiegel (Original: 145 x 208 mm, optional A5)
+% -----------------------------------------------------------------------------
+\iflehrgang@afive
+  \RequirePackage[
+    paperwidth=148mm,
+    paperheight=210mm,
+    inner=17mm,
+    outer=16mm,
+    top=19mm,
+    bottom=18mm,
+    headsep=4.5mm,
+    headheight=13pt,
+    footskip=8mm
+  ]{geometry}
+\else
+  \RequirePackage[
+    paperwidth=145mm,
+    paperheight=208mm,
+    inner=14mm,
+    outer=14mm,
+    top=14mm,
+    bottom=26mm,
+    headsep=3.5mm,
+    headheight=12pt,
+    footskip=8mm
+  ]{geometry}
+\fi
+
+% -----------------------------------------------------------------------------
+% Hilfspakete fuer Layout, Tabellen, Listen, Grafiken, Index
+% -----------------------------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{wrapfig}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{multicol}
+\RequirePackage{enumitem}
+\RequirePackage{tasks}
+\RequirePackage{needspace}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage[noautomatic]{imakeidx}
+\RequirePackage[hidelinks,unicode]{hyperref}
+
+% Absatzeinzug wie im Original: kein Einzug, dichter Bleisatz-Blocksatz
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.0pt plus 0.6pt minus 0.3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.00}
+
+% Kompaktere Formel-Abstaende entsprechend dem 1968er Satzspiegel
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 2pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 2pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt plus 1.5pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1.5pt minus 1pt}%
+}
+
+% -----------------------------------------------------------------------------
+% Kopf- und Fusszeilen (scrlayer-scrpage)
+% -----------------------------------------------------------------------------
+\RequirePackage[automark,headsepline=0.5pt,plainheadsepline=false]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\footnotesize}
+\setkomafont{pagenumber}{\normalfont\small}
+
+% Gerade Seiten (links): Seitenzahl aussen links, Kapitelnummer + Titel daneben
+\lehead{\makebox[14mm][l]{\pagemark}\headmark}
+% Ungerade Seiten (rechts): Abschnittsnummer + Titel eingerueckt, Seitenzahl aussen rechts
+\rohead{\hspace*{14mm}\headmark\hfill\pagemark}
+
+% Auf plain-Seiten (z. B. Titelei, Kapitelstart ohne Kolumnentitel) keine Seitenzahl im Fuss
+\ofoot*{}
+\cfoot*{}
+
+% Sonder-Seitenstil fuer Hauptteil-Anfangsseiten (z. B. ARITHMETIK rechtsbuendig ueber Linie)
+\newcommand*\lehrgang@teilname{}
+\newpairofpagestyles{teilstart}{%
+  \clearpairofpagestyles
+  \rohead{\normalfont\normalsize\bfseries\addfontfeatures{LetterSpace=14}\lehrgang@teilname}%
+  \rehead{\normalfont\normalsize\bfseries\addfontfeatures{LetterSpace=14}\lehrgang@teilname}%
+  \KOMAoptions{headsepline=0.5pt}%
+}
+
+% Kapitelmarken im Stil "3. Das Rechnen mit bestimmten Zahlen" bzw. "3.3. Gewoehnliche Brueche"
+\renewcommand*{\chaptermark}[1]{\markboth{\thechapter\autodot\ #1}{\thechapter\autodot\ #1}}
+\renewcommand*{\sectionmark}[1]{\markright{\thesection\autodot\ #1}}
+\renewcommand*{\subsectionmark}[1]{}
+
+% -----------------------------------------------------------------------------
+% Ueberschriften-Hierarchie (bis 4 Ebenen: 3.7.4.1., linksbuendige Nummernspalte)
+% -----------------------------------------------------------------------------
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+
+\setkomafont{disposition}{\normalfont\bfseries}
+\setkomafont{chapter}{\normalfont\large\bfseries}
+\setkomafont{section}{\normalfont\normalsize\bfseries}
+\setkomafont{subsection}{\normalfont\small\bfseries}
+\setkomafont{subsubsection}{\normalfont\small\bfseries}
+
+\newlength{\lehrgang@numwidth}
+\setlength{\lehrgang@numwidth}{17mm}
+
+% Kompakte Kapitelueberschrift (im Original fliessend ohne erzwungenen Seitenumbruch, z. B. S. 15)
+\RedeclareSectionCommand[
+  style=section,
+  beforeskip=1.1\baselineskip,
+  afterskip=0.4\baselineskip,
+  indent=0pt
+]{chapter}
+
+\RedeclareSectionCommand[
+  beforeskip=0.75\baselineskip,
+  afterskip=0.25\baselineskip
+]{section}
+
+\RedeclareSectionCommand[
+  beforeskip=0.55\baselineskip,
+  afterskip=0.2\baselineskip
+]{subsection}
+
+\RedeclareSectionCommand[
+  beforeskip=0.45\baselineskip,
+  afterskip=0.15\baselineskip
+]{subsubsection}
+
+% Linksbündige Nummernspalte mit festem Einzug und schliessendem Punkt (wie S. 13, 21, 32, 350)
+\renewcommand*{\chapterformat}{\makebox[\lehrgang@numwidth][l]{\thechapter\autodot}}
+\renewcommand*{\sectionformat}{\makebox[\lehrgang@numwidth][l]{\thesection\autodot}}
+\renewcommand*{\subsectionformat}{\makebox[\lehrgang@numwidth][l]{\thesubsection\autodot}}
+\renewcommand*{\subsubsectionformat}{\makebox[\lehrgang@numwidth][l]{\thesubsubsection\autodot}}
+
+% Hauptteil-Makro (ARITHMETIK, ALGEBRA, PLANIMETRIE, TRIGONOMETRIE, STEREOMETRIE)
+\newcommand{\buchteil}[1]{%
+  \clearpage
+  \gdef\lehrgang@teilname{#1}%
+  \thispagestyle{teilstart}%
+  \phantomsection
+  \hypertarget{teil:#1}{}%
+  \pdfbookmark[-1]{#1}{teil:#1}%
+  \addtocontents{toc}{%
+    \protect\par\protect\needspace{4\protect\baselineskip}%
+    \protect\vspace{7pt}\protect\noindent\protect\hspace*{\lehrgang@tocnumwidth}%
+    \protect\hyperlink{teil:#1}{{\protect\footnotesize\protect\bfseries\protect\addfontfeatures{LetterSpace=12}#1}}%
+    \protect\par\protect\nopagebreak\protect\vspace{3pt}%
+  }%
+}
+
+% -----------------------------------------------------------------------------
+% Merksaetze (dicker schwarzer Balken links, wie S. 13, 21, 32, 350)
+% -----------------------------------------------------------------------------
+\newtcolorbox{merksatz}{
+  breakable,
+  blanker,
+  borderline west={3.0pt}{0pt}{black},
+  left=8pt,
+  right=2pt,
+  top=0.5pt,
+  bottom=0.5pt,
+  before skip=4pt,
+  after skip=4pt
+}
+
+% Gerahmte Formel (ein- oder mehrzeilig) & durchgehende Formelnummerierung (1), (2), ..., (114)
+\counterwithout{equation}{chapter}
+\newcommand{\lehrgangfbox}[1]{\setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.55pt}\fbox{#1}}
+\newcommand{\kastenformel}[1]{\lehrgangfbox{$\displaystyle #1$}}
+\newcommand{\doppelunter}[1]{\underline{\underline{#1}}}
+
+\newenvironment{formelmerksatz}[1][]{%
+  \begin{merksatz}%
+  \if\relax\detokenize{#1}\relax\else
+    {\itshape #1}\par\vspace{2pt}%
+  \fi
+}{%
+  \end{merksatz}%
+}
+
+% -----------------------------------------------------------------------------
+% Beispiele, Loesungen im Text, Anmerkungen, Beweise
+% -----------------------------------------------------------------------------
+\newenvironment{beispiel}[1][]{%
+  \par\needspace{3\baselineskip}\vspace{2.5pt}%
+  {\footnotesize\bfseries BEISPIEL\if\relax\detokenize{#1}\relax\else\ #1\fi}\par\nopagebreak\vspace{1pt}%
+  \begingroup\small
+}{%
+  \endgroup\par\vspace{2.5pt}%
+}
+
+\newenvironment{beispiele}{%
+  \par\needspace{3\baselineskip}\vspace{2.5pt}%
+  {\footnotesize\bfseries BEISPIELE}\par\nopagebreak\vspace{1pt}%
+  \begingroup\small
+}{%
+  \endgroup\par\vspace{2.5pt}%
+}
+
+\newcommand{\aufgabentext}[1]{{\itshape #1}\par\vspace{2pt}}
+\newcommand{\loesung}{\par\vspace{2pt}\textbf{Lösung:}\ }
+\newcommand{\rechnung}{\par\vspace{2pt}\textbf{Rechnung:}\ }
+\newcommand{\ergebnis}{\par\vspace{2pt}\textbf{Ergebnis:}\ }
+\newcommand{\anmerkung}{\par\vspace{3pt}\textbf{Anmerkung:}\ }
+\newcommand{\beweis}{\par\vspace{3pt}\textbf{Beweis:}\ }
+
+% -----------------------------------------------------------------------------
+% Aufgaben (fortlaufend 1..795) & Teilaufgaben (a..i, k..p ohne j!)
+% -----------------------------------------------------------------------------
+\newcounter{buchaufgabe}
+
+% Authentische deutsche Buchstabenfolge ohne 'j' (a, b, c, d, e, f, g, h, i, k, l, ...)
+\newcommand*\@lehrgangalph[1]{%
+  \ifcase#1\or a\or b\or c\or d\or e\or f\or g\or h\or i\or k\or l\or m\or
+  n\or o\or p\or q\or r\or s\or t\or u\or v\or w\or x\or y\or z\else ?\fi
+}
+\newcommand*\lehrgangalph[1]{\@lehrgangalph{\value{#1}}}
+
+\settasks{
+  label=\lehrgangalph{task}),
+  label-width=1.4em,
+  label-offset=0.35em,
+  item-indent=1.8em,
+  column-sep=0.9em,
+  before-skip=2pt,
+  after-skip=2pt,
+  after-item-skip=2.5pt
+}
+
+\newenvironment{aufgabenblock}[2]{%
+  \par\needspace{4\baselineskip}\vspace{10pt}%
+  \phantomsection
+  \ifnum#1=#2\relax
+    \addcontentsline{toc}{aufgaben}{Aufgabe #1}%
+    {\normalsize\bfseries Aufgabe #1}\par\vspace{4pt}%
+  \else
+    \addcontentsline{toc}{aufgaben}{Aufgaben #1 bis #2}%
+    {\normalsize\bfseries Aufgaben #1 bis #2}\par\vspace{4pt}%
+  \fi
+  \setcounter{buchaufgabe}{\numexpr#1-1\relax}%
+  \begingroup\small
+}{%
+  \endgroup\par\vspace{6pt}%
+}
+
+\newcommand{\aufgabe}[1][]{%
+  \par\needspace{4\baselineskip}\vspace{4pt}%
+  \if\relax\detokenize{#1}\relax
+    \stepcounter{buchaufgabe}%
+  \else
+    \setcounter{buchaufgabe}{#1}%
+  \fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+% Loesungseintrag im hinteren Loesungsteil (S. 421 ff.)
+\newcommand{\loesungnr}[1]{\par\vspace{2.5pt}\noindent\textbf{#1.}\hspace{0.4em}}
+
+% -----------------------------------------------------------------------------
+% Abbildungen ("Bild N") & Tafeln ("Tafel N")
+% -----------------------------------------------------------------------------
+\newcounter{buchbild}
+\newcounter{buchtafel}
+
+\newcommand{\bild}[3][0.95\linewidth]{%
+  % #1 = Breite (Standard 0.95\linewidth), #2 = Dateipfad (PNG/PDF), #3 = Labelname
+  \par\needspace{5\baselineskip}\vspace{5pt}%
+  \refstepcounter{buchbild}%
+  \if\relax\detokenize{#3}\relax\else\label{#3}\fi
+  \begin{center}
+    \includegraphics[width=#1]{#2}
+  \end{center}
+  \vspace{-5pt}%
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}%
+  \vspace{5pt}%
+}
+
+\newcommand{\tikzbildeingabe}[2]{%
+  % #1 = Pfad zur .tex-TikZ-Datei, #2 = Labelname
+  \par\needspace{5\baselineskip}\vspace{5pt}%
+  \refstepcounter{buchbild}%
+  \if\relax\detokenize{#2}\relax\else\label{#2}\fi
+  \begin{center}
+    \input{#1}
+  \end{center}
+  \vspace{-4pt}%
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}%
+  \vspace{5pt}%
+}
+
+\newcommand{\bildumflossen}[4][r]{%
+  % #1 = r/l, #2 = Breite, #3 = Dateipfad, #4 = Labelname
+  \refstepcounter{buchbild}%
+  \if\relax\detokenize{#4}\relax\else\label{#4}\fi
+  \begin{wrapfigure}{#1}{#2}
+    \vspace{-6pt}
+    \centering
+    \includegraphics[width=\linewidth]{#3}\par
+    \vspace{2pt}
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+    \vspace{-6pt}
+  \end{wrapfigure}%
+}
+
+\newcommand{\tikzbildumflossen}[4][r]{%
+  % #1 = r/l, #2 = Breite, #3 = TikZ-.tex-Pfad, #4 = Labelname
+  \refstepcounter{buchbild}%
+  \if\relax\detokenize{#4}\relax\else\label{#4}\fi
+  \begin{wrapfigure}{#1}{#2}
+    \vspace{-6pt}
+    \centering
+    \input{#3}\par
+    \vspace{2pt}
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+    \vspace{-6pt}
+  \end{wrapfigure}%
+}
+
+\newcommand{\tafelkopf}[2]{%
+  \par\needspace{6\baselineskip}\vspace{5pt}%
+  \refstepcounter{buchtafel}%
+  \noindent{\footnotesize\textit{Tafel \thebuchtafel.}\ #1}\if\relax\detokenize{#2}\relax\else\label{#2}\fi\par\vspace{2pt}%
+}
+
+% -----------------------------------------------------------------------------
+% Mathematische & typografische Kurzmakros (1968er Notation)
+% -----------------------------------------------------------------------------
+% Gemischte Zahl: \gemischt{116}{70}{117}
+\newcommand{\gemischt}[3]{#1\frac{#2}{#3}}
+% Entspricht-Zeichen
+\newcommand{\entspricht}{\mathrel{\widehat{=}}}
+% Periodischer Dezimalbruch: \per{3} oder \per{142857}
+\newcommand{\per}[1]{\overline{#1}}
+% Zifferngruppierungsstrich unter Wurzeln (z. B. \sqrt{3\zgr 46,08})
+\newcommand{\zgr}{\text{'}}
+% Tausender-Halbgeviert in grossen Zahlen
+\newcommand{\ts}{\,}
+% Kapitaelchen fuer Personennamen (CAVALIERI, VIETA, EULER)
+\newcommand{\person}[1]{\textsc{#1}}
+% Fussnoten im Stil "1) Text"
+\renewcommand*{\thefootnote}{\arabic{footnote})}
+\deffootnote[1.2em]{1.2em}{0em}{\textsuperscript{\thefootnotemark}\,}
+
+% -----------------------------------------------------------------------------
+% Sachwortverzeichnis (imakeidx)
+% -----------------------------------------------------------------------------
+\makeindex[title=Sachwortverzeichnis,columns=2,intoc=true]
+
+% -----------------------------------------------------------------------------
+% Zweispaltiges Inhaltsverzeichnis exakt nach Vorlage (S. 6-10)
+% Alle Nummern (2., 2.1., 3.2.1., 3.7.4.1.) stehen linksbuendig bei indent=0pt;
+% alle Titeltexte (inkl. Aufgaben und Hauptteile) fluchten an einer Kante (10.5mm).
+% -----------------------------------------------------------------------------
+\newlength{\lehrgang@tocnumwidth}
+\setlength{\lehrgang@tocnumwidth}{11.5mm}
+
+\renewcommand*{\@dotsep}{2.2}
+\newcommand*\lehrgang@tocfill{\TOCLineLeaderFill}
+
+\DeclareTOCStyleEntry[
+  indent=0pt,
+  numwidth=\lehrgang@tocnumwidth,
+  beforeskip=5.5pt plus 1pt,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont,
+  linefill=\lehrgang@tocfill,
+  raggedentrytext=true
+]{tocline}{chapter}
+
+\DeclareTOCStyleEntry[
+  indent=0pt,
+  numwidth=\lehrgang@tocnumwidth,
+  beforeskip=0.5pt,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont,
+  linefill=\lehrgang@tocfill,
+  raggedentrytext=true
+]{tocline}{section}
+
+\DeclareTOCStyleEntry[
+  indent=0pt,
+  numwidth=\lehrgang@tocnumwidth,
+  beforeskip=0pt,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont,
+  linefill=\lehrgang@tocfill,
+  raggedentrytext=true
+]{tocline}{subsection}
+
+\DeclareTOCStyleEntry[
+  indent=0pt,
+  numwidth=\lehrgang@tocnumwidth,
+  beforeskip=0pt,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont,
+  linefill=\lehrgang@tocfill,
+  raggedentrytext=true
+]{tocline}{subsubsection}
+
+\DeclareTOCStyleEntry[
+  level=3,
+  indent=\lehrgang@tocnumwidth,
+  numwidth=0pt,
+  beforeskip=3pt,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont,
+  linefill=\lehrgang@tocfill,
+  raggedentrytext=true
+]{tocline}{aufgaben}
+
+\newcommand{\buchinhaltsverzeichnis}{%
+  \clearpage
+  \thispagestyle{plain}%
+  {\noindent\hspace*{\lehrgang@tocnumwidth}\small\bfseries\addfontfeatures{LetterSpace=12}INHALTSVERZEICHNIS}\par
+  \vspace{5pt}%
+  \markboth{Inhaltsverzeichnis}{Inhaltsverzeichnis}%
+  \begingroup
+    \fontsize{7.4}{9.0}\selectfont
+    \setlength{\parskip}{0pt}%
+    \setlength{\columnsep}{4.5mm}%
+    \begin{multicols}{2}
+      \@starttoc{toc}%
+    \end{multicols}
+  \endgroup
+  \clearpage
+}

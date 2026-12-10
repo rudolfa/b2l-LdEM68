@@ -1,0 +1,289 @@
+% Original S. 255--259: 16. Das Dreieck
+\chapter{Das Dreieck}\label{chap:dreieck}
+
+\section{Allgemeines Dreieck}\label{sec:allgemeines_dreieck}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein \textbf{Dreieck}\index{Dreieck} ist ein von drei Strecken, seinen \textbf{Seiten}, begrenztes Stück einer Ebene.
+\end{merksatz}
+
+Am Dreieck sind folgende Bezeichnungen üblich: (Bild~\ref{fig:bild084})
+\[
+  \text{Der Seite } \left\{\!\begin{smallmatrix} a \\ b \\ c \end{smallmatrix}\!\right.
+  \text{ liegen gegenüber der Winkel } \left\{\!\begin{smallmatrix} \alpha \\ \beta \\ \gamma \end{smallmatrix}\!\right.
+  \text{ und der Eckpunkt } \left\{\!\begin{smallmatrix} A \\ B \\ C \end{smallmatrix}\!\right.
+\]
+Strecken und Winkel bezeichnet man als \textbf{Stücke}\index{Stücke des Dreiecks} des Dreiecks.
+
+\emph{Satz 1:}
+\begin{merksatz}
+Die \emph{Winkelsumme im Dreieck}\index{Winkelsumme!im Dreieck} beträgt $180^\circ$.
+\end{merksatz}
+
+\emph{Beweis:} In Bild~\ref{fig:bild085} zieht man die Hilfslinie $g$ parallel zu $\overline{A B}$ durch $C$.
+
+\noindent
+\begin{minipage}[t]{0.68\textwidth}
+  \vspace{0pt}
+  \begin{tabular}{@{}lll@{}}
+    Es gilt: & $\alpha = \alpha'$ & und \\
+             & $\beta = \beta'$ & als Wechselwinkel. \\[3pt]
+    Da ferner & $\alpha' + \gamma + \beta' = 180^\circ$, & \\[2pt]
+    gilt auch & $\alpha + \beta + \gamma = 180^\circ$, & w.\,z.\,b.\,w.\footnote{w.\,z.\,b.\,w.\ ist die Abkürzung für „was zu beweisen war“.}
+  \end{tabular}
+
+  \medskip
+  \emph{Definition:}
+  \begin{merksatz}
+  \textbf{Außenwinkel}\index{Außenwinkel} nennt man einen solchen Winkel, der von einer Seite des Dreiecks und der verlängerten anschließenden Seite eingeschlossen wird.
+  \end{merksatz}
+
+  Man findet also an jeder Ecke des Dreiecks \emph{zwei} Außenwinkel. In Bild~\ref{fig:bild085} sind diese beispielsweise in Punkt $B$ $\delta_1$ und $\delta_2$. Beide möglichen Außenwinkel sind aber als Scheitelwinkel gleich, so daß man \emph{vom Außenwinkel in $A$, $B$ oder $C$ schlechthin} sprechen darf, sofern nur die Größe und nicht die Lage des Winkels interessiert.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild084}%
+  \includegraphics[width=\linewidth]{figures/scans/bild084.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+
+  \vspace{6pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild085}%
+  \includegraphics[width=\linewidth]{figures/scans/bild085.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\emph{Satz 2:}
+\begin{merksatz}
+Jeder Außenwinkel am Dreieck ist gleich der Summe der nicht anliegenden Innenwinkel.
+\end{merksatz}
+
+\emph{Beweis:} In Bild~\ref{fig:bild085} ist $\alpha + \beta + \gamma = 180^\circ$ und $\beta + \delta_1 = 180^\circ$.
+
+Durch Subtraktion beider Gleichungen ergibt sich
+\[
+  \alpha + \gamma = \delta_1, \qquad \text{w.\,z.\,b.\,w.}
+\]
+
+\emph{Satz 3:}
+\begin{merksatz}
+Die Summe der Außenwinkel am Dreieck beträgt $360^\circ$.
+\end{merksatz}
+
+\emph{Beweis:} Nach Satz~2 gilt:
+\begin{align*}
+  \text{Außenwinkel in } A &= \phantom{\alpha + {}} \beta + \gamma \\
+  \text{„ \phantom{Außenwi} „ \phantom{i} } B &= \alpha \phantom{{} + \beta} + \gamma \\
+  \text{„ \phantom{Außenwi} „ \phantom{i} } C &= \alpha + \beta \\[-4pt]
+  \hline
+  \text{Summe der Außenwinkel} &= 2(\alpha + \beta + \gamma) = 360^\circ \qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+Dreiecks-Ungleichung\index{Dreiecks-Ungleichung}:
+\[
+  a + b > c; \quad b + c > a; \quad c + a > b
+\]
+oder in Worten:
+\begin{merksatz}
+Die Summe zweier Seiten im Dreieck ist stets größer als die dritte.
+\end{merksatz}
+
+Dieser Sachverhalt ist anschaulich klar, wenn man bedenkt, daß der direkte Weg von einer Ecke zur anderen stets kürzer ist als der Umweg über die dritte Ecke.
+
+Nach den Gesetzen über das Rechnen mit Ungleichungen kann man die Dreiecksungleichung z.\,B.\ auch folgendermaßen schreiben:
+\[
+  c - b < a
+\]
+oder in Worten:
+\begin{merksatz}
+Die Differenz zweier Seiten im Dreieck ist stets kleiner als die dritte.
+\end{merksatz}
+
+Nach dem \emph{größten} im Dreieck vorkommenden Winkel unterscheidet man
+\begin{quote}
+\emph{spitzwinklige} Dreiecke,\index{Dreieck!spitzwinkliges}\\
+\emph{rechtwinklige} Dreiecke und\index{Dreieck!rechtwinkliges}\\
+\emph{stumpfwinklige} Dreiecke.\index{Dreieck!stumpfwinkliges}
+\end{quote}
+
+Die beiden übrigen Winkel sind in jedem Fall spitze Winkel, wie sich unmittelbar aus der Winkelsumme ergibt.
+
+Nach der Länge der Seiten unterscheidet man
+\begin{quote}
+\begin{tabular}{@{}ll@{}}
+  \emph{ungleichseitige} Dreiecke\index{Dreieck!ungleichseitiges} & (alle Seiten sind verschieden lang), \\
+  \emph{gleichschenklige} Dreiecke\index{Dreieck!gleichschenkliges} & (zwei Seiten sind gleich lang) und \\
+  \emph{gleichseitige} Dreiecke\index{Dreieck!gleichseitiges} & (alle Seiten sind gleich lang).
+\end{tabular}
+\end{quote}
+
+\section{Spezielle Dreiecke}\label{sec:spezielle_dreiecke}
+
+\emph{Definitionen:}
+\begin{merksatz}
+Die zwei Seiten eines \emph{rechtwinkligen} Dreiecks, die den rechten Winkel einschließen, heißen \textbf{Katheten}\index{Kathete}. Die dem rechten Winkel gegenüberliegende Seite heißt \textbf{Hypotenuse}\index{Hypotenuse}.
+
+Die zwei gleich langen Seiten eines \emph{gleichschenkligen} Dreiecks heißen dessen \textbf{Schenkel}. Die dritte Seite, die der \textbf{Spitze} gegenüberliegt, heißt \textbf{Basis}\index{Basis} (\textbf{Grundlinie}).
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.72\textwidth}
+  \vspace{0pt}
+  Durch Umklappung eines rechtwinkligen Dreiecks um eine seiner Katheten erhält man als Gesamtfigur ein gleichschenkliges Dreieck mit der genannten Kathete als Symmetrieachse (Bild~\ref{fig:bild086}). Aus der Deckungsgleichheit beider Teildreiecke ergeben sich für das gleichschenklige Dreieck die
+
+  \medskip
+  \emph{Sätze:}
+  \begin{merksatz}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.4em,itemsep=1pt,topsep=0pt]
+    \item Die beiden Winkel an der Basis sind gleich.
+    \item Die Mittelsenkrechte der Basis halbiert den Winkel an der Spitze.
+  \end{enumerate}
+  \end{merksatz}
+
+  Ist die Länge der Schenkel gleich der der Basis, erhält man ein \emph{gleichseitiges} Dreieck.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\textwidth}
+  \vspace{16pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild086}%
+  \includegraphics[width=\linewidth]{figures/scans/bild086.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\emph{Satz 3:}
+\begin{merksatz}
+Im gleichseitigen Dreieck sind alle Winkel gleich $60^\circ$.
+\end{merksatz}
+
+\emph{Beweis:} Da man jede Seite als Basis auffassen kann, sind alle Winkel paarweise gleich. Daraus folgt die Gleichheit aller Winkel, denn aus dem Satz von der Winkelsumme folgt:
+\begin{align*}
+  3 \alpha &= 180^\circ \\
+  \alpha &= 60^\circ \qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+\section{Dreieckstransversalen und deren Schnittpunkte}\label{sec:dreieckstransversalen}
+
+\emph{Definition:}
+\begin{merksatz}
+\textbf{Dreieckstransversalen}\index{Dreieckstransversalen} sind Geraden, die ein Dreieck schneiden. Im engeren Sinne versteht man darunter
+
+die \textbf{Seitenhalbierenden}\index{Seitenhalbierende}, das sind Geraden, die den Mittelpunkt einer Seite mit dem gegenüberliegenden Eckpunkt verbinden, bezeichnet mit $s_a$, $s_b$ und $s_c$;
+
+die \textbf{Mittelsenkrechten}\index{Mittelsenkrechte} der drei Seiten, bezeichnet mit $m_a$, $m_b$ und $m_c$;
+
+die \textbf{Höhen}\index{Höhe!im Dreieck}, das sind die Lote, die von den Eckpunkten auf die jeweils gegenüberliegenden Seiten bzw.\ deren Verlängerungen gefällt werden, bezeichnet mit $h_a$, $h_b$ und $h_c$ und
+
+die \textbf{Winkelhalbierenden}\index{Winkelhalbierende}, bezeichnet mit $w_\alpha$, $w_\beta$ und $w_\gamma$.
+\end{merksatz}
+
+Die drei Transversalen jeder Gruppe schneiden sich in je \emph{einem} Punkt, den sogenannten \emph{merkwürdigen Punkten}\index{Merkwürdige Punkte des Dreiecks} des Dreiecks. Das Merkwürdige dieser Punkte besteht darin, daß sie sich als Schnittpunkte \emph{dreier} Geraden ergeben, während ein Punkt im allgemeinen durch den Schnitt \emph{zweier} Geraden bestimmt ist. Bei der Konstruktion dieser Punkte ist es aber aus Gründen der Zeichenkontrolle vorteilhaft, alle drei Bestimmungsgeraden zu verwenden.
+
+\emph{Definition:}
+\begin{merksatz}
+Der \textbf{Umkreis}\index{Umkreis} ist der Kreis, auf dem alle Eckpunkte eines Dreiecks liegen.\\
+Der \textbf{Inkreis}\index{Inkreis} berührt alle Seiten des Dreiecks.
+\end{merksatz}
+
+\emph{Satz 1:}
+\begin{merksatz}
+Die Mittelsenkrechten des Dreiecks schneiden einander in einem Punkt, dem \emph{Mittelpunkt des Umkreises}.
+\end{merksatz}
+
+\emph{Beweis:} In Bild~\ref{fig:bild087} schneiden sich $m_b$ und $m_c$ in $M$. Infolge der Ortseigenschaft der Mittelsenkrechten gilt:
+\[
+  \overline{M A} = \overline{M B}; \qquad \text{ferner} \qquad \overline{M B} = \overline{M C},
+\]
+also $\overline{M A} = \overline{M B} = \overline{M C}$.
+
+Also muß $M$ auch auf $m_a$ liegen. Außerdem gilt:
+\[
+  \overline{M A} = \overline{M B} = \overline{M C} = r = \text{Radius des Umkreises}.
+\]
+
+\emph{Satz 2:}
+\begin{merksatz}
+Die Höhen des Dreiecks schneiden einander in einem Punkt.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.38\textwidth}
+  \vspace{0pt}
+  \emph{Beweis:} In Bild~\ref{fig:bild088} werden drei Hilfslinien gezogen, so daß gilt:
+  \[
+    \overline{R S} \parallel \overline{A B}, \quad \overline{T R} \parallel \overline{A C}
+  \]
+  und $\overline{S T} \parallel \overline{B C}$.
+
+  Jetzt gilt beispielsweise:
+  \[
+    \overline{C R} = \overline{A B} \quad \text{und} \quad \overline{S C} = \overline{A B}
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild087}%
+  \includegraphics[width=\linewidth]{figures/scans/bild087.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild088}%
+  \includegraphics[width=\linewidth]{figures/scans/bild088.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+als Gegenseiten im Parallelogramm. (Vgl.~\ref{sec:parallelogramm}.)
+
+Dadurch wird die Höhe $h_c$ der Seite $A B$ des inneren Dreiecks zur Mittelsenkrechten der Seite $R S$ des äußeren Dreiecks. Entsprechend verfährt man mit $h_a$ und $h_b$ und führt den Schnitt der Höhen eines Dreiecks zurück auf den Schnitt der Mittelsenkrechten eines anderen Dreiecks. Damit ist der Satz bewiesen.
+
+Der Höhenschnittpunkt\index{Höhenschnittpunkt} hat keine weitere Bedeutung.
+
+\emph{Satz 3:}
+\begin{merksatz}
+Die Seitenhalbierenden oder Schwerlinien des Dreiecks schneiden einander in einem Punkt, dem \emph{Schwerpunkt des Dreiecks}\index{Schwerpunkt}. Sie teilen einander dabei im Verhältnis $1 : 2$.
+\end{merksatz}
+
+\textbf{Beweis:} Siehe Abschnitt~21, Beispiel~4. Die Bezeichnung \emph{Schwerlinie} für die Seitenhalbierende kann man folgendermaßen begründen: Bild~\ref{fig:bild089} deutet die Zerlegung eines Dreiecks in viele sehr schmale Streifen an. Deren Mittelpunkte kann man bei genügend feiner Unterteilung als deren Schwerpunkte auffassen. Der geometrische Ort aller dieser Mittelpunkte ist die Schwerlinie.
+
+\noindent
+\begin{minipage}[b]{0.44\textwidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild089}%
+  \includegraphics[width=0.56\linewidth]{figures/scans/bild089.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild090}%
+  \includegraphics[width=0.58\linewidth]{figures/scans/bild090.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\emph{Satz 4:}
+\begin{merksatz}
+Die Winkelhalbierenden des Dreiecks schneiden einander in einem Punkt, dem \emph{Mittelpunkt des Inkreises}.
+\end{merksatz}
+
+\textbf{Beweis:} In Bild~\ref{fig:bild090} schneiden sich $w_\alpha$ und $w_\beta$ in $M$. Infolge der Ortseigenschaft der Winkelhalbierenden gilt:
+$\overline{M R} = \overline{M S}$, ferner $\overline{M S} = \overline{M T}$, also $\overline{M R} = \overline{M S} = \overline{M T}$.
+Also muß $M$ auch auf $w_\gamma$ liegen. Außerdem gilt:
+$\overline{M R} = \overline{M S} = \overline{M T} = \varrho = \text{Radius des Inkreises}$.
+
+\vspace{-4pt}
+\begin{aufgabenblock}{271}{271}
+\aufgabe[271] Konstruiere die vier charakteristischen Punkte des Dreiecks an verschiedenen, insbesondere auch an rechtwinkligen und stumpfwinkligen Dreiecken!\\
+Welche Punkte liegen stets innerhalb des Dreiecks?\\
+Welche Punkte können auf dem Umfang des Dreiecks liegen?\\
+Welche Punkte können außerhalb des Dreiecks liegen?\\
+Was für Dreiecke müssen in den beiden letzten Fällen vorliegen?
+\end{aufgabenblock}

@@ -1,0 +1,523 @@
+% Original S. 15-25: 3. Das Rechnen mit bestimmten Zahlen (3.1 bis 3.3.7)
+\chapter{Das Rechnen mit bestimmten Zahlen}
+
+\section{Bezeichnungen}
+
+Am Beispiel der beiden allgemeinen Zahlen $a$ und $b$ werden zunächst die wichtigsten Bezeichnungen zusammengestellt, die bei den vier Grundrechenarten immer wieder auftreten:
+
+\medskip
+\noindent\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll|l|l|l|l@{}}
+  \hline
+  \multicolumn{2}{@{}l|}{\textbf{Grundrechenart}} &
+  \multicolumn{1}{c|}{\textbf{\textit{a}}} &
+  \begin{tabular}{@{}l@{}}\bfseries Sprechweise\\[-1pt]\bfseries für das\\[-1pt]\bfseries Rechen-\\[-1pt]\bfseries symbol\end{tabular} &
+  \multicolumn{1}{c|}{\textbf{\textit{b}}} &
+  \textbf{Ergebnis} \\
+  \hline
+  Addition\index{Addition} & $a + b$ & \textit{Summand}\index{Summand} & \textit{plus} & \textit{Summand} & \textit{Summe}\index{Summe} \\
+  \hline
+  Subtraktion\index{Subtraktion} & $a - b$ & \textit{Minuend}\index{Minuend} & \textit{minus} & \textit{Subtrahend}\index{Subtrahend} & \textit{Differenz}\index{Differenz} \\
+  \hline
+  Multiplikation\index{Multiplikation} & $a \cdot b$ & \textit{Faktor}\index{Faktor} & \textit{mal} & \textit{Faktor} & \textit{Produkt}\index{Produkt} \\
+  \hline
+  Division\index{Division} & $a : b$ & \textit{Dividend}\index{Dividend} & \textit{durch} & \textit{Divisor}\index{Divisor} & \textit{Quotient}\index{Quotient} \\
+  \multicolumn{1}{@{}r}{oder} & $\dfrac{a}{b}\vphantom{\Big|}$ & \textit{Zähler} & \textit{durch} & \textit{Nenner} & \textit{Bruch} \\[3pt]
+  \hline
+\end{tabular}
+\endgroup
+\medskip
+
+Ein Produkt aus lauter gleichen Faktoren wird \textbf{Potenz}\index{Potenz} genannt. Man verwendet folgende Schreibweise:
+\begin{align*}
+  a \cdot a &= a^2 \quad \text{(gelesen: „$a$ hoch zwei“ oder „$a$ Quadrat“)},\\
+  a \cdot a \cdot a &= a^3 \quad \text{(gelesen: „$a$ hoch drei“)}.
+\end{align*}
+
+\section{Teilbarkeit von Zahlen}
+
+{\small Bei den in diesem Abschnitt dargestellten Eigenschaften von Zahlen handelt es sich nur um die Eigenschaften \textit{ganzer} Zahlen.\par}
+
+\subsection{Primzahlen}
+
+Läßt sich eine ganze Zahl durch eine andere ganze Zahl \textit{ohne Rest} teilen, so wird der Divisor \textbf{Teiler}\index{Teiler} der gegebenen Zahl genannt.
+
+\begin{beispiel}[1]
+\aufgabentext{Die Zahl $165$ besitzt die Teiler $1, 3, 5, 11, 15, 33, 55$ und $165$.}
+\end{beispiel}
+
+Da jede ganze Zahl durch sich selbst und durch 1 ohne Rest teilbar ist, nennt man im Beispiel 1 die Zahlen 1 und 165 \textit{unechte Teiler}\index{Teiler!unechter}, während alle übrigen Teiler \textit{echte Teiler}\index{Teiler!echter} heißen.
+
+Alle ganzen Zahlen, die \textit{keine echten Teiler} besitzen, heißen \textbf{Primzahlen}\index{Primzahl}. Demnach gilt:
+
+\begin{merksatz}
+Eine Primzahl ist nur durch 1 und durch sich selbst teilbar.
+\end{merksatz}
+
+Die ersten Primzahlen sind $2, 3, 5, 7, 11, 13, 17, 19$ usw. \textit{Die Zahl $1$ ist keine Primzahl.}
+
+Alle Zahlen, die echte Teiler besitzen, also z.\,B.\ $4, 6, 8, 9, 10, 12, 14, 15$ usw., werden \textbf{zusammengesetzte Zahlen}\index{Zahl!zusammengesetzte} genannt.
+
+\begin{merksatz}
+Jede zusammengesetzte Zahl läßt sich eindeutig in ein Produkt von Primzahlen zerlegen.
+\end{merksatz}
+
+Die einzelnen Faktoren einer solchen Zerlegung heißen \textit{Primfaktoren}\index{Primfaktor}.
+
+\begin{beispiel}[2]
+$165 = 3 \cdot 5 \cdot 11$
+
+\aufgabentext{$3, 5$ und $11$ sind die Primfaktoren; $3 \cdot 5 \cdot 11$ das Primzahlenprodukt; $165 = 3 \cdot 5 \cdot 11$ die Zerlegung der Zahl $165$.}
+\end{beispiel}
+
+Wenn eine Zahl in ihre Primfaktoren zerlegt werden soll, empfiehlt es sich, \textit{systematisch} vorzugehen und die Zahl der Reihe nach auf ihre Teilbarkeit durch die Primzahlen $2, 3, 5, 7$ usw.\ zu untersuchen. Dabei ist zu beachten, daß eine Primzahl auch mehrfach als Faktor in der Zerlegung auftreten kann. -- Schließlich braucht man bei der Zerlegung nur diejenigen Primzahlen zu berücksichtigen, deren Quadrat kleiner oder höchstens gleich der gegebenen Zahl ist. Im Beispiel 2 braucht man also nur die Primzahlen bis zur 11 zu untersuchen, denn $13^2$ ist bereits größer als die gegebene Zahl 165.
+
+\begin{beispiel}[3]
+\aufgabentext{Die Zahl $326\ts 928$ ist in ihre Primfaktoren zu zerlegen.}
+\loesung
+\[
+\begin{array}{@{}r@{\;=\;}ll@{}}
+  326\ts 928 & 2 \cdot 163\ts 464 & \\
+             & 2 \cdot 2 \cdot 81\ts 732 & \\
+             & 2 \cdot 2 \cdot 2 \cdot 40\ts 866 & \\
+             & 2 \cdot 2 \cdot 2 \cdot 2 \cdot 20\ts 433 & \\
+             & 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3 \cdot 6811 & \\
+             & 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3 \cdot 7 \cdot 973 & \\
+             & 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3 \cdot 7 \cdot 7 \cdot 139 & \quad \text{(139 ist Primzahl)} \\
+  326\ts 928 & 2^4 \cdot 3 \cdot 7^2 \cdot 139 & \\
+  \cline{1-2}\noalign{\vspace{1.2pt}}\cline{1-2}
+\end{array}
+\]
+\end{beispiel}
+
+\subsection{Teilbarkeitsregeln}
+
+Wenn eine ganze Zahl auf ihre Teilbarkeit hin untersucht werden soll, ist es vorteilhaft, die folgenden \textit{Teilbarkeitsregeln}\index{Teilbarkeitsregeln} für die ganzen Zahlen von 2 bis 10 zu kennen.
+
+\begin{itemize}[label={}, leftmargin=5mm, itemsep=3pt, topsep=4pt]
+  \item Eine Zahl ist durch 2 teilbar, wenn ihre \textit{letzte Ziffer durch 2 teilbar} ist.
+  \item Eine durch 2 teilbare Zahl nennt man \textit{gerade}\index{Zahl!gerade}; andernfalls heißt sie \textit{ungerade}\index{Zahl!ungerade}.
+  \item Eine Zahl ist durch 3 teilbar, wenn ihre \textit{Quersumme durch 3 teilbar} ist.
+\end{itemize}
+
+{\small
+\anmerkung Die Quersumme\index{Quersumme} einer Zahl ist die Summe der Ziffern, aus denen die Zahl zusammengesetzt ist. So ist z.\,B.\ die Quersumme der Zahl $326\ts 928$ (vgl.\ 3.2.1., Beispiel 3): $3 + 2 + 6 + 9 + 2 + 8 = 30$. Da 30 durch 3 teilbar ist, muß auch $326\ts 928$ durch 3 teilbar sein.
+
+Bei der Bildung der Quersumme kann man von vornherein alle durch 3 teilbaren Ziffern streichen und nur noch vom verbleibenden Rest die Quersumme bilden, in unserem Beispiel also $2 + 2 + 8 = 12$. Ist die Quersumme dieses Restes durch 3 teilbar, so ist auch die ganze Zahl durch 3 teilbar.\par}
+
+\begin{itemize}[label={}, leftmargin=5mm, itemsep=3pt, topsep=4pt]
+  \item Eine Zahl ist durch 4 teilbar, wenn die aus ihren \textit{letzten beiden Ziffern bestehende Zahl durch 4 teilbar} ist.
+  \item Eine Zahl ist durch 5 teilbar, wenn ihre \textit{letzte Ziffer eine 5 oder eine 0} ist.
+  \item Eine Zahl ist durch 6 teilbar, wenn sie \textit{gerade} ist und wenn sich ihre \textit{Quersumme durch 3 teilen} läßt.
+\end{itemize}
+
+{\small (Hier können bei der Quersummenbildung ähnlich wie bei der Dreierprobe von vornherein alle Sechsen gestrichen werden.)\par}
+
+\begin{itemize}[label={}, leftmargin=5mm, itemsep=3pt, topsep=4pt]
+  \item Eine Zahl ist durch 8 teilbar, wenn die aus ihren \textit{letzten drei Ziffern bestehende Zahl durch 8 teilbar} ist.
+  \item Eine Zahl ist durch 9 teilbar, wenn ihre \textit{Quersumme durch 9 teilbar} ist.
+\end{itemize}
+
+{\small (Auch hier dürfen alle Neunen der Zahl vorher gestrichen werden.)\par}
+
+\begin{itemize}[label={}, leftmargin=5mm, itemsep=3pt, topsep=4pt]
+  \item Eine Zahl ist durch 10 teilbar, wenn sie mit einer Null endet.
+\end{itemize}
+
+Die Teilbarkeitsregel für die 7 wurde weggelassen, weil sie so umständlich zu handhaben ist, daß die Division durch 7 schneller Klarheit über die Teilbarkeit verschafft als die Anwendung der Regel.
+
+\subsection{Der größte gemeinsame Teiler}
+
+Zwei oder mehrere ganze Zahlen können \textit{gemeinsame Teiler} besitzen oder nicht. So besitzen die beiden Zahlen
+\[
+  21 = 3 \cdot 7 \quad \text{und} \quad 65 = 5 \cdot 13
+\]
+keine gemeinsamen Teiler. Sie sind \textbf{teilerfremd}\index{teilerfremd} zueinander.
+
+Dagegen besitzen die Zahlen
+\[
+  360 = 2^3 \cdot 3^2 \cdot 5 \quad \text{und} \quad 945 = 3^3 \cdot 5 \cdot 7
+\]
+die gemeinsamen Teiler $3, 5, 9, 15$ und $45$. Von diesen fünf gemeinsamen Teilern ist 45 der größte. Die Zahl 45 heißt daher der \textbf{größte gemeinsame Teiler}\index{Teiler!größter gemeinsamer (g.\,g.\,T.)} der Zahlen 360 und 945.
+
+\begin{merksatz}
+Der größte gemeinsame Teiler mehrerer ganzer Zahlen ist das Produkt der höchsten Potenzen der Primfaktoren, die in \textit{jeder} dieser Zahlen gleichzeitig enthalten sind.
+\end{merksatz}
+
+\begin{beispiel}[1]
+\aufgabentext{Wie lautet der größte gemeinsame Teiler der Zahlen $120, 252, 300, 672$ und $29\ts 400$?}
+\loesung Man benutzt vorteilhaft folgende übersichtliche Anordnung:
+\[
+\begin{array}{@{}r@{\;=\;}l@{}l@{}l@{}l@{}}
+  120               & 2 \cdot 2 \cdot 2                 & {}\cdot 3         & {}\cdot 5         & \\
+  252               & 2 \cdot 2                         & {}\cdot 3 \cdot 3 &                   & {}\cdot 7 \\
+  300               & 2 \cdot 2                         & {}\cdot 3         & {}\cdot 5 \cdot 5 & \\
+  672               & 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 & {}\cdot 3         &                   & {}\cdot 7 \\
+  29\ts 400         & 2 \cdot 2 \cdot 2                 & {}\cdot 3         & {}\cdot 5 \cdot 5 & {}\cdot 7 \cdot 7 \\
+  \hline
+  \rule{0pt}{10pt}\text{g.\,g.\,T.} & 2 \cdot 2         & \multicolumn{3}{@{}l@{}}{{}\cdot 3 = 12}
+\end{array}
+\]
+\end{beispiel}
+
+Der größte gemeinsame Teiler wird in der Bruchrechnung \textit{beim Kürzen von Brüchen} benötigt.
+
+Schreibt man zwei oder mehrere ganze Zahlen, z.\,B.\ 360 und 945, als Produkte mit je 2 Faktoren, bei denen der eine Faktor der größte gemeinsame Teiler aller Zahlen ist, so müssen die Ergänzungsfaktoren teilerfremd zueinander sein.
+
+\begin{beispiel}[2]
+\aufgabentext{Der größte gemeinsame Teiler der beiden Zahlen $360$ und $945$ ist $45$ (siehe oben!). Die in den Zerlegungen $360 = 8 \cdot 45$ und $945 = 21 \cdot 45$ auftretenden Ergänzungsfaktoren $8$ und $21$ sind teilerfremde Zahlen.}
+\end{beispiel}
+
+Ein einfaches Verfahren zur Bestimmung des größten gemeinsamen Teilers zweier Zahlen stellt der \textbf{\person{Euklid}ische Algorithmus}\index{Euklidischer Algorithmus}\footnote{\person{Euklid} ($-365$? bis $-300$?), griechischer Mathematiker.\quad Algorithmus $=$ Rechenvorschrift.} dar: Man dividiert die größere der beiden Zahlen durch die kleinere. Aus dem Divisor und dem Rest dieser ersten Divisionsaufgabe bildet man einen zweiten Quotienten; aus dem Divisor und dem Rest der zweiten Division einen dritten Quotienten usw. Dieses Verfahren setzt man so lange fort, bis die Division aufgeht. Der Divisor des zuletzt gebildeten Quotienten ist dann der größte gemeinsame Teiler der beiden Zahlen.
+
+\begin{beispiel}[3]
+\aufgabentext{Mit Hilfe des {\normalfont\person{Euklid}}ischen Algorithmus ist der größte gemeinsame Teiler der beiden Zahlen $360$ und $945$ zu ermitteln.}
+\loesung Man dividiert
+\[
+  945 : 360 = 2 \text{ Rest } 225.
+\]
+Aus dem Divisor 360 und dem Rest 225 bildet man den Quotienten
+\[
+\begin{array}{@{}l@{\quad}r@{\;:\;}r@{\;=\;}l@{}}
+                  & 360 & 225 & 1 \text{ Rest } 135,\\
+  \text{dann}     & 225 & 135 & 1 \text{ Rest } 90,\\
+  \text{hieraus}  & 135 &  90 & 1 \text{ Rest } 45\\
+  \multicolumn{4}{@{}l@{}}{\text{und schließlich}}\\
+                  &  90 &  45 & 2.
+\end{array}
+\]
+Der Divisor 45 des letzten Quotienten ist der größte gemeinsame Teiler der beiden Zahlen 360 und 945.
+\end{beispiel}
+
+\begin{beispiel}[4]
+\aufgabentext{Desgl.\ für die beiden Zahlen $81$ und $98$.}
+\loesung $\begin{array}[t]{@{}r@{\;:\;}r@{\;=\;}l@{}}
+  98 & 81 & 1 \text{ Rest } 17,\\
+  81 & 17 & 4 \text{ Rest } 13,\\
+  17 & 13 & 1 \text{ Rest } 4,\\
+  13 &  4 & 3 \text{ Rest } 1,\\
+   4 &  1 & 4.
+\end{array}$
+
+\smallskip
+Da der Divisor der letzten Divisionsaufgabe die Zahl 1 ist, sind die beiden Zahlen 81 und 98 teilerfremd.
+\end{beispiel}
+
+\subsection{Das kleinste gemeinsame Vielfache}
+
+Die Vielfachen einer Zahl lassen sich durch Multiplikation der Zahl mit den ganzen Zahlen leicht ermitteln.
+
+Sind zwei oder mehrere Zahlen gegeben, so besitzen diese \textit{gemeinsame Vielfache}. So sind z.\,B.\ $60, 120, 180, 240$ usw.\ gemeinsame Vielfache der beiden Zahlen 12 und 30.
+
+Das \textbf{kleinste gemeinsame Vielfache}\index{Vielfaches!kleinstes gemeinsames (k.\,g.\,V.)} von 12 und 30 ist 60.
+
+Ein Vielfaches mehrerer Zahlen muß durch jede dieser Zahlen teilbar sein. Es muß daher jeden Primfaktor mindestens so oft enthalten, wie er am häufigsten in einer der gegebenen Zahlen auftritt.
+
+\begin{merksatz}
+Das kleinste gemeinsame Vielfache mehrerer Zahlen ist die kleinste Zahl, die durch alle gegebenen Zahlen teilbar ist.
+\end{merksatz}
+
+Man bestimmt das kleinste gemeinsame Vielfache wieder am besten durch Zerlegung der gegebenen Zahlen in ihre Primfaktoren.
+
+\begin{beispiel}
+\aufgabentext{Es ist das kleinste gemeinsame Vielfache der Zahlen $36, 48, 60$ und $210$ zu bestimmen.}
+\loesung
+\[
+\begin{array}{@{}r@{\;=\;}l@{}l@{}l@{}l@{}l@{}}
+  36                & 2 \cdot 2                 & {}\cdot 3 \cdot 3 &           &           & \\
+  48                & 2 \cdot 2 \cdot 2 \cdot 2 & {}\cdot 3         &           &           & \\
+  60                & 2 \cdot 2                 & {}\cdot 3         & {}\cdot 5 &           & \\
+  210               & 2                         & {}\cdot 3         & {}\cdot 5 & {}\cdot 7 & \\
+  \cline{1-5}
+  \rule{0pt}{10pt}\text{k.\,g.\,V.} & 2 \cdot 2 \cdot 2 \cdot 2 & {}\cdot 3 \cdot 3 & {}\cdot 5 & {}\cdot 7 & \;=\; 5040
+\end{array}
+\]
+\end{beispiel}
+
+Das kleinste gemeinsame Vielfache wird bei der \textit{Bestimmung des Hauptnenners} mehrerer Brüche benötigt.
+
+{\small Es gibt kein größtes gemeinsames Vielfaches zweier Zahlen, da sich die Folge der gemeinsamen Vielfachen zweier Zahlen nach oben hin unbegrenzt weit fortsetzen läßt.\par}
+
+\section{Gewöhnliche Brüche}
+
+\subsection{Begriffserklärungen}
+
+Unter einem \textbf{gewöhnlichen Bruch}\index{Bruch!gewöhnlicher} oder einer \textbf{gebrochenen Zahl}\index{Zahl!gebrochene} versteht man einen Ausdruck der Form $\dfrac{a}{b}$, worin $a$ und $b$ ganze Zahlen sind und $b \neq 0$ ist\footnote{Das Zeichen $\neq$ wird gelesen „ungleich“ oder „verschieden von“.}.
+
+Die über dem Bruchstrich stehende Zahl heißt der \textbf{Zähler}\index{Zähler} des Bruches, während die darunter stehende Zahl der \textbf{Nenner}\index{Nenner} des Bruches genannt wird.
+
+Brüche, deren Zähler 1 ist, heißen \textit{Stammbrüche}\index{Stammbruch}. Demnach sind $\dfrac{1}{2}$, $\dfrac{1}{3}$, $\dfrac{1}{4}$, $\dfrac{1}{5}$, $\dots$ Stammbrüche.
+
+Jede \textit{ganze Zahl} kann als \textit{Bruch mit dem Nenner 1} geschrieben werden: $25 = \dfrac{25}{1}$, $173 = \dfrac{173}{1}$.
+
+Jeder \textit{Bruch kann als Divisionsaufgabe}, umgekehrt kann auch jede \textit{Divisionsaufgabe als Bruch aufgefaßt} werden. Dabei entspricht der Zähler des Bruches dem Dividenden, der Nenner des Bruches dem Divisor der Divisionsaufgabe.
+
+\begin{beispiel}[1]
+a) $\dfrac{5}{7} = 5 : 7$ \qquad b) $2 : 3 = \dfrac{2}{3}$
+\end{beispiel}
+
+Man unterscheidet \textbf{echte}\index{Bruch!echter} und \textbf{unechte Brüche}\index{Bruch!unechter}. Bei einem echten Bruch ist der Zähler \textit{kleiner} als der Nenner. Sein Wert ist demzufolge kleiner als 1.
+
+\begin{beispiel}[2]
+\aufgabentext{$\dfrac{1}{2},\; \dfrac{3}{5},\; \dfrac{5}{9}$ usw.\ sind echte Brüche.}
+\end{beispiel}
+
+Bei einem unechten Bruch ist der Zähler \textit{größer} als der Nenner. Der Wert des Bruches ist also größer als 1. Auch diejenigen Brüche, deren Zähler und Nenner gleich sind, werden unechte Brüche genannt. Sie besitzen den Wert Eins.
+
+\begin{beispiel}[3]
+\aufgabentext{$\dfrac{5}{3},\; \dfrac{9}{5},\; \dfrac{2}{1},\; \dfrac{23}{23}$ usw.\ sind unechte Brüche.}
+\end{beispiel}
+
+Eine \textbf{„gemischte Zahl“}\index{Zahl!gemischte} ist die Summe aus einer ganzen Zahl und einem echten Bruch. Dabei darf das Pluszeichen zwischen der ganzen Zahl und dem Bruch weggelassen werden.
+
+\begin{beispiel}[4]
+\aufgabentext{$\displaystyle 3 + \frac{4}{7} = \gemischt{3}{4}{7}$. Es ist zu beachten, daß $\displaystyle 3 \cdot \frac{4}{7} \neq \gemischt{3}{4}{7}$.}
+\end{beispiel}
+
+Jeder unechte Bruch läßt sich in eine gemischte Zahl verwandeln, indem man die dem Bruch entsprechende Divisionsaufgabe durchführt.
+
+\begin{beispiel}[5]
+\aufgabentext{$\displaystyle \frac{11}{5} = 11 : 5 = 2$ Rest $1$. Demnach ist $\displaystyle \frac{11}{5} = \gemischt{2}{1}{5}$.}
+\end{beispiel}
+
+Die Umwandlung einer gemischten Zahl in einen unechten Bruch wird erst im Abschnitt 3.3.3.\ behandelt.
+
+Die Brüche liegen auf dem Zahlenstrahl zwischen den ganzen Zahlen.
+
+\subsection{Erweitern und Kürzen von Brüchen}
+
+\begin{merksatz}
+Ein Bruch wird \textbf{erweitert}\index{Erweitern (eines Bruches)}, indem Zähler und Nenner mit derselben Zahl, der \textit{Erweiterungszahl}, multipliziert werden. Ein Bruch wird \textbf{gekürzt}\index{Kürzen (eines Bruches)}, indem Zähler und Nenner durch dieselbe Zahl, die \textit{Kürzungszahl}, dividiert werden. \textit{Beim Erweitern bzw.\ beim Kürzen ändert sich die Form, nicht aber der Wert eines Bruches.}
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt]
+  \item $\displaystyle \frac{3}{8} = \frac{3 \cdot 5}{8 \cdot 5} = \frac{15}{40}$. \textit{Der Bruch $\displaystyle \frac{3}{8}$ wurde „mit $5$ erweitert“.}
+  \item $\displaystyle \frac{15}{40} = \frac{15 : 5}{40 : 5} = \frac{3}{8}$. \textit{Der Bruch $\displaystyle \frac{15}{40}$ wurde „mit $5$ gekürzt“.}
+\end{enumerate}
+\end{beispiele}
+
+Das Erweitern von Brüchen wird benötigt, wenn mehrere Brüche mit verschiedenen Nennern auf einen gemeinsamen Nenner, den \textbf{Hauptnenner}\index{Hauptnenner}, gebracht werden sollen.
+
+\begin{merksatz}
+Der Hauptnenner mehrerer Brüche ist das kleinste gemeinsame Vielfache aller Einzelnenner.
+\end{merksatz}
+
+\begin{beispiel}[3]
+\aufgabentext{Die Brüche $\displaystyle \frac{3}{8},\; \frac{5}{24},\; \frac{13}{72},\; \frac{17}{108}$ und $\displaystyle \frac{49}{120}$ sollen auf einen gemeinsamen Nenner gebracht werden.}
+\loesung Bestimmung des Hauptnenners durch Faktorenzerlegung der Einzelnenner:
+\[
+\begin{array}{@{}r@{\;=\;}l@{\quad}|@{\quad}r@{\;=\;}r@{}}
+    8 & 2^3                 & 3^3 \cdot 5 & 135 \\
+   24 & 2^3 \cdot 3         & 3^2 \cdot 5 &  45 \\
+   72 & 2^3 \cdot 3^2       & 3 \cdot 5   &  15 \\
+  108 & 2^2 \cdot 3^3       & 2 \cdot 5   &  10 \\
+  120 & 2^3 \cdot 3 \cdot 5 & 3^2         &   9 \\
+  \hline
+  \multicolumn{4}{@{}l@{}}{\rule{0pt}{11pt}\text{HN} = 2^3 \cdot 3^3 \cdot 5 = 1080}
+\end{array}
+\]
+
+\anmerkung Hinter jeder Faktorenzerlegung sind nach der Bestimmung des Hauptnenners gleich die Erweiterungsfaktoren für jeden Bruch notiert worden. Diese Erweiterungsfaktoren erhält man, wenn man die Ergänzungsfaktoren zum Hauptnenner miteinander multipliziert.
+
+Es ergeben sich somit folgende Brüche:
+\begin{align*}
+  \frac{3}{8} &= \frac{3 \cdot 135}{8 \cdot 135} = \frac{405}{1080} &
+  \frac{5}{24} &= \frac{5 \cdot 45}{24 \cdot 45} = \frac{225}{1080} & \\[4pt]
+  \frac{13}{72} &= \frac{13 \cdot 15}{72 \cdot 15} = \frac{195}{1080} &
+  \frac{17}{108} &= \frac{17 \cdot 10}{108 \cdot 10} = \frac{170}{1080} &
+  \frac{49}{120} &= \frac{49 \cdot 9}{120 \cdot 9} = \frac{441}{1080}
+\end{align*}
+\end{beispiel}
+
+Das Kürzen von Brüchen ist insofern bedeutungsvoll, als es große Zahlen in Zähler und Nenner in kleinere verwandelt, so daß dadurch das Rechnen erleichtert wird. Es gilt als Grundsatz bei vielen Aufgaben mit gewöhnlichen Brüchen:
+
+\begin{merksatz}
+Erst kürzen, dann rechnen!
+\end{merksatz}
+
+Die größte Zahl, mit der ein Bruch gekürzt werden kann, muß alle in Zähler und Nenner gemeinsam enthaltenen Teiler als Faktoren enthalten.
+
+\begin{merksatz}
+Die größte Kürzungszahl für einen Bruch ist demnach der größte gemeinsame Teiler von Zähler und Nenner.
+\end{merksatz}
+
+\begin{beispiel}[4]
+\aufgabentext{Der Bruch $\displaystyle \frac{405}{1080}$ ist durch Kürzen zu vereinfachen.}
+\loesung Es ist $405 = 3^4 \cdot 5$ und $1080 = 2^3 \cdot 3^3 \cdot 5$. Der größte gemeinsame Teiler von 405 und 1080 ist demnach $3^3 \cdot 5 = 135$; folglich ist
+\[
+  \frac{405}{1080} = \frac{405 : 135}{1080 : 135} = \frac{3}{8}.
+\]
+\end{beispiel}
+
+\subsection{Addition und Subtraktion gewöhnlicher Brüche}
+
+Besitzen mehrere Brüche gleiche Nenner, so heißen sie \textbf{gleichnamig}\index{Brüche!gleichnamige}; besitzen sie verschiedene Nenner, so werden sie \textbf{ungleichnamig}\index{Brüche!ungleichnamige} genannt. Ungleichnamige Brüche lassen sich gleichnamig machen, indem sie durch Erweitern auf den \textit{Hauptnenner} gebracht werden.
+
+Für die Addition und Subtraktion gewöhnlicher Brüche gilt folgender \textit{Satz}:
+
+\begin{merksatz}
+Gleichnamige Brüche werden addiert (subtrahiert), indem man ihre Zähler addiert (subtrahiert) und den Nenner beibehält.
+
+Ungleichnamige Brüche sind vor dem Addieren (Subtrahieren) gleichnamig zu machen. Der Hauptnenner ist das kleinste gemeinsame Vielfache aller Einzelnenner.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=6pt]
+  \item $\displaystyle \frac{7}{24} + \frac{5}{24} = \frac{7 + 5}{24} = \frac{12}{24} = \frac{1}{2}$
+  \item $\displaystyle \frac{7}{24} - \frac{5}{24} = \frac{7 - 5}{24} = \frac{2}{24} = \frac{1}{12}$
+  \item $\displaystyle \frac{2}{3} - \frac{1}{4} = \frac{2 \cdot 4}{3 \cdot 4} - \frac{1 \cdot 3}{4 \cdot 3} = \frac{8 - 3}{12} = \frac{5}{12}$
+  \item $\displaystyle \frac{3}{4} - \frac{5}{6} + \frac{2}{9} - \frac{7}{12} + \frac{23}{48} = \text{?}$
+
+  \loesung Bestimmung des Hauptnenners und der Erweiterungsfaktoren (vgl.\ 3.3.2., Beispiel 3).
+  \[
+  \begin{array}{@{}r@{\;=\;}l@{}l@{\quad}|@{\quad}r@{\;=\;}r@{}}
+     4 & 2^2 &                       & 2^2 \cdot 3^2 & 36 \\
+     6 & 2   & {}\cdot 3             & 2^3 \cdot 3   & 24 \\
+     9 &     & \phantom{{}\cdot{}}3^2 & 2^4          & 16 \\
+    12 & 2^2 & {}\cdot 3             & 2^2 \cdot 3   & 12 \\
+    48 & 2^4 & {}\cdot 3             & 3             &  3 \\
+    \hline
+    \multicolumn{5}{@{}l@{}}{\rule{0pt}{11pt}\text{HN} = 2^4 \cdot 3^2 = 144}
+  \end{array}
+  \]
+  Damit wird
+  \begin{align*}
+    \frac{3}{4} - \frac{5}{6} + \frac{2}{9} - \frac{7}{12} + \frac{23}{48}
+      &= \frac{3 \cdot 36 - 5 \cdot 24 + 2 \cdot 16 - 7 \cdot 12 + 23 \cdot 3}{144} \\
+      &= \frac{108 - 120 + 32 - 84 + 69}{144} = \frac{5}{144}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+Beachtet man, daß sich jede ganze Zahl auch als Bruch mit dem Nenner 1 schreiben läßt, so kann man jede gemischte Zahl in einen unechten Bruch verwandeln oder, wie der Fachausdruck lautet, \textit{„einrichten“}\index{Einrichten (einer gemischten Zahl)}.
+
+\begin{beispiel}[5]
+$\displaystyle \gemischt{3}{7}{9} = 3 + \frac{7}{9} = \frac{3 \cdot 9 + 7}{9} = \frac{34}{9}$
+\end{beispiel}
+
+Bei gemischten Zahlen ist es vorteilhaft, wenn man die ganzen Zahlen und die Brüche getrennt addiert bzw.\ subtrahiert.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=6, leftmargin=*, itemsep=6pt]
+  \item $\displaystyle \gemischt{5}{7}{8} + \gemischt{3}{2}{5} = 5 + 3 + \frac{7}{8} + \frac{2}{5} = 8 + \frac{35 + 16}{40} = 8 + \frac{51}{40} = \gemischt{9}{11}{40}$
+  \item $\displaystyle \gemischt{5}{7}{8} - \gemischt{3}{2}{5} = 5 - 3 + \frac{7}{8} - \frac{2}{5} = 2 + \frac{35 - 16}{40} = 2 + \frac{19}{40} = \gemischt{2}{19}{40}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Multiplikation von Brüchen}
+
+Da sich jede ganze Zahl als Bruch mit dem Nenner 1 schreiben und jede gemischte Zahl sich in einen unechten Bruch verwandeln läßt, genügt es, die folgende \textit{Multiplikationsregel für gewöhnliche Brüche} zu kennen:
+
+\begin{merksatz}
+Brüche werden miteinander multipliziert, indem man das Produkt der Zähler durch das Produkt der Nenner dividiert.
+\end{merksatz}
+
+Man spart unter Umständen erheblichen Aufwand an Rechenarbeit ein, wenn man grundsätzlich jede Möglichkeit zu kürzen vor dem Multiplizieren ausnutzt.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=8pt]
+  \item $\displaystyle \frac{13}{14} \cdot \frac{35}{52} = \frac{\overset{1}{\cancel{13}} \cdot \overset{5}{\cancel{35}}}{\underset{2}{\cancel{14}} \cdot \underset{4}{\cancel{52}}} = \frac{1 \cdot 5}{2 \cdot 4} = \frac{5}{8}$
+  \item $\displaystyle 25 \cdot \frac{4}{9} = \frac{25 \cdot 4}{1 \cdot 9} = \frac{100}{9} = \gemischt{11}{1}{9}$
+  \item $\displaystyle \gemischt{5}{1}{3} \cdot \frac{9}{16} = \frac{\cancel{16} \cdot \overset{3}{\cancel{9}}}{\cancel{3} \cdot \cancel{16}} = \frac{1 \cdot 3}{1 \cdot 1} = 3$
+  \item $\displaystyle \gemischt{2}{7}{9} \cdot \gemischt{1}{1}{5} = \frac{\overset{5}{\cancel{25}} \cdot \overset{2}{\cancel{6}}}{\underset{3}{\cancel{9}} \cdot \cancel{5}} = \frac{5 \cdot 2}{3 \cdot 1} = \frac{10}{3} = \gemischt{3}{1}{3}$
+  \item $\displaystyle \frac{3}{8} \cdot \frac{2}{7} \cdot \frac{5}{12} \cdot \frac{21}{35} \cdot \frac{14}{25} = \frac{\cancel{3} \cdot \cancel{2} \cdot \cancel{5} \cdot \overset{3}{\cancel{21}} \cdot \overset{\cancel{2}}{\cancel{14}}}{\underset{4}{\cancel{8}} \cdot \cancel{7} \cdot \underset{2}{\cancel{12}} \cdot \underset{5}{\cancel{35}} \cdot \underset{5}{\cancel{25}}} = \frac{3}{4 \cdot 2 \cdot 5 \cdot 5} = \frac{3}{200}$
+\end{enumerate}
+\end{beispiele}
+
+Soll eine gemischte Zahl mit einer ganzen Zahl multipliziert werden, so ist es rationeller, wenn man, anstatt die gemischte Zahl vorher einzurichten, wie folgt rechnet:
+
+\begin{beispiel}[6]
+$\displaystyle \gemischt{24}{5}{8} \cdot 2 = 24 \cdot 2 + \frac{5}{8} \cdot 2 = 48 + \frac{5}{4} = \gemischt{49}{1}{4}$
+\end{beispiel}
+
+\subsection{Der Kehrwert eines Bruches}
+
+\begin{merksatz}
+Den \textbf{Kehrwert (reziproken Wert)}\index{Kehrwert}\index{Reziproker Wert|see{Kehrwert}} eines Bruches erhält man, indem man Zähler und Nenner des Bruches miteinander vertauscht.
+\end{merksatz}
+
+Bruch und Kehrwert des Bruches sind im allgemeinen \textit{verschieden} voneinander.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt]
+  \item \textit{Der Kehrwert von $\displaystyle \frac{2}{7}$ ist $\displaystyle \frac{7}{2}$.}
+  \item \textit{Der Kehrwert von $\displaystyle \frac{1}{9}$ ist $\displaystyle \frac{9}{1} = 9$.}
+  \item \textit{Der Kehrwert von $5$ ist $\displaystyle \frac{1}{5}$.}
+  \item \textit{Der Kehrwert von $\displaystyle \gemischt{2}{3}{7}$ ist $\displaystyle \frac{7}{17}$.}
+\end{enumerate}
+\end{beispiele}
+
+Das Produkt aus einer Zahl und ihrem Kehrwert ist stets 1.
+
+\begin{beispiel}[5]
+\aufgabentext{Der Kehrwert von $\displaystyle \frac{2}{5}$ ist $\displaystyle \frac{5}{2}$. Das Produkt der beiden Zahlen ist $\displaystyle \frac{2}{5} \cdot \frac{5}{2} = 1$.}
+\end{beispiel}
+
+Der Kehrwert vom Kehrwert einer Zahl ist wieder die ursprüngliche Zahl.
+
+\begin{beispiel}[6]
+\aufgabentext{Der Kehrwert von $\displaystyle \frac{2}{5}$ ist $\displaystyle \frac{5}{2}$. Der Kehrwert hiervon ist wieder die ursprüngliche Zahl $\displaystyle \frac{2}{5}$.}
+\end{beispiel}
+
+Bevor man den Kehrwert einer Summe von Brüchen bilden kann, müssen die Brüche addiert werden (vgl.\ Beispiel 4).
+
+\begin{beispiel}[7]
+\aufgabentext{Es ist der Kehrwert der Summe $\displaystyle \frac{2}{3} + \frac{1}{4} - \frac{5}{6}$ zu bilden.}
+\loesung Es ist $\displaystyle \frac{2}{3} + \frac{1}{4} - \frac{5}{6} = \frac{8 + 3 - 10}{12} = \frac{1}{12}$. Folglich ist der Kehrwert der gegebenen Summe die Zahl 12.
+\end{beispiel}
+
+\subsection{Division von Brüchen}
+
+Für die \textit{Division von Brüchen} gilt die \textit{Regel}:
+
+\begin{merksatz}
+Man dividiert durch einen Bruch, indem man mit seinem Kehrwert multipliziert.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=6pt]
+  \item $\displaystyle 7 : \frac{1}{3} = 7 \cdot \frac{3}{1} = 21$
+  \item $\displaystyle \frac{2}{5} : \frac{6}{7} = \frac{2}{5} \cdot \frac{7}{6} = \frac{7}{15}$
+  \item $\displaystyle \gemischt{3}{3}{4} : 5 = \frac{15}{4} \cdot \frac{1}{5} = \frac{3}{4}$
+  \item $\displaystyle \gemischt{7}{7}{8} : \gemischt{5}{5}{9} = \frac{63}{8} \cdot \frac{9}{50} = \frac{567}{400} = \gemischt{1}{167}{400}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Doppelbrüche}
+
+Doppelbrüche\index{Doppelbruch} sind Brüche, deren Zähler bzw.\ Nenner wiederum Brüche sind, z.\,B.:
+\[
+  \text{1.}\;\frac{\,\dfrac{5}{3}\,}{\,\dfrac{2}{5}\,}, \qquad
+  \text{2.}\;\frac{\,\dfrac{5}{3}\,}{2}, \qquad
+  \text{3.}\;\frac{5}{\,\dfrac{3}{2}\,}
+\]
+
+Treten Doppelbrüche auf, so vereinfacht man sie, indem man die dem Doppelbruch entsprechende Divisionsaufgabe löst.
+
+\begin{beispiele}
+\[
+  \text{1.}\;\frac{\,\dfrac{5}{3}\,}{\,\dfrac{2}{5}\,} = \frac{5}{3} : \frac{2}{5} = \frac{25}{6} = \gemischt{4}{1}{6},
+  \quad
+  \text{2.}\;\frac{\,\dfrac{5}{3}\,}{2} = \frac{5}{3} : 2 = \frac{5}{6},
+  \quad
+  \text{3.}\;\frac{5}{\,\dfrac{3}{2}\,} = 5 : \frac{3}{2} = \frac{10}{3} = \gemischt{3}{1}{3}.
+\]
+\end{beispiele}
+
+Beim Rechnen mit Doppelbrüchen ist darauf zu achten, welcher der Hauptbruchstrich ist, denn wie die Beispiele 2 und 3 zeigen, besitzen $\dfrac{\,\frac{5}{3}\,}{2}$ und $\dfrac{5}{\,\frac{3}{2}\,}$ völlig verschiedene Werte.
+
+Es ist daher notwendig, den Hauptbruchstrich durch größere Länge hervorzuheben.
+
+Bei komplizierteren Doppelbrüchen empfiehlt es sich, zunächst Zähler und Nenner für sich zu vereinfachen und dann erst zu dividieren.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=4, leftmargin=*, itemsep=8pt]
+  \item $\displaystyle \frac{\,\dfrac{3}{2} + \dfrac{2}{3}\,}{\,\dfrac{3}{2} - \dfrac{2}{3}\,} = \frac{\,\dfrac{13}{6}\,}{\,\dfrac{5}{6}\,} = \frac{13}{6} : \frac{5}{6} = \frac{13}{5} = \gemischt{2}{3}{5}$
+  \item $\displaystyle \frac{\,\dfrac{4}{9} + \dfrac{2}{3} - \dfrac{3}{4} + \dfrac{1}{6}\,}{\,\dfrac{17}{24} + \dfrac{3}{8} - \dfrac{5}{6}\,} = \frac{\,\dfrac{16 + 24 - 27 + 6}{36}\,}{\,\dfrac{17 + 9 - 20}{24}\,} = \frac{19}{36} : \frac{6}{24} = \frac{19}{9} = \gemischt{2}{1}{9}$
+  \item $\displaystyle \frac{1}{\,1 + \dfrac{1}{\,2 + \dfrac{3}{4}\,}\,} = \frac{1}{\,1 + \dfrac{1}{\,\dfrac{11}{4}\,}\,} = \frac{1}{\,1 + \dfrac{4}{11}\,} = \frac{1}{\,\dfrac{15}{11}\,} = \frac{11}{15}$
+\end{enumerate}
+\end{beispiele}

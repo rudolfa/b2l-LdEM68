@@ -1,0 +1,1076 @@
+% =============================================================================
+% Kapitel 5: Potenzrechnung (Original S. 91--108, Aufgaben 123--147)
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% Original S. 91
+% -----------------------------------------------------------------------------
+\chapter{Potenzrechnung}\index{Potenzrechnung}
+
+\section{Begriffserklärungen}
+
+Durch die Addition gleicher Summanden wurde eine neue Rechenart definiert: die Multiplikation.
+\[
+  \underbrace{a + a + a + \cdots + a}_{n\text{ Summanden}} = n \cdot a
+\]
+
+Multipliziert man mehrere \textit{gleiche Faktoren} miteinander, so hat man auch hierbei das Bedürfnis, eine Abkürzung einzuführen. Man definiert daher eine weitere neue Rechenart, die \textbf{Potenzrechnung}.
+
+\begin{merksatz}
+Unter der Potenz\index{Potenz} $a^n$ versteht man das Produkt von $n$ gleichen Faktoren $a$.
+\end{merksatz}
+
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-def}
+  \underbrace{a \cdot a \cdot a \cdot \ldots \cdot a}_{n\text{ Faktoren } a} = a^n = b
+\end{empheq}
+
+Man nennt hierbei
+\begin{quote}
+\begin{tabular}{@{}l@{\;}l@{}}
+  $a$ & die \textbf{Grundzahl}\index{Grundzahl} oder die \textbf{Basis}\index{Basis}, \\
+  $n$ & die \textbf{Hochzahl}\index{Hochzahl} oder den \textbf{Exponenten}\index{Exponent} und \\
+  $b$ & die \textbf{Potenz}\index{Potenz} oder den \textbf{Potenzwert}\index{Potenzwert}.
+\end{tabular}
+\end{quote}
+
+Der Rechenvorgang wird \textbf{Potenzieren}\index{Potenzieren} genannt. Die Potenzrechnung gehört zu den \textit{Rechenarten dritter Stufe}\index{Rechenarten!dritter Stufe}. Die \textit{Grundzahl} $a$ darf \textit{jeden beliebigen Wert} annehmen. Dagegen muß die \textit{Hochzahl} $n$ auf Grund der Definition~(\ref{eq:potenz-def}) der Potenz zunächst immer eine \textit{natürliche Zahl} $> 1$ sein. Um jedoch alle natürlichen Zahlen als Hochzahlen verwenden zu können, führt man eine \textit{Erweiterung des Potenzbegriffes} durch, indem man \textit{festsetzt}, daß
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-eins}
+  a^1 = a
+\end{empheq}
+sein soll. Es wird sich beim Rechnen mit Potenzen erweisen, daß diese Erweiterung des Potenzbegriffes sinnvoll ist.
+
+Für alle zulässigen Werte der Hochzahl $n$ gilt
+\refstepcounter{equation}\label{eq:potenz-null-eins}%
+\begin{equation*}
+  \kastenformel{0^n = 0} \qquad \text{und} \qquad \kastenformel{1^n = 1}
+  \tag{\theequation\,a, b}
+\end{equation*}
+
+Für die Potenzen negativer Grundzahlen gelten folgende \textit{Regeln}:
+
+\begin{merksatz}
+Alle geraden Potenzen von negativen Zahlen sind positiv; alle ungeraden Potenzen negativer Zahlen sind negativ.
+\end{merksatz}
+
+% -----------------------------------------------------------------------------
+% Original S. 92
+% -----------------------------------------------------------------------------
+Es ist also
+\refstepcounter{equation}\label{eq:potenz-neg-basis}%
+\begin{equation*}
+  \kastenformel{(-a)^{2n} = +a^{2n}} \qquad \text{und} \qquad \kastenformel{(-a)^{2n+1} = -a^{2n+1}}\,,
+  \tag{\theequation\,a, b}
+\end{equation*}
+denn bei der Berechnung von $(-a)^{2n}$ wird eine gerade Anzahl negativer Faktoren miteinander multipliziert, so daß ein positives Ergebnis entsteht, während bei $(-a)^{2n+1}$ eine ungerade Anzahl negativer Faktoren zu multiplizieren ist, woraus sich ein negativer Wert ergibt.
+
+Man beachte den Unterschied zwischen $(-a)^n$ und $-a^n$! Bei $(-a)^n$ ist die negative Zahl $-a$ in die $n$-te Potenz zu erheben, während bei $-a^n$ zunächst die Zahl $a$ mit $n$ potenziert und dann das gefundene Ergebnis mit einem negativen Vorzeichen versehen werden soll. (Die höhere Rechenoperation geht der niedrigeren voran!)
+
+Aus~(\ref{eq:potenz-neg-basis}\,a, b) folgt für $a = 1$
+\refstepcounter{equation}\label{eq:potenz-minus-eins}%
+\begin{equation*}
+  \kastenformel{(-1)^{2n} = +1} \qquad \text{und} \qquad \kastenformel{(-1)^{2n+1} = -1}
+  \tag{\theequation\,a, b}
+\end{equation*}
+d.\,h., die Potenzen von $-1$ ergeben $+1$, wenn die Hochzahl gerade ist, sie ergeben dagegen $-1$, wenn die Hochzahl ungerade ist.
+
+Während bei der Addition die Summanden und bei der Multiplikation die Faktoren vertauscht werden konnten, gilt hier der Satz:
+
+\begin{merksatz}
+Grund- und Hochzahl einer Potenz sind im allgemeinen nicht miteinander vertauschbar:
+\end{merksatz}
+
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-kommutativ}
+  a^n \neq n^a
+\end{empheq}
+
+Für die Potenzrechnung gilt demnach \textit{nicht} das Kommutativgesetz\index{Kommutativgesetz}.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item \textit{Es ist $3^4 = 3 \cdot 3 \cdot 3 \cdot 3 = 81$, dagegen $4^3 = 4 \cdot 4 \cdot 4 = 64$.}
+  \item \textit{Es ist $(-2)^8 = +256$; dagegen $-2^8 = -256$.}
+  \item \textit{Es ist $(-2)^5 = -32$ und auch $-2^5 = -32$.}
+  \item $(+3)^5 + (-5)^3 = (+243) + (-125) = 118$
+  \item \textit{Die Abhängigkeit des Potenzwertes $b$ von der Grundzahl $a$ wird für eine ungerade Hochzahl $n$ durch folgende Übersicht veranschaulicht:}
+
+  \vspace{3pt}
+  \noindent\begin{tabular}{@{}l@{\quad}r@{$\;=\;$}l@{\quad}l@{\;\;}r@{$\;$}c@{$\;$}l@{\quad}l@{\quad}r@{$\;$}c@{$\;$}l@{}}
+    \textit{Es ist} & $5^3$       & $125$,   & \textit{allgemein: für} &     & $a > 1$ &    & \textit{ist} & $b$ & $>$ & $a$; \\
+                    & $1^3$       & $1$      &                         &     & $a = 1$ &    &              & $b$ & $=$ & $a$; \\
+                    & $0,5^3$     & $0,125$  &                         & $0 <$ & $a$ & $< 1$  &              & $b$ & $<$ & $a$; \\
+                    & $0^3$       & $0$      &                         &     & $a = 0$ &    &              & $b$ & $=$ & $a$; \\
+                    & $(-0,5)^3$  & $-0,125$ &                         & $-1 <$ & $a$ & $< 0$ &              & $b$ & $>$ & $a$; \\
+                    & $(-1)^3$    & $-1$     &                         &     & $a = -1$ &   &              & $b$ & $=$ & $a$; \\
+                    & $(-5)^3$    & $-125$   &                         &     & $a < -1$ &   &              & $b$ & $<$ & $a$.
+  \end{tabular}
+
+  \vspace{3pt}
+  \textit{Der Leser stelle sich selbst eine ähnliche Übersicht für eine gerade Hochzahl auf!}
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 93
+% -----------------------------------------------------------------------------
+\section{Potenzgesetze}\index{Potenzgesetze}
+
+\subsection{Addition und Subtraktion von Potenzen}
+
+Da sich nur \textit{gleichartige} Glieder durch Addition (Subtraktion) zusammenfassen lassen, gilt die \textit{Regel}
+
+\begin{merksatz}
+Potenzen lassen sich nur dann addieren (subtrahieren), wenn sie sowohl in ihren Grundzahlen als auch in ihren Hochzahlen übereinstimmen.
+\end{merksatz}
+
+\textit{Allgemeine Ausdrücke wie $a^m \pm a^n$ oder $a^m \pm b^m$, die entweder nur in ihren Grundzahlen oder nur in ihren Hochzahlen übereinstimmen, lassen sich demnach nicht weiter vereinfachen, es sei denn, es sind für die allgemeinen Zahlensymbole bestimmte Zahlenwerte vorgeschrieben.}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item $9a^3 + 5b^3 - 2a^3 - 4b^3 + 7a^3 - 3b^3 = 14a^3 - 2b^3 = 2(7a^3 - b^3)$
+  \item $\dfrac{2}{3}\,u^7 - \dfrac{3}{4}\,u^7 = -\dfrac{u^7}{12}$
+  \item $5^4 - 5^2 = 625 - 25 = 600$
+  \item $3^4 + 2^4 = 81 + 16 = 97$;\ \textit{dagegen ist} $(3 + 2)^4 = 5^4 = 625$.
+  \item $a x^m + b x^m - c x^m = (a + b - c) \cdot x^m$
+  \item $q^{10} - (-q)^{10} + (-r)^5 + r^5 = q^{10} - (+q^{10}) + (-r^5) + r^5 = q^{10} - q^{10} - r^5 + r^5 = 0$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Multiplikation von Potenzen mit gleichen Hochzahlen}
+
+Es ist
+\[
+  a^n \cdot b^n = \underbrace{(a \cdot a \cdot a \cdot \ldots \cdot a)}_{n\text{ Faktoren } a} \cdot \underbrace{(b \cdot b \cdot b \cdot \ldots \cdot b)}_{n\text{ Faktoren } b}.
+\]
+
+Nach dem Assoziativgesetz der Multiplikation dürfen rechts die Faktoren wie folgt umgestellt werden:
+\[
+  a^n \cdot b^n = \underbrace{(a \cdot b)(a \cdot b)(a \cdot b) \cdot \ldots \cdot (a \cdot b)}_{n\text{ Faktoren } a \cdot b}
+\]
+Daraus folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-mult-gleich-exp}
+  a^n \cdot b^n = (a \cdot b)^n
+\end{empheq}
+
+\begin{merksatz}
+Potenzen mit gleichen Hochzahlen können dadurch multipliziert werden, daß man das Produkt der Grundzahlen mit der Hochzahl potenziert.
+\end{merksatz}
+
+Umgekehrt gilt auch:
+
+\begin{merksatz}
+Ein Produkt kann man potenzieren, indem man jeden Faktor einzeln potenziert und die entstehenden Potenzen multipliziert.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item $0,125^9 \cdot 8^9 = (0,125 \cdot 8)^9 = 1^9 = 1$ \qquad (\textit{Rechenvorteil!})
+  \item $(a - b)^3 \cdot (a + b)^3 = [(a - b)(a + b)]^3 = (a^2 - b^2)^3$
+% -----------------------------------------------------------------------------
+% Original S. 94
+% -----------------------------------------------------------------------------
+  \item $(-2x)^5 \cdot (-3y)^5 = [(-2x)(-3y)]^5 = (6xy)^5 = 7776\,x^5 y^5$
+  \item \textit{Man beachte die Reihenfolge der Rechenoperationen:}
+
+  \vspace{2pt}
+  \noindent\begin{tabular}{@{}l@{\quad}l@{}}
+    \textit{Es ist}  & $-(5a^2) = -5a^2$, \\
+    \textit{dagegen} & $-(5a)^2 = -5^2 \cdot a^2 = -25a^2$, \\
+    \textit{dagegen} & $(-5a)^2 = +25a^2$.
+  \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Division von Potenzen mit gleichen Hochzahlen}
+
+Es sei $b \neq 0$. Dann ist
+\[
+  \frac{a^n}{b^n} = \frac{a \cdot a \cdot a \cdot \ldots \cdot a}{b \cdot b \cdot b \cdot \ldots \cdot b}\,,
+\]
+wobei im Zähler und im Nenner gleich viele Faktoren stehen. Nach den Regeln der Bruchrechnung kann der rechte Ausdruck in Einzelbrüche zerlegt werden:
+\[
+  \frac{a^n}{b^n} = \underbrace{\frac{a}{b} \cdot \frac{a}{b} \cdot \frac{a}{b} \cdot \ldots \cdot \frac{a}{b}}_{n\text{ Faktoren } \frac{a}{b}}.
+\]
+Es ist demnach
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-div-gleich-exp}
+  \frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n \quad \text{für } b \neq 0
+\end{empheq}
+
+\begin{merksatz}
+Potenzen mit gleichen Hochzahlen können durcheinander dividiert werden, indem man den Quotienten der Grundzahlen mit der gemeinsamen Hochzahl potenziert.
+\end{merksatz}
+
+Umgekehrt gilt auch:
+
+\begin{merksatz}
+Einen Bruch kann man potenzieren, indem man Zähler und Nenner für sich potenziert und die entstehenden Potenzen durcheinander dividiert.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item $\left(\displaystyle\gemischt{4}{2}{3}\right)^3 : \left(\dfrac{7}{9}\right)^3 = \left(\dfrac{14}{3} : \dfrac{7}{9}\right)^3 = 6^3 = 216$
+  \item $\dfrac{24^5}{16^3} = \text{?}$
+  \loesung Da verschiedene Hochzahlen vorhanden sind, darf vor dem Potenzieren nicht gekürzt werden; die höhere Rechenart hat den Vorzug. Es kann wie folgt gerechnet werden:
+  \[
+    \frac{24^5}{16^3} = \frac{24^2 \cdot 24^3}{16^3} = 24^2 \cdot \left(\frac{24}{16}\right)^3 = 24^2 \cdot \left(\frac{3}{2}\right)^3 = \frac{576 \cdot 27}{8} = 72 \cdot 27 = 1944.
+  \]
+  \item \textit{Man beachte den Unterschied zwischen $\dfrac{a^n}{b}$ und $\left(\dfrac{a}{b}\right)^n$! (Reihenfolge der Rechenoperationen beachten!)}
+  \item $\begin{aligned}[t]
+    \left(\frac{5u - 2v}{4}\right)^3 : \left(\frac{25u^2 - 4v^2}{8}\right)^3
+      &= \left(\frac{5u - 2v}{4} : \frac{25u^2 - 4v^2}{8}\right)^3 \\
+      &= \left(\frac{(5u - 2v) \cdot 8}{4 \cdot (5u - 2v)(5u + 2v)}\right)^3 \\
+      &= \left(\frac{2}{5u + 2v}\right)^3 = \frac{8}{(5u + 2v)^3}
+  \end{aligned}$
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 95
+% -----------------------------------------------------------------------------
+\subsection{Multiplikation von Potenzen mit gleichen Grundzahlen}
+
+Es ist
+\[
+  a^m \cdot a^n = \underbrace{(a \cdot a \cdot a \cdot \ldots \cdot a)}_{m\text{ Faktoren } a} \cdot \underbrace{(a \cdot a \cdot a \cdot \ldots \cdot a)}_{n\text{ Faktoren } a} = \underbrace{a \cdot a \cdot a \cdot \ldots \cdot a}_{(m + n)\text{ Faktoren } a}.
+\]
+Daraus folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-mult-gleich-basis}
+  a^m \cdot a^n = a^{m+n}
+\end{empheq}
+
+\begin{merksatz}
+Potenzen mit gleichen Grundzahlen können dadurch multipliziert werden, daß man die gemeinsame Grundzahl mit der Summe der Hochzahlen potenziert.
+\end{merksatz}
+
+Umgekehrt gilt auch:
+
+\begin{merksatz}
+Jede Potenz läßt sich in ein Produkt von Potenzen mit der gleichen Grundzahl aufspalten.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item $5u^2 \cdot 2u^4 \cdot 4u^6 = 40u^{12}$
+  \item $\begin{aligned}[t]
+    0,15a^5 x^n \cdot 0,8a^{4n} b^m x^2 \cdot 2a^4 b^2 x^5
+      &= 0,15 \cdot 0,8 \cdot 2 \cdot a^{5+4n+4} \cdot b^{m+2} \cdot x^{n+2+5} \\
+      &= 0,24a^{4n+9} b^{m+2} x^{n+7}
+  \end{aligned}$
+  \item $(x - y)^{5-n} \cdot (x - y)^{5+n} = (x - y)^{10}$
+  \item $v^9$ \textit{kann zerlegt werden in} $v \cdot v^8$ \textit{oder} $v^2 \cdot v^7$ \textit{oder} $v^3 \cdot v^6$ \textit{oder} $v^2 \cdot v^3 \cdot v^4$ \textit{usw.}
+  \item $y^{u+v+w} = y^u \cdot y^v \cdot y^w$
+  \item $5r^3 - 7r^5 + 2r^6 = r^3(5 - 7r^2 + 2r^3)$
+  \item $s^{n+1} - s^{n-1} = s^{n-1}(s^2 - 1)$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Potenzieren einer Potenz}
+
+Aus dem Multiplikationsgesetz für Potenzen mit gleichen Grundzahlen folgt für die Potenz $(a^m)^n$
+\[
+  (a^m)^n = \underbrace{(a^m)(a^m)(a^m) \cdot \ldots \cdot (a^m)}_{n\text{ Faktoren}} = \underbrace{a^{m + m + m + \cdots + m}}_{n\text{ Summanden}}
+\]
+Es ist demnach
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-potenzieren}
+  (a^m)^n = a^{m \cdot n}
+\end{empheq}
+
+\begin{merksatz}
+Eine Potenz kann man potenzieren, indem man die Grundzahl mit dem Produkt der Hochzahlen potenziert.
+\end{merksatz}
+
+Daraus folgt auch, daß man jede Potenz, deren Hochzahl sich in Faktoren zerlegen läßt, durch mehrmaliges Potenzieren berechnen kann.
+
+Wendet man~(\ref{eq:potenz-potenzieren}) auf die Potenz $(a^n)^m$ an, so erhält man
+\[
+  (a^n)^m = a^{n \cdot m} = a^{m \cdot n}.
+\]
+Durch Vergleich mit~(\ref{eq:potenz-potenzieren}) folgt daraus
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-potenzieren-vertausch}
+  (a^m)^n = (a^n)^m = a^{m \cdot n}
+\end{empheq}
+
+% -----------------------------------------------------------------------------
+% Original S. 96
+% -----------------------------------------------------------------------------
+\begin{merksatz}
+Beim Potenzieren einer Potenz dürfen die Hochzahlen miteinander vertauscht werden.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item $(-3s^2)^3 = -3^3 \cdot s^6 = -27s^6$
+  \item $(a^5)^7 \cdot (a^3)^4 = a^{35} \cdot a^{12} = a^{47}$
+  \item $2^{12} = (2^4)^3 = 16^3 = 4096$
+  \item $(-a)^{10} - (-a^5)^2 + [(-a)^2]^5 - [(-a)^5]^2 = a^{10} - (+a^{10}) + (+a^{10}) - (+a^{10}) = 0$
+\end{enumerate}
+\end{beispiele}
+
+Schließlich unterscheide man $(a^m)^n$ von $a^{(m^n)}$, wobei im zweiten Falle die Klammer nicht gesetzt zu werden braucht.
+
+\begin{beispiel}[5]
+\noindent\begin{tabular}{@{}l@{\quad}l@{}}
+  \textit{Es ist}  & $(3^2)^4 = 9^4 = 6561$; \\
+  \textit{dagegen} & $3^{(2^4)} = 3^{2^4} = 3^{16} = 43046721$.
+\end{tabular}
+\end{beispiel}
+
+\subsection{Division von Potenzen mit gleichen Grundzahlen}
+
+Es sei $a \neq 0$. Dann ist
+\[
+  \frac{a^m}{a^n} = \frac{a \cdot a \cdot a \cdot \ldots \cdot a}{a \cdot a \cdot a \cdot \ldots \cdot a} \;\; \begin{matrix} (m\text{ Faktoren}) \\ (n\text{ Faktoren}) \end{matrix}\,.
+\]
+Hier sind drei Fälle zu unterscheiden:
+
+\begin{subequations}\label{eq:potenz-div-faelle}
+\renewcommand{\theequation}{\theparentequation\,\alph{equation}}
+
+\noindent 1.\ Fall: $m > n$.
+
+Im Zähler stehen mehr Faktoren als im Nenner. Folglich können sämtliche $n$ Faktoren des Nenners gegen $n$ Faktoren des Zählers gekürzt werden, wodurch im Zähler noch $m - n$ Faktoren übrigbleiben:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-div-a}
+  \frac{a^m}{a^n} = a^{m-n} \quad \text{für } m > n
+\end{empheq}
+
+\noindent 2.\ Fall: $m = n$.
+
+Im Zähler stehen genauso viele Faktoren wie im Nenner. Folglich lassen sich alle Faktoren des Zählers gegen alle Faktoren des Nenners kürzen, und es verbleibt:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-div-b}
+  \frac{a^m}{a^n} = 1 \quad \text{für } m = n
+\end{empheq}
+
+\noindent 3.\ Fall: $m < n$.
+
+Im Nenner stehen mehr Faktoren als im Zähler. Folglich lassen sich alle $m$ Faktoren des Zählers gegen $m$ Faktoren des Nenners kürzen, so daß im Nenner noch $n - m$ Faktoren übrigbleiben:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-div-c}
+  \frac{a^m}{a^n} = \frac{1}{a^{n-m}} \quad \text{für } m < n
+\end{empheq}
+\end{subequations}
+
+% -----------------------------------------------------------------------------
+% Original S. 97
+% -----------------------------------------------------------------------------
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item $(-v)^{11} : (-v)^5 = (-v)^{11-5} = (-v)^6 = v^6$
+  \item \begin{tabular}[t]{@{}l@{\;}l@{\qquad}l@{}}
+    a) & $a^{m+2} : a^{m-2} = a^{(m+2)-(m-2)} = a^4$ & (\textit{Hinweis: Es ist $m + 2 > m - 2$.}) \\[6pt]
+    b) & $a^{m-2} : a^{m+2} = \dfrac{1}{a^{(m+2)-(m-2)}} = \dfrac{1}{a^4}$ & (\textit{Es ist $m - 2 < m + 2$!})
+  \end{tabular}
+  \item $x^{3a-2b} : x^{2a-3b} = x^{(3a-2b)-(2a-3b)} = x^{a+b}$
+  \item $\begin{aligned}[t]
+    \frac{(9xy^2)^3}{(12x^2 y)^4} : \frac{(6x^5 y^2)^3}{(8x^4 y)^5}
+      &= \frac{(3^2)^3 x^3 y^6 \cdot (2^3)^5 x^{20} y^5}{(2^2)^4 \cdot 3^4 x^8 y^4 \cdot 2^3 \cdot 3^3 x^{15} y^6} \\
+      &= \frac{3^6 \cdot 2^{15} x^{23} y^{11}}{3^7 \cdot 2^{11} x^{23} y^{10}} = \frac{2^4 y}{3} = \frac{16y}{3}
+  \end{aligned}$
+  \item $\dfrac{4}{r^{12}} - \dfrac{12}{r^6 s^4} + \dfrac{9}{s^8} = \text{?}$
+  \loesung Hauptnenner: $r^{12} s^8$. Damit wird
+  \[
+    \frac{4}{r^{12}} - \frac{12}{r^6 s^4} + \frac{9}{s^8}
+      = \frac{4s^8 - 12r^6 s^4 + 9r^{12}}{r^{12} s^8}
+      = \frac{(2s^4 - 3r^6)^2}{r^{12} s^8}
+      = \left(\frac{2s^4 - 3r^6}{r^6 s^4}\right)^2
+  \]
+  \item $\dfrac{x^7}{(x + y)^7} - \dfrac{2x^6}{(x + y)^6} + \dfrac{x^5}{(x + y)^5} - \dfrac{x^5 y^2}{(x + y)^7} = \text{?}$
+  \loesung Hauptnenner: $(x + y)^7$.
+  \begin{align*}
+    &= \frac{x^7 - 2x^6(x + y) + x^5(x + y)^2 - x^5 y^2}{(x + y)^7} \\
+    &= \frac{x^7 - 2x^7 - 2x^6 y + x^7 + 2x^6 y + x^5 y^2 - x^5 y^2}{(x + y)^7} = 0
+  \end{align*}
+  \item $\dfrac{1}{q^{n-3}} - \dfrac{q^2 - 1}{q^{n+1}} - \dfrac{q^2 - 1}{q^{n-1}} = \text{?}$
+  \loesung Hauptnenner: $q^{n+1}$ ($n + 1$ ist der größte der drei Exponenten $n + 1$, $n - 1$ und $n - 3$.)
+
+  Erweiterungsfaktoren: $q^4$, $1$ und $q^2$. Damit wird
+  \[
+    \frac{1}{q^{n-3}} - \frac{q^2 - 1}{q^{n+1}} - \frac{q^2 - 1}{q^{n-1}}
+      = \frac{q^4 - (q^2 - 1) - (q^2 - 1)q^2}{q^{n+1}} = \frac{1}{q^{n+1}}.
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Überblick über die Potenzgesetze für Potenzen mit gleichen Grundzahlen}
+
+Betrachtet man die Potenzgesetze für das Multiplizieren~(\ref{eq:potenz-mult-gleich-basis}), Dividieren~(\ref{eq:potenz-div-faelle}) und Potenzieren~(\ref{eq:potenz-potenzieren}) von Potenzen mit gleichen Grundzahlen (wobei für das Divisionsgesetz hier zunächst nur der Fall $m > n$ ins Auge gefaßt werden soll), so stellt man fest, daß durch diese Gesetze die Multiplikation zweier Potenzen übergeführt wird in die Addition der Hochzahlen, die Division in die Subtraktion der Hochzahlen und das Potenzieren in die Multiplikation zweier Hochzahlen. \textit{Die Rechengesetze für Potenzen mit gleichen Grundzahlen führen also das Rechnen mit Potenzen auf die Rechnungsart der nächstniedrigen Stufe mit den jeweiligen Hochzahlen zurück.}
+
+Damit ist auch erklärlich, daß es für die Addition und Subtraktion von Potenzen keine vereinfachenden Potenzgesetze gibt.
+
+% -----------------------------------------------------------------------------
+% Original S. 98
+% -----------------------------------------------------------------------------
+\section{Erste Erweiterung des Potenzbegriffes}\index{Potenzbegriff!Erweiterung}
+
+\subsection{Potenzen mit ganzzahligen negativen Hochzahlen}\index{Potenz!mit negativer Hochzahl}
+
+Die ursprüngliche Definition des Potenzbegriffes (vgl.\ Abschnitt~5.1.) läßt nur die natürlichen Zahlen als Hochzahlen zu. Die Folge davon ist, daß man bei der Division von Potenzen mit gleichen Grundzahlen (Abschnitt~5.2.6.) die drei Fälle $m > n$, $m = n$ und $m < n$ voneinander unterscheiden muß.
+
+Will man erreichen, daß \textit{für alle Divisionen das gleiche Divisionsgesetz} gilt:
+
+\begin{merksatz}
+Potenzen mit gleichen Grundzahlen können dividiert werden, indem man die Grundzahl mit der Differenz aus der Hochzahl des Dividenden (Zählers) und der des Divisors (Nenners) potenziert
+\end{merksatz}
+
+\begin{empheq}[box=\lehrgangfbox]{equation*}
+  a^m : a^n = a^{m-n} \quad \text{für alle } m \text{ und } n
+  \tag{\ref*{eq:potenz-div-faelle}}
+\end{empheq}
+so ergeben sich im Falle $m < n$ \textit{negative Hochzahlen} und im Falle $m = n$ die \textit{Hochzahl Null}. Man ist daher gezwungen, den Potenzbegriff zu \textit{erweitern}.
+
+Rechnet man $a^4 : a^7$ nach der bisherigen Divisionsregel~(\ref{eq:potenz-div-c}), so ergibt sich
+\[
+  a^4 : a^7 = \frac{1}{a^3}.
+\]
+Rechnet man dieselbe Aufgabe dagegen nach der erweiterten Divisionsregel~(\ref{eq:potenz-div-faelle}), so erhält man
+\[
+  a^4 : a^7 = a^{4-7} = a^{-3}.
+\]
+Aus dem Vergleich der beiden Ergebnisse erkennt man, daß es sinnvoll ist,
+\[
+  a^{-3} = \frac{1}{a^3}
+\]
+zu definieren.
+
+Allgemein kommt man auf ähnliche Weise zur \textit{Definition}
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-neg-exp}
+  a^{-n} = \frac{1}{a^n} \quad \text{für alle } a \neq 0
+\end{empheq}
+
+\begin{merksatz}
+Die negative Hochzahl ist nur eine andere Schreibweise für den Kehrwert der Potenz mit positiver Hochzahl.
+\end{merksatz}
+
+Die Bedingung $a \neq 0$ ist notwendig, da nicht durch Null dividiert werden darf.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item $2^{-7} = \dfrac{1}{2^7} = \dfrac{1}{128}$
+  \item $(-3)^{-3} = \dfrac{1}{(-3)^3} = \dfrac{1}{-27} = -\dfrac{1}{27}$
+% -----------------------------------------------------------------------------
+% Original S. 99
+% -----------------------------------------------------------------------------
+  \item $10^{-5} = \dfrac{1}{10^5} = \dfrac{1}{100\ts 000} = 0,00001$
+  \item $5 \cdot 10^{-5} = 5 \cdot \dfrac{1}{10^5} = 5 \cdot 0,00001 = 0,00005$
+  \item $\dfrac{1}{x^{-n}} = \dfrac{1}{\dfrac{1}{x^n}} = x^n$
+  \item \textit{Die Brüche $\dfrac{1}{10}$, $\dfrac{1}{a}$, $\dfrac{1}{b^2}$, $\dfrac{1}{r^z}$, $\dfrac{a}{b^n}$ können ohne Bruchstrich mit Hilfe von negativen Exponenten wie folgt geschrieben werden:} $10^{-1}$, $a^{-1}$, $b^{-2}$, $r^{-z}$, $a \cdot b^{-n}$.
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Die Hochzahlen Null und Eins}\index{Hochzahl!Null und Eins}
+
+Wendet man die Verallgemeinerung~(\ref{eq:potenz-div-faelle}) der Divisionsregel auch auf den Fall gleicher Hochzahlen an, so erhält man
+\[
+  a^m : a^m = a^{m-m} = a^0.
+\]
+Vergleicht man dieses Ergebnis mit~(\ref{eq:potenz-div-b}):
+\[
+  a^m : a^m = 1,
+\]
+so gelangt man zu der weiteren \textit{Festsetzung}
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-null}
+  a^0 = 1 \quad \text{für alle } a \neq 0
+\end{empheq}
+
+\begin{merksatz}
+Die nullte Potenz jeder (von Null verschiedenen) Zahl besitzt den Wert Eins.
+\end{merksatz}
+
+Im Abschnitt~5.1.\ (Formel~\ref{eq:potenz-eins}) wurde schließlich noch
+\[
+  a^1 = a
+\]
+definiert. Man überzeuge sich selbst von der Zweckmäßigkeit dieser Festsetzung.
+
+\subsection{Das Rechnen mit Potenzen mit negativen Hochzahlen}
+
+Die in 5.3.1.\ und 5.3.2.\ eingeführten Erweiterungen des Potenzbegriffes können natürlich nur dann sinnvoll sein, wenn man beim Rechnen mit Potenzen mit negativen Hochzahlen \textit{die bisher geltenden Rechengesetze} anwenden kann, ohne dabei auf Widersprüche zu stoßen.
+
+Daß dies der Fall ist, soll an einigen Beispielen gezeigt werden. Nach den Potenzgesetzen ist
+\[
+  a^{-m} \cdot a^{-n} = a^{(-m)+(-n)} = a^{-m-n} = a^{-(m+n)}.
+\]
+Beseitigt man dagegen die negativen Hochzahlen, so ergibt sich
+\[
+  a^{-m} \cdot a^{-n} = \frac{1}{a^m} \cdot \frac{1}{a^n} = \frac{1}{a^m \cdot a^n} = \frac{1}{a^{m+n}}.
+\]
+Die beiden Ergebnisse stimmen überein.
+
+% -----------------------------------------------------------------------------
+% Original S. 100
+% -----------------------------------------------------------------------------
+In ähnlicher Weise ergibt sich für $(a^{-m})^n$ nach den Potenzgesetzen $a^{-mn}$, während man nach Beseitigung der negativen Hochzahlen $(a^{-m})^n = \left(\dfrac{1}{a^m}\right)^n = \dfrac{1}{(a^m)^n} = \dfrac{1}{a^{m \cdot n}}$ erhält. Auch hier stimmen beide Ergebnisse überein.
+
+Man überzeuge sich selbst davon, daß auch die übrigen Potenzgesetze für Potenzen mit negativen Hochzahlen Gültigkeit besitzen. Es gilt somit der \textit{Satz}:
+
+\begin{merksatz}
+Für Potenzen mit negativen Hochzahlen gelten die gleichen Rechengesetze wie für die Potenzen mit positiven Hochzahlen.
+\end{merksatz}
+
+Insbesondere ist, wenn $a$ und $b \neq 0$,
+\[
+  \left(\frac{a}{b}\right)^{-n} = \frac{1}{\left(\dfrac{a}{b}\right)^n} = \frac{1}{\dfrac{a^n}{b^n}} = \frac{b^n}{a^n}\,,
+\]
+woraus
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-bruch-neg-exp}
+  \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n
+\end{empheq}
+folgt.
+
+\begin{merksatz}
+Statt einen Bruch mit einer negativen Hochzahl zu potenzieren, kann man auch den Kehrwert des Bruches mit der entsprechenden positiven Hochzahl potenzieren.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item $(xy)^{-2} : (xy)^{-5} = (xy)^{(-2)-(-5)} = (xy)^3$
+  \item \textit{Im Ausdruck $\dfrac{a^{-3} b^3 c^4}{x^2 y^{-5}}$ sind die negativen Hochzahlen zu beseitigen.}
+  \loesung
+  \[
+    \frac{a^{-3} b^3 c^4}{x^2 y^{-5}} = \frac{\dfrac{1}{a^3} \cdot b^3 c^4}{x^2 \cdot \dfrac{1}{y^5}} = \frac{b^3 c^4 y^5}{x^2 a^3}
+  \]
+  Faktoren, die mit negativem Exponenten im Zähler (Nenner) eines Bruches stehen, können demzufolge mit dem entsprechenden positiven Exponenten in den Nenner (Zähler) gebracht werden.
+  \item \textit{Im Bruch $\dfrac{x^{-2} + y^{-2}}{x^{-2} - y^{-2}}$ sind die negativen Hochzahlen zu beseitigen.}
+  \loesung
+  \[
+    \frac{x^{-2} + y^{-2}}{x^{-2} - y^{-2}}
+      = \frac{\dfrac{1}{x^2} + \dfrac{1}{y^2}}{\dfrac{1}{x^2} - \dfrac{1}{y^2}}
+      = \frac{\dfrac{y^2 + x^2}{x^2 \cdot y^2}}{\dfrac{y^2 - x^2}{x^2 \cdot y^2}}
+      = \frac{y^2 + x^2}{y^2 - x^2}
+  \]
+  \item $[(3x - 4y)^{-3}]^0 = 1$
+  \item $\dfrac{24a^3 b^{-5}}{7c^3} : \dfrac{8b^{-4} c^{-4}}{21a^{-3} b^{-5}}$ \textit{soll so umgeformt werden, daß im Ergebnis keine Brüche auftreten.}
+  \loesung
+  \[
+    \frac{24a^3 b^{-5}}{7c^3} : \frac{8b^{-4} c^{-4}}{21a^{-3} b^{-5}}
+      = \frac{24a^3}{7c^3 b^5} : \frac{8a^3 b^5}{21b^4 c^4}
+      = \frac{9c}{b^6} = 9b^{-6} c
+  \]
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 101
+% -----------------------------------------------------------------------------
+\section{Anwendungen der Potenzen}
+
+\subsection{Schreibweise rationaler Zahlen mit Hilfe von Zehnerpotenzen}\index{Zehnerpotenzen}
+
+Sehr große und sehr kleine Zahlen lassen sich mit Hilfe der Potenzschreibweise als Zehnerpotenzen recht übersichtlich darstellen. So ist z.\,B.
+\[
+\begin{array}{r@{\;=\;}l@{\qquad\qquad}r@{\;=\;}l}
+  0,00001 & 10^{-5} & 100\ts 000 & 10^5 \\
+   0,0001 & 10^{-4} &  10\ts 000 & 10^4 \\
+    0,001 & 10^{-3} &   1\ts 000 & 10^3 \\
+     0,01 & 10^{-2} &        100 & 10^2 \\
+      0,1 & 10^{-1} &         10 & 10^1 \\
+  \multicolumn{4}{c}{1 = 10^0.}
+\end{array}
+\]
+
+Allgemein gilt:
+
+\begin{merksatz}
+Ist $n$ eine positive ganze Zahl, so ist $10^n$ diejenige Zahl, die aus einer Eins und $n$ nachfolgenden Nullen besteht. Dagegen ist $10^{-n}$ derjenige echte Dezimalbruch, bei dem in der $n$-ten Stelle nach dem Komma als erste von Null verschiedene Ziffer eine Eins folgt.
+\end{merksatz}
+
+Auch alle anderen Zahlen lassen sich mit Hilfe von Zehnerpotenzen darstellen. So ist beispielsweise
+\begin{align*}
+  300\ts 000 &= 3 \cdot 100\ts 000 = 3 \cdot 10^5 \\
+  \text{und} \qquad 0,000125 &= 125 \cdot 10^{-6} = 1,25 \cdot 10^{-4}.
+\end{align*}
+Man richtet es bei dieser Darstellungsweise der Zahlen mit Hilfe von Zehnerpotenzen meist so ein, daß der auftretende Faktor vor der Zehnerpotenz eine Zahl zwischen $1$ und $10$ ist.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2.5pt, topsep=2pt]
+  \item \textit{Die Lichtgeschwindigkeit beträgt $c = 3 \cdot 10^{10}\,\textnormal{cm/s}$. (Ausführlich geschrieben würde diese Zahl $30\ts 000\ts 000\ts 000\,\textnormal{cm/s}$ lauten.)}
+  \item \textit{Die \person{Avogadro}sche Zahl\index{Avogadrosche Zahl@\person{Avogadro}sche Zahl} gibt an, daß in einem Mol eines Stoffes etwa $6,02 \cdot 10^{23}$ Moleküle enthalten sind, das sind $602\ts 000\ts 000\ts 000\ts 000\ts 000\ts 000\ts 000$ Moleküle.}
+  \item \textit{Der Elastizitätsmodul des Eisens beträgt $2,16 \cdot 10^6\,\textnormal{kp/cm}^2$, das sind $2\ts 160\ts 000\,\textnormal{kp/cm}^2$.}
+  \item \textit{Der Durchmesser eines Atomkernes beträgt rund $10^{-12}\,\textnormal{cm}$, das sind\\ {\upshape 0,000\ts 000\ts 000\ts 001\,cm}.}
+  \item \textit{Die Masse eines Protons beträgt $1,637 \cdot 10^{-24}\,\textnormal{g}$,\\ das sind {\upshape 0,000\ts 000\ts 000\ts 000\ts 000\ts 000\ts 000\ts 001\ts 637\,g}.}
+\end{enumerate}
+\end{beispiele}
+
+Diese wenigen Beispiele dürften die Schreibweise großer und kleiner Zahlen mit Hilfe von Zehnerpotenzen hinreichend rechtfertigen.
+
+\subsection{Schreibweise von Maßeinheiten}\index{Maßeinheiten}
+
+Bei Maßeinheiten verwendet man häufig Potenzen mit negativen Hochzahlen, um Brüche zu vermeiden.
+
+% -----------------------------------------------------------------------------
+% Original S. 102
+% -----------------------------------------------------------------------------
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item \begin{tabular}[t]{@{}l@{\qquad}l@{}}
+    \textit{Einheit der Geschwindigkeit:} & $\mathrm{m \cdot s^{-1}}$ \\
+    \textit{Einheit der Beschleunigung:}  & $\mathrm{m \cdot s^{-2}}$ \\
+    \textit{Einheit der Dichte:}          & $\mathrm{g \cdot cm^{-3}}$ \\
+    \textit{Einheit des Heizwertes:}      & $\mathrm{kcal \cdot kg^{-1}}$
+  \end{tabular}
+  \item \begin{tabular}[t]{@{}l@{\;\;}l@{}}
+    $1\,\mathrm{nm}$ (gelesen: Nanometer) & $= 10^{-9}\,\mathrm{m} = 10^{-6}\,\mathrm{mm}$ \\
+    $1\,\mathrm{pF}$ (gelesen: Picofarad) & $= 10^{-12}\,\mathrm{F}$ \\
+    $1\,\mathrm{dyn} = 10^{-5}\,\mathrm{N}$. &
+  \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+\section{Potenzen von Binomen}\index{Binom!Potenzen von Binomen}
+
+Im Abschnitt~4.2.4.\ wurden die Formeln
+\[
+  (a \pm b)^2 = a^2 \pm 2ab + b^2
+\]
+und
+\[
+  (a \pm b)^3 = a^3 \pm 3a^2 b + 3ab^2 \pm b^3
+\]
+für die Quadrate und Kuben von Binomen hergeleitet.
+
+Für die vierten Potenzen von $a + b$ bzw.\ $a - b$ erhält man
+\begin{align*}
+  (a + b)^4 &= (a + b)^2 \cdot (a + b)^2 = \\
+            &= (a^2 + 2ab + b^2)(a^2 + 2ab + b^2) \\
+  (a + b)^4 &= a^4 + 4a^3 b + 6a^2 b^2 + 4ab^3 + b^4,
+\end{align*}
+und entsprechend
+\[
+  (a - b)^4 = a^4 - 4a^3 b + 6a^2 b^2 - 4ab^3 + b^4.
+\]
+Es ist somit
+\[
+\begin{array}{r@{\;=\;}c@{\qquad}l}
+  (a \pm b)^0 & 1 & \\
+  (a \pm b)^1 & a \pm b & \\
+  (a \pm b)^2 & a^2 \pm 2ab + b^2 & \\
+  (a \pm b)^3 & a^3 \pm 3a^2 b + 3ab^2 \pm b^3 & \\
+  (a \pm b)^4 & a^4 \pm 4a^3 b + 6a^2 b^2 \pm 4ab^3 + b^4 & \text{usw.}
+\end{array}
+\]
+
+Vergleicht man die rechten Seiten dieser Zusammenstellung miteinander, so kann man folgende Gesetzmäßigkeiten feststellen:
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=2pt, topsep=3pt]
+  \item \textit{Die Anzahl der Glieder ist stets um $1$ größer als die Hochzahl des Binoms.}
+  \item \textit{Jede Entwicklung beginnt mit einer Potenz von $a$ und endet mit einer Potenz von $b$, deren Hochzahl mit der Hochzahl des Binoms übereinstimmt.}
+  \item \textit{Während die Hochzahlen von $a$ von Glied zu Glied jeweils um $1$ abnehmen, wachsen die Hochzahlen von $b$ im gleichen Maße an.}
+  \item \textit{In jedem Glied einer Entwicklung ist die Summe der Hochzahlen von $a$ und $b$ gleich der Hochzahl des Binoms.}
+  \item \textit{Zu jedem Glied jeder Entwicklung gehört ein bestimmter Zahlenfaktor, ein sogenannter} \textbf{Binomialkoeffizient}\index{Binomialkoeffizient}.
+% -----------------------------------------------------------------------------
+% Original S. 103
+% -----------------------------------------------------------------------------
+  \item \textit{Die Binomialkoeffizienten sind innerhalb einer Entwicklung symmetrisch angeordnet; der erste und der letzte Koeffizient ist stets $1$, der zweite bzw.\ der vorletzte Koeffizient stimmt mit der Hochzahl des Binoms überein.}
+  \item \textit{Bei $(a + b)^n$ treten nur positive Glieder auf (warum?), während bei $(a - b)^n$ die Vorzeichen von Glied zu Glied wechseln. Das Vorzeichen des ersten Gliedes ist stets positiv.}
+\end{enumerate}
+
+Zur Ermittlung der \textit{Binomialkoeffizienten} dient folgende Zahlenanordnung, die nach dem französischen Mathematiker \person{Blaise Pascal}\index{Pascal, Blaise@\person{Pascal, Blaise}} (1623 bis 1662) \textit{\person{Pascal}sches Dreieck}\index{Pascalsches Dreieck@\person{Pascal}sches Dreieck} genannt wird:
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{0pt}
+\newcommand{\pnum}[1]{\makebox[0pt]{#1}}
+\newcommand{\pbrace}{\makebox[0pt]{\raisebox{0.5ex}[0pt][0pt]{$\underbrace{\hspace{7.6mm}}$}}}
+\begin{tabular}{@{}l@{\hspace{3.5mm}}*{21}{wc{4.3mm}}@{}}
+  $n = 0$  & & & & & & & & & & & \pnum{1} & & & & & & & & & & \\[2pt]
+  $n = 1$  & & & & & & & & & & \pnum{1} & & \pnum{1} & & & & & & & & & \\[-1pt]
+           & & & & & & & & & & & \pbrace & & & & & & & & & & \\[-2pt]
+  $n = 2$  & & & & & & & & & \pnum{1} & & \pnum{2} & & \pnum{1} & & & & & & & & \\[-1pt]
+           & & & & & & & & & & \pbrace & & \pbrace & & & & & & & & & \\[-2pt]
+  $n = 3$  & & & & & & & & \pnum{1} & & \pnum{3} & & \pnum{3} & & \pnum{1} & & & & & & & \\[2pt]
+  $n = 4$  & & & & & & & \pnum{1} & & \pnum{4} & & \pnum{6} & & \pnum{4} & & \pnum{1} & & & & & & \\[2pt]
+  $n = 5$  & & & & & & \pnum{1} & & \pnum{5} & & \pnum{10} & & \pnum{10} & & \pnum{5} & & \pnum{1} & & & & & \\[2pt]
+  $n = 6$  & & & & & \pnum{1} & & \pnum{6} & & \pnum{15} & & \pnum{20} & & \pnum{15} & & \pnum{6} & & \pnum{1} & & & & \\[2pt]
+  $n = 7$  & & & & \pnum{1} & & \pnum{7} & & \pnum{21} & & \pnum{35} & & \pnum{35} & & \pnum{21} & & \pnum{7} & & \pnum{1} & & & \\[-1pt]
+           & & & & & & & & & \pbrace & & & & & & & & & & & & \\[-2pt]
+  $n = 8$  & & & \pnum{1} & & \pnum{8} & & \pnum{28} & & \pnum{56} & & \pnum{70} & & \pnum{56} & & \pnum{28} & & \pnum{8} & & \pnum{1} & & \\[-1pt]
+           & & & & & & & & & & & & & & \pbrace & & & & & & & \\[-2pt]
+  $n = 9$  & & \pnum{1} & & \pnum{9} & & \pnum{36} & & \pnum{84} & & \pnum{126} & & \pnum{126} & & \pnum{84} & & \pnum{36} & & \pnum{9} & & \pnum{1} & \\[-1pt]
+           & & & & & & & & & & & & & & & \pbrace & & & & & & \\[-2pt]
+  $n = 10$ & \pnum{1} & & \pnum{10} & & \pnum{45} & & \pnum{120} & & \pnum{210} & & \pnum{252} & & \pnum{210} & & \pnum{120} & & \pnum{45} & & \pnum{10} & & \pnum{1}
+\end{tabular}
+\end{center}
+usw.
+
+Das \person{Pascal}sche Dreieck ist symmetrisch aufgebaut. Jede Zeile beginnt und endet mit einer $1$. Jede Zahl der Anordnung ist gleich der Summe der beiden schräg darüberstehenden Zahlen.
+
+{\footnotesize (In der obigen Anordnung ist dies an einigen Stellen durch Klammern angedeutet: die beiden nebeneinanderstehenden Zahlen $1$ und $1$ ergeben als Summe die darunterstehende Zahl $2$; entsprechend ist z.\,B.\ $1 + 2 = 3$; $2 + 1 = 3$; $21 + 35 = 56$; $56 + 28 = 84$; $84 + 36 = 120$ usw.)\par}
+
+Mit Hilfe der erwähnten Gesetzmäßigkeiten ist es möglich, Potenzen beliebiger Binome ohne langwieriges Ausmultiplizieren zu ermitteln.
+
+Eine ausführliche Begründung für die Allgemeingültigkeit der festgestellten Gesetzmäßigkeiten bei der Bildung der Potenzen von Polynomen kann nicht gegeben werden. Sie führt weit über den Rahmen dieses Buches hinaus.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=*, itemsep=3pt, topsep=2pt]
+  \item $(r - s)^6 = r^6 - 6r^5 s + 15r^4 s^2 - 20r^3 s^3 + 15r^2 s^4 - 6rs^5 + s^6$
+  \item $\begin{aligned}[t]
+    (2a - 3b)^4 &= (2a)^4 - 4 \cdot (2a)^3 \cdot 3b + 6 \cdot (2a)^2 \cdot (3b)^2 - 4 \cdot 2a \cdot (3b)^3 + (3b)^4 = \\
+                &= 16a^4 - 96a^3 b + 216a^2 b^2 - 216ab^3 + 81b^4
+  \end{aligned}$
+\end{enumerate}
+\end{beispiele}
+
+In $(a + b)^n$ dürfen die beiden Zahlen $a$ und $b$ ohne weiteres miteinander vertauscht werden:
+\[
+  (a + b)^n = (b + a)^n.
+\]
+
+% -----------------------------------------------------------------------------
+% Original S. 104
+% -----------------------------------------------------------------------------
+Vertauscht man dagegen in $(a - b)^n$ die beiden Zahlen $a$ und $b$ miteinander, so ist zu beachten, daß sich bei ungeraden Hochzahlen das Vorzeichen ändert, denn es ist
+\[
+  (a - b)^n = [(-1) \cdot (b - a)]^n
+\]
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-binom-vertausch}
+  (a - b)^n = (-1)^n \cdot (b - a)^n
+\end{empheq}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=3, leftmargin=*, itemsep=4pt, topsep=2pt]
+  \item \textit{Es ist $(a - b)^2 = (b - a)^2$; dagegen ist $(a - b)^3 = -(b - a)^3$.}
+  \item $\dfrac{(x - y)^3}{(y - x)^2} = \dfrac{(x - y)^3}{(x - y)^2} = x - y$
+  \item $\dfrac{(2x - 4y)^3}{(2y - x)^4} = \dfrac{[2 \cdot (x - 2y)]^3}{(x - 2y)^4} = \dfrac{2^3(x - 2y)^3}{(x - 2y)^4} = \dfrac{8}{x - 2y}$
+  \item $\dfrac{(8u + 8v)^2(3u - 3v)^3}{(24u^2 - 24v^2)^2} = \dfrac{8^2 \cdot (u + v)^2 \cdot 3^3 \cdot (u - v)^3}{24^2 \cdot (u + v)^2 (u - v)^2} = 3(u - v)$
+\end{enumerate}
+\end{beispiele}
+
+% =============================================================================
+% Aufgaben 123 bis 147 (Original S. 104--108)
+% =============================================================================
+\begin{aufgabenblock}{123}{147}
+
+\aufgabe Die Übereinstimmung der folgenden Ausdrücke ist zu überprüfen:
+\begin{tasks}[after-item-skip=3pt](3)
+  \task $(-3)^4 \overset{?}{=} +81$
+  \task $(-2)^7 \overset{?}{=} 128$
+  \task $(-5)^3 \overset{?}{=} -3^5$
+  \task $(-2)^4 \overset{?}{=} +4^2$
+  \task $3^7 \overset{?}{=} 7^3$
+  \task $(-12)^{11} \overset{?}{=} -12^{11}$
+  \task $(x - 1)^{14} \overset{?}{=} (1 - x)^{14}$
+  \task $(-4)^3 \overset{?}{=} (+3)^4$
+  \task $2^4 \overset{?}{=} 4^2$
+  \task*(2) $(-5)^9 \cdot (-9)^5 \overset{?}{=} 5^9 \cdot 9^5$
+\end{tasks}
+
+\aufgabe Folgende Potenzwerte sind zu berechnen:
+\begin{tasks}[after-item-skip=4pt](5)
+  \task $\left(\dfrac{1}{3}\right)^4$
+  \task $0,01^7$
+  \task $0,0004^2$
+  \task $6,3^2$
+  \task $26 + 3,7^2$
+  \task $3 + 2 \cdot 7^2$
+  \task $(3 + 2) \cdot 7^2$
+  \task $3 + (2 \cdot 7)^2$
+  \task $(3 + 2 \cdot 7)^2$
+  \task $(-a)^{2k-5}$
+\end{tasks}
+
+\aufgabe Die Übereinstimmung der folgenden Ausdrücke ist zu überprüfen:
+\begin{tasks}[after-item-skip=3pt](3)
+  \task $2^2 + 3^2 \overset{?}{=} 5^2$
+  \task $3^2 + 4^2 \overset{?}{=} 5^2$
+  \task $6^2 - 3^2 \overset{?}{=} 3^2$
+  \task $6^3 - 5^3 - 4^3 \overset{?}{=} 3^3$
+  \task*(2) $11^3 + 12^3 + 13^3 + 14^3 \overset{?}{=} 20^3$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}[after-item-skip=3pt](4)
+  \task $5^2 + 7^2$
+  \task $(5 + 7)^2$
+  \task $14^2 - 3^2$
+  \task $(14 - 3)^2$
+  \task $(-9)^2 + (+6)^2$
+  \task $(-9 + 6)^2$
+  \task $5^3 - 3^3 - 2^3$
+  \task $(5 - 3 - 2)^3$
+  \task*(2) $(-2)^3 + (-5)^3 + (-7)^3$
+  \task*(2) $[(-2) + (-5) + (-7)]^3$
+\end{tasks}
+
+\aufgabe Folgende Ausdrücke sind zusammenzufassen:
+\begin{tasks}[after-item-skip=4pt](2)
+  \task $7a^3 - 2a^3 + 4a^3 + 11a^3 - 15a^3$
+  \task $4u^7 - 11u^7 - 14u^7 + 6u^7$
+  \task $21x^2 - 16y^2 - 37x^2 + 9y^2$
+  \task $\dfrac{2}{3}\,u v^2 - \dfrac{8}{11}\,u^2 v + \dfrac{5}{6}\,u v^2 + \dfrac{1}{2}\,u^2 v$
+  \task* $\displaystyle\gemischt{7}{1}{2}\,a y^3 + \gemischt{6}{2}{3}\,a y^3 - \gemischt{5}{1}{6}\,a y^3 + \gemischt{2}{5}{12}\,a y^3 - \gemischt{4}{1}{3}\,b y$
+  \task* $2a x^3 - 3b^2 x^3 + 7c^3 x^3 - 5d^4 x^3$
+% -----------------------------------------------------------------------------
+% Original S. 105
+% -----------------------------------------------------------------------------
+  \task* $\dfrac{1}{2}\,a^5 b - \dfrac{5}{7}\,a^4 b^2 + \dfrac{3}{8}\,a^3 b^3 - 2a^2 b^4 + \dfrac{1}{6}\,a b^5 - 14b^6 + 2a$
+  \task* $\displaystyle\gemischt{14}{5}{9}\,u^3 v^2 - \gemischt{27}{4}{5}\,u^2 v^3 - \gemischt{9}{2}{3}\,u^3 v^2 + 17,2\,u^2 v^3$
+  \task $211a^3 - 89b^3 + 75c^3 - 62d^3$
+  \task $14x^7 - 9x^6 + 12x^5 - 5x^4$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}(5)
+  \task $x^n \cdot x^4$
+  \task $a^n \cdot a$
+  \task $u^{2n} \cdot u^3$
+  \task $b^n \cdot b^{2n} \cdot b^2$
+  \task $p^m \cdot p^{m-1}$
+  \task $y^{n-3} \cdot y^{n+4}$
+  \task $z^{5-n} \cdot z^{n-4}$
+  \task $m^9 \cdot m^7$
+  \task $m^{9n} \cdot m^7$
+  \task $t^n \cdot t^7 \cdot t^{2-n}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](2)
+  \task $4x^2 y^3 \cdot \dfrac{1}{2}\,x^3 y^2 \cdot 0,5\,x^3 y^3$
+  \task $\dfrac{5}{9}\,a^3 b^2 x \cdot \dfrac{6}{7}\,a^2 b y^3 \cdot \dfrac{4}{5}\,a^n b^2 x^m \cdot y^n$
+  \task $x^{3n-2} \cdot 2x^{m-4n+7} \cdot 5x^{2n+m}$
+  \task $\dfrac{5}{6}\,m^x n^2 t^5 \cdot \dfrac{7}{8}\,m n^y t^3 \cdot \dfrac{6}{7}\,m^3 n t^z$
+  \task $a b^{m-2n} \cdot a^2 b^{3-m} \cdot 4a^3 b^{2-3n+5m}$
+  \task $3x^2(y - z)^3 \cdot 5^2 x^7(y - z)^4 \cdot 2^3 x^3(z - y)^6$
+  \task $(-a)^7 \cdot (-a)^{2n} \cdot (-a)^{4-n}$
+  \task $\dfrac{2}{3}\,(-x)^6 \cdot \dfrac{5}{8}\,(-x)^{10} \cdot \dfrac{3}{4}\,x^9 \cdot \dfrac{4}{5}\,x^{13}$
+  \task* $(7a^4 - 3a^3 + 5a^2)(3a^3 - 2a^2 + 1)$
+  \task* $(5x^{n-1} - 3x^{2n+1} y^{n+2} + 4x^{3n-2} y^{2n-1})(3x^{n+1} - x^{n-3} y^{2n+3})$
+\end{tasks}
+
+\aufgabe Die folgenden Potenzen sind als Produkte zu schreiben:
+\begin{tasks}(5)
+  \task $a^{m+n}$
+  \task $a^{28}$
+  \task $b^{2a+1}$
+  \task $c^{a+b}$
+  \task $x^{a+2b+3c}$
+  \task $3^5$
+  \task $12^4$
+  \task $(a - b)^{1+n}$
+  \task $3x^{m+2}$
+  \task $(-a)^{2n+1}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}[after-item-skip=5pt](3)
+  \task $16^3 \cdot 25^3$
+  \task $\left(\displaystyle\gemischt{3}{1}{3}\right)^5 \cdot \left(\dfrac{3}{5}\right)^5$
+  \task $0,92^4 : 0,23^4$
+  \task $0,375^4 \cdot \left(\dfrac{8}{3}\right)^4$
+  \task*(2) $\left(\displaystyle\gemischt{16}{1}{5}\right)^3 \cdot \left(\displaystyle\gemischt{2}{2}{9}\right)^3 : 6^3$
+  \task*(2) $\left[\left(\displaystyle\gemischt{3}{3}{7}\right)^4 : \left(\dfrac{16}{5}\right)^4\right] \cdot \left(\displaystyle\gemischt{4}{2}{3}\right)^4$
+  \task $\dfrac{15^3 \cdot 28^3 \cdot 35^3}{147^3}$
+  \task $(-a)^4 \cdot (-a^4)$
+  \task $\left(\dfrac{3}{4}\right)^7 \cdot \left(\dfrac{4}{5}\right)^7 \cdot \left(\dfrac{5}{3}\right)^8$
+  \task $177^4 : 59^4$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](2)
+  \task $\dfrac{(6abx)^3 \cdot (10aby)^4}{(4ab)^4 \cdot (3ax)^3 \cdot (25by)^2}$
+  \task $\dfrac{(3ab)^2 \cdot (4ac)^3 \cdot (5bc)^4}{(25abc)^2 \cdot (6abc)^3}$
+  \task $\left(\dfrac{u^3 v^5}{x^4 y^6}\right)^9 \cdot \left(\dfrac{u^2 v^3}{x^3 y^5}\right)^9 : \left(\dfrac{x^4 y^7}{u^6 y^{10}}\right)^9$
+  \task $\left(\dfrac{a - x}{x - y}\right)^3 \cdot \left(\dfrac{x^2 - y^2}{b^2 - x^2}\right)^2 : \left(\dfrac{x - a}{x - b}\right)^3$
+  \task* $\left(\dfrac{(m + n)^{3x-4}}{m^{x-1} n} : \dfrac{n^{2x-5}}{m^{4x-3}(m + n)^{3-2x}}\right) \cdot \dfrac{m^{4-3x} n^{3x-6}}{(m + n)^{x-2}}$
+  \task* $\left(\dfrac{3b^3 y}{2a x^2}\right)^3 \cdot \left(\dfrac{5x^2 y^2}{3a^2 b^2}\right)^3 : \left(\dfrac{5b^2 y^6}{4a^4}\right)^2$
+  \task $\dfrac{1 - r^2}{r^8} + \dfrac{1 + r}{r^6} - \dfrac{2r^3}{r^5}$
+  \task $\dfrac{3^4 \cdot a^{7-x} \cdot b^{3n} \cdot 24^5}{5^3 \cdot a^{2-3x} \cdot 2^{10} \cdot b^{2n+1} \cdot 6^5}$
+  \task $\dfrac{18}{(a - 3)^9} + \dfrac{2a}{(a - 3)^8} - \dfrac{1}{(a - 3)^7}$
+  \task $\dfrac{a}{x^{n+1}} + \dfrac{b}{x^{n-1}} + \dfrac{c}{x^2} - \dfrac{d}{x^{n-4}} + \dfrac{e}{x} - f$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 106
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](2)
+  \task $\dfrac{3 - a}{a^{m-4}} + \dfrac{a^6 - a^5 + 2a^3 - 1}{a^{m+1}} - \dfrac{2a^2 + 1}{a^{m-2}}$
+  \task $\left(\dfrac{x^7 y^3}{z^5}\right)^4 : \left(\dfrac{x^4 y^2}{z^3}\right)^7$
+  \task $\dfrac{(135 u x^3)^4}{(27 x^4 y^3)^3} : \dfrac{(70 v^3 y^2)^5}{(28 u^5 v^2)^3}$
+  \task $\dfrac{1}{x^3} - \dfrac{x^2 - 1}{x^5}$
+  \task $\dfrac{(21 r^4 s^3 t)^3}{(6 r^4 s^5 t)^3} : \dfrac{(7 r^3 s^2 t^2)^5}{(14 r^5 s^6 t^4)^2}$
+  \task $\dfrac{x^4}{(1 - x)^4} + \dfrac{2x^5 - x^4}{(1 - x)^5} + \dfrac{x^6 - x^5 + x^4}{(1 - x)^6}$
+  \task* $\left[\left(\dfrac{6a^2 x^3}{5y^4}\right)^4 : \left(\dfrac{4x^2}{15a y^3}\right)^5\right] : \left(\dfrac{27a^6 x}{8y}\right)^2$
+  \task $\dfrac{v^x \cdot (uv)^{x+y} \cdot w^z}{(uw)^{x+z} \cdot [(uv)^x]^2}$
+  \task $\left(\dfrac{a^2 \cdot b^{n+1}}{27 c^{1-2n}}\right)^3 : \left(\dfrac{a^3 \cdot b^{2-n}}{45 c^{3-2n}}\right)^2$
+  \task* $-\left(\dfrac{6 u^2 v^5}{25 x^4 y^9}\right)^5 : \dfrac{\left(-\dfrac{27 x^4 y}{50 u^2 v^{11}}\right)^3}{\left(\dfrac{15 v^9 x^8 y}{4 u^4}\right)^4}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=4pt](3)
+  \task*(2) $(9a^4 - 58a^2 b^2 + 49b^4) : (3a^2 - 4ab - 7b^2)$
+  \task $(y^{3n} + z^{3n}) : (y^n + z^n)$
+  \task* $(a^{n+4} - a^n) : (a^3 + a)$
+  \task* $(x^9 - 3x^6 y^3 + 3x^3 y^6 - y^9) : (x^4 - x^3 y - x y^3 + y^4)$
+  \task* $(p^{x+2} - p^{x+1} + p^x - p^{x-1} + p^{x-2})(p^{8-x} + p^{7-x})$
+\end{tasks}
+
+\aufgabe Berechne folgende Potenzen:
+\begin{tasks}(4)
+  \task $(2^3)^2$
+  \task $2^{(3^2)}$
+  \task $(-b^5)^4$
+  \task $(x^3)^n$
+  \task $(-y^4)^3$
+  \task $(b^{2m})^6$
+  \task $(b^6)^{2m}$
+  \task $(x^{m+1})^2$
+  \task*(2) $[(-y)^{2n-1}]^{2n+1}$
+  \task*(2) $(z^{a+2b})^{2a-b}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt, column-sep=0.5em](4)
+  \task $(a^2 b^3)^4$
+  \task $(x^4 y)^7$
+  \task $(u^n v^3)^3$
+  \task $(2m^2 n^3)^5$
+  \task $(-3x^2 y^n z^{m-1})^3$
+  \task $\left(\dfrac{-3a^3}{5b^5}\right)^4$
+  \task $\left(\dfrac{m^5 n^2}{x^7 y^6}\right)^8$
+  \task $\dfrac{(u^3 v^5)^4}{(uv)^{12}}$
+  \task $\dfrac{(-6a^3 b^4)^3}{(-4a^4 b^2)^5}$
+  \task $\dfrac{(xy)^{22}}{(x^7)^3 \cdot (y^5)^4}$
+\end{tasks}
+
+\aufgabe Bei den folgenden Ausdrücken sind die negativen Hochzahlen zu beseitigen:
+\begin{tasks}(5)
+  \task $2^{-3}$
+  \task $3^{-2}$
+  \task $0,2^{-4}$
+  \task $2 \cdot 5^{-2}$
+  \task $5 \cdot 2^{-5}$
+  \task $(-4)^{-3}$
+  \task $-4^{-3}$
+  \task $(-4)^{-4}$
+  \task $-4^{-4}$
+  \task $0,1^{-1}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt, column-sep=0.4em](5)
+  \task $\left(\dfrac{1}{4}\right)^{-3}$
+  \task $\left(-\dfrac{1}{3}\right)^{-4}$
+  \task $\left(\dfrac{5}{8}\right)^{-1}$
+  \task $\left(\dfrac{8}{5}\right)^{-1}$
+  \task $\left(-\displaystyle\gemischt{2}{1}{3}\right)^{-3}$
+  \task $\left(\displaystyle\gemischt{7}{5}{6}\right)^{-2}$
+  \task $\left(\displaystyle\gemischt{247}{17}{34}\right)^{-0}$
+  \task $\left(\dfrac{4}{7}\right)^{-3}$
+  \task $\dfrac{4^{-3}}{7}$
+  \task $\left(\dfrac{a}{x}\right)^{-m}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 107
+% -----------------------------------------------------------------------------
+\aufgabe Bei den folgenden Ausdrücken sind die Brüche zu beseitigen (Umformung in Potenzen mit negativen Hochzahlen):
+\begin{tasks}[after-item-skip=6pt](5)
+  \task $\dfrac{1}{3}$
+  \task $\dfrac{1}{a^3}$
+  \task $\dfrac{5}{7}$
+  \task $\dfrac{c}{ab}$
+  \task $\dfrac{1}{a - b}$
+  \task $\dfrac{x + y}{x - y}$
+  \task $\dfrac{3}{x^2} - \dfrac{2}{x} + 1$
+  \task $\dfrac{u^3}{v^5}$
+  \task $\dfrac{1}{\dfrac{n}{a^{-2}}}$
+  \task $\dfrac{\dfrac{m}{n}}{\dfrac{x^2 - 1}{y^3 + 2}}$
+\end{tasks}
+
+\aufgabe Die folgenden Ausdrücke sind so zu schreiben, daß nur negative Hochzahlen auftreten:
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $\dfrac{1}{5}$
+  \task $5$
+  \task $m^4$
+  \task $\dfrac{a^3}{b^2}$
+  \task $\dfrac{3}{x^2}$
+  \task $\dfrac{m}{n^x}$
+  \task $\left(\dfrac{m}{n}\right)^x$
+  \task $\dfrac{m^x}{n}$
+  \task $\dfrac{1}{m n^x}$
+  \task $\dfrac{1}{(m n)^x}$
+\end{tasks}
+
+\aufgabe Schreibe als Bruch:
+\begin{tasks}[after-item-skip=3pt](4)
+  \task $x^{m-1}$
+  \task $3a^{2m-5}$
+  \task $b^{2-m}$
+  \task $a^{n-2} b^{-2n}$
+  \task*(2) $a^{-x} \cdot (bc)^{3-x} \cdot d^{x-2}$
+  \task*(2) $(a - b)^{m-n}$
+  \task*(2) $x^{-3m} + x^{-2m} + x^{-m+1}$
+  \task*(2) $2a^{-4n} + 5a^{2-m} - 3a^{m-n}$
+  \task*(2) $(2a)^{-4n} + (5a)^{-1+m} - (3a)^{n-m}$
+  \task*(2) $x^{-2} + y^{-2}$
+\end{tasks}
+
+\aufgabe Forme so um, daß keine negativen Hochzahlen mehr auftreten:
+\begin{tasks}[after-item-skip=6pt](2)
+  \task $3a^{-3} \cdot 5a^7 \cdot 2a^{-2}$
+  \task $\dfrac{5}{8}\,a^2 b^{-3} c \cdot \dfrac{9}{25}\,a^{-3} b^{-1} c^6 \cdot \dfrac{20}{21}\,a^4 b^2 c^{-7}$
+  \task $35x^6 y^{-4} z^2 : 14x^{-3} y^{-3} z^4$
+  \task $\dfrac{\dfrac{2}{5}\,m^{x-1} n^{x+2} t^4}{\dfrac{4}{15}\,m^{1-x} n^{2x+5} t^4}$
+  \task $\dfrac{3a^{-2} b^{-4}}{4x^{-2} y^{-5}} \cdot \dfrac{6a^3 x^{-1}}{5b^{-3} y^2}$
+  \task $\dfrac{12m^3 n^{-2}}{25a^{-7} b^2} \cdot \dfrac{15m^{-4} b^2}{16a^5 n}$
+  \task $\dfrac{a^{-4} b^5 c^{-2}}{x^{-1} y^{-2} z^{-3}} : \dfrac{x^2 y^3 z^4}{a^4 b^{-4} c^4}$
+  \task $\dfrac{m^{2x-1} n^{3-x}}{s^{m+1} t^{3m}} : \dfrac{m^{3-x} n^{-x+3}}{s^{1-2m} t^2}$
+  \task $\left(\dfrac{x^{-4} y^{-5}}{a^{-1} b^3}\right)^2 \cdot \left(\dfrac{b^{-2} y^{-3}}{x^{-1} a^2}\right)^{-3}$
+  \task $\left(\dfrac{v^{-4} x^{+2}}{u^{-6} y^{-4}}\right)^4 : \left(\dfrac{x^{-1} y^{-2}}{u^4 v^{-3}}\right)^{-6}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $(x^{-2})^3$
+  \task $(2x^2)^{-3}$
+  \task $(-5x^{-3})^{-2}$
+  \task $[(23x^{-3})^5]^0$
+  \task $[a \cdot (b^{-2})^3]^{-4}$
+  \task $(-2^{-3})^4$
+  \task $(-2^{-3})^{-4}$
+  \task $(-2^{-4})^{-3}$
+  \task*(2) $\left[\left(\dfrac{1}{r^{-2}}\right)^{-3}\right]^{-2}$
+  \task*(2) $\left[\left(\dfrac{x^{-3} y^{-2}}{z^{-4}}\right)^5\right]^{-3}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}[after-item-skip=5pt](1)
+  \task $(6x^{-5} y^{-2} - 2x^{-4} y^{-3} + 7x^{-3} y^{-4}) \cdot 5x^{-1} y^{-3}$
+  \task $\left(\dfrac{2}{3}\,a^{n-2} b^{3-n} - \dfrac{5}{6}\,a^{2n} b^{-2n} + \dfrac{4}{9}\,a^{1-n} b^{n+3}\right) \cdot \dfrac{9}{20}\,a^{-n} b^{2n}$
+  \task $(3x^{-3} + 2x^{-4} - x^{-5}) : x^{-6}$
+  \task $(8m^{-7} n^2 - 15m^{-6} n + 7m^{-5} - 2m^{-4} n^{-1}) : 12m^{-4} n^{-3}$
+  \task $(5y^{2n-1} - 3y^{-n+2} + 6y^{-4n-5}) : 15y^{-n+1}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 108
+% -----------------------------------------------------------------------------
+\aufgabe Entwickle folgende Binome
+\begin{tasks}[after-item-skip=5pt](3)
+  \task $(x + y)^7$
+  \task $(x - 1)^8$
+  \task $\left(2a - \dfrac{1}{2}\right)^4$
+  \task $(3x - 2y)^5$
+  \task $\left(1 - \dfrac{1}{2}\,b\right)^6$
+\end{tasks}
+
+\aufgabe Vereinfache
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\dfrac{(9a + 3b)^2}{9b^2 - 81a^2}$
+  \task $\dfrac{(qx - pqy)^5}{(x - py)^3}$
+  \task $\dfrac{(6u + 3v)^2(12u - 6v)^3}{(24u^2 - 6v^2)^2}$
+  \task $\dfrac{(ax + ay)^n}{(abx - aby)^{n-1}}$
+  \task*(2) $\dfrac{(au + av)^m \cdot (bu - bv)^n}{(cu^2 - cv^2)^{m+n}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](2)
+  \task $(a - x)^3 + (x - a)^3$
+  \task $(a - x)^3 - (x - a)^3$
+  \task $(a - x)^3 \cdot (x - a)^3 \cdot (a - x)^6$
+  \task $(a + x)^5 \cdot (x + a)^5$
+  \task $\dfrac{u - v}{(s - r)^2} : \dfrac{u^2 - v^2}{r - s}$
+  \task $2(x - y)^{n-3} \cdot \dfrac{1}{3}\,a \cdot (x - y)^{n+1} \cdot \displaystyle\gemischt{1}{1}{2}\,(y - x)^2$
+  \task* $\displaystyle\gemischt{1}{2}{3}\,(p - q)^x \cdot \gemischt{4}{1}{2}\,(q - p)^2 \cdot \gemischt{4}{4}{5}\,(p - q)^{x-2}$
+  \task* $5(a - b)^{2k-2} \cdot \displaystyle\gemischt{1}{4}{5}\,(b - a)^{7-2k} \cdot \dfrac{2}{3}\,(b - a)^{2k-5}$
+  \task $(15a - 27b)^6 + (27b - 15a)^6$
+  \task $(200x - 600y)^5 + (600y - 200x)^5$
+\end{tasks}
+
+\end{aufgabenblock}

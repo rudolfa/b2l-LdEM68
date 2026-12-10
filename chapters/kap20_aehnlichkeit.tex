@@ -1,0 +1,113 @@
+\chapter{Ähnlichkeit}
+
+\section{Ähnlichkeit im allgemeinen}
+
+\par\vspace{3pt}\noindent\textit{Definition:}
+\begin{merksatz}
+Zwei Figuren sind \textbf{ähnlich}\index{Ähnlichkeit}\index{ähnliche Figuren}, wenn sie in entsprechenden Winkeln übereinstimmen und wenn entsprechende Seiten im gleichen Verhältnis stehen.
+
+Das Zeichen $\sim$ bedeutet: „ähnlich“.
+\end{merksatz}
+
+Das „gleiche Verhältnis entsprechender Seiten“ kann auf zweierlei Art geschrieben werden:
+
+Entweder
+\[
+  \frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2} = \cdots
+\]
+(Den Wert dieses Quotienten bezeichnet man als \textit{Ähnlichkeitsverhältnis}\index{Ähnlichkeitsverhältnis}.)
+
+oder
+\[
+  a_1 : b_1 : c_1 : \ldots = a_2 : b_2 : c_2 : \ldots,
+\]
+wenn man mit $a_1, b_1, c_1, \ldots$ die Strecken der \textit{einen} und mit $a_2, b_2, c_2, \ldots$ die Strecken der \textit{anderen} Figur bezeichnet. Die Gleichwertigkeit beider Schreibarten folgt aus den Gesetzen über die Auflösung fortlaufender Proportionen.
+
+Die Ähnlichkeit ist eine \textit{allgemeinere geometrische Verwandtschaft} als die Kongruenz. Bei einer ähnlichen Abbildung bleibt die \textit{Gestalt} unverändert, aber \textit{nicht die Größe} bzw.\ der \textit{Flächeninhalt}. Ähnliche Figuren können durch Vergrößern oder Verkleinern auseinander hervorgegangen sein. Dabei gibt das oben erwähnte Ähnlichkeitsverhältnis den Maßstab an.
+
+Figuren, die untereinander grundsätzlich ähnlich sind, sind alle Kreise, alle gleichseitigen Dreiecke, alle Quadrate, überhaupt alle regelmäßigen Vielecke mit gleicher Seitenzahl.
+
+\section{Ähnlichkeit von Dreiecken}
+
+Für die Ähnlichkeit von Dreiecken gelten Gesetze, die denen über Kongruenz völlig entsprechen. Auch sie stellen \textit{Mindestforderungen} dar.
+
+\par\vspace{3pt}\noindent\textit{Ähnlichkeitssätze:}\index{Ähnlichkeitssätze}
+\begin{merksatz}
+Dreiecke sind ähnlich, wenn sie übereinstimmen in
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*., itemsep=1.5pt, topsep=2pt]
+  \item dem Verhältnis dreier Seiten oder
+  \item dem Verhältnis zweier Seiten und dem von ihnen eingeschlossenen Winkel oder
+  \item zwei Winkeln oder
+  \item dem Verhältnis zweier Seiten und dem der größeren Seite gegenüberliegenden Winkel.
+\end{enumerate}
+\end{merksatz}
+
+Auch von diesen Sätzen gelten die Umkehrungen. Für den Nachweis der Ähnlichkeit zweier Dreiecke ist die Umkehrung des dritten Ähnlichkeitssatzes besonders wichtig.
+
+Sie lautet folgendermaßen:
+
+\par\vspace{3pt}\noindent\textit{Satz:}
+\begin{merksatz}
+Wenn zwei Dreiecke in zwei Winkeln übereinstimmen, sind sie ähnlich.
+\end{merksatz}
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.64\linewidth}
+  \textbf{Beweis:}\ Er ergibt sich aus dem Satz von der Winkelsumme im Dreieck und der in der Definition der Ähnlichkeit genannten Übereinstimmung zweier Figuren in entsprechenden Winkeln.
+
+  \vspace{4pt}
+  {\footnotesize\bfseries BEISPIELE}\par\vspace{2pt}
+  \begingroup\small
+  \begin{enumerate}[leftmargin=1.4em, label=\arabic*., itemsep=2pt, topsep=0pt]
+    \item \textit{Aus der Schattenlänge $l$ eines Turmes soll dessen Höhe $h$ bestimmt werden. Eine senkrecht danebenstehende Stange der Höhe $h'$ wirft einen Schatten der Länge $l'$ (Bild~\ref{fig:bild105}).}
+  \end{enumerate}
+  \endgroup
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild105}%
+  \includegraphics[width=\linewidth]{figures/scans/bild105.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\begingroup\small
+\textbf{Lösung:}\ Aus der Ähnlichkeit beider Dreiecke folgt
+\[
+  \frac{h}{l} = \frac{h'}{l'} \qquad \text{bzw.} \qquad h = \frac{l \cdot h'}{l'}.
+\]
+
+\begin{enumerate}[leftmargin=1.4em, label=\arabic*., start=2, itemsep=4pt, topsep=2pt]
+  \item \textit{Die Papierformate der Reihe DIN A sind so bemessen, daß jedes Format aus dem vorhergehenden durch Halbieren entsteht und diesem zugleich ähnlich ist. Man berechne das Verhältnis der langen zur kurzen Seite dieser Rechtecke!}\ (Vgl.\ Abschnitt~9.2.; Beispiel~21)
+
+  \textbf{Lösung:}\ Die lange Seite sei $a$.
+  \begin{align*}
+    a : b &= b : \frac{a}{2} \\
+    a^2 &= 2b^2 \\
+    \doppelunter{a : b} &\doppelunter{{} = \sqrt{2} : 1}
+  \end{align*}
+
+  \item \textit{Mit einer Kamera der Brennweite $f$ wird aus der Höhe $h$ ein Luftbild aufgenommen. Die Fotoplatte hat die Länge $a$ und die Breite $b$. Wie lang sind die Seiten $\bar{a}$ und $\bar{b}$ des aufgenommenen Flächenstückes und wie groß ist der Abbildungsmaßstab?\\
+  (Die Fotoplatte liegt parallel zur eben anzunehmenden Erdoberfläche.)}
+
+  \par\vspace{3pt}\noindent
+  \begin{minipage}[t]{0.55\linewidth}
+    \textbf{Lösung:}\ Aus Bild~\ref{fig:bild106} ergibt sich:
+
+    \vspace{2pt}
+    Maßstab:\quad $a : \bar{a} = b : \bar{b} = f : h$
+
+    \vspace{2pt}
+    Maße des Flächenstückes:
+    \begin{align*}
+      \doppelunter{\bar{a}} &\doppelunter{{} = a\,\frac{h}{f}} \\[3pt]
+      \doppelunter{\bar{b}} &\doppelunter{{} = b\,\frac{h}{f}}
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild106}%
+    \includegraphics[width=0.90\linewidth]{figures/scans/bild106.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+\end{enumerate}
+\endgroup

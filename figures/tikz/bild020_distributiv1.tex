@@ -1,0 +1,28 @@
+% Bild 20: Geometrische Veranschaulichung des Distributivgesetzes a*(b+c) (Original S. 70)
+\begin{tikzpicture}[scale=0.88, font=\footnotesize]
+  % Rechteck (Breite 1.9, Hoehe unten b=2.1, oben c=1.1 -> gesamt 3.2)
+  \draw[line width=0.95pt] (0,0) rectangle (1.9,3.2);
+  \draw[line width=0.85pt] (0,2.1) -- (1.9,2.1);
+
+  % Flaechenbeschriftungen
+  \node at (0.95, 2.65) {$a \cdot c$};
+  \node at (0.95, 1.05) {$a \cdot b$};
+
+  % Masshilfslinien unten (Breite a)
+  \draw[lehrgang aux] (0,0) -- (0,-0.45);
+  \draw[lehrgang aux] (1.9,0) -- (1.9,-0.45);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (0,-0.32) -- node[fill=white, inner sep=1.5pt] {$a$} (1.9,-0.32);
+
+  % Masshilfslinien rechts (b, c und b+c)
+  \draw[lehrgang aux] (1.9,0) -- (2.95,0);
+  \draw[lehrgang aux] (1.9,2.1) -- (2.55,2.1);
+  \draw[lehrgang aux] (1.9,3.2) -- (2.95,3.2);
+
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (2.35,0) -- node[fill=white, inner sep=1pt, rotate=90] {$b$} (2.35,2.1);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (2.35,2.1) -- node[fill=white, inner sep=1pt, rotate=90] {$c$} (2.35,3.2);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (2.82,0) -- node[fill=white, draw=black, line width=0.45pt, inner sep=1.5pt, rotate=90] {$b+c$} (2.82,3.2);
+\end{tikzpicture}

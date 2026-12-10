@@ -1,0 +1,71 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/lehrgang-tikz}[2026/12/10 TikZ- und PGFPlots-Stile fuer Lehrgang der Elementarmathematik (1968)]
+
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usetikzlibrary{
+  arrows.meta,
+  calc,
+  positioning,
+  intersections,
+  patterns,
+  angles,
+  quotes,
+  decorations.markings,
+  decorations.pathreplacing
+}
+
+% Einheitliche Strichstaerken und Pfeilspitzen nach klassischem Fachbuch-Stil (1968)
+\tikzset{
+  lehrgang axis/.style={
+    -{Stealth[length=2.8mm, width=1.6mm]},
+    line width=0.65pt
+  },
+  lehrgang ray/.style={
+    -{Stealth[length=3.2mm, width=1.7mm]},
+    line width=0.8pt
+  },
+  lehrgang line/.style={
+    line width=0.65pt
+  },
+  lehrgang thick/.style={
+    line width=1.0pt
+  },
+  lehrgang aux/.style={
+    line width=0.45pt,
+    densely dashed
+  },
+  lehrgang tick/.style={
+    line width=0.55pt
+  },
+  lehrgang openpt/.style={
+    circle,
+    draw=black,
+    fill=white,
+    line width=0.65pt,
+    inner sep=1.3pt
+  },
+  lehrgang closedpt/.style={
+    circle,
+    draw=black,
+    fill=black,
+    inner sep=1.2pt
+  },
+  lehrgang label/.style={
+    font=\small\itshape
+  }
+}
+
+% Standard-PGFPlots-Stil fuer spaetere Funktionsgraphen (Kap. 12, Kap. 26)
+\pgfplotsset{
+  lehrgang plot/.style={
+    axis lines=middle,
+    axis line style={lehrgang axis},
+    tick style={black, line width=0.45pt},
+    tick label style={font=\footnotesize},
+    label style={font=\small\itshape},
+    every axis plot/.append style={line width=0.8pt, black}
+  }
+}

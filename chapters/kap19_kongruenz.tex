@@ -1,0 +1,145 @@
+\chapter{Kongruenz}
+
+\section{Kongruenz im allgemeinen}
+
+\par\vspace{3pt}\noindent\textit{Definition:}
+\begin{merksatz}
+Zwei Figuren heißen \textbf{kongruent}\index{Kongruenz}\index{kongruente Figuren}, wenn sie vollständig zur Deckung gebracht werden können. Strecken oder Winkel, die dabei zur Deckung kommen, heißen \textbf{homologe Stücke}\index{homologe Stücke}.
+
+Das Zeichen $\cong$ bedeutet: „ist kongruent“.
+\end{merksatz}
+
+Die kongruente Abbildung ist die einfachste geometrische Verwandtschaft; sie läßt \textit{Form} und \textit{Größe}, genauer gesagt Winkel, Strecken und Flächeninhalt einer Figur unverändert. Insbesondere werden symmetrische Figuren durch die Symmetrieachse in zwei kongruente Teile zerlegt. Die entgegengesetzte Orientierung dieser Teile steht nicht im Widerspruch zur Definition der Kongruenz, da nichts darüber ausgesagt ist, ob die Deckung durch Drehung, Parallelverschiebung oder Umklappung zustande kommen soll.
+
+Durch Umkehrung der Definition läßt sich folgender Satz formulieren:
+
+\par\vspace{3pt}\noindent\textit{Satz:}
+\begin{merksatz}
+Sind zwei Figuren kongruent, dann stimmen sie in allen homologen Stücken überein.
+\end{merksatz}
+
+\section{Kongruenz von Dreiecken}
+
+Für Dreiecke genügt zur Kongruenz bereits Übereinstimmung in \textit{drei unabhängigen} Stücken, wie aus den folgenden Sätzen hervorgeht. Diese stellen also \textit{Mindestforderungen} dar.
+
+Ebenso bedeutungsvoll sind die Umkehrungen dieser Sätze. Das heißt, man stellt Übereinstimmung in drei unabhängigen Stücken fest und folgert daraus die Kongruenz der Dreiecke.
+
+{\footnotesize (Abhängige Stücke des Dreiecks sind beispielsweise seine drei Winkel, da aus zwei gegebenen der dritte mit Hilfe der Winkelsumme zu berechnen ist.)\par}
+
+\par\vspace{4pt}\noindent\textit{Kongruenzsätze:}\index{Kongruenzsätze}
+\begin{merksatz}
+Dreiecke sind kongruent, wenn sie übereinstimmen in
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*., itemsep=1.5pt, topsep=2pt]
+  \item drei Seiten \ oder
+  \item zwei Seiten und dem eingeschlossenen Winkel \ oder
+  \item
+  \begin{enumerate}[leftmargin=1.3em, label=\alph*), itemsep=1pt, topsep=0pt]
+    \item einer Seite und zwei anliegenden Winkeln \ oder
+    \item einer Seite, einem anliegenden und einem gegenüberliegenden Winkel \ oder
+  \end{enumerate}
+  \item zwei Seiten und dem der größeren Seite gegenüberliegenden Winkel.
+\end{enumerate}
+\end{merksatz}
+
+Eine Bestätigung dieser Sätze ergibt sich aus der Eindeutigkeit der Dreieckskonstruktion, wenn man die oben genannten Stücke zugrunde legt. Das wird in den folgenden Beispielen gezeigt.
+
+\begin{beispiele}
+Der erste Kongruenzsatz wurde bereits bei der Lösung der 7.~Grundkonstruktion im Abschnitt~15.3.\ angewendet. (Antragen eines Winkels an eine Gerade in einem Punkt.) Darauf wird in den folgenden Beispielen gelegentlich zurückgegriffen.
+
+\textit{Aus den gegebenen Stücken ist ein Dreieck zu konstruieren!}
+
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*., itemsep=3pt, topsep=3pt]
+  \item \textit{Gegeben sind die Seiten $a$, $b$ und $c$.}
+
+  \textbf{Lösung:}\ Um die Endpunkte einer Strecke, in Bild~\ref{fig:bild098} der Strecke $c$, schlägt man Kreisbögen mit $a$ und $b$ als Radius. Deren Schnitt ist der dritte Eckpunkt des Dreiecks.
+
+  Die Länge der Dreieckseiten darf nicht willkürlich gegeben werden. Ist die Summe zweier Seiten kleiner als die dritte, schneiden sich die erforderlichen Kreisbögen nicht, mit welcher Seite man auch die Konstruktion beginnen mag (Bild~\ref{fig:bild099}). So kann man sich zeichnerisch von der Gültigkeit der Dreiecks-Ungleichung überzeugen. (Vgl.\ 16.1.)
+
+  \par\vspace{4pt}\noindent
+  \begin{minipage}[b]{0.34\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild098}%
+    \includegraphics[width=\linewidth]{figures/scans/bild098.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.32\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild099}%
+    \includegraphics[width=\linewidth]{figures/scans/bild099.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.29\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild100}%
+    \includegraphics[width=\linewidth]{figures/scans/bild100.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\par\vspace{4pt}
+
+  \item \textit{Gegeben die Seiten $a$ und $b$ und der Winkel $\gamma$.}
+
+  \textbf{Lösung:}\ Auf den Schenkeln des Winkels $\gamma$ trägt man vom Scheitelpunkt aus $a$ und $b$ ab. Die dadurch erhaltenen Punkte sind die fehlenden Eckpunkte des Dreiecks (Bild~\ref{fig:bild100}).
+
+  \item
+  \begin{enumerate}[leftmargin=1.3em, label=\alph*), itemsep=3pt, topsep=0pt]
+    \item \textit{Gegeben die Seite $c$ und die Winkel $\alpha$ und $\beta$.}
+
+    \textbf{Lösung:}\ In den Endpunkten $A$ und $B$ der Strecke $c$ trägt man die Winkel $\alpha$ und $\beta$ an. Der Schnittpunkt ihrer freien Schenkel ist der dritte Eckpunkt des Dreiecks (Bild~\ref{fig:bild101}).
+
+    \par\vspace{4pt}\noindent
+    \begin{minipage}[b]{0.42\linewidth}
+      \centering
+      \refstepcounter{buchbild}\label{fig:bild101}%
+      \includegraphics[width=0.90\linewidth]{figures/scans/bild101.png}\par
+      \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.46\linewidth}
+      \centering
+      \refstepcounter{buchbild}\label{fig:bild102}%
+      \includegraphics[width=0.90\linewidth]{figures/scans/bild102.png}\par
+      \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+    \end{minipage}\par\vspace{4pt}
+
+    \item \textit{Gegeben die Seite $c$ und die Winkel $\beta$ und $\gamma$.}
+
+    \textbf{Lösung:}\ Dieser Fall läßt sich auf den Fall~3a zurückführen, da sich der zweite der Seite $c$ anliegende Winkel aus der Winkelsumme berechnen oder zeichnerisch ermitteln läßt. Für die ursprüngliche Aufgabenstellung jedoch ergibt sich folgende Lösung:
+
+    Im Endpunkt $B$ der Strecke $c = \overline{AB}$ wird der Winkel $\beta$ und in einem beliebigen Punkt seines freien Schenkels der Winkel $\gamma$ angetragen. Die Parallele zum freien Schenkel des Winkels $\gamma$ durch $A$ vervollständigt das Dreieck (Bild~\ref{fig:bild102}).
+  \end{enumerate}
+
+  \item \textit{Gegeben die Seiten $a$ und $c$ und der Winkel $\alpha$.}
+
+  \textbf{Lösung:}\ Die Konstruktion beginnt mit der dem gegebenen Winkel anliegenden Seite $c = \overline{AB}$. In $A$ trägt man $\alpha$ an $c$ an. Der Kreisbogen um $B$ mit $a$ schneidet den freien Schenkel von $\alpha$ in $C$, dem dritten Punkt des Dreiecks (Bild~\ref{fig:bild103}).
+
+  Dabei sind folgende Möglichkeiten zu unterscheiden (Bild~\ref{fig:bild104}):
+
+  \par\vspace{3pt}\noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \begin{enumerate}[leftmargin=1.4em, label=\alph*), itemsep=2pt, topsep=0pt]
+      \item $a > c$\quad \textit{Eindeutige Lösung}, da der freie Schenkel durch den Kreisbogen nur einmal geschnitten wird.
+      \item $a = c$\quad Lösung \textit{kann noch als eindeutig gelten}, da der zweite Schnittpunkt zwischen Kreisbogen und freiem Schenkel mit dem Scheitel des Winkels zusammenfällt und kein Dreieck hervorbringt.
+    \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.25\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild103}%
+    \includegraphics[width=\linewidth]{figures/scans/bild103.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild104}%
+    \includegraphics[width=\linewidth]{figures/scans/bild104.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\par\vspace{3pt}
+
+  \begin{enumerate}[leftmargin=1.4em, label=\alph*), start=3, itemsep=1.5pt, topsep=0pt]
+    \item $a < c$\quad $\mathrm{c}_1$) \textit{Zwei Lösungen} infolge zweier Schnittpunkte zwischen Kreisbogen und freiem Schenkel.\\
+    \phantom{$a < c$\quad }$\mathrm{c}_2$) \textit{Doppellösung}, da der Kreisbogen den freien Schenkel berührt.\\
+    \phantom{$a < c$\quad }$\mathrm{c}_3$) \textit{Keine Lösung}, da der Kreisbogen den freien Schenkel meidet.
+  \end{enumerate}
+
+  {\footnotesize Eine genaue Festlegung, von welchen Voraussetzungen es abhängt, welcher der drei unter c) aufgeführten Fälle $\mathrm{c}_1$), $\mathrm{c}_2$) oder $\mathrm{c}_3$) eintritt, ist nur mit Hilfsmitteln der Trigonometrie möglich, da hierbei auch die Größe des Winkels $\alpha$ eine Rolle spielt.\par}
+\end{enumerate}
+\end{beispiele}
+
+Die Fälle $\mathrm{c}_1$) und $\mathrm{c}_3$) rechtfertigen den Zusatz im vierten Kongruenzsatz: \dots\ dem der größeren Seite gegenüberliegenden Winkel.

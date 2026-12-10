@@ -1,0 +1,955 @@
+\chapter{Lineare Gleichungssysteme}\label{kap:lineare-gleichungssysteme}
+
+\section{Lineare Gleichungssysteme mit zwei Unbekannten}\label{sec:lgs-zwei}
+
+\subsection{Begriffserklärungen}
+
+Eine \emph{lineare Gleichung mit zwei Unbekannten}\index{Gleichung!lineare, mit zwei Unbekannten} läßt sich stets in der Form
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:lin-gl-2}
+  a\,x + b\,y = c
+\end{empheq}
+schreiben. Dabei bedeuten $a$, $b$ und $c$ \emph{beliebige, aber feste Zahlen}, während $x$ und $y$ die beiden \emph{Unbekannten} darstellen, die bestimmt werden sollen. Da die Gleichung linear sein soll, dürfen die beiden Unbekannten $x$ und $y$ nur einzeln und nur in der ersten Potenz auftreten.
+
+\begin{merksatz}
+Ein Zahlenpaar $x$; $y$, das die Gleichung~\eqref{eq:lin-gl-2} erfüllt, heißt \textbf{Lösung} dieser Gleichung.
+\end{merksatz}
+
+Eine Gleichung mit zwei Unbekannten besitzt unendlich viele Lösungen, denn man kann für die eine Unbekannte einen ganz beliebigen Zahlenwert annehmen und die andere Unbekannte dann so bestimmen, daß die Gleichung erfüllt ist.
+
+\begin{beispiel}
+\aufgabentext{Die Gleichung $3\,x + y = 15$ besitzt u.\,a.\ die folgenden Lösungen:}
+\[\begin{array}{@{}l@{\qquad}l@{\qquad}l@{\qquad}l@{}}
+  x = 0,\; y = 15 & x = 1,\; y = 12 & x = 2,\; y = 9 & x = 3,\; y = 6 \\
+  x = 4,\; y = 3 & x = 5,\; y = 0 & x = 6,\; y = -3 & x = -22,5,\; y = 82,5
+\end{array}\]
+\emph{und noch unendlich viele andere Lösungen.}
+\end{beispiel}
+
+Um die beiden Unbekannten $x$ und $y$ der Gleichung $3\,x + y = 15$ \emph{eindeutig} bestimmen zu können, muß noch eine zweite Gleichung vorhanden sein.
+
+Besteht beispielsweise neben der Gleichung $3\,x + y = 15$ noch die zweite Gleichung
+\[
+  5\,x - 6\,y = 2,
+\]
+so gibt es auch für diese zweite Gleichung unendlich viele Lösungen, von denen einige in der nachfolgenden Wertetabelle zusammengestellt sind:
+\[
+  \renewcommand{\arraystretch}{1.6}
+  \begin{array}{c|c|c|c|c|c|c|c}
+    x & 0 & 1 & 2 & 3 & \mathbf{4} & 5 & 6 \\ \hline
+    y & -\dfrac{1}{3} & \dfrac{1}{2} & \dfrac{4}{3} & \dfrac{13}{6} & \mathbf{3} & \dfrac{23}{6} & \dfrac{14}{3}
+  \end{array}
+  \qquad \text{usw.}
+\]
+
+Die Lösungen dieser zweiten Gleichung sind im allgemeinen von denen der ersten Gleichung verschieden bis auf \emph{ein} einziges \emph{Wertepaar}, nämlich $x = 4$; $y = 3$, das \emph{beide Gleichungen gleichzeitig} erfüllt.
+
+Dieses Wertepaar heißt \textbf{Lösung des linearen Gleichungssystems mit zwei Unbekannten}\index{Gleichungssystem!lineares, mit zwei Unbekannten}
+\[
+  \left|\,
+  \begin{aligned}
+    3\,x + \phantom{6\,}y &= 15 \\
+    5\,x - 6\,y &= \phantom{1}2
+  \end{aligned}
+  \,\right|.
+\]
+Die beiden senkrechten Striche, in die das Gleichungssystem eingeschlossen wurde, sollen andeuten, daß diese beiden Gleichungen als zusammengehörig betrachtet werden sollen und daß die gemeinsame Lösung dieser beiden Gleichungen zu bestimmen ist.
+
+Aus diesen Überlegungen geht hervor, daß \emph{zur eindeutigen Bestimmung zweier Unbekannter stets zwei Gleichungen} erforderlich sind, die zu einem \emph{Gleichungssystem} zusammengefaßt werden.
+
+Das Auflösen eines linearen Gleichungssystems
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:lgs-2-normal}
+  \left|\,
+  \begin{aligned}
+    a_1\,x + b_1\,y &= c_1 \\
+    a_2\,x + b_2\,y &= c_2
+  \end{aligned}
+  \,\right|
+\end{empheq}
+läuft darauf hinaus, eine der beiden Unbekannten zu beseitigen (zu \emph{eliminieren}), so daß nur noch \emph{eine} Gleichung mit einer Unbekannten übrigbleibt.
+
+\subsection{Numerische Lösungsverfahren für lineare Gleichungssysteme mit zwei Unbekannten}
+
+\subsubsection{Das Einsetzverfahren}\label{subsubsec:einsetzverfahren}
+
+Beim \emph{Einsetzverfahren}\index{Einsetzverfahren} wird eine der beiden Gleichungen nach einer Unbekannten aufgelöst. Der entstehende Ausdruck ist dann an Stelle dieser Unbekannten in die andere Gleichung einzusetzen. Dadurch entsteht eine neue Gleichung, die nur noch eine Unbekannte enthält.
+
+\begin{beispiel}
+\aufgabentext{Das Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    3\,x + \phantom{6\,}y &= 15 \\
+    5\,x - 6\,y &= \phantom{1}2
+  \end{aligned}
+  \,\right|
+\]
+ist mit Hilfe des Einsetzverfahrens zu lösen.}
+\loesung Man löst hier vorteilhaft die erste Gleichung nach $y$ auf:
+\[
+  \text{(a)} \qquad y = 15 - 3\,x
+\]
+und setzt diesen Wert in die zweite Gleichung ein:
+\[
+  5\,x - 6 \cdot (15 - 3\,x) = 2.
+\]
+Daraus folgt
+\[
+  \doppelunter{x = 4}.
+\]
+Den zugehörigen Wert der anderen Unbekannten erhält man, indem man den gefundenen Wert $x = 4$ in eine der beiden gegebenen Gleichungen oder zweckmäßiger in (a) einsetzt:
+\begin{align*}
+  y &= 15 - 3 \cdot 4 \\
+  \doppelunter{y} &= \doppelunter{3}.
+\end{align*}
+\textbf{Probe:}
+\[
+  \begin{array}{r|l@{\qquad}r|l}
+    3 \cdot 4 + 3 & 15 & 5 \cdot 4 - 6 \cdot 3 & 2 \\
+    12 + 3 &= 15 & 20 - 18 &= 2
+  \end{array}
+\]
+Das Zahlenpaar $x = 4$; $y = 3$ erfüllt beide Gleichungen. Demnach ist $x = 4$; $y = 3$ die Lösung des Gleichungssystems.
+\end{beispiel}
+
+Bei einem Gleichungssystem mit mehreren Unbekannten ist die Probe stets an \emph{allen} Ausgangsgleichungen durchzuführen. (Warum?)
+
+Das Einsetzverfahren eignet sich vor allem dann, wenn sich eine der beiden Gleichungen auf einfache Weise nach einer Unbekannten auflösen läßt.
+
+Das Einsetzverfahren wird gelegentlich auch \emph{Substitutionsverfahren}\index{Substitutionsverfahren}\footnote{substituere (lat.) einsetzen.} genannt.
+
+\subsubsection{Das Gleichsetzverfahren}
+
+Das \emph{Gleichsetzverfahren}\index{Gleichsetzverfahren} ist eine Abart des Einsetzverfahrens. Man löst \emph{beide} Gleichungen nach \emph{derselben} Unbekannten auf und setzt die so entstehenden Ausdrücke einander gleich.
+
+\begin{beispiel}
+\aufgabentext{Das Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    3\,x + \phantom{6\,}y &= 15 \\
+    5\,x - 6\,y &= \phantom{1}2
+  \end{aligned}
+  \,\right|
+\]
+ist nach dem Gleichsetzverfahren zu lösen.}
+\loesung
+\begin{align*}
+  \text{Auflösen der ersten Gleichung nach } y\text{:}\quad y &= 15 - 3\,x; \\
+  \text{Auflösen der zweiten Gleichung nach } y\text{:}\quad y &= \frac{5}{6}\,x - \frac{1}{3}.
+\end{align*}
+Die beiden Ausdrücke für $y$ müssen miteinander übereinstimmen:
+\begin{align*}
+  15 - 3\,x &= \frac{5}{6}\,x - \frac{1}{3} \\
+  \doppelunter{x} &= \doppelunter{4}.
+\end{align*}
+Die zweite Unbekannte ermittelt man am besten aus einer der beiden nach $y$ umgestellten Gleichungen:
+\begin{align*}
+  y &= 15 - 3 \cdot 4 \\
+  \doppelunter{y} &= \doppelunter{3}.
+\end{align*}
+Probe siehe Beispiel aus \ref{subsubsec:einsetzverfahren}!
+\end{beispiel}
+
+Das Gleichsetzverfahren eignet sich vor allem dann, wenn sich beide Gleichungen möglichst einfach nach ein und derselben Unbekannten auflösen lassen.
+
+\subsubsection{Das Additionsverfahren}
+
+Beim \emph{Additionsverfahren}\index{Additionsverfahren} multipliziert man die beiden Gleichungen mit geeigneten Faktoren, so daß eine der beiden Unbekannten herausfällt, wenn man die neuen Gleichungen addiert.
+
+\begin{beispiel}
+\aufgabentext{Das Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    3\,x + \phantom{6\,}y &= 15 \\
+    5\,x - 6\,y &= \phantom{1}2
+  \end{aligned}
+  \,\right|
+\]
+ist mit Hilfe des Additionsverfahrens zu lösen.}
+\loesung Multipliziert man die erste Gleichung mit $6$, so werden die Koeffizienten von $y$ in beiden Gleichungen entgegengesetzt gleich. Es entsteht so das neue Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    18\,x + 6\,y &= 90 \\
+    5\,x - 6\,y &= \phantom{9}2
+  \end{aligned}
+  \,\right|.
+\]
+Addiert man die Seiten der beiden Gleichungen, so ergibt sich
+\begin{align*}
+  23\,x &= 92 \\
+  \doppelunter{x} &= \doppelunter{4}.
+\end{align*}
+Mit $x = 4$ erhält man schließlich $y$ aus einer der beiden Ausgangsgleichungen.
+\end{beispiel}
+
+Das Additionsverfahren eignet sich besonders dann, wenn eine der beiden Unbekannten in beiden Gleichungen bereits den gleichen Koeffizienten besitzt, oder wenn es sich durch eine einfache Multiplikation einrichten läßt, daß eine Unbekannte in beiden Gleichungen den gleichen Koeffizienten erhält.
+
+\subsubsection{Bemerkungen zu den drei Lösungsverfahren}
+
+Bei jedem Lösungsverfahren wurde angegeben, welche Gleichungssysteme sich damit vorteilhaft lösen lassen. Ein allgemeingültiges „Rezept“, in welchem Falle dieses oder jenes Lösungsverfahren am günstigsten anzuwenden ist, kann nicht gegeben werden.
+
+Nur wer eine große Anzahl von Aufgaben systematisch durchgerechnet hat (dabei möglichst zunächst einmal jede Aufgabe mit jedem der drei Verfahren), wird auf Grund seiner Erfahrungen bei einem gegebenen Gleichungssystem sehr schnell den dafür am besten geeigneten Lösungsweg finden. Grundsätzlich sei jedoch betont, daß jedes der drei Verfahren zum Ziele führt.
+
+\subsection{Die Lösbarkeit von linearen Gleichungssystemen mit zwei Unbekannten}
+
+Soll ein lineares Gleichungssystem mit zwei Unbekannten gelöst werden, so können drei Fälle auftreten.
+
+\emph{1.\ Fall:}
+\[
+  \left|\,
+  \begin{aligned}
+    2\,x + 3\,y &= 12 \\
+    2\,x - 3\,y &= \phantom{1}0
+  \end{aligned}
+  \,\right|
+\]
+Das Gleichungssystem ist \emph{eindeutig lösbar} und hat die Lösung
+\[
+  x = 3; \quad y = 2.
+\]
+
+\emph{2.\ Fall:}
+\[
+  \left|\,
+  \begin{aligned}
+    2\,x + 3\,y &= 12 \\
+    4\,x + 6\,y &= 24
+  \end{aligned}
+  \,\right|
+\]
+Dieses Gleichungssystem besteht nur formal aus zwei Gleichungen, denn die \emph{zweite Gleichung sagt dasselbe aus wie die erste}. (Sie geht aus der ersten durch Multiplikation beider Seiten mit $2$ hervor.)
+
+Man nennt zwei derartige Gleichungen \textbf{linear abhängig}\index{linear abhängig} voneinander.
+
+Da in diesem Falle im Grunde genommen nur \emph{eine} Gleichung mit zwei Unbekannten vorhanden ist, muß das Gleichungssystem \emph{unendlich viele Lösungen} besitzen, so u.\,a.
+\[
+  x = 3;\; y = 2 \qquad x = 0;\; y = 4 \qquad x = 6;\; y = 0
+\]
+usw.
+
+Der Versuch, ein lineares Gleichungssystem mit zwei voneinander abhängigen Gleichungen mit Hilfe eines der drei Lösungsverfahren zu lösen, führt immer auf eine identische Gleichung, in der die Unbekannten nicht mehr auftreten. So führt z.\,B.\ das Additionsverfahren (Multiplikation der ersten Gleichung mit $-2$) auf die Identität
+\[
+  0 \equiv 0.
+\]
+
+\emph{3.\ Fall:}
+\[
+  \left|\,
+  \begin{aligned}
+    2\,x + 3\,y &= 12 \\
+    4\,x + 6\,y &= 30
+  \end{aligned}
+  \,\right|
+\]
+In diesem Falle sind zwar zwei voneinander unabhängige Gleichungen gegeben, die beiden \emph{Gleichungen widersprechen} jedoch \emph{einander}. Während nämlich nach der ersten Gleichung $2\,x + 3\,y = 12$ sein soll, müßte nach der zweiten Gleichung $2\,x + 3\,y = 15$ sein. Das ist aber nicht möglich.
+
+Ein derartiges Gleichungssystem, bei dem die beiden Gleichungen einander widersprechen, kann \emph{keine Lösung} besitzen.
+
+Der Versuch, ein solches Gleichungssystem zu lösen, führt stets auf eine Ungleichung. So liefert z.\,B.\ das Additionsverfahren (erste Gleichung mit $-2$ multipliziert) die Ungleichung
+\[
+  0 \neq 6.
+\]
+
+Damit gilt:
+\begin{merksatz}
+Ein lineares Gleichungssystem mit zwei Unbekannten liefert im allgemeinen eine eindeutige Lösung.
+
+Sind die beiden Gleichungen des Systems linear abhängig voneinander, so existiert keine eindeutige Lösung. In diesem Falle gibt es unendlich viele Lösungen.
+
+Stehen die beiden Gleichungen im Widerspruch zueinander, so gibt es keine Lösung.
+\end{merksatz}
+
+\subsection{Schwierigere Gleichungssysteme}
+
+Ist ein Gleichungssystem mit zwei Unbekannten nicht von vornherein in der \emph{„Normalform“}
+\[
+  \left|\,
+  \begin{aligned}
+    a_1\,x + b_1\,y &= c_1 \\
+    a_2\,x + b_2\,y &= c_2
+  \end{aligned}
+  \,\right|
+\]
+gegeben, so bringt man es meist zunächst auf diese Form und löst es dann mit einem der drei Lösungsverfahren.
+
+\begin{beispiele}
+\textbf{1.}\quad
+$\left|\,
+\begin{aligned}
+  (x + 2)(y - 1) &= (x + 5)(y - 2) \\
+  (x - 4)(y + 7) &= (x - 3)(y + 4)
+\end{aligned}
+\,\right|$
+
+\loesung Durch Ausmultiplizieren und Ordnen wird zunächst die Normalform hergestellt:
+\[
+  \left|\,
+  \begin{aligned}
+    x - 3\,y &= -8 \\
+    3\,x - \phantom{3\,}y &= \phantom{-}16
+  \end{aligned}
+  \,\right|,
+\]
+woraus
+\[
+  \doppelunter{x = 7} \qquad \doppelunter{y = 5}
+\]
+folgt.
+
+\textbf{Probe:}
+\[
+  \begin{array}{r|l@{\qquad}r|l@{\qquad}l}
+    9 \cdot 4 & 12 \cdot 3 & 3 \cdot 12 & 4 \cdot 9 & \\
+    36 &= 36 & 36 &= 36 & \text{Beide Proben stimmen.}
+  \end{array}
+\]
+
+\textbf{2.}\quad
+$\left|\,
+\begin{aligned}
+  5(x - 2) - 3(y - 1) &= 0 \\
+  2(x - 2) + 7(y - 1) &= 0
+\end{aligned}
+\,\right|$
+
+\loesung Durch Ausmultiplizieren könnte man das Gleichungssystem zunächst wieder auf die Normalform bringen. Da aber die Unbekannten in beiden Gleichungen in denselben Verbindungen $x - 2$ bzw.\ $y - 1$ auftreten, kann man auch sofort das Additionsverfahren anwenden und dadurch eine Unbekannte eliminieren:
+\begin{align*}
+  \begin{array}{|rcrcr|l}
+    5(x - 2) & - & 3(y - 1) & = & 0 & \cdot\, 7 \\
+    2(x - 2) & + & 7(y - 1) & = & 0 & \cdot\, 3
+  \end{array} \\[3pt]
+  \begin{array}{|rcrcr|l}
+    35(x - 2) & - & 21(y - 1) & = & 0 & + \\
+    6(x - 2) & + & 21(y - 1) & = & 0 & +
+  \end{array} \\[3pt]
+  \begin{aligned}
+    41(x - 2) &= 0 \qquad\text{[vgl.\ Formel (6) auf Seite 66!]} \\
+    x - 2 &= 0 \\
+    \doppelunter{x} &= \doppelunter{2}
+  \end{aligned}
+\end{align*}
+$y$ wird am besten aus einer der Ausgangsgleichungen berechnet:
+\begin{align*}
+  5(2 - 2) - 3(y - 1) &= 0 \\
+  -3(y - 1) &= 0 \\
+  y - 1 &= 0 \\
+  \doppelunter{y} &= \doppelunter{1} \qquad\text{Probe!}
+\end{align*}
+
+\textbf{3.}\quad $(u + v) : (u + 1) : (9 - v) = 3 : 2 : 1$
+
+\loesung Zerlegung der fortlaufenden Proportion in zwei Einzelproportionen:
+\[
+  \left|\,
+  \begin{aligned}
+    (u + v) : (u + 1) &= 3 : 2 \\
+    (u + 1) : (9 - v) &= 2 : 1
+  \end{aligned}
+  \,\right|
+\]
+Produktgleichungen:
+\[
+  \left|\,
+  \begin{aligned}
+    2(u + v) &= 3(u + 1) \\
+    u + 1 &= 2(9 - v)
+  \end{aligned}
+  \,\right|
+\]
+Ausmultiplizieren und ordnen:
+\[
+  \left|\,
+  \begin{aligned}
+    -u + 2\,v &= \phantom{1}3 \\
+    u + 2\,v &= 17
+  \end{aligned}
+  \,\right|
+\]
+Addition:
+\begin{align*}
+  4\,v &= 20 \\
+  \doppelunter{v = 5} &\qquad \doppelunter{u = 7}
+\end{align*}
+\textbf{Probe:} $12 : 8 : 4 = 3 : 2 : 1$ \qquad Probe stimmt.
+
+\textbf{4.}\quad
+$\left|\,
+\begin{aligned}
+  \frac{3\,x - 2}{x - 4} - \frac{y + 8}{y - 2} &= 2 \\[3pt]
+  \frac{x + 1}{x - 3} + \frac{y - 7}{y + 1} &= 2
+\end{aligned}
+\,\right|$
+
+\loesung Beseitigung der Brüche durch Multiplikation mit den Hauptnennern:
+\[
+  \left|\,
+  \begin{aligned}
+    (3\,x - 2)(y - 2) - (y + 8)(x - 4) &= 2 \cdot (x - 4)(y - 2) \\
+    (x + 1)(y + 1) + (y - 7)(x - 3) &= 2 \cdot (x - 3)(y + 1)
+  \end{aligned}
+  \,\right|
+\]
+Ausmultiplizieren der Klammern und ordnen:
+\begin{gather*}
+  \begin{array}{|rcrcr|l}
+    -10\,x & + & 10\,y & = & -20 & : 10 \\
+    -8\,x & + & 4\,y & = & -28 & : (-4)
+  \end{array} \\[3pt]
+  \begin{array}{|rcrcr|l}
+    -x & + & y & = & -2 & + \\
+    2\,x & - & y & = & 7 & +
+  \end{array} \\[3pt]
+  \doppelunter{x = 5} \qquad \doppelunter{y = 3} \qquad \text{Probe!}
+\end{gather*}
+
+\textbf{5.}\quad
+$\begin{array}{|l|l}
+  a\,x + b\,y = a^2 + 2\,a\,b - b^2 & \cdot\, a \\
+  b\,x - a\,y = b^2 + 2\,a\,b - a^2 & \cdot\, b
+\end{array}$
+
+\loesung Additionsverfahren (die Erweiterungsfaktoren stehen bereits neben dem Gleichungssystem):
+\[
+  \left|\,
+  \begin{aligned}
+    a^2\,x + a\,b\,y &= a^3 + 2\,a^2\,b - a\,b^2 \\
+    b^2\,x - a\,b\,y &= b^3 + 2\,a\,b^2 - a^2\,b
+  \end{aligned}
+  \,\right|
+\]
+\begin{align*}
+  a^2\,x + b^2\,x &= a^3 + a^2\,b + a\,b^2 + b^3 \\
+  x(a^2 + b^2) &= a^3 + a^2\,b + a\,b^2 + b^3 \\
+  x &= \frac{a^3 + a^2\,b + a\,b^2 + b^3}{a^2 + b^2}
+\end{align*}
+Durch partielle Division läßt sich dieses Ergebnis noch weiter vereinfachen zu
+\[
+  \doppelunter{x = a + b}.
+\]
+Setzt man diesen Wert für $x$ in die erste Gleichung ein, so ergibt sich
+\begin{align*}
+  a^2 + a\,b + b\,y &= a^2 + 2\,a\,b - b^2 \\
+  b\,y &= a\,b - b^2 = b(a - b) \\
+  \doppelunter{y} &= \doppelunter{a - b}.
+\end{align*}
+\textbf{Probe:}
+\[
+  \begin{array}{r|l@{\quad}r|l}
+    a(a + b) + b(a - b) & a^2 + 2\,a\,b - b^2 & b(a + b) - a(a - b) & b^2 + 2\,a\,b - a^2 \\
+    a^2 + a\,b + a\,b - b^2 & a^2 + 2\,a\,b - b^2 & a\,b + b^2 - a^2 + a\,b & b^2 + 2\,a\,b - a^2 \\
+    a^2 + 2\,a\,b - b^2 &= a^2 + 2\,a\,b - b^2 & b^2 + 2\,a\,b - a^2 &= b^2 + 2\,a\,b - a^2
+  \end{array}
+\]
+Die Probe stimmt.
+
+\textbf{6.}\quad
+$\left|\,
+\begin{aligned}
+  \frac{m}{x + m} + \frac{n}{y + n} &= 1 \\[3pt]
+  \frac{n}{x + m} - \frac{m}{y + n} &= 2
+\end{aligned}
+\,\right|$
+
+\loesung In diesem Beispiel würde die Multiplikation mit dem Hauptnenner auf sehr umständliche Gleichungen führen. Da die Unbekannten hier wieder nur in ganz bestimmten Verbindungen, nämlich $\dfrac{1}{x + m}$ und $\dfrac{1}{y + n}$ auftreten, kann sofort das Additionsverfahren angewendet werden (vgl.\ Beispiel~2!).
+\begin{gather*}
+  \renewcommand{\arraystretch}{2.1}
+  \begin{array}{|rcrcl|l}
+    \dfrac{m}{x + m} & + & \dfrac{n}{y + n} & = & 1 & \cdot\, m \\
+    \dfrac{n}{x + m} & - & \dfrac{m}{y + n} & = & 2 & \cdot\, n
+  \end{array} \\[4pt]
+  \renewcommand{\arraystretch}{2.1}
+  \begin{array}{|rcrcl|l}
+    \dfrac{m^2}{x + m} & + & \dfrac{m\,n}{y + n} & = & m & + \\
+    \dfrac{n^2}{x + m} & - & \dfrac{m\,n}{y + n} & = & 2\,n & +
+  \end{array}
+\end{gather*}
+\begin{align*}
+  \frac{m^2 + n^2}{x + m} &= m + 2\,n \\
+  x + m &= \frac{m^2 + n^2}{m + 2\,n} \\
+  x &= \frac{m^2 + n^2}{m + 2\,n} - m = \frac{m^2 + n^2 - m^2 - 2\,m\,n}{m + 2\,n} \\
+  \doppelunter{x} &= \doppelunter{\frac{n(n - 2\,m)}{m + 2\,n}}.
+\end{align*}
+Statt $y$ dadurch zu berechnen, daß man den gefundenen Wert für $x$ in eine der beiden Ausgangsgleichungen einsetzt, wird es einfacher, wenn man das Additionsverfahren ein zweites Mal anwendet, um $x$ zu eliminieren (Multiplikation der ersten Gleichung mit $n$, der zweiten Gleichung mit $-m$):
+\[
+  \renewcommand{\arraystretch}{2.1}
+  \begin{array}{|rcrcl|l}
+    \dfrac{m\,n}{x + m} & + & \dfrac{n^2}{y + n} & = & n & + \\
+    -\dfrac{m\,n}{x + m} & + & \dfrac{m^2}{y + n} & = & -2\,m & +
+  \end{array}
+\]
+\begin{align*}
+  \frac{m^2 + n^2}{y + n} &= n - 2\,m \\
+  y + n &= \frac{m^2 + n^2}{n - 2\,m} \\
+  y &= \frac{m^2 + n^2}{n - 2\,m} - n = \frac{m^2 + n^2 - n^2 + 2\,m\,n}{n - 2\,m} \\
+  \doppelunter{y} &= \doppelunter{\frac{m(m + 2\,n)}{n - 2\,m}}.
+\end{align*}
+Probe für die erste Gleichung:
+\[
+  \renewcommand{\arraystretch}{2.4}
+  \begin{array}{r|l}
+    \dfrac{m}{\dfrac{n(n - 2\,m)}{m + 2\,n} + m} + \dfrac{n}{\dfrac{m(m + 2\,n)}{n - 2\,m} + n} & 1 \\
+    \dfrac{m(m + 2\,n)}{n(n - 2\,m) + m(m + 2\,n)} + \dfrac{n(n - 2\,m)}{m(m + 2\,n) + n(n - 2\,m)} & 1 \\
+    \dfrac{m^2 + 2\,m\,n}{m^2 + n^2} + \dfrac{n^2 - 2\,m\,n}{m^2 + n^2} & 1 \\
+    \dfrac{m^2 + n^2}{m^2 + n^2} &= 1
+  \end{array}
+\]
+Die Probe für die zweite Gleichung sei dem Leser überlassen.
+
+\textbf{7.}\quad \emph{Eine zweiziffrige Zahl, bei der die erste Ziffer doppelt so groß ist wie die zweite, besitzt die Quersumme $12$. Wie heißt die Zahl?}
+
+\loesung Die erste Ziffer der Zahl sei $x$, die zweite Ziffer $y$. Da die erste Ziffer doppelt so groß sein soll wie die zweite, muß
+\[
+  x = 2\,y
+\]
+sein. Da die Quersumme der Zahl $12$ ergeben soll, muß
+\[
+  x + y = 12
+\]
+sein. Aus dem Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    x &= 2\,y \\
+    x + y &= 12
+  \end{aligned}
+  \,\right|
+\]
+folgt
+\[
+  \doppelunter{x = 8} \qquad \doppelunter{y = 4}.
+\]
+Die gesuchte Zahl ist demnach die Zahl $84$. \qquad Probe!
+
+\textbf{8.}\quad \emph{Vergrößert man die Spannung in einem Stromkreis um $5\,\mathrm{V}$ und vermindert man den Widerstand um $2\,\Omega$, so wird die Stromstärke $4,5\,\mathrm{A}$. Vermindert man dagegen die Spannung um $4\,\mathrm{V}$ bei gleichzeitiger Vergrößerung des Widerstandes um $6\,\Omega$, so sinkt die Stromstärke auf $2\,\mathrm{A}$ ab. Wie groß sind die ursprüngliche Stromstärke, die Spannung und der Widerstand?}
+
+\loesung Die ursprünglichen Größen von Spannung und Widerstand seien $U$ und $R$. Dann folgt aus dem Aufgabentext auf Grund des \person{Ohm}schen Gesetzes:
+\begin{align*}
+  U + 5\,\mathrm{V} &= (R - 2\,\Omega) \cdot 4,5\,\mathrm{A} \\
+  \text{und}\qquad U - 4\,\mathrm{V} &= (R + 6\,\Omega) \cdot 2\,\mathrm{A}.
+\end{align*}
+Die Auflösung dieses Gleichungssystems liefert
+\[
+  U = 40\,\mathrm{V} \quad\text{und}\quad R = 12\,\Omega.
+\]
+Folglich betrug die ursprüngliche Spannung im Stromkreis $U = 40\,\mathrm{V}$, der ursprüngliche Widerstand $R = 12\,\Omega$ und die ursprüngliche Stromstärke $I = \dfrac{U}{R} = 3,33\,\mathrm{A}$.
+
+\textbf{9.}\quad \emph{Es stehen zwei Sorten Alkohol zur Verfügung: $72$prozentiger und $96$prozentiger. Wieviel muß man von jeder Sorte nehmen, wenn man $50\,\mathrm{l}$ $80$prozentigen Alkohol benötigt?}
+
+\loesung Man muß $x\,\mathrm{l}$ des $72$prozentigen und $y\,\mathrm{l}$ des $96$prozentigen Alkohols nehmen. Da $50\,\mathrm{l}$ benötigt werden, muß
+\[
+  x + y = 50
+\]
+sein.
+
+Da $1\,\mathrm{l}$ des $72$prozentigen Alkohols $0,72\,\mathrm{l}$ reinen Alkohol enthält, enthalten $x\,\mathrm{l}$ des $72$prozentigen Alkohols $0,72 \cdot x\,\mathrm{l}$ reinen Alkohol. Entsprechend sind in $y\,\mathrm{l}$ des $96$prozentigen Alkohols $0,96 \cdot y\,\mathrm{l}$ und in $50\,\mathrm{l}$ des $80$prozentigen Alkohols $0,80 \cdot 50\,\mathrm{l}$ reiner Alkohol enthalten. Der Vergleich der vorhandenen Mengen an reinem Alkohol ergibt
+\[
+  0,72 \cdot x + 0,96 \cdot y = 0,80 \cdot 50.
+\]
+Aus den beiden so gefundenen Gleichungen
+\[
+  \left|\,
+  \begin{aligned}
+    0,72 \cdot x + 0,96 \cdot y &= 0,80 \cdot 50 \\
+    x + \phantom{0,96 \cdot{}} y &= 50
+  \end{aligned}
+  \,\right|
+\]
+folgt
+\[
+  x = \gemischt{33}{1}{3} \quad\text{und}\quad y = \gemischt{16}{2}{3}.
+\]
+Es müssen demnach $\gemischt{33}{1}{3}\,\mathrm{l}$ des $72$prozentigen und $\gemischt{16}{2}{3}\,\mathrm{l}$ des $96$prozentigen Alkohols gemischt werden, wenn man $50\,\mathrm{l}$ $80$prozentigen Alkohol benötigt.
+
+\textbf{10.}\quad \emph{Eine Platte aus Messingblech hat die Masse $9,405\,\mathrm{kg}$ und die Abmessungen $500 \times 500 \times 4,4$ (Maße in $\mathrm{mm}$). Wieviel Kupfer und wieviel Zink sind in der Legierung enthalten? ($\varrho_{\mathrm{Cu}} = 8,9\,\mathrm{kg \cdot dm^{-3}}$; $\varrho_{\mathrm{Zn}} = 7,14\,\mathrm{kg \cdot dm^{-3}}$)}
+
+\loesung Die Platte enthält $x\,\mathrm{kg}$ Cu und $y\,\mathrm{kg}$ Zn. Beide Massen ergeben zusammen die Masse der Platte:
+\[
+  x\,\mathrm{kg} + y\,\mathrm{kg} = 9,405\,\mathrm{kg}
+\]
+$x\,\mathrm{kg}$ Cu besitzen ein Volumen
+\[
+  V_{\mathrm{Cu}} = \frac{M_{\mathrm{Cu}}}{\varrho_{\mathrm{Cu}}} = \frac{x\,\mathrm{kg}}{8,9\,\mathrm{kg/dm^3}} = \frac{x}{8,9}\,\mathrm{dm^3},
+\]
+$y\,\mathrm{kg}$ Zn besitzen ein Volumen
+\[
+  V_{\mathrm{Zn}} = \frac{M_{\mathrm{Zn}}}{\varrho_{\mathrm{Zn}}} = \frac{y\,\mathrm{kg}}{7,14\,\mathrm{kg/dm^3}} = \frac{y}{7,14}\,\mathrm{dm^3}.
+\]
+Die beiden Volumen ergeben zusammen das Volumen der Platte
+\[
+  V_{\mathrm{Cu}} + V_{\mathrm{Zn}} = V_{\text{Platte}} = 5 \cdot 5 \cdot 0,044\,\mathrm{dm^3},
+\]
+also
+\[
+  \frac{x}{8,9}\,\mathrm{dm^3} + \frac{y}{7,14}\,\mathrm{dm^3} = 1,1\,\mathrm{dm^3}.
+\]
+Aus dem Gleichungssystem
+\[
+  \left|\,
+  \begin{aligned}
+    x + y &= 9,405 \\
+    \frac{x}{8,9} + \frac{y}{7,14} &= 1,1
+  \end{aligned}
+  \,\right|
+\]
+ergibt sich
+\[
+  x = 7,843 \quad\text{und}\quad y = 1,562.
+\]
+Die Legierung enthält also $7,843\,\mathrm{kg}$ Cu und $1,562\,\mathrm{kg}$ Zn.
+\end{beispiele}
+
+\section{Lineare Gleichungssysteme mit drei und mehr Unbekannten}\label{sec:lgs-mehr}
+
+\subsection{Begriffserklärungen}
+
+Eine lineare Gleichung mit $n$ Unbekannten $x_1$, $x_2$, $x_3$, \dots, $x_n$ läßt sich stets in der Form
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:lin-gl-n}
+  a_1\,x_1 + a_2\,x_2 + a_3\,x_3 + \dots + a_n\,x_n = b
+\end{empheq}
+schreiben, wobei die Koeffizienten $a_1$, $a_2$, $a_3$, \dots, $a_n$ und $b$ beliebige, aber feste Zahlenwerte bedeuten.
+
+Eine Wertezusammenstellung $x_1$, $x_2$, $x_3$, \dots, $x_n$, die diese Gleichung erfüllt, heißt \emph{Lösung} der linearen Gleichung~\eqref{eq:lin-gl-n} mit $n$ Unbekannten.
+
+Ähnlich wie bei den linearen Gleichungssystemen mit zwei Unbekannten gilt auch hier:
+
+\begin{merksatz}
+Zur eindeutigen Bestimmung der $n$ Unbekannten $x_1$, $x_2$, \dots, $x_n$ sind \emph{$n$ linear unabhängige Gleichungen} erforderlich. Sind alle diese $n$ Bestimmungsgleichungen linear, so nennt man die Gesamtheit aller $n$ Gleichungen ein lineares \emph{Gleichungssystem von $n$ Gleichungen mit $n$ Unbekannten}\index{Gleichungssystem!lineares, mit $n$ Unbekannten}.
+
+Ein System von $n$ linearen Gleichungen mit $n$ Unbekannten besitzt im allgemeinen \emph{eine eindeutige Lösung}. Sind mindestens zwei der $n$ Gleichungen \emph{linear voneinander abhängig}, so gibt es \emph{unendlich viele Lösungen}. Besteht zwischen mindestens zwei der $n$ Gleichungen des Systems ein \emph{Widerspruch}, so gibt es \emph{keine Lösung}.
+\end{merksatz}
+
+Besitzt ein Gleichungssystem mit $n$ Unbekannten \emph{weniger als $n$} voneinander unabhängige Gleichungen, so nennt man es \emph{unterbestimmt}\index{Gleichungssystem!unterbestimmtes}. Es besitzt dann \emph{unendlich viele Lösungen}, sofern die Gleichungen einander nicht widersprechen. Besitzt ein Gleichungssystem mit $n$ Unbekannten \emph{mehr als $n$} voneinander unabhängige Gleichungen, so nennt man es \emph{überbestimmt}\index{Gleichungssystem!überbestimmtes}. Ein überbestimmtes Gleichungssystem besitzt \emph{keine Lösung}.
+
+\subsection{Lösungsverfahren für lineare Gleichungssysteme mit drei und mehr Unbekannten}
+
+Das Grundprinzip für die Lösung eines linearen Gleichungssystems mit $n$ Unbekannten ist das gleiche wie das für Gleichungssysteme mit zwei Unbekannten. Man eliminiert aus den $n$ Gleichungen eine Unbekannte und verschafft sich so $n - 1$ neue, voneinander unabhängige Gleichungen mit $n - 1$ Unbekannten. Aus diesen eliminiert man erneut eine der verbliebenen Unbekannten, so daß ein neues Gleichungssystem von $n - 2$ Gleichungen mit $n - 2$ Unbekannten entsteht. Dieses Verfahren wird so lange fortgesetzt, bis zum Schluß nur noch eine Gleichung mit einer Unbekannten übrigbleibt. Diese Gleichung wird gelöst und mit Hilfe der gefundenen Lösung werden dann die übrigen Unbekannten schrittweise aus den während des Eliminationsprozesses entstandenen Gleichungen bestimmt.
+
+\begin{beispiele}
+\textbf{1.}\quad
+$\left|\,
+\begin{aligned}
+  4\,x + \phantom{2\,}y - 2\,z &= \phantom{1}0 \\
+  3\,x + 2\,y + 3\,z &= 16 \\
+  5\,x - \phantom{2\,}y + 3\,z &= 12
+\end{aligned}
+\,\right|$
+
+\loesung Zur Elimination eignet sich in diesem Gleichungssystem besonders die Unbekannte $y$. Addiert man nämlich die erste und die dritte Gleichung, so ergibt sich
+\[
+  9\,x + z = 12.
+\]
+Multipliziert man die dritte Gleichung mit $2$ und addiert dazu dann die zweite Gleichung, so erhält man
+\[
+  13\,x + 9\,z = 40.
+\]
+Um die langatmige Beschreibung des Rechenganges zu vermeiden, notiert man die Erweiterungsfaktoren der einzelnen Gleichungen am Rande des Gleichungssystems, so daß die Rechnung wie folgt aussieht:
+\begin{gather*}
+  \begin{array}{|rcrcrcr|r|r}
+    4\,x & + & y & - & 2\,z & = & 0 & +1 & \\
+    3\,x & + & 2\,y & + & 3\,z & = & 16 & & +1 \\
+    5\,x & - & y & + & 3\,z & = & 12 & +1 & +2
+  \end{array} \\[3pt]
+  \begin{array}{|rcrcr|r}
+    9\,x & + & z & = & 12 & +9 \\
+    13\,x & + & 9\,z & = & 40 & -1
+  \end{array} \\[3pt]
+  \begin{aligned}
+    68\,x &= 68 \\
+    \doppelunter{x} &= \doppelunter{1}
+  \end{aligned}
+\end{gather*}
+Mit diesem Wert $x = 1$ bestimmt man nun die Unbekannte $z$ aus einer der beiden Gleichungen des Gleichungssystems mit zwei Unbekannten:
+\begin{align*}
+  9 \cdot 1 + z &= 12 \\
+  \doppelunter{z} &= \doppelunter{3}
+\end{align*}
+Schließlich erhält man die letzte Unbekannte $y$ aus einer der gegebenen Gleichungen des Gleichungssystems mit drei Unbekannten:
+\begin{align*}
+  4 \cdot 1 + y - 2 \cdot 3 &= 0 \\
+  \doppelunter{y} &= \doppelunter{2}
+\end{align*}
+Die Probe ist an sämtlichen Ausgangsgleichungen durchzuführen:
+\[
+  4 + 2 - 6 = 0 \qquad 3 + 4 + 9 = 16 \qquad 5 - 2 + 9 = 12
+\]
+Alle drei Proben stimmen.
+
+\textbf{2.}\quad
+$\left|\,
+\begin{aligned}
+  x - 2\,y + 3\,z &= 8 \\
+  x - \phantom{2\,}y \phantom{{}+ 3\,z} &= 2 \\
+  x \phantom{{}- 2\,y} - \phantom{3\,}z &= 4
+\end{aligned}
+\,\right|$
+
+\loesung Mit Hilfe der zweiten und dritten Gleichung lassen sich hier sowohl $y$ als auch $z$ allein durch $x$ ausdrücken:
+\begin{align*}
+  \text{(a)} &\qquad y = x - 2 \\
+  \text{(b)} &\qquad z = x - 4
+\end{align*}
+Setzt man dies in die erste Gleichung ein, so ergibt sich eine Gleichung mit der einen Unbekannten $x$:
+\[
+  x - 2(x - 2) + 3(x - 4) = 8,
+\]
+woraus
+\[
+  \doppelunter{x = 8}
+\]
+folgt. Aus (a) und (b) erhält man mit diesem Wert
+\[
+  \doppelunter{y = 6} \qquad\text{und}\qquad \doppelunter{z = 4}. \qquad \text{Probe!}
+\]
+
+\textbf{3.}\quad \emph{Drei Arbeiter A, B und C haben eine Arbeit auszuführen. Arbeiten A und B gemeinsam, so dauert die Arbeit $12$~Tage; A und C benötigen zusammen $15$~Tage und bei B und C würde es $20$~Tage dauern, bis die Arbeit fertig ist. Wie lange würde jeder Arbeiter brauchen, wenn er die Arbeit allein ausführen müßte? Wie lange würde es dauern, wenn alle drei gemeinsam arbeiteten?}
+
+\loesung A benötigt $x$~Tage, B $y$~Tage und C $z$~Tage zur Bewältigung der Arbeit. Dann schafft A an einem Tage $\dfrac{1}{x}$, B an einem Tage $\dfrac{1}{y}$ und C an einem Tage $\dfrac{1}{z}$ der Arbeit.
+
+Da A und B zusammen $12$~Tage brauchen, schaffen sie zusammen an einem Tage $\dfrac{1}{12}$ der Arbeit. Folglich gilt
+\[
+  \frac{1}{x} + \frac{1}{y} = \frac{1}{12}.
+\]
+Entsprechend erhält man
+\[
+  \frac{1}{x} + \frac{1}{z} = \frac{1}{15}
+\]
+und
+\[
+  \frac{1}{y} + \frac{1}{z} = \frac{1}{20}.
+\]
+Löst man dieses Gleichungssystem mit Hilfe des Additionsverfahrens zunächst nach $\dfrac{1}{x}$, $\dfrac{1}{y}$ und $\dfrac{1}{z}$ auf, so ergibt sich
+\[
+  \frac{1}{x} = \frac{1}{20} \qquad \frac{1}{y} = \frac{1}{30} \qquad \frac{1}{z} = \frac{1}{60},
+\]
+woraus
+\[
+  x = 20 \qquad y = 30 \qquad z = 60
+\]
+folgt. Demnach würde A allein $20$~Tage, B allein $30$~Tage und C allein $60$~Tage zur Bewältigung der Arbeit benötigen.
+
+Arbeiten sie alle drei gemeinsam, so schaffen sie an einem Tage
+\[
+  \frac{1}{20} + \frac{1}{30} + \frac{1}{60} = \frac{1}{10}
+\]
+der Arbeit. Folglich würden sie $10$~Tage benötigen, wenn sie gemeinsam arbeiteten.
+
+\textbf{4.}\quad
+$\setlength{\arraycolsep}{2.5pt}
+\begin{array}{|rcrcrcrcrcl|r|r|r}
+  3\,x_1 & - & 2\,x_2 & + & 4\,x_3 & - & 4\,x_4 & + & 3\,x_5 & = & 5 & +1 & +1 & +1 \\
+  4\,x_1 & + & 2\,x_2 & - & 3\,x_3 & - & 2\,x_4 & + & x_5 & = & -3 & & +1 & -2 \\
+  2\,x_1 & + & 3\,x_2 & + & x_3 & + & 4\,x_4 & - & 4\,x_5 & = & 4 & +1 & & \\
+  x_1 & - & 5\,x_2 & + & 2\,x_3 & - & 6\,x_4 & + & 4\,x_5 & = & -1 & & -1 & \\
+  5\,x_1 & + & x_2 & + & 3\,x_3 & & & + & 5\,x_5 & = & 10 & & &
+\end{array}$
+
+\loesung Da die letzte Gleichung die Unbekannte $x_4$ nicht enthält, kann diese Gleichung in ein neues Gleichungssystem mit vier Unbekannten übernommen werden. Es sind dazu noch drei weitere Gleichungen ohne $x_4$ aufzustellen. (Die Erweiterungsfaktoren hierfür wurden bereits am Rande des Gleichungssystems notiert.) Es entsteht:
+\[
+  \setlength{\arraycolsep}{2.5pt}
+  \begin{array}{l@{\quad}|rcrcrcrcl|r|r|r}
+    \text{(a)} & 5\,x_1 & + & x_2 & + & 3\,x_3 & + & 5\,x_5 & = & 10 & & & +1 \\
+    \text{(b)} & 5\,x_1 & + & x_2 & + & 5\,x_3 & - & x_5 & = & 9 & & +1 & +5 \\
+    \text{(c)} & 6\,x_1 & + & 5\,x_2 & - & x_3 & & & = & 3 & +1 & & \\
+    \text{(d)} & -5\,x_1 & - & 6\,x_2 & + & 10\,x_3 & + & x_5 & = & 11 & & +1 &
+  \end{array}
+\]
+Elimination von $x_5$ (warum?):
+\[
+  \setlength{\arraycolsep}{2.5pt}
+  \begin{array}{l@{\quad}|rcrcrcr|l|r}
+    \text{(c)} & 6\,x_1 & + & 5\,x_2 & - & x_3 & = & 3 & & -5 \\
+    \text{(e)} & & - & 5\,x_2 & + & 15\,x_3 & = & 20 & : 5 & \\
+    \text{(f)} & 30\,x_1 & + & 6\,x_2 & + & 28\,x_3 & = & 55 & & +1
+  \end{array}
+\]
+Elimination von $x_1$:
+\[
+  \setlength{\arraycolsep}{2.5pt}
+  \begin{array}{l@{\quad}|rcrcr|r}
+    \text{(g)} & -x_2 & + & 3\,x_3 & = & 4 & +11 \\
+    \text{(h)} & -19\,x_2 & + & 33\,x_3 & = & 40 & -1
+  \end{array}
+\]
+Elimination von $x_3$:
+\begin{align*}
+  8\,x_2 &= 4 \\
+  \doppelunter{x_2} &= \doppelunter{\frac{1}{2}}
+\end{align*}
+$x_3$ aus (g):
+\begin{align*}
+  -\frac{1}{2} + 3\,x_3 &= 4 \\
+  \doppelunter{x_3} &= \doppelunter{\frac{3}{2}}
+\end{align*}
+$x_1$ aus (c):
+\begin{align*}
+  6\,x_1 + 5 \cdot \frac{1}{2} - \frac{3}{2} &= 3 \\
+  \doppelunter{x_1} &= \doppelunter{\frac{1}{3}}
+\end{align*}
+$x_5$ aus (b):
+\begin{align*}
+  5 \cdot \frac{1}{3} + \frac{1}{2} + 5 \cdot \frac{3}{2} - x_5 &= 9 \\
+  \doppelunter{x_5} &= \doppelunter{\frac{2}{3}}
+\end{align*}
+$x_4$ aus der zweiten Gleichung des Gleichungssystems:
+\begin{align*}
+  4 \cdot \frac{1}{3} + 2 \cdot \frac{1}{2} - 3 \cdot \frac{3}{2} - 2\,x_4 + \frac{2}{3} &= -3 \\
+  \doppelunter{x_4} &= \doppelunter{\frac{3}{4}}
+\end{align*}
+Die Lösung des Gleichungssystems lautet demnach
+\[
+  x_1 = \frac{1}{3} \qquad x_2 = \frac{1}{2} \qquad x_3 = \frac{3}{2} \qquad x_4 = \frac{3}{4} \qquad x_5 = \frac{2}{3}. \qquad \text{Probe!}
+\]
+\end{beispiele}
+
+% =============================================================================
+% AUFGABEN 237 bis 247 (S. 200-204)
+% =============================================================================
+\begin{aufgabenblock}{237}{247}
+% Lokale Lockerung: hohe Gleichungssysteme duerfen ohne \needspace/\nopagebreak umbrechen
+\renewcommand{\aufgabe}[1][]{%
+  \par\vspace{3pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}%
+}
+
+Löse die folgenden Gleichungssysteme mit allen drei Lösungsverfahren und entscheide, welches das günstigste ist!
+
+\aufgabe[237]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} 3\,x + y &= 14 \\ 2\,x - y &= \phantom{1}1 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 2\,x + 3\,y &= -14 \\ x + 2\,y &= -\phantom{1}8 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 9\,x - 8\,y &= 14 \\ 5\,x - 4\,y &= 10 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 5\,x + 8\,y &= 28 \\ \frac{3\,x}{4\,y} &= \frac{2}{3} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 6\,x - 5\,y &= 1 \\ 9\,x - 7\,y &= 8 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 3\,x + y &= -5 \\ 2\,y + x &= \phantom{-}5 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 2,4\,x - 4,5\,y &= 1,5 \\ 10,5\,y - 3,6\,x &= 1,5 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 3\,x - y &= 8 \\ 0,4\,x + 0,06\,y &= 3 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{2} + \frac{y}{6} &= \gemischt{2}{5}{6} \\[2pt] \frac{x}{3} + \frac{y}{4} &= 3 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{3} + \frac{y}{6} &= -\phantom{1}4 \\[2pt] \frac{2\,x}{3} + \frac{5\,y}{6} &= -11 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[238]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} a\,x + y &= 2\,a + b \\ a\,x - y &= -b \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 0,6\,x + 3,5\,y &= 22,3 \\ 1,4\,y - 0,9\,x &= 1,15 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 28\,x - 57\,y &= \phantom{2}55 \\ 49\,x + \phantom{5}4\,y &= 200 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 15\,x + 23\,y + 10 &= 0 \\ 9\,x + 12\,y + \phantom{1}6 &= 0 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 15\,x - 10\,y &= 25 \\ 10\,x + 15\,y &= 60 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 21\,x - 9\,y + \phantom{1}3 &= 0 \\ 4\,x - 5\,y + 17 &= 0 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x &= 3\,y - \phantom{1}2 \\ x &= 5\,y - 12 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 0,80\,x - 0,25\,y &= 0,60 \\ 0,64\,x + 1,25\,y &= 6,28 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{3} + \frac{y}{8} &= 9 \\[2pt] \frac{x}{9} - \frac{y}{10} &= -\frac{2}{5} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 4\,x - 9\,y &= 1 \\[2pt] \frac{x - y}{x + y} &= \frac{2}{3} \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[239]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} 10\,x - \phantom{1}9\,y &= 12 \\ 25\,x - 12\,y &= 51 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 4\,x - y &= 1 \\ 12\,x &= 3(y + 1) \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + 3\,y &= 20 \\ x - 5\,y &= 12 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 1,2\,x + 3,5\,y &= 0,827 \\ 2,8\,x + 1,5\,y &= 1,063 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + 2\,y &= 6(x - 3\,y) \\[2pt] 7(x - 3\,y) &= \frac{x}{4} + 6 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 8\,x + 5\,y &= 63 \\ 7\,x - 5\,y &= 27 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 10(3\,x + 5) &= 2(16 - 3\,y) \\ 6(1 - 7\,x) &= 5(4\,y - 10) \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{1}{2}\,x + \frac{1}{3}\,y &= \phantom{4}7 \\[2pt] 2\,x + 3\,y &= 43 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{2} + \frac{y}{2} &= \phantom{1}4 \\[2pt] 3(x + y) &= 10 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{2\,x + 3}{9} - \frac{y + 9}{8} &= 0 \\[2pt] \frac{5\,x - 12}{8} - \frac{3\,y - 10}{7} &= 1 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[240]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} \frac{5}{2\,x} - \frac{2}{3\,y} &= \frac{1}{2} \\[2pt] \frac{7}{2\,x} + \frac{5}{3\,y} &= 2 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{5\,x}{6} + \frac{7\,y}{4} &= 12 \\[2pt] \frac{2}{3}\,x + \frac{5}{4}\,y &= \phantom{1}9 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{7}{x} - \frac{3}{y} &= 4 \\[2pt] \frac{5}{x} - \frac{2}{y} &= 3 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x - 1}{x + 15} &= \frac{y - 6}{y + 2} \\[2pt] \frac{x - 3}{x} &= \frac{y - 4}{y - 1} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 15\,x - (7\,y + x) &= 7 \\ 13\,x - 2(7\,y - x) &= 1 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} b\,x + a\,y &= a + b \\ b^2\,x - a^2\,y &= 0 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + 3\,y &= a^2 + 3\,a\,b + b^2 \\ 3\,x - y &= a^2 - a\,b + b^2 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} (a - b)x + (a + b)y &= 2\,a \\ (a - b)x - (a + b)y &= 2\,b \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} (x - 6)(y - 3) &= (x - 4)(y - 4) \\ (x - 10)(y - 1) &= (x - 9)(y - 3) \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} (2\,x + 3\,y - 2) : (5\,x - 2\,y + 9) &= 2 : 3 \\ (x + 4\,y - 1) : (5\,x + 4\,y - 7) &= 1 : 2 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[241]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} \frac{2\,x + 1}{x - 4} - \frac{y + 2}{y - 1} &= 1 \\[2pt] \frac{3\,x - 1}{x - 3} - \frac{2\,y + 8}{y + 1} &= 1 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{a + b} - \frac{y}{a - b} &= a - b \\[2pt] \frac{x}{a} + \frac{y}{b} &= 2\,a \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} (3\,x + 4) : (3\,y + 5) &= 2 \\ (4\,x + 3) : (3\,y + 2) &= 3 \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} (2\,x - 7)(3\,y - 16) &= 2(3\,x - 13)(y - 5) \\ (3\,x - 17)(4\,y - 17) &= (4\,x - 29)(3\,y - 8) \end{aligned}\,\right|$
+  \task*(2) $(3\,x - 7) : (y + 7) : (x - y) = 5 : 3 : 1$
+  \task $\left|\,\begin{aligned} \frac{x}{2\,a - b} - \frac{y}{2\,a + b} &= \frac{8\,a\,b}{4\,a^2 - b^2} \\[2pt] \frac{x}{2\,a - b} + \frac{y}{2\,a + b} &= \frac{8\,a^2 + 2\,b^2}{4\,a^2 - b^2} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x + y + 1}{x - y + 1} &= \frac{a + 1}{a - 1} \\[2pt] \frac{x + y + 1}{x - y - 1} &= \frac{1 + b}{1 - b} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{3}{5\,x} + \frac{2}{3\,y} &= \frac{1}{3} \\[2pt] \frac{7}{10\,x} - \frac{5}{6\,y} &= \frac{1}{15} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{11}{2\,x - 3\,y} + \frac{18}{3\,x - 2\,y} &= 13 \\[2pt] \frac{27}{3\,x - 2\,y} - \frac{2}{2\,x - 3\,y} &= \phantom{1}1 \end{aligned}\,\right|$
+  \task*(2) $(x + 2\,y - 7) : (2\,y - x + 15) : (2\,x + y + 19) = 1 : 2 : 3$
+\end{tasks}
+
+\aufgabe[242]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} 4\,x - 6\,y + \phantom{1}5\,z &= \phantom{-1}27 \\ 2\,x + 3\,y - 10\,z &= -\phantom{1}69 \\ 10\,x + 9\,y + 15\,z &= \phantom{-}210 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 2\,x + \phantom{2\,}y - 3\,z &= \phantom{2}9 \\ 3\,x + 2\,y - \phantom{3\,}z &= 24 \\ 4\,x - 3\,y + 3\,z &= \phantom{2}1 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 6\,x + 10\,y - 15\,z &= \phantom{1}73 \\ 9\,x - 15\,y + 20\,z &= \phantom{1}32 \\ 8\,x + 25\,y - 35\,z &= 129 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 4\,x - 7\,y &= \phantom{2}4 \\ 5\,y - 3\,z &= 26 \\ 2\,z + \phantom{3\,}x &= \phantom{2}4 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 0,4\,x + 0,3\,y - 0,2\,z &= \phantom{2}4 \\ 0,6\,x - 0,5\,y + 0,3\,z &= \phantom{2}5 \\ 0,3\,x + 0,2\,y + 0,5\,z &= 22 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 2\,x - y &= \phantom{1}4 \\ 3\,x - z &= \phantom{1}6 \\ 2\,y - z &= 10 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x}{2} + \frac{y}{3} + \frac{z}{4} &= \gemischt{36}{1}{2} \\[2pt] \frac{x}{3} + \frac{y}{4} + \frac{z}{5} &= 27 \\[2pt] \frac{x}{5} + \frac{y}{6} + \frac{z}{7} &= 18 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{x + 3}{y + z} &= 2 \\[2pt] \frac{y + 3}{x + z} &= 1 \\[2pt] \frac{z + 3}{x + y} &= \frac{1}{2} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 5\,x + 4\,y + 3\,z &= \phantom{-}46 \\ 3\,x + 2\,y - 5\,z &= -\phantom{1}8 \\ x - \phantom{2\,}y + 4\,z &= \phantom{-}19 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + y + z &= 182 \\ x : y : z &= 7 : 5 : 2 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[243]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} a\,x + b\,y - c\,z &= b - c \\ c\,x - a\,y - b\,z &= -a - b \\ b\,x - c\,y + a\,z &= a - c \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x - y + z &= 2 \\ a\,x + b\,y &= 2\,a \\ (a - b)x + (a + b)y &= (a + b)z \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{1}{x} + \frac{2}{y} + \frac{3}{z} &= \frac{5}{12} \\[2pt] \frac{2}{x} - \frac{1}{y} - \frac{4}{z} &= \frac{5}{6} \\[2pt] \frac{3}{x} + \frac{5}{y} - \frac{2}{z} &= \gemischt{2}{3}{4} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{1}{x} + \frac{1}{y} &= a \\[2pt] \frac{1}{x} + \frac{1}{z} &= b \\[2pt] \frac{1}{y} + \frac{1}{z} &= c \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{12}{2\,x + 3\,y} - \frac{7,5}{3\,x + 4\,z} &= 1 \\[2pt] \frac{30}{3\,x + 4\,z} + \frac{37}{5\,y + 9\,z} &= 3 \\[2pt] \frac{222}{5\,y + 9\,z} - \frac{8}{2\,x + 3\,y} &= 5 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{6}{x + y} + \frac{5}{y + 3\,z} &= \phantom{-}2 \\[2pt] \frac{15}{x + y} - \frac{4}{x - 2\,z} &= \phantom{-}\frac{1}{2} \\[2pt] \frac{10}{y + 3\,z} - \frac{7}{x - 2\,z} &= -\frac{3}{2} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + y + z &= 3\,a^2 + b^2 \\[2pt] \frac{x}{a + b} + \frac{y}{a - b} &= 2\,a \\[2pt] \frac{x + z}{x - z} &= \frac{a}{b} \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} \frac{1}{x} - \frac{1}{y} - \frac{4}{z} &= -\phantom{1}5 \\[2pt] \frac{2}{x} + \frac{2}{y} - \frac{12}{z} &= \phantom{-}18 \\[2pt] \frac{1}{z} - \frac{3}{x} + \frac{2}{y} &= -\phantom{1}4 \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} \frac{7}{2\,x - 3\,y} - \frac{2}{10\,z - 3\,y} + \frac{3}{3\,y - 8\,z} &= 8 \\[2pt] \frac{2}{2\,x - 3\,y} - \frac{3}{10\,z - 3\,y} + \frac{1}{3\,y - 8\,z} &= 0 \\[2pt] \frac{5}{2\,x - 3\,y} - \frac{4}{10\,z - 3\,y} + \frac{7}{3\,y - 8\,z} &= 8 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 4\,x - 3\,y &= 13 \\ 3\,x - 4\,z &= 13 \\ 5\,y - 6\,z &= 13 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[244]
+\begin{tasks}(2)
+  \task $\left|\,\begin{aligned} 2\,x + 3\,y - 2\,z + 3\,u &= 16 \\ 3\,x + 3\,y - 2\,z - 3\,u &= 19 \\ 3\,x - 3\,y + 3\,z - 2\,u &= \phantom{1}0 \\ 2\,x + 2\,y - 3\,z - 2\,u &= 11 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + 2\,y &= \phantom{1}5 \\ y + 2\,z &= \phantom{1}8 \\ z + 2\,u &= 11 \\ u + 2\,x &= \phantom{1}6 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + y + z + u + v &= 15 \\ 4\,y + 6\,z + 9\,u &= 71 \\ 2\,x + 7\,z + 11\,v &= \phantom{1}7 \\ 5\,y + 8\,z + 12\,v &= 21 \\ 3\,x + 10\,u + 13\,v &= \phantom{1}9 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} 3\,x - 5\,z &= a + 5\,b \\ 2\,y - x &= 4\,a - 2\,b \\ 2\,z - 3\,u &= 2\,a - 8\,b \\ 3\,v + 2\,y &= 3\,a + 7\,b \\ u + 2\,v &= 8\,b - 2\,a \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} x_1 + 2\,x_2 + \phantom{3}4\,x_3 + \phantom{21}8\,x_4 + \phantom{12}16\,x_5 &= \phantom{18}57 \\ x_1 + 3\,x_2 + \phantom{3}9\,x_3 + \phantom{2}27\,x_4 + \phantom{12}81\,x_5 &= \phantom{1}179 \\ x_1 + 4\,x_2 + 16\,x_3 + \phantom{2}64\,x_4 + \phantom{1}256\,x_5 &= \phantom{1}453 \\ x_1 + 5\,x_2 + 25\,x_3 + 125\,x_4 + \phantom{1}625\,x_5 &= \phantom{1}975 \\ x_1 + 6\,x_2 + 36\,x_3 + 216\,x_4 + 1296\,x_5 &= 1865 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + y + z + u + v + w &= \phantom{-}31 \\ x + y + z + u - v - w &= \phantom{-3}3 \\ x + y - z - u + v + w &= \phantom{-}21 \\ -x - y - z + u + v + w &= \phantom{-3}1 \\ x - y + z - u + v - w &= \phantom{-3}5 \\ x - y + z + u - v + w &= -\phantom{3}3 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x - y &= \phantom{2}3 \\ y - z &= \phantom{2}2 \\ z - u &= \phantom{2}1 \\ u - v &= \phantom{2}0 \\ v + x &= 20 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + \phantom{4\,}y + \phantom{10\,}z + \phantom{20\,}u &= \phantom{1}60 \\ x + 2\,y + \phantom{1}3\,z + \phantom{2}4\,u &= 100 \\ x + 3\,y + \phantom{1}6\,z + 10\,u &= 150 \\ x + 4\,y + 10\,z + 20\,u &= 210 \end{aligned}\,\right|$
+  \task $\left|\,\begin{aligned} x + y + 2\,z &= 19 \\ y + z + 2\,u &= 15 \\ z + u + 2\,v &= 11 \\ u + v + 2\,w &= \phantom{1}7 \\ v + w + 2\,x &= 15 \\ w + x + 2\,y &= 17 \end{aligned}\,\right|$
+  \task*(2) $\left|\,\begin{aligned} x_1 - 2\,x_2 + 3\,x_3 - x_4 &= 5 \\ x_2 - 2\,x_3 + 3\,x_4 - x_1 &= 0 \\ x_3 - 2\,x_4 + 3\,x_1 - x_2 &= 0 \\ x_4 - 2\,x_1 + 3\,x_2 - x_3 &= 5 \end{aligned}\,\right|$
+\end{tasks}
+
+\aufgabe[245]
+\begin{tasks}(1)
+  \task Die Summe zweier Zahlen beträgt $518$, ihre Differenz $204$. Wie heißen die beiden Zahlen?
+  \task Die Summe zweier Zahlen, die sich wie $3 : 11$ verhalten, ergibt $238$. Wie heißen die Zahlen?
+  \task Addiert man zur ersten von zwei gesuchten Zahlen $3$, so verhält sich diese Summe zur zweiten Zahl wie $5 : 7$. Addiert man zur zweiten gesuchten Zahl $9$, so verhält sich diese Summe zur ersten Zahl wie $2 : 1$. Wie heißen die beiden Zahlen?
+  \task Ein Bruch erhält den Wert $\dfrac{8}{9}$, wenn man Zähler und Nenner um $1$ vergrößert; er nimmt den Wert $\dfrac{7}{8}$ an, wenn man Zähler und Nenner um $1$ vermindert. Wie heißt der Bruch?
+\end{tasks}
+
+\aufgabe[246]
+\begin{tasks}(1)
+  \task In einem Rechteck ist die eine Seite $3\,\mathrm{cm}$ kürzer als die andere. Der Umfang beträgt $38\,\mathrm{cm}$. Wie lang sind die beiden Seiten?
+  \task An einem zweiarmigen Hebel hängen zwei Gewichte, die zusammen $50\,\mathrm{kp}$ betragen. Die Hebelarme verhalten sich wie $2 : 3$. Wie schwer ist jedes der Gewichte?
+  \task Verlängert man eine Seite eines Rechtecks um $3\,\mathrm{cm}$ und verkürzt die andere um $1\,\mathrm{cm}$, so erhält man ein Quadrat. Der Umfang des Quadrates ist $4\,\mathrm{cm}$ größer als der des Rechtecks. Wie lang sind die Seiten des Rechtecks?
+  \task In einem Zugseil herrscht eine Spannung von $150\,\mathrm{kp \cdot cm^{-2}}$. Beansprucht man ein Zugseil, dessen Querschnitt doppelt so groß ist wie der des ersten, mit einer um $100\,\mathrm{kp}$ größeren Zugkraft, so tritt eine Spannung von $100\,\mathrm{kp \cdot cm^{-2}}$ auf. Wie groß sind Querschnitt und Zugkraft beim ersten Seil?
+\end{tasks}
+
+\aufgabe[247]
+\begin{tasks}(1)
+  \task Ein Vater sagt zu seinem Sohn: „In $4$ Jahren werde ich dreimal so alt sein wie du, und vor $4$ Jahren war ich fünfmal so alt wie du!“ Wie alt sind Vater und Sohn?
+  \task Ein Wasserbehälter faßt $1000\,\mathrm{m^3}$ Wasser. Er wird durch zwei Röhren gefüllt. Laufen beide Röhren gleichzeitig, so wird der Behälter in $20\,\mathrm{min}$ gefüllt. Läuft die eine nur $10\,\mathrm{min}$, so muß die andere insgesamt $35\,\mathrm{min}$ laufen, damit der Behälter vollständig gefüllt wird. Wieviel $\mathrm{m^3/min}$ Wasser liefert jede Röhre?
+  \task Erhöht man die Anzahl der Elemente einer Batterie von $4$ auf $7$, so steigt in einem Stromkreis der Strom von $3\,\mathrm{A}$ auf $4\,\mathrm{A}$ an, während gleichzeitig der Gesamtwiderstand um $0,5\,\Omega$ zunimmt. Berechne die Spannung eines Elementes und den Widerstand des ursprünglichen Kreises.
+  \task In einem Stromkreis steigt bei Verminderung des Widerstandes um $4\,\Omega$ der Strom auf $9\,\mathrm{A}$ an. Beim Zuschalten von $3\,\Omega$ sinkt der Strom auf $2\,\mathrm{A}$ ab. Berechne Spannung und Widerstand des Kreises!
+\end{tasks}
+
+\end{aufgabenblock}

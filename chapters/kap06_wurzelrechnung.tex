@@ -1,0 +1,1130 @@
+% =============================================================================
+% Original S. 108--126: 6. Wurzelrechnung (im Hauptteil ARITHMETIK)
+% Formeln (32)--(43), Aufgaben 148--179
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% Original S. 108
+% -----------------------------------------------------------------------------
+\chapter{Wurzelrechnung}\index{Wurzelrechnung}
+
+\section{Radizieren als erste Umkehrung des Potenzierens}\index{Radizieren}
+
+Für die beiden direkten Rechenarten erster und zweiter Stufe, die Addition und die Multiplikation, gilt das \textit{Kommutativgesetz}
+\[
+  a + b = b + a \qquad \text{und} \qquad a \cdot b = b \cdot a.
+\]
+
+Aus diesem Grunde besitzt jede dieser beiden Rechenarten \textit{nur eine} Umkehrung. Die Umkehrung der Addition ist die Subtraktion, die Umkehrung der Multiplikation ist die Division.
+
+Das Kommutativgesetz gilt aber nicht für die Potenzrechnung, die direkte Rechenart dritter Stufe, denn es ist
+\[
+  a^n \neq n^a.
+\]
+
+Aus diesem Grunde muß die Potenzrechnung \textit{zwei Umkehrungen} besitzen.
+
+Ist aus der Potenzgleichung
+\[
+  a^n = b
+\]
+% -----------------------------------------------------------------------------
+% Original S. 109
+% -----------------------------------------------------------------------------
+bei bekanntem $n$ und $b \geqq 0$ die Grundzahl $a$ zu bestimmen, so nennt man die zugehörige Rechenart \textbf{Wurzelrechnung}\index{Wurzelrechnung} oder \textbf{Radizieren}\index{Radizieren}\footnote{radix (lat.) die Wurzel.} und schreibt
+\begin{equation}\label{eq:wurzel-def}
+  \kastenformel{a = \sqrt[n]{b}} \qquad \text{mit } a \text{ und } b \geqq 0
+\end{equation}
+(gelesen: $a$ ist die $n$-te Wurzel aus $b$).
+
+Für nicht negative Werte von $a$ und $b$ drücken demnach die beiden Gleichungen
+\[
+  a^n = b \qquad \text{und} \qquad a = \sqrt[n]{b}
+\]
+denselben Sachverhalt aus; sie sind nur nach verschiedenen Zahlen aufgelöst.
+
+Es gilt somit folgende \textbf{Definition der Wurzel}:
+
+\begin{merksatz}
+Die $n$-te Wurzel aus $b \geqq 0$ ist diejenige nicht negative Zahl $a$, deren $n$-te Potenz $b$ ergibt.
+\end{merksatz}
+
+In $a = \sqrt[n]{b}$ nennt man
+\begin{addmargin}[14mm]{0mm}
+  $b$ den \textbf{Radikanden},\index{Radikand}\\
+  $n$ den \textbf{Wurzelexponenten}\index{Wurzelexponent} und\\
+  $a$ die \textbf{Wurzel}\index{Wurzel} oder den \textbf{Wurzelwert}.\index{Wurzelwert}
+\end{addmargin}
+\vspace{3pt}
+
+Die hier verwendete Definition des Wurzelbegriffes erlaubt es nicht, Wurzeln aus negativen Zahlen zu ziehen, denn es wird in \eqref{eq:wurzel-def} gefordert, daß $b \geqq 0$ sein soll. Desgleichen gibt es auch keine negativen Wurzelwerte, da verlangt wird, daß man unter der $n$-ten Wurzel aus $b$ diejenige \textit{nicht negative} Zahl $a$ verstehen soll, deren $n$-te Potenz $b$ ergibt.
+
+Die Beschränkung auf positive Wurzelwerte wurde eingeführt, um das Wurzelsymbol zu einem eindeutigen Rechenzeichen zu machen. Würde man nämlich diese Einschränkung nicht einführen, so könnte man beispielsweise dem Zeichen $\sqrt[2]{4}$ zwei Werte zuschreiben, nämlich $+2$ und $-2$, denn es ist sowohl $(+2)^2 = 4$ als auch $(-2)^2 = 4$. Für Aufgaben der Art $\sqrt[2]{4} + \sqrt[2]{9} - \sqrt[2]{16} = ?$ würde es dann eine ganze Reihe verschiedener Lösungsmöglichkeiten geben.
+
+Dagegen besitzt die vorliegende Aufgabe auf Grund der Beschränkung auf positive Wurzelwerte die eindeutige Lösung
+\[
+  \sqrt[2]{4} + \sqrt[2]{9} - \sqrt[2]{16} = 2 + 3 - 4 = 1.
+\]
+
+Eine Begründung dafür, daß man auch als Radikanden nur positive Zahlen bzw.\ die Zahl Null zuläßt, wird im Abschnitt~6.4.5.\ gegeben.
+
+Aus der Definition der Wurzel folgt für $b \geqq 0$
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-potenz}
+  \left(\sqrt[n]{b}\right)^n = \sqrt[n]{b^n} = b
+\end{empheq}
+wobei man im Falle $\left(\sqrt[n]{b}\right)^n$ die Klammern auch weglassen darf.
+
+% -----------------------------------------------------------------------------
+% Original S. 110
+% -----------------------------------------------------------------------------
+Bei nicht negativem Radikanden heben sich demnach Potenzieren und Radizieren mit dem gleichen Exponenten gegenseitig auf, d.\,h.
+
+\begin{addmargin}[5mm]{0mm}
+  \textit{das Radizieren ist die erste Umkehrung des Potenzierens.}
+\end{addmargin}
+\vspace{2pt}
+
+Hiervon wird bei der Probe für die Richtigkeit einer Aufgabe der Wurzelrechnung Gebrauch gemacht.
+
+Die zweite Umkehrung der Potenzrechnung, die Logarithmenrechnung, wird im Abschnitt~7.\ behandelt.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=4pt]
+  \item
+  \begin{tabular}[t]{@{}l@{\;}l@{\qquad}l@{}}
+    $\sqrt[2]{0,0121}$ & $= 0,11$; & \textit{denn es ist} \quad $0,11^2 = 0,0121$. \\[4pt]
+    $\sqrt[3]{-125}$   & \multicolumn{2}{@{}l@{}}{\textit{gibt es nicht, denn der Radikand darf laut Definition nicht negativ sein.}} \\[4pt]
+    $\sqrt[4]{256}$    & $= 4$; & \textit{denn es ist} \quad $4^4 = 256$.
+  \end{tabular}
+
+  \item \textit{Für $a \geqq 0$ gilt}\\[3pt]
+  \begin{tabular}[t]{@{}l@{\;}l@{\qquad}c@{\qquad}l@{}}
+    $\sqrt[3]{a^{3n}}$ & $= a^n$; & \textit{denn es ist} & $(a^n)^3 = a^{3n}$. \\[4pt]
+    $\sqrt[n]{a^{3n}}$ & $= a^3$; & \textit{,,}          & $(a^3)^n = a^{3n}$.
+  \end{tabular}
+
+  \item \textit{Die Gleichung $\sqrt[2]{a}^2 = a$ ist nur für $a \geqq 0$ richtig, weil nur positive Radikanden zugelassen sind.}
+
+  \textit{Dagegen gilt die Gleichung $\sqrt[2]{a^2} = |a|$ für $-\infty < a < +\infty$. Auf der rechten Seite dieser Gleichung ist der Betrag von $a$ zu schreiben, da als Wurzelwerte nur nicht negative Zahlen in Frage kommen, $a$ aber in diesem Falle ohne weiteres negativ sein darf.}
+\end{enumerate}
+\end{beispiele}
+
+Als Verallgemeinerung des Beispiels~3 kann man schreiben
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-gerade}
+\begin{aligned}
+  \sqrt[2n]{a}^{2n} &= a   && \text{gilt} && \text{für} && a \geqq 0;\quad \text{dagegen} \\
+  \sqrt[2n]{a^{2n}} &= |a| && \text{\phantom{g},,} && \text{\phantom{f},,} && -\infty < a < +\infty.
+\end{aligned}
+\end{empheq}
+
+Man darf also nicht leichtfertig gleiche Wurzel- und Potenzexponenten gegeneinander „kürzen“!
+
+Bei der zweiten Wurzel läßt man gewöhnlich den Wurzelexponenten $2$ weg:
+\[
+  \sqrt[2]{A} = \sqrt{A}.
+\]
+
+Man nennt die zweite Wurzel auch \textit{Quadratwurzel}\index{Quadratwurzel}, da sie die Länge der Quadratseite bei gegebenem Flächeninhalt $A$ angibt.
+
+Entsprechend liefert die dritte Wurzel, die \textit{Kubikwurzel}\index{Kubikwurzel} $\sqrt[3]{V}$, die Kantenlänge desjenigen Würfels, dessen Volumen $V$ beträgt.
+
+% -----------------------------------------------------------------------------
+% Original S. 111
+% -----------------------------------------------------------------------------
+\textbf{Sonderfälle:}
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=4pt]
+  \item Es ist stets
+  \begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-eins}
+    \sqrt[n]{1} = 1
+  \end{empheq}
+  denn es gilt für alle $n$ \quad $1^n = 1$.
+
+  \item Für alle $n > 0$ gilt
+  \begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-null}
+    \sqrt[n]{0} = 0
+  \end{empheq}
+  denn unter der genannten Voraussetzung ist $0^n = 0$.
+
+  \item Ferner ist für $b \geqq 0$
+  \begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-erste}
+    \sqrt[1]{b} = b
+  \end{empheq}
+  denn es ist $b^1 = b$.
+\end{enumerate}
+
+\section{Rationale und irrationale Zahlen}\index{Zahl!rationale}\index{Zahl!irrationale}
+
+Im Abschnitt~4.1.6.\ wurde gezeigt, daß es sich erforderlich macht, immer umfassendere Zahlbegriffe zu verwenden, wenn man \textit{jede} Aufgabe lösen will.
+
+Ausgehend vom \textit{Bereich der natürlichen Zahlen}, in dem sich jede Additions\mbox{-,} Multi\-pli\-ka\-tions- und Potenzrechnungsaufgabe uneingeschränkt lösen läßt, mußte man zum \textit{Bereich der ganzen Zahlen} übergehen, wenn man \textit{jede} Subtraktionsaufgabe lösen wollte.
+
+Um \textit{jede} Divisionsaufgabe durchführen zu können, muß man zum \textit{Bereich der rationalen Zahlen} übergehen.
+
+\begin{merksatz}
+Jede rationale Zahl läßt sich stets als endliche oder als unendliche periodische Dezimalzahl schreiben.
+\end{merksatz}
+
+Jeder rationalen Zahl entspricht genau ein Punkt auf der Zahlengeraden. Man sagt: Die rationalen Zahlen liegen auf der Zahlengeraden „in sich dicht“; d.\,h.\ zwischen zwei rationalen Zahlen, und mögen sie noch so dicht beieinanderliegen, gibt es stets mindestens noch eine weitere rationale Zahl. (So liegt z.\,B.\ zwischen den beiden rationalen Zahlen $a$ und $b$ als weitere rationale Zahl u.\,a.\ die Zahl $\dfrac{a + b}{2}$.)
+
+Man könnte nun annehmen, daß mit den rationalen Zahlen bereits alle Zahlen erfaßt sein müßten. Dies ist aber nicht der Fall, denn es lassen sich nicht alle Aufgaben der Wurzelrechnung im Bereich der rationalen Zahlen lösen. So läßt sich zeigen, daß beispielsweise schon $\sqrt{2}$ keine rationale Zahl sein kann.
+
+% -----------------------------------------------------------------------------
+% Original S. 112
+% -----------------------------------------------------------------------------
+Wäre nämlich $\sqrt{2}$ eine rationale Zahl, so müßte man sie als Quotient zweier ganzer Zahlen
+\[
+  \sqrt{2} = \frac{a}{b}
+\]
+schreiben können, wobei $a$ und $b$ teilerfremd und $\neq 1$ vorauszusetzen sind. Dann ist
+\[
+  a = \sqrt{2} \cdot b,
+\]
+woraus
+\begin{flalign*}
+  (*) && a^2 &= 2b^2 &&
+\end{flalign*}
+folgt. Das bedeutet aber, daß $a^2$ eine gerade Zahl sein muß. Da jedoch das Quadrat einer geraden Zahl stets gerade, das Quadrat einer ungeraden Zahl stets ungerade ist, so folgt daraus, daß auch $a$ gerade sein muß, d.\,h., die Zahl $a$ muß sich als Produkt aus der Zahl $2$ und einer anderen Zahl $a_1$ darstellen lassen:
+\[
+  a = 2 \cdot a_1.
+\]
+Setzt man dies in $(*)$ ein, so ergibt sich
+\[
+  4 a_1^2 = 2 b^2
+\]
+oder
+\[
+  b^2 = 2 a_1^2.
+\]
+Dies würde jedoch bedeuten, daß $b^2$ und damit auch $b$ gerade sein müssen. Es würde also nicht nur $a$, sondern auch $b$ den Faktor $2$ enthalten. Dies widerspricht unseren oben gemachten Voraussetzungen über $a$ und $b$, die teilerfremd sein sollten. Daraus folgt, daß sich $\sqrt{2}$ nicht als Quotient zweier ganzer Zahlen darstellen läßt und somit auch keine rationale Zahl sein kann.
+
+Man nennt $\sqrt{2}$ eine \textbf{Irrationalzahl}\index{Irrationalzahl}, und man definiert ganz allgemein:
+
+\begin{addmargin}[5mm]{0mm}
+  Alle Zahlen, die sich nicht als Quotienten zweier ganzer Zahlen schreiben lassen, werden irrationale Zahlen genannt.
+\end{addmargin}
+\vspace{3pt}
+
+Zu den irrationalen Zahlen gehören neben $\sqrt{2}$ alle „nicht aufgehenden“ Wurzeln, wie z.\,B.\ $\sqrt{3}$, $\sqrt{5}$, $\sqrt{6}$, $\sqrt[3]{2}$, $\sqrt[3]{3}$, $\sqrt[3]{4}$ usw.\ sowie solche Zahlen wie $\pi$ und andere mehr.
+
+Der Wert einer Irrationalzahl läßt sich nur angenähert als Dezimalzahl angeben, d.\,h., er läßt sich beliebig eng zwischen zwei rationale Zahlen einschließen. So ist z.\,B.
+\[
+\begin{array}{@{}r@{\;<\;}c@{\;<\;}l@{\quad}c@{\quad}r@{\;=\;}l@{\;\;}r@{\;=\;}l@{}}
+  1      & \sqrt{2} & 2,      & \text{denn} & 1^2      & 1          & 2^2      & 4 \\
+  1,4    & \sqrt{2} & 1,5,    & \text{,,}   & 1,4^2    & 1,96       & 1,5^2    & 2,25 \\
+  1,41   & \sqrt{2} & 1,42,   & \text{,,}   & 1,41^2   & 1,9881     & 1,42^2   & 2,0164 \\
+  1,414  & \sqrt{2} & 1,415,  & \text{,,}   & 1,414^2  & 1,999396   & 1,415^2  & 2,002225 \\
+  1,4142 & \sqrt{2} & 1,4143, & \text{,,}   & 1,4142^2 & 1,99996164 & 1,4143^2 & 2,00024449
+\end{array}
+\]
+usw.
+
+In der höheren Mathematik wird bewiesen, daß sich alle irrationalen Zahlen als \textit{unendliche nichtperiodische Dezimalbrüche}\index{Dezimalbruch!unendlicher nichtperiodischer} darstellen lassen.
+
+Für das praktische Rechnen werden \textit{Näherungswerte} verwendet:
+\[
+  \sqrt{2} = 1,4142 \qquad \text{oder} \qquad \sqrt{3} = 1,7321 \quad \text{usw.}
+\]
+
+Erst wenn man alle rationalen und irrationalen Zahlen auf der Zahlengeraden untergebracht hat, entspricht \textit{jedem Punkt} der Zahlengeraden auch \textit{genau eine Zahl}.
+
+% -----------------------------------------------------------------------------
+% Original S. 113
+% -----------------------------------------------------------------------------
+Die Gesamtheit der rationalen und der irrationalen Zahlen wird die \textbf{Menge der reellen Zahlen}\index{Zahl!reelle}\index{Menge der reellen Zahlen} genannt.
+
+Ein umfassenderer Zahlenbereich als der der reellen Zahlen wird in diesem Buche nicht benötigt. Es ergibt sich damit zunächst folgender \textit{Aufbau des Zahlenreiches}:
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={
+    draw=black,
+    line width=0.55pt,
+    inner xsep=6pt,
+    inner ysep=4pt,
+    font=\small,
+    minimum height=6.5mm
+  },
+  conn/.style={line width=0.55pt}
+]
+  % Ebene 0
+  \node[box] (reell) at (0, 0) {Reelle Zahlen};
+
+  % Ebene 1
+  \node[box] (rat)   at (-1.9, -1.25) {Rationale Zahlen};
+  \node[box] (irrat) at ( 2.0, -1.25) {Irrationale Zahlen};
+
+  % Ebene 2
+  \node[box] (ganz)  at (-3.1, -2.5) {Ganze Zahlen};
+  \node[box] (bruch) at (-0.3, -2.5) {Brüche};
+
+  % Ebene 3
+  \node[box] (pos)   at (-3.3, -3.75) {Positive ganze Zahlen};
+  \node[box] (null)  at ( 0.0, -3.75) {Null};
+  \node[box] (neg)   at ( 3.3, -3.75) {Negative ganze Zahlen};
+
+  % Verbindungslinien Ebene 0 -> 1
+  \draw[conn] (reell.south) -- ++(0, -0.32) coordinate (m0);
+  \draw[conn] (m0 -| rat.north) -- (m0 -| irrat.north);
+  \draw[conn] (m0 -| rat.north) -- (rat.north);
+  \draw[conn] (m0 -| irrat.north) -- (irrat.north);
+
+  % Verbindungslinien Ebene 1 -> 2
+  \draw[conn] (rat.south) -- ++(0, -0.32) coordinate (m1);
+  \draw[conn] (m1 -| ganz.north) -- (m1 -| bruch.north);
+  \draw[conn] (m1 -| ganz.north) -- (ganz.north);
+  \draw[conn] (m1 -| bruch.north) -- (bruch.north);
+
+  % Verbindungslinien Ebene 2 -> 3
+  \draw[conn] (ganz.south) -- ++(0, -0.32) coordinate (m2);
+  \draw[conn] (m2 -| pos.north) -- (m2 -| neg.north);
+  \draw[conn] (m2 -| pos.north) -- (pos.north);
+  \draw[conn] (m2 -| null.north) -- (null.north);
+  \draw[conn] (m2 -| neg.north) -- (neg.north);
+\end{tikzpicture}
+\end{center}
+
+\section[Wurzeln als Potenzen mit gebrochenen Exponenten]{Wurzeln als Potenzen mit gebrochenen Exponenten\\\hspace*{17mm}(Zweite Erweiterung des Potenzbegriffes)}\index{Potenz!mit gebrochenen Exponenten}
+
+Im Abschnitt~5.3.\ wurde der Potenzbegriff, der ursprünglich nur Sinn hatte, wenn die Hochzahl eine natürliche Zahl $> 1$ war, dadurch erweitert, daß auch Potenzen mit negativen Hochzahlen sowie Potenzen mit den Hochzahlen Null bzw.\ Eins definiert wurden. Es zeigte sich, daß die bisher geltenden Potenzgesetze auch für den erweiterten Potenzbegriff angewendet werden durften.
+
+Es soll nun untersucht werden, ob es sinnvoll ist, auch mit \textbf{Potenzen mit gebrochenen Hochzahlen} zu rechnen. Solche Potenzen wären beispielsweise $3^{\frac{1}{2}}$, $4^{\frac{3}{4}}$, $36^{2,5}$, $a^{\frac{m}{n}}$, $5^{-\frac{2}{7}}$ usw.
+
+Wenn diese vorläufig noch recht undurchsichtigen Potenzen einen Sinn haben sollen, dann müssen für sie auch die Potenzgesetze gelten. Es muß also beispielsweise
+\[
+  \left(3^{\frac{1}{2}}\right)^2 = 3^{\frac{1}{2}\cdot 2} = 3^1 = 3
+\]
+sein.
+
+Nun ist aber andererseits auch
+\[
+  \sqrt{3}^2 = 3,
+\]
+so daß es nahe liegt,
+\[
+  3^{\frac{1}{2}} = \sqrt{3}
+\]
+zu setzen.
+
+% -----------------------------------------------------------------------------
+% Original S. 114
+% -----------------------------------------------------------------------------
+In ähnlicher Weise führt der Vergleich von $\left(27^{\frac{3}{4}}\right)^4 = 27^{\frac{3}{4}\cdot 4} = 27^3$ und $\left(\sqrt[4]{27^3}\right)^4 = 27^3$ auf die Beziehung
+\[
+  27^{\frac{3}{4}} = \sqrt[4]{27^3}.
+\]
+
+Verallgemeinert man diese beiden Beispiele, so kommt man zu einer \textit{zweiten Erweiterung des Potenzbegriffes}, indem man für $a \geqq 0$ definiert:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:potenz-gebrochen}
+  a^{\frac{m}{n}} = \sqrt[n]{a^m}
+\end{empheq}
+
+\begin{merksatz}
+Potenzen mit gebrochenen Hochzahlen sind Wurzeln.\\
+Dabei stimmt der Zähler der Hochzahl mit der Hochzahl des Radikanden, der Nenner der Hochzahl mit dem Wurzelexponenten überein.\\
+Umgekehrt läßt sich auch jede Wurzel als Potenz mit einem gebrochenen Exponenten schreiben.
+\end{merksatz}
+
+Es läßt sich zeigen, daß alle Potenzgesetze auch für diesen erweiterten Potenzbegriff gültig bleiben, so daß die durch die Definition~\eqref{eq:potenz-gebrochen} getroffene Erweiterung des Potenzbegriffs sinnvoll ist.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=5pt]
+  \item \textit{Verwandlung von Potenzen mit gebrochenen Hochzahlen in Wurzelausdrücke:}
+  \begin{tasks}[after-item-skip=5pt](3)
+    \task $5^{\frac{2}{3}} = \sqrt[3]{5^2} = \sqrt[3]{25}$
+    \task $16^{\frac{1}{4}} = \sqrt[4]{16} = 2$
+    \task $243^{0,2} = 243^{\frac{1}{5}} = \sqrt[5]{243} = 3$
+    \task $q^{-\frac{1}{2}} = \dfrac{1}{q^{\frac{1}{2}}} = \dfrac{1}{\sqrt[2]{q}}$
+    \task $x^{-0,75} = \dfrac{1}{x^{\frac{3}{4}}} = \dfrac{1}{\sqrt[4]{x^3}}$
+    \task $u^{5,9} = u^5 \cdot u^{0,9} = u^5 \cdot \sqrt[10]{u^9}$
+  \end{tasks}
+
+  \item \textit{Verwandlung von Wurzeln in Potenzen mit gebrochenen Hochzahlen:}
+  \begin{tasks}[after-item-skip=5pt](3)
+    \task $\sqrt[5]{x^2} = x^{\frac{2}{5}}$
+    \task $\sqrt[5]{x}^2 = \left(x^{\frac{1}{5}}\right)^2 = x^{\frac{2}{5}}$
+    \task $\dfrac{1}{\sqrt[3]{u^4}} = u^{-\frac{4}{3}}$
+    \task $\dfrac{1}{\sqrt[n]{z^m}} = z^{-\frac{m}{n}}$
+    \task*(2) $\sqrt{a^2 + b^2} = \left(a^2 + b^2\right)^{\frac{1}{2}}$
+  \end{tasks}
+\end{enumerate}
+\end{beispiele}
+
+Da jede irrationale Zahl beliebig genau durch eine rationale Zahl angenähert werden kann, lassen sich auch Potenzen wie $a^{\sqrt{2}}$ oder $x^{-\pi}$ usw.\ mit jeder gewünschten Genauigkeit berechnen.
+
+\section{Wurzelgesetze}\index{Wurzelgesetze}
+
+Für die Wurzelrechnung sind \textit{keine neuen Rechengesetze} erforderlich, weil sich jede Wurzel als Potenz mit einer gebrochenen Hochzahl schreiben läßt. \textit{Jede Aufgabe der Wurzelrechnung läßt sich mit Hilfe der Potenzgesetze lösen.}
+
+Da sich jedoch viele Aufgaben der Wurzelrechnung in der Wurzelschreibweise bequemer darstellen lassen als durch Potenzen mit gebrochenen Hochzahlen, wird im folgenden auch die Wurzelschreibweise der einzelnen Rechengesetze angegeben.
+
+\subsection{Addition und Subtraktion von Wurzeln}\index{Wurzel!Addition und Subtraktion}
+
+Gemäß Abschnitt~5.2.1.\ gilt für Wurzeln:
+
+\begin{merksatz}
+Wurzeln lassen sich nur dann addieren bzw.\ subtrahieren, wenn sie sowohl in ihren Radikanden als auch in ihren Wurzelexponenten übereinstimmen.
+\end{merksatz}
+
+% -----------------------------------------------------------------------------
+% Original S. 115
+% -----------------------------------------------------------------------------
+Allgemeine Ausdrücke wie z.\,B.\ $\sqrt[n]{a} \pm \sqrt[n]{b}$ oder $\sqrt{a^2 \pm b^2}$ und anderes mehr lassen sich demnach \textit{nicht} weiter vereinfachen, es sei denn, daß für die allgemeinen Zahlensymbole bestimmte Zahlenwerte gegeben sind.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=3pt]
+  \item $5 \cdot \sqrt[n]{d} + 8 \cdot \sqrt[n]{d} - 11 \cdot \sqrt[n]{d} = 2 \cdot \sqrt[n]{d}$
+  \item $4 \cdot \sqrt{x} + 2 \cdot \sqrt[3]{x} - 3 \cdot \sqrt{x} - \sqrt[3]{x} = \sqrt{x} + \sqrt[3]{x}$
+  \item $a \cdot \sqrt[p]{q} - b \cdot \sqrt[p]{q} + c \cdot \sqrt[p]{q} = (a - b + c) \cdot \sqrt[p]{q}$
+  \item \textit{Beachte, daß im allgemeinen $\sqrt{a^2 \pm b^2} \neq a \pm b$ und $\sqrt[n]{a} \pm \sqrt[n]{b} \neq \sqrt[n]{a \pm b}$. Für welche Werte von $a$ und $b$ gilt das Gleichheitszeichen?}
+  \item $\sqrt[3]{3^3 + 4^3 + 5^3} = \sqrt[3]{27 + 64 + 125} = \sqrt[3]{216} = 6$
+  \item $\sqrt{81} - \sqrt[4]{81} = 9 - 3 = 6$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Multiplikation von Wurzeln mit gleichen Wurzelexponenten}\index{Wurzel!Multiplikation}
+
+Nach den Potenzgesetzen gilt für $a$ und $b \geqq 0$
+\[
+  a^{\frac{1}{n}} \cdot b^{\frac{1}{n}} = (a \cdot b)^{\frac{1}{n}}.
+\]
+
+In Wurzelschreibweise lautet dieses Gesetz
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-mult}
+  \sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}
+\end{empheq}
+
+\begin{merksatz}
+Wurzeln mit gleichen Wurzelexponenten können dadurch multipliziert werden, daß man das Produkt der Radikanden mit dem gemeinsamen Wurzelexponenten radiziert.
+\end{merksatz}
+
+Es gilt auch die \textit{Umkehrung dieses Satzes}:
+
+\begin{merksatz}
+Die Wurzel aus einem Produkt läßt sich auch dadurch ziehen, daß man die Wurzel aus jedem Faktor zieht und die entstehenden Wurzelwerte miteinander multipliziert.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=4pt]
+  \item $\sqrt{6} \cdot \sqrt{8} \cdot \sqrt{3} = \sqrt{6 \cdot 8 \cdot 3} = \sqrt{144} = 12$
+  \item $\begin{aligned}[t]
+    \sqrt[3]{6 \cdot \sqrt{3} + 9} \cdot \sqrt[3]{6 \cdot \sqrt{3} - 9}
+      &= \sqrt[3]{(6 \cdot \sqrt{3} + 9)(6 \cdot \sqrt{3} - 9)} = \sqrt[3]{(6 \cdot \sqrt{3})^2 - 9^2} \\
+      &= \sqrt[3]{36 \cdot 3 - 81} = \sqrt[3]{27} = 3
+  \end{aligned}$
+  \item $(\sqrt{a} - \sqrt{b})^2 = (\sqrt{a})^2 - 2 \cdot \sqrt{a} \cdot \sqrt{b} + (\sqrt{b})^2 = a - 2 \cdot \sqrt{ab} + b$
+  \item $(\sqrt{u} + \sqrt{v})(\sqrt{u} - \sqrt{v}) = u - v$
+% -----------------------------------------------------------------------------
+% Original S. 116
+% -----------------------------------------------------------------------------
+  \item $3 \cdot \sqrt{125} - 2 \cdot \sqrt{20} - 3 \cdot \sqrt{180} + 6 \cdot \sqrt{45} = ?$
+  \loesung In jedem Radikanden ist eine Quadratzahl als Faktor enthalten. Dadurch lassen sich die Wurzeln wie folgt vereinfachen:
+  \begin{align*}
+    &= 3 \cdot \sqrt{25 \cdot 5} - 2 \cdot \sqrt{4 \cdot 5} - 3 \cdot \sqrt{36 \cdot 5} + 6 \cdot \sqrt{9 \cdot 5} = \\
+    &= 3 \cdot 5 \cdot \sqrt{5} - 2 \cdot 2 \cdot \sqrt{5} - 3 \cdot 6 \cdot \sqrt{5} + 6 \cdot 3 \cdot \sqrt{5} = 11 \cdot \sqrt{5} \approx 24,5971
+  \end{align*}
+  \item $\left(\sqrt[3]{a^2} - \sqrt[3]{b}\right)\left(\sqrt[3]{a} + \sqrt[3]{b^2}\right) = \sqrt[3]{a^3} + \sqrt[3]{a^2 b^2} - \sqrt[3]{ab} - \sqrt[3]{b^3} = a + \sqrt[3]{(ab)^2} - \sqrt[3]{ab} - b$
+  \item $\sqrt[n]{a^{n-2}} \cdot \sqrt[n]{a^{n+3}} = \sqrt[n]{a^{n-2} \cdot a^{n+3}} = \sqrt[n]{a^{2n+1}} = \sqrt[n]{a^{2n} \cdot a} = a^2 \cdot \sqrt[n]{a}$
+  \item \textit{Ist ein Faktor mit unter ein Wurzelzeichen zu bringen, so rechnet man wie im folgenden Beispiel.}\\[3pt]
+  $x \cdot \sqrt{1 - \dfrac{y^2}{x^2}} = \sqrt{x^2} \cdot \sqrt{1 - \dfrac{y^2}{x^2}} = \sqrt{x^2 \left(1 - \dfrac{y^2}{x^2}\right)} = \sqrt{x^2 - y^2}$
+  \item \textit{Unter dem geometrischen Mittel\index{Mittel!geometrisches} der $n$ Zahlen $a_1, a_2, a_3, \dots, a_n$ versteht man den Ausdruck}\\[3pt]
+  $m = \sqrt[n]{a_1 \cdot a_2 \cdot a_3 \cdot \ldots \cdot a_n}$.\\[3pt]
+  \textit{So ist das geometrische Mittel der Zahlen $6$ und $24$ die Zahl $\sqrt{6 \cdot 24} = \sqrt{144} = 12$; das geometrische Mittel von $12$, $45$ und $50$ die Zahl $\sqrt[3]{12 \cdot 45 \cdot 50} = \sqrt[3]{2^2 \cdot 3 \cdot 3^2 \cdot 5 \cdot 5^2 \cdot 2} = \sqrt[3]{(2 \cdot 3 \cdot 5)^3} = 30$.}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Division von Wurzeln mit gleichen Wurzelexponenten}\index{Wurzel!Division}
+
+In ähnlicher Weise wie bei der Multiplikation von Wurzeln mit gleichen Wurzelexponenten läßt sich herleiten, daß für $a$ und $b \geqq 0$
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-div}
+  \frac{\sqrt[n]{a}}{\sqrt[n]{b}} = \sqrt[n]{\frac{a}{b}}
+\end{empheq}
+ist.
+
+\begin{merksatz}
+Wurzeln mit gleichen Wurzelexponenten können durcheinander dividiert werden, indem man den Quotienten der Radikanden mit dem gemeinsamen Wurzelexponenten radiziert.
+\end{merksatz}
+
+Oder umgekehrt:
+
+\begin{merksatz}
+Einen Bruch kann man radizieren, indem man Zähler und Nenner für sich radiziert und die entstehenden Wurzelwerte durcheinander dividiert.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=5pt]
+  \item $\sqrt{72} : \sqrt{8} = \sqrt{72 : 8} = \sqrt{9} = 3$
+  \item $\sqrt[3]{81 a^5 b^7} : \sqrt[3]{3 ab} = \sqrt[3]{(81 a^5 b^7) : (3 ab)} = \sqrt[3]{27 a^4 b^6} = 3 a b^2 \cdot \sqrt[3]{a}$
+  \item $\sqrt{0,84} = \sqrt{\dfrac{84}{100}} = \dfrac{\sqrt{84}}{10} \approx \dfrac{9,1652}{10} = 0,91652$
+  \item $\sqrt[3]{0,21} = \sqrt[3]{\dfrac{210}{1000}} = \dfrac{\sqrt[3]{210}}{10} \approx \dfrac{5,9439}{10} = 0,59439$
+% -----------------------------------------------------------------------------
+% Original S. 117
+% -----------------------------------------------------------------------------
+
+  \anmerkung Die Beispiele 3 und 4 zeigen, wie man Wurzeln, deren Wurzelwerte nicht in der Tabelle stehen, durch geeignetes Umformen doch noch aus der Tabelle entnehmen kann. (Vgl.\ hierzu auch Abschnitt~3.6.1)
+
+  \item
+  $\begin{array}[t]{@{}l@{}}
+    \phantom{-\,}(u \cdot \sqrt{u} + v \cdot \sqrt{v}) : (\sqrt{u} + \sqrt{v}) = u - \sqrt{uv} + v \\[2pt]
+    \underline{-\,(u \cdot \sqrt{u} + u \cdot \sqrt{v})} \\[3pt]
+    \phantom{-\,(u \cdot \sqrt{u}} - u \cdot \sqrt{v} + v \cdot \sqrt{v} \\[2pt]
+    \phantom{-\,(u \cdot {}}\underline{-\,(- u \cdot \sqrt{v} - v \cdot \sqrt{u})} \\[3pt]
+    \phantom{-\,(u \cdot \sqrt{u} + u \cdot \sqrt{v}} + v \cdot \sqrt{u} + v \cdot \sqrt{v} \\[2pt]
+    \phantom{-\,(u \cdot \sqrt{u} + u \cdot {}}\underline{-\,(+ v \cdot \sqrt{u} + v \cdot \sqrt{v})} \\[3pt]
+    \phantom{-\,(u \cdot \sqrt{u} + u \cdot \sqrt{v} + v \cdot \sqrt{u}} -\;-\;-
+  \end{array}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Rationalmachen des Nenners}\index{Rationalmachen des Nenners}
+
+Um einen Näherungswert für den Bruch $\dfrac{1}{\sqrt{2}}$ zu erhalten, müßte man die Zahl $1$ durch den Näherungswert $1,41421$ dividieren. Man gelangt jedoch wesentlich schneller zum Ziel, wenn man den Nenner so erweitert, daß man nur noch durch eine ganze Zahl zu dividieren braucht:
+\[
+  \frac{1}{\sqrt{2}} = \frac{1 \cdot \sqrt{2}}{\sqrt{2} \cdot \sqrt{2}} = \frac{\sqrt{2}}{2} = \frac{1}{2} \cdot \sqrt{2} \approx \frac{1}{2} \cdot 1,41421 = 0,70711
+\]
+
+Man nennt dieses Verfahren \textbf{Rationalmachen des Nenners}.
+
+Steht im Nenner eines Bruches eine $n$-te Wurzel, so läßt sich dadurch eine Vereinfachung erreichen, daß man den Bruch so erweitert, daß der Radikand im Nenner die $n$-te Potenz einer Zahl wird. Daraus läßt sich dann die Wurzel ohne weiteres ziehen.
+
+Ganz allgemein ist für das Zahlenrechnen eine irrationale Zahl im Zähler eines Bruches weniger unbequem als eine irrationale Zahl im Nenner. Man wird daher stets versuchen, den Nenner rational zu machen.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=6pt]
+  \item $\dfrac{6}{\sqrt{3}} = \dfrac{6 \cdot \sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \dfrac{6}{3} \cdot \sqrt{3} = 2 \cdot \sqrt{3}$
+  \item $\dfrac{5}{3 \cdot \sqrt{15}} = \dfrac{5 \cdot \sqrt{15}}{3 \cdot \sqrt{15} \cdot \sqrt{15}} = \dfrac{5 \cdot \sqrt{15}}{3 \cdot 15} = \dfrac{1}{9} \cdot \sqrt{15}$
+  \item $\dfrac{2}{\sqrt[3]{9}} = \dfrac{2 \cdot \sqrt[3]{3}}{\sqrt[3]{9} \cdot \sqrt[3]{3}} = \dfrac{2}{3} \cdot \sqrt[3]{3}$
+  \item $\dfrac{a}{\sqrt{a}} = \dfrac{a \cdot \sqrt{a}}{\sqrt{a} \cdot \sqrt{a}} = \dfrac{a \cdot \sqrt{a}}{a} = \sqrt{a}$
+  \item $\dfrac{x}{\sqrt[7]{x^3}} = \dfrac{x \cdot \sqrt[7]{x^4}}{\sqrt[7]{x^3} \cdot \sqrt[7]{x^4}} = \dfrac{x \cdot \sqrt[7]{x^4}}{x} = \sqrt[7]{x^4}$
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 118
+% -----------------------------------------------------------------------------
+Steht im Nenner eine Summe, in der Quadratwurzeln auftreten, so läßt sich der Nenner mit Hilfe der dritten binomischen Formel
+\[
+  (a + b)(a - b) = a^2 - b^2
+\]
+rational machen.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=6, leftmargin=1.5em, itemsep=6pt]
+  \item $\dfrac{2 \cdot \sqrt{3}}{\sqrt{5} - \sqrt{3}} = \dfrac{2 \cdot \sqrt{3} \cdot (\sqrt{5} + \sqrt{3})}{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3})} = \dfrac{2 \cdot \sqrt{3} \cdot (\sqrt{5} + \sqrt{3})}{2} = \sqrt{15} + 3$
+  \item $\dfrac{\sqrt{3}}{2 \cdot \sqrt{5} - \sqrt{3}} = \dfrac{\sqrt{3} \cdot (2 \cdot \sqrt{5} + \sqrt{3})}{(2 \cdot \sqrt{5} - \sqrt{3})(2 \cdot \sqrt{5} + \sqrt{3})} = \dfrac{2 \cdot \sqrt{15} + 3}{20 - 3} = \dfrac{2 \cdot \sqrt{15} + 3}{17}$
+  \item $\dfrac{a}{a - \sqrt{b}} = \dfrac{a(a + \sqrt{b})}{(a - \sqrt{b}) \cdot (a + \sqrt{b})} = \dfrac{a(a + \sqrt{b})}{a^2 - b}$
+  \item $\begin{aligned}[t]
+    \dfrac{\sqrt{6} - \sqrt{2}}{\sqrt{2} + \sqrt{6} - \sqrt{10}}
+      &= \dfrac{(\sqrt{6} - \sqrt{2})(\sqrt{2} + \sqrt{6} + \sqrt{10})}{[(\sqrt{2} + \sqrt{6}) - \sqrt{10}] \cdot [(\sqrt{2} + \sqrt{6}) + \sqrt{10}]} = \\[4pt]
+      &= \dfrac{\sqrt{12} + \sqrt{36} + \sqrt{60} - \sqrt{4} - \sqrt{12} - \sqrt{20}}{2 + 2 \cdot \sqrt{12} + 6 - 10} = \\[4pt]
+      &= \dfrac{6 + 2 \cdot \sqrt{15} - 2 - 2 \cdot \sqrt{5}}{4 \cdot \sqrt{3} - 2} = \dfrac{(2 + \sqrt{15} - \sqrt{5}) \cdot 2}{4 \cdot \sqrt{3} - 2} = \\[4pt]
+      &= \dfrac{(2 + \sqrt{15} - \sqrt{5})(2 \cdot \sqrt{3} + 1)}{(2 \cdot \sqrt{3} - 1)(2 \cdot \sqrt{3} + 1)} = \\[4pt]
+      &= \dfrac{4 \cdot \sqrt{3} + 2 + 2 \cdot \sqrt{45} + \sqrt{15} - 2 \cdot \sqrt{15} - \sqrt{5}}{4 \cdot 3 - 1} = \\[4pt]
+      &= \dfrac{4 \cdot \sqrt{3} + 2 + 6 \cdot \sqrt{5} + \sqrt{15} - 2 \cdot \sqrt{15} - \sqrt{5}}{11} = \\[4pt]
+      &= \dfrac{2 + 4 \cdot \sqrt{3} + 5 \cdot \sqrt{5} - \sqrt{15}}{11}.
+  \end{aligned}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Radizieren von Potenzen}\index{Radizieren!von Potenzen}
+
+Nach Formel~(25) ist für $a \geqq 0$
+\[
+  (a^m)^{\frac{1}{n}} = \left(a^{\frac{1}{n}}\right)^m.
+\]
+
+Demnach ist auch für $a \geqq 0$
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:radizieren-potenz}
+  \sqrt[n]{a^m} = \sqrt[n]{a}^m
+\end{empheq}
+
+\begin{merksatz}
+Es ist gleichgültig, ob man eine nicht negative Zahl zuerst potenziert und dann radiziert oder ob man in der umgekehrten Reihenfolge vorgeht.
+\end{merksatz}
+
+Bei der Anwendung dieses Gesetzes kommt es auf die gegebenen Zahlenwerte an, in welcher Reihenfolge man am besten rechnet.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=4pt]
+  \item $\sqrt[5]{243^3} = \sqrt[5]{243}^3 = 3^3 = 27$
+  \item $\sqrt{(9x^2 - 12xy + 4y^2)^5} = \sqrt{(3x - 2y)^2}^5 = |3x - 2y|^5$
+% -----------------------------------------------------------------------------
+% Original S. 119
+% -----------------------------------------------------------------------------
+
+  \anmerkung Der Radikand $(3x - 2y)^2$ der zweiten Wurzel ist als Quadrat auf alle Fälle positiv, so daß die Wurzel ohne weiteres gezogen werden darf. Da aber der Ausdruck $3x - 2y$ sowohl positiv als auch negativ sein kann, ist der Wurzelwert der Quadratwurzel in Absolutstriche zu setzen. (Vgl.\ hierzu auch Formel~\eqref{eq:wurzel-gerade} im Abschnitt~6.1.!)
+
+  \item $\sqrt[3]{5}^2$ läßt sich als Quadrat einer vielstelligen Dezimalzahl nur sehr unbequem ermitteln. Beachtet man dagegen~\eqref{eq:radizieren-potenz}, so wird die Rechnung sehr einfach:\\[3pt]
+  $\sqrt[3]{5}^2 = \sqrt[3]{5^2} = \sqrt[3]{25} \approx 2,9240 \quad \text{(lt.\ Tabelle)}$.
+\end{enumerate}
+\end{beispiele}
+
+Für $a \geqq 0$ folgt schließlich aus der Potenzschreibweise
+\[
+  a^{\frac{km}{kn}} = a^{\frac{m}{n}}
+\]
+die Beziehung
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:wurzel-erweitern}
+  \sqrt[kn]{a^{km}} = \sqrt[n]{a^m}
+\end{empheq}
+
+\begin{merksatz}
+Wurzel- und Potenzexponent dürfen mit der gleichen Zahl multipliziert bzw.\ durch die gleiche Zahl dividiert werden.
+\end{merksatz}
+
+Man nennt diesen Vorgang in Analogie zur Bruchrechnung Erweitern\index{Wurzel!Erweitern} bzw.\ Kürzen\index{Wurzel!Kürzen} von Wurzeln.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=4, leftmargin=1.5em, itemsep=5pt]
+  \item $\sqrt[4]{25} = \sqrt[4]{5^2} = \sqrt{5} \approx 2,2361$
+  \item $\sqrt[9]{\dfrac{8 a^6 b^{12}}{27 c^3 d^{15}}} = \sqrt[9]{\left(\dfrac{2 a^2 b^4}{3 c d^5}\right)^3} = \sqrt[3]{\dfrac{2 a^2 b^4}{3 c d^5}} = \dfrac{b}{d} \cdot \sqrt[3]{\dfrac{2 a^2 b}{3 c d^2}}$
+  \item \textit{$\sqrt[4]{u^3}$ ist als zwölfte Wurzel zu schreiben.}
+  \loesung $\sqrt[4]{u^3} = \sqrt[12]{u^9}$
+\end{enumerate}
+\end{beispiele}
+
+An dieser Stelle soll noch eine Begründung dafür gegeben werden, warum bei der Definition des Wurzelbegriffes die Einschränkung auf nicht negative Radikanden gemacht wurde.
+
+Würde man nämlich diese Einschränkung fallen lassen, so könnte man beispielsweise als Wert von $\sqrt[3]{-64}$ die Zahl $-4$ angeben, denn es ist $(-4)^3 = -64$. Damit wäre dann auch die folgende, offensichtlich zu falschen Ergebnissen führende Rechnung möglich:
+\[
+  -4 = \sqrt[3]{-64} = \sqrt[6]{(-64)^2} = \sqrt[6]{64^2} = \sqrt[3]{64} = +4.
+\]
+
+Derartige Trugschlüsse können nicht auftreten, wenn man sich konsequent an die Bedingung hält, daß nur Wurzeln aus nicht negativen Zahlen gezogen werden dürfen.
+
+\subsection{Radizieren von Wurzeln}\index{Radizieren!von Wurzeln}
+
+Aus
+\[
+  \left(a^{\frac{1}{n}}\right)^{\frac{1}{m}} = \left(a^{\frac{1}{m}}\right)^{\frac{1}{n}} = a^{\frac{1}{mn}} \qquad \text{mit } a \geqq 0
+\]
+% -----------------------------------------------------------------------------
+% Original S. 120
+% -----------------------------------------------------------------------------
+folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:radizieren-wurzel}
+  \sqrt[m]{\sqrt[n]{a}} = \sqrt[n]{\sqrt[m]{a}} = \sqrt[mn]{a}
+\end{empheq}
+
+\begin{merksatz}
+Beim Radizieren einer Wurzel darf die Reihenfolge, in der radiziert werden soll, vertauscht werden.\\
+Jede mehrfache Wurzel kann auch als eine einfache Wurzel geschrieben werden mit einem Wurzelexponenten, der gleich dem Produkt der gegebenen Wurzelexponenten ist.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=5pt]
+  \item $\sqrt[3]{\sqrt{27}} = \sqrt{\sqrt[3]{27}} = \sqrt{3} \approx 1,7321$
+  \item $\sqrt[6]{9} = \sqrt[3]{\sqrt{9}} = \sqrt[3]{3} \approx 1,4422$
+  \item $\sqrt[4]{\sqrt[7]{u^3}} = \sqrt[28]{u^3}$
+  \item $\sqrt[3]{3 \cdot \sqrt{3 \cdot \sqrt[3]{3}}} = \sqrt[3]{3 \cdot \sqrt{\sqrt[3]{3^3 \cdot 3}}} = \sqrt[3]{3 \cdot \sqrt[6]{3^4}} = \sqrt[3]{3 \cdot \sqrt[3]{3^2}} = \sqrt[3]{\sqrt[3]{3^3 \cdot 3^2}} = \sqrt[9]{3^5}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Wurzeln mit verschiedenen Wurzelexponenten}
+
+Beim Rechnen mit Wurzeln mit verschiedenen Wurzelexponenten ist es meistens am vorteilhaftesten, wenn man die Wurzeln als Potenzen mit gebrochenen Exponenten schreibt und dann die Potenzgesetze anwendet.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=5pt]
+  \item $\sqrt[n]{a^x} \cdot \sqrt[m]{a^y} = a^{\frac{x}{n}} \cdot a^{\frac{y}{m}} = a^{\frac{x}{n} + \frac{y}{m}} = a^{\frac{mx + ny}{mn}} = \sqrt[mn]{a^{mx + ny}}$
+  \item $\begin{aligned}[t]
+    \sqrt[3]{3 \cdot \sqrt{3 \cdot \sqrt[3]{3}}}
+      &= \left\{3 \cdot \left[3 \cdot 3^{\frac{1}{3}}\right]^{\frac{1}{2}}\right\}^{\frac{1}{3}} = \left\{3 \cdot \left[3^{\frac{4}{3}}\right]^{\frac{1}{2}}\right\}^{\frac{1}{3}} = \\
+      &= \left\{3 \cdot 3^{\frac{2}{3}}\right\}^{\frac{1}{3}} = \left\{3^{\frac{5}{3}}\right\}^{\frac{1}{3}} = 3^{\frac{5}{9}} = \sqrt[9]{3^5}
+  \end{aligned}$
+
+  \textit{Vgl.\ Abschnitt~6.4.6., Aufg.~4!}
+
+  \item $\begin{aligned}[t]
+    &\left(4 \cdot \sqrt{xy} + \sqrt[3]{xy^2} + 3 \cdot \sqrt[4]{xy^3}\right)\left(\sqrt[12]{xy^4} - 2 \cdot \sqrt{xy}\right) = \\
+    &= \left(4 x^{\frac{1}{2}} y^{\frac{1}{2}} + x^{\frac{1}{3}} y^{\frac{2}{3}} + 3 x^{\frac{1}{4}} y^{\frac{3}{4}}\right) \cdot \left(x^{\frac{1}{12}} y^{\frac{1}{3}} - 2 x^{\frac{1}{2}} y^{\frac{1}{2}}\right) = \\
+    &= 4 x^{\frac{7}{12}} y^{\frac{5}{6}} - 8xy + x^{\frac{5}{12}} y - 2 x^{\frac{5}{6}} y^{\frac{7}{6}} + 3 x^{\frac{1}{3}} y^{\frac{13}{12}} - 6 x^{\frac{3}{4}} y^{\frac{5}{4}} = \\
+    &= 4 \cdot \sqrt[12]{x^7 y^{10}} - 8xy + y \cdot \sqrt[12]{x^5} - 2y \cdot \sqrt[6]{x^5 y} + 3y \cdot \sqrt[12]{x^4 y} - 6y \sqrt[4]{x^3 y}
+  \end{aligned}$
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Rückblick auf die Wurzelgesetze}
+
+Da jede Wurzel als Potenz mit einer gebrochenen Hochzahl geschrieben werden kann, ließen sich sämtliche Wurzelgesetze aus den ihnen entsprechenden Potenzgesetzen gewinnen. Um mit Wurzeln rechnen zu können, würde es daher genügen, wenn man die Potenzgesetze genau kennt.
+
+Man verwendet jedoch beim Rechnen mit Wurzeln sowohl die Schreibweise als Potenz mit gebrochener Hochzahl als auch die Wurzelform, wobei es ganz von der Aufgabe und von den ge%
+% -----------------------------------------------------------------------------
+% Original S. 121
+% -----------------------------------------------------------------------------
+gebenen Zahlenwerten abhängt, welche der beiden Formen zweckmäßiger ist. Wer Aufgaben der Wurzelrechnung schnell und sicher lösen will, der muß mit der einen Schreibweise genau so sicher umzugehen wissen wie mit der anderen. Es wird daher empfohlen, beim Üben eine Anzahl der Aufgaben sowohl mit Hilfe der Wurzelschreibweise als auch mit Hilfe der Potenzschreibweise zu lösen und die Ergebnisse auf ihre Übereinstimmung hin zu überprüfen.
+
+% =============================================================================
+% AUFGABEN 148 bis 179 (Original S. 121--126)
+% =============================================================================
+\begin{aufgabenblock}{148}{179}
+\settasks{after-item-skip=1.0pt, before-skip=1pt, after-skip=1pt}
+\renewcommand{\aufgabe}[1][]{%
+  \par\needspace{2.5\baselineskip}\vspace{2pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+\aufgabe Es ist anzugeben, für welche $x$-Werte die folgenden Wurzeln existieren:
+\begin{tasks}(4)
+  \task $\sqrt{x}$
+  \task $\sqrt{x^3}$
+  \task $\sqrt{x}^3$
+  \task $\sqrt[3]{x}$
+  \task $\sqrt[3]{x^2}$
+  \task $\sqrt[3]{x}^2$
+  \task $\sqrt{1 - x}$
+  \task $\sqrt[3]{(x - y)^2}$
+  \task $\sqrt[3]{x - y}^2$
+  \task $\sqrt{a^2 - x^2}$
+\end{tasks}
+
+\aufgabe Es ist nachzuprüfen, ob die folgenden Wurzelwerte stimmen:
+\begin{tasks}(3)
+  \task $\sqrt{50\ts 176} \stackrel{?}{=} +224$
+  \task $\sqrt{0,121} \stackrel{?}{=} +0,11$
+  \task $\sqrt[3]{0,001} \stackrel{?}{=} +0,1$
+  \task $\sqrt[4]{20736} \stackrel{?}{=} +12$
+  \task $\sqrt[6]{-4096} \stackrel{?}{=} +4$
+  \task $\sqrt[8]{6562} \stackrel{?}{=} +3$
+  \task $\sqrt{(a + b)^4} \stackrel{?}{=} +(a + b)^2$
+  \task $\sqrt{66,2596} \stackrel{?}{=} +8,14$
+  \task $\sqrt[3]{132\ts 651} \stackrel{?}{=} \pm 51$
+  \task $\sqrt[3]{-0,08} \stackrel{?}{=} -0,2$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(3)
+  \task $\sqrt[5]{-161051} \stackrel{?}{=} -11$
+  \task $\sqrt[7]{-78125} \stackrel{?}{=} +5$
+  \task $\sqrt[x]{a^{3x}} \stackrel{?}{=} a^3$
+  \task $\sqrt{a^2 - b^2} \stackrel{?}{=} a - b$
+  \task $\sqrt{220\ts 900} \stackrel{?}{=} +470$
+  \task $\sqrt{9 + 16} \stackrel{?}{=} 3 + 4 = 7$
+  \task $\sqrt[3]{65} \stackrel{?}{=} -0,40207$
+  \task*(2) $\sqrt[4]{0,0016 x^{12}} \stackrel{?}{=} +0,2 x^3$
+  \task $\sqrt{100 - 36} \stackrel{?}{=} +(10 - 6) = +4$
+  \task*(2) $\sqrt[3]{x^3 + y^3} \stackrel{?}{=} +(x + y)$
+\end{tasks}
+
+\aufgabe Die folgenden Wurzeln sind soweit wie möglich zu vereinfachen:
+\begin{tasks}(5)
+  \task $\sqrt{64}$
+  \task $\sqrt[7]{-1}$
+  \task $\sqrt[3]{64}$
+  \task $\sqrt[3]{27^3}$
+  \task $\sqrt[6]{64}$
+  \task $\sqrt{(uv)^2}$
+  \task $\sqrt[4]{a + b}^4$
+  \task $\sqrt[3]{125 x^6}$
+  \task $\sqrt{1 - x^2}$
+  \task $\sqrt[3]{(8 a^3 b^6)^2}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $\sqrt[4]{a^4 b^{12} c^8}$
+  \task $\sqrt{(1 - x)^2}$
+  \task $\sqrt[3]{(u - 8)^3}$
+  \task $\sqrt[4]{16 a^4 b^8 c^{13}}$
+  \task*(4) $(7 \cdot \sqrt{a - b})^2 + (5 \cdot \sqrt{b - c})^2 + (4 \cdot \sqrt{c - a})^2 - (3 \cdot \sqrt{b - c})^2$
+  \task*(4) $5 \cdot \sqrt{36} - 8 \cdot \sqrt[3]{64} + 7 \cdot \sqrt{121} - 9 \cdot \sqrt{64}$
+  \task*(4) $5 \cdot \sqrt[4]{16} - 10 \cdot \sqrt[4]{81} - 9 \cdot \sqrt[3]{64} + 8 \cdot \sqrt[5]{243}$
+  \task*(4) $(2 \cdot \sqrt{10})^2 - (10 \cdot \sqrt{2})^2 + (4 \cdot \sqrt{10})^2$
+  \task*(4) $\sqrt[3]{\dfrac{1}{8}} + \sqrt{\dfrac{1}{4}} - \sqrt[4]{\dfrac{1}{256}} + \sqrt[3]{\dfrac{1}{64}} + \sqrt[10]{1}$
+\end{tasks}
+
+\aufgabe Folgende Wurzeln sind als Potenzen mit gebrochenen Hochzahlen zu schreiben:
+\begin{tasks}(5)
+  \task $\sqrt[3]{5}$
+  \task $\sqrt{2}$
+  \task $\sqrt[4]{7}$
+  \task $\sqrt[5]{a}$
+  \task $\sqrt[9]{x}$
+  \task $\sqrt[4]{b^3}$
+  \task $\sqrt[7]{x^4}$
+  \task $\sqrt[4]{x^7}$
+  \task $\sqrt{a + b}$
+  \task $\sqrt[3]{x^3 - y^3}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 122
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $\sqrt[3]{p^9}$
+  \task $\sqrt[15]{u^{20}}$
+  \task $\sqrt[4]{(x + y)^3}$
+  \task $m \cdot \sqrt[k]{p^2}$
+  \task $\sqrt[n-1]{x^{n+1}}$
+  \task*(2) $\sqrt[a-2]{(m - 3n)^{3a-6}}$
+  \task $\sqrt[4]{m^2 + n^2}$
+  \task $6 \cdot \sqrt[3]{4 a^2 b^3 c^4}$
+  \task $\sqrt[5]{p^2 (q - r)^4}$
+  \task*(2) $\sqrt[6]{x^5 y^6 z^8 u^{12} v^{14} w^{15}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $\dfrac{1}{\sqrt{a}}$
+  \task $\sqrt[3]{\dfrac{1}{x}}$
+  \task $\dfrac{1}{\sqrt[4]{y^3}}$
+  \task $\dfrac{1}{\sqrt{x - y}}$
+  \task $\dfrac{1}{\sqrt[3]{(1 - x)^2}}$
+  \task $\sqrt{\dfrac{a}{b}}$
+  \task $\sqrt[5]{\dfrac{x^2}{y^3}}$
+  \task $\dfrac{a^m}{\sqrt[n]{b^x}}$
+  \task $\dfrac{\sqrt[4]{u^5}}{\sqrt[5]{v^4}}$
+  \task $\dfrac{3}{\sqrt{x} \cdot \sqrt[3]{y^2}}$
+\end{tasks}
+
+\aufgabe Die folgenden Potenzen mit gebrochenen Hochzahlen sollen als Wurzeln geschrieben werden:
+\begin{tasks}(5)
+  \task $4^{\frac{1}{3}}$
+  \task $x^{\frac{2}{5}}$
+  \task $a^{-\frac{1}{2}}$
+  \task $b \cdot c^{-\frac{2}{7}}$
+  \task $(bc)^{-\frac{2}{7}}$
+  \task $y^{-\frac{2}{3}}$
+  \task $z^{3\frac{1}{2}}$
+  \task $(m - n)^{-\frac{1}{x}}$
+  \task $a^{-0,5}$
+  \task $a \cdot b^{2,6}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(5)
+  \task $a^{\frac{5}{6}}$
+  \task $b^{-\frac{4}{7}}$
+  \task $c^{\frac{11}{8}}$
+  \task $d^{-2\frac{2}{3}}$
+  \task $e^{0,64}$
+  \task $x^{2,5}$
+  \task $y^{-2,1}$
+  \task $z^{1,4}$
+  \task $u^{-0,75}$
+  \task $v^{-0,4n}$
+\end{tasks}
+
+\aufgabe Berechne die folgenden Zahlenwerte:
+\begin{tasks}[column-sep=0.45em](5)
+  \task $2^{0,5}$
+  \task $16^{0,75}$
+  \task $\left(\dfrac{1}{4}\right)^{-0,5}$
+  \task $0,343^{\frac{1}{3}}$
+  \task $256^{0,125}$
+  \task $1024^{-0,1}$
+  \task $1296^{-0,25}$
+  \task $274,625^{\frac{2}{3}}$
+  \task $7,84^{2,5}$
+  \task $0,561001^{1,5}$
+\end{tasks}
+
+\aufgabe Vereinfache
+\begin{tasks}(3)
+  \task $7 \cdot \sqrt{2} - 13 \cdot \sqrt{2} + \sqrt{2} + 12 \cdot \sqrt{2}$
+  \task*(2) $\dfrac{2}{3} \cdot \sqrt[4]{a} - \dfrac{5}{6} \cdot \sqrt[4]{a} + \dfrac{1}{2} \cdot \sqrt[4]{a} - \dfrac{7}{12} \cdot \sqrt[4]{a}$
+  \task*(3) $0,7 \cdot \sqrt[5]{5b} + 3,1 \cdot \sqrt[5]{5b} - 0,4 \cdot \sqrt[5]{5b} + 6,2 \cdot \sqrt[5]{ab} - 2,3 \cdot \sqrt[5]{5b}$
+  \task*(3) $4 \cdot \sqrt[3]{2} - 5 \cdot \sqrt{3} + 2 \cdot \sqrt[3]{2} + \sqrt[3]{8} + 4 \cdot \sqrt{3} - 3 \cdot \sqrt[3]{2} - \sqrt[3]{+8}$
+  \task*(3) $3 \cdot \sqrt{5} + \sqrt{9} - 2 \cdot \sqrt{7} + 2 \cdot \sqrt{5} - 3 - 4 \cdot \sqrt{5} + 2 \cdot \sqrt{7}$
+  \task $\sqrt[3]{a} - \sqrt{a}$
+  \task $\sqrt[3]{a^3 - b^3}$
+  \task $\sqrt{\dfrac{64}{225} + 1}$
+  \task $\sqrt[3]{12^3 - 10^3 - 8^3}$
+  \task*(2) $\sqrt[7]{x^2} + 2a \cdot \sqrt[7]{x^2} - 4b \cdot \sqrt[7]{x^2} + c \cdot \sqrt[7]{x^2}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(3)
+  \task $\sqrt{3} \cdot \sqrt{12}$
+  \task $\sqrt[3]{48} \cdot \sqrt[3]{36}$
+  \task $\sqrt{15} \cdot \sqrt{125}$
+  \task $\sqrt[3]{3} \cdot \sqrt[3]{18}$
+  \task $\sqrt{14} \cdot \sqrt{35}$
+  \task $\sqrt{x} \cdot \sqrt{2x}$
+  \task*(2) $\sqrt[3]{4 a^2 b} \cdot \sqrt[3]{18 a^2 b^2} \cdot \sqrt[3]{3a}$
+  \task $\sqrt{8 y z} \cdot \sqrt{6 x y} \cdot \sqrt{3 x}$
+  \task*(2) $\sqrt[4]{96 u v^2 w} \cdot \sqrt[4]{576 u^3 v w^2} \cdot \sqrt[4]{12 v^2 w}$
+  \task $\sqrt[7]{a^{n+2}} \cdot \sqrt[7]{a^{n+5}}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 123
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}(2)
+  \task*(2) $3 \cdot \sqrt{125} - 2 \cdot \sqrt{20} - 3 \cdot \sqrt{180} + 6 \cdot \sqrt{45}$
+  \task*(2) $\sqrt{720} - 2 \cdot \sqrt{242} + \sqrt{8} - 3 \cdot \sqrt{320} + 5 \cdot \sqrt{72} + 3 \cdot \sqrt{162} - 4 \cdot \sqrt{605}$
+  \task*(2) $(6 \cdot \sqrt{2} - 2 \cdot \sqrt{18} + 5 \cdot \sqrt{50} - 2 \cdot \sqrt{98}) \cdot 2 \cdot \sqrt{2}$
+  \task*(2) $(\sqrt{2} + 3 \cdot \sqrt{3})(3\sqrt{2} + 4 \cdot \sqrt{3})$
+  \task $(\sqrt{a} + \sqrt{b})(\sqrt{a} - \sqrt{b})$
+  \task $(2\sqrt{2} - 3\sqrt{3} + 5\sqrt{6}) \cdot 3\sqrt{6}$
+  \task $(3\sqrt{6} - 2\sqrt{5})^2$
+  \task $\sqrt{2 + \sqrt{3}} \cdot \sqrt{2 - \sqrt{3}}$
+  \task*(2) $\sqrt[3]{2} + \sqrt[3]{16} - \sqrt[3]{54} + \sqrt[3]{250} - \sqrt[3]{686}$
+  \task*(2) $15 \cdot \sqrt[3]{1029} - 8\sqrt{147} - 11 \cdot \sqrt[3]{648} + 5\sqrt{363} + 4 \cdot \sqrt[3]{192} - 2\sqrt{1875}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}(2)
+  \task $(\sqrt{5} + \sqrt{3})^2 + (\sqrt{5} - \sqrt{3})^2$
+  \task $\left(\sqrt{9 + 4\sqrt{2}} + \sqrt{9 - 4\sqrt{2}}\right)^2$
+  \task*(2) $\sqrt[4]{\sqrt{23} + \sqrt{7}} \cdot \sqrt[4]{\sqrt{23} - \sqrt{7}} + \sqrt[3]{5\sqrt{2} + 7} \cdot \sqrt[3]{5\sqrt{2} - 7}$
+  \task*(2) $\left(\sqrt{2} - \sqrt{3} + \sqrt{8} + \sqrt{18} + 3\sqrt{\dfrac{1}{2}} - \sqrt{0,5}\right) \cdot \sqrt{2}$
+  \task*(2) $\sqrt{4a^2 - 4b^2} + \sqrt{(a + b)^2} - 5\sqrt{(a + b)(a - b)} + \sqrt{9(a^2 - b^2)} - \sqrt{(a - b)^2}$
+  \task $\sqrt[3]{9 + \sqrt{17}} \cdot \sqrt[3]{9 - \sqrt{17}}$
+  \task $(2 + \sqrt{3})^2 - (2 - \sqrt{3})^2$
+  \task $(\sqrt[3]{9} + \sqrt[3]{6} + \sqrt[3]{4})(\sqrt[3]{3} - \sqrt[3]{2})$
+  \task $(\sqrt[5]{16} - 2 \cdot \sqrt[5]{8})(2 \cdot \sqrt[5]{2} - 3 \cdot \sqrt[5]{4})$
+  \task*(2) $(\sqrt{7} + \sqrt{11} + \sqrt{13})(\sqrt{7} + \sqrt{11} - \sqrt{13})(\sqrt{7} - \sqrt{11} + \sqrt{13})(\sqrt{11} + \sqrt{13} - \sqrt{7})$
+\end{tasks}
+
+\aufgabe Bei den folgenden Aufgaben ist der vor der Wurzel stehende Faktor mit unter die Wurzel zu bringen:
+\begin{tasks}(5)
+  \task $x \cdot \sqrt{y}$
+  \task $4 \cdot \sqrt{3}$
+  \task $3a \cdot \sqrt[3]{x}$
+  \task $xy \cdot \sqrt{z}$
+  \task $2m \cdot \sqrt[4]{m}$
+  \task $x \cdot \sqrt{\dfrac{1}{x}}$
+  \task $\dfrac{2}{y} \cdot \sqrt[3]{5y}$
+  \task*(3) $(\sqrt{3} + \sqrt{2}) \cdot \sqrt{\sqrt{3} - \sqrt{2}}$
+  \task*(2) $(\sqrt{11} + \sqrt{2}) \cdot \sqrt{\sqrt{11} - 2 \cdot \sqrt{2}}$
+  \task*(3) $\dfrac{u + v}{u} \cdot \sqrt[3]{\dfrac{u^4 - u^3 v}{u^2 + 2uv + v^2}}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}(4)
+  \task $\sqrt{147} : \sqrt{3}$
+  \task $\sqrt{272} : \sqrt{17}$
+  \task $\sqrt{90} : \sqrt{18}$
+  \task $\sqrt{120} : \sqrt{5}$
+  \task $\sqrt{\dfrac{5}{8}} : \sqrt{\dfrac{5}{32}}$
+  \task*(2) $\sqrt{17\dfrac{1}{3}} : \sqrt{4\dfrac{1}{3}}$
+  \task $\sqrt[3]{1\dfrac{1}{8}} : \sqrt[3]{2\dfrac{2}{3}}$
+  \task $\sqrt[3]{x^8} : \sqrt[3]{x^5}$
+  \task*(2) $\sqrt[4]{a^{n+5}} : \sqrt[4]{a^{n-3}}$
+  \task $9\sqrt{\dfrac{1}{45}} : \dfrac{3}{2}\sqrt{2\dfrac{2}{3}}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 124
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](2)
+  \task $(10\sqrt{48} - 6\sqrt{27} + 4\sqrt{12}) : \sqrt{3}$
+  \task $(15\sqrt{50} + 5\sqrt{200} - 3\sqrt{450}) : \sqrt{10}$
+  \task*(2) $\left(\dfrac{1}{2}\sqrt{\dfrac{1}{2}} - \dfrac{3}{2}\sqrt{\dfrac{1}{3}} + \dfrac{4}{5}\sqrt{\dfrac{3}{5}}\right) : \dfrac{8}{15}\sqrt{\dfrac{1}{8}}$
+  \task*(2) $\left(\dfrac{1}{2}\sqrt[3]{9} - 2\sqrt[3]{3} + 3\sqrt[3]{\dfrac{1}{3}}\right) : 2\sqrt[3]{\dfrac{1}{3}}$
+  \task $(\sqrt{x^3 y} + \sqrt{x y^3}) : \sqrt{xy}$
+  \task $(\sqrt{ab} + a\sqrt{b} + b\sqrt{a}) : \sqrt{a}$
+  \task $(\sqrt{a^5 b^3} - \sqrt{a^3 b^5}) : \sqrt{a^2 b^3}$
+  \task $(xy^2 - y) : \sqrt{y}$
+  \task*(2) $\left(\dfrac{3x}{2}\sqrt{\dfrac{x}{y}} - 0,4\sqrt{\dfrac{3}{xy}} + \dfrac{1}{3}\sqrt{\dfrac{xy}{2}}\right) : \dfrac{4}{15}\sqrt{\dfrac{3y}{2x}}$
+  \task*(2) $\left(\dfrac{a}{2}\sqrt[3]{a^2 b} + \dfrac{b}{3a^2}\sqrt[3]{\dfrac{15a}{b^2}} - \dfrac{4a}{5b}\sqrt[3]{\dfrac{b}{2a^2}}\right) : \dfrac{2a^3}{15b^2}\sqrt[3]{\dfrac{5a^2}{2b}}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}[after-item-skip=5pt](2)
+  \task $\dfrac{\sqrt[3]{210 a^5 b} \cdot \sqrt[3]{450 a^2 b^7} \cdot \sqrt[3]{24 ab}}{\sqrt[3]{84 a^2 b^6}}$
+  \task $\dfrac{\sqrt[4]{144 u^2 v} \cdot \sqrt[4]{8u} \cdot \sqrt[4]{450 v^3}}{\sqrt[4]{18 uv} \cdot \sqrt[4]{30 u^3 v} \cdot \sqrt[4]{60 u^3 v^2}}$
+  \task $\dfrac{\sqrt{a + x}}{\sqrt{a^4 - x^4}} \cdot \sqrt{a^2 + x^2}$
+  \task $\dfrac{\sqrt[n]{a^{2n-3}} \cdot (\sqrt[n]{a})^{n+7}}{\sqrt[n]{a^4}}$
+  \task $(m - n) : (\sqrt{m} - \sqrt{n})$
+  \task $(4 - a) : (2 + \sqrt{a})$
+  \task*(2) $(\sqrt[3]{36 x^2} - \sqrt[3]{9 y^2}) : (\sqrt[3]{6x} - \sqrt[3]{3y})$
+  \task $(a + b) : (\sqrt[3]{a} + \sqrt[3]{b})$
+  \task $(4m - 7n) : (\sqrt[3]{4m} - \sqrt[3]{7n})$
+  \task*(2) $(12 x^2 - 9x\sqrt{xy} + 20y\sqrt{xy} - 8x\sqrt{y} + 6y\sqrt{x} - 15y^2) : (4\sqrt{x} - 3\sqrt{y})$
+\end{tasks}
+
+\aufgabe Bei den folgenden Brüchen ist der Nenner rational zu machen:
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $\dfrac{7}{3\sqrt{7}}$
+  \task $\dfrac{2}{\sqrt{2}}$
+  \task $\dfrac{5}{\sqrt{12}}$
+  \task $\dfrac{1}{\sqrt{3}}$
+  \task $\dfrac{1}{\sqrt{5}}$
+  \task $\dfrac{15}{\sqrt{15}}$
+  \task $\sqrt{\dfrac{1}{6}}$
+  \task $\sqrt{\dfrac{3}{5}}$
+  \task $20 \cdot \sqrt{\dfrac{2}{5}}$
+  \task $\dfrac{5}{6} \cdot \sqrt{\dfrac{6}{5}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\dfrac{1}{\sqrt{x}}$
+  \task $\dfrac{a}{\sqrt[4]{a^3}}$
+  \task $\dfrac{3x^2}{\sqrt[7]{x^2}}$
+  \task $\dfrac{4m^3}{\sqrt[5]{m^2}}$
+  \task $\dfrac{1}{\sqrt[n]{y^{n-4}}}$
+  \task $\dfrac{4 + 2\sqrt{3}}{\sqrt{2}}$
+  \task*(2) $\dfrac{8 - 12\sqrt[3]{5}}{\sqrt[3]{4}}$
+  \task $\dfrac{1 - \sqrt[4]{2}}{\sqrt[4]{3}}$
+  \task $\dfrac{4a^2 - 25b^2}{\sqrt{2a + 5b}}$
+  \task*(2) $\dfrac{7m - 3n}{\sqrt{7m + 3n}}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 125
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\dfrac{1}{\sqrt{3} + 2}$
+  \task $\dfrac{1}{\sqrt{7} - \sqrt{6}}$
+  \task $\dfrac{9}{2\sqrt{3} - 3}$
+  \task $\dfrac{12}{7 - 3\sqrt{5}}$
+  \task $\dfrac{6}{\sqrt{5} + \sqrt{8}}$
+  \task $\dfrac{14}{\sqrt{10} - \sqrt{3}}$
+  \task*(2) $\dfrac{\sqrt{5} + \sqrt{3}}{\sqrt{5} - \sqrt{3}}$
+  \task $\dfrac{7\sqrt{2} + 2\sqrt{15}}{7\sqrt{3} + 3\sqrt{10}}$
+  \task $\dfrac{4\sqrt{14} - 7\sqrt{3}}{4\sqrt{6} - 3\sqrt{7}}$
+  \task*(2) $\dfrac{\sqrt{5 + 2\sqrt{6}}}{\sqrt{5 - 2\sqrt{6}}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\dfrac{\sqrt{\dfrac{2}{5}} + \dfrac{2}{5}\sqrt{3}}{3\sqrt{5} + 5\sqrt{1\dfrac{1}{2}}}$
+  \task $\dfrac{\sqrt{2} + \sqrt{\dfrac{2}{3}}}{\sqrt{3} - \sqrt{\dfrac{2}{3}}}$
+  \task $\dfrac{x}{\sqrt{x + y} - \sqrt{y}}$
+  \task $\dfrac{4 + 2\sqrt{10}}{\sqrt{2} + \sqrt{3} + \sqrt{5}}$
+  \task $\dfrac{1 - \sqrt{2} + \sqrt{3}}{1 + \sqrt{2} - \sqrt{3}}$
+  \task $\dfrac{1}{\sqrt{2} + \sqrt{3} - \sqrt{8}}$
+  \task $\dfrac{2}{\sqrt{3} - \sqrt{5} + \sqrt{12}}$
+  \task*(2) $\dfrac{1}{\sqrt{10} - \sqrt{15} + \sqrt{14} - \sqrt{21}}$
+  \task $\dfrac{1}{2 + \sqrt{2} + \sqrt{3} + \sqrt{6}}$
+  \task*(2) $\dfrac{2 + \sqrt{6}}{2\sqrt{2} + 2\sqrt{3} - \sqrt{6} - 2}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}(5)
+  \task $(\sqrt{5})^2$
+  \task $(\sqrt[6]{a^2})^3$
+  \task $(\sqrt[9]{b})^2$
+  \task $(\sqrt[3]{y})^6$
+  \task $\sqrt[4]{x^2 y^3}^3$
+  \task $\sqrt[7]{m^2 n y^3}^{-1}$
+  \task $\sqrt[6]{a^4 b^3 c^2}^2$
+  \task $\sqrt[4]{x}^{-4}$
+  \task $\sqrt[12]{r^4 s^5 t^8}^3$
+  \task $\sqrt{abc}^{-4}$
+\end{tasks}
+
+\aufgabe Der Wurzelexponent ist soweit wie möglich zu erniedrigen:
+\begin{tasks}(5)
+  \task $\sqrt[4]{16}$
+  \task $\sqrt[6]{16}$
+  \task $\sqrt[8]{16}$
+  \task $\sqrt[12]{81}$
+  \task $\sqrt[10]{64}$
+  \task $\sqrt[4]{25}$
+  \task $\sqrt[6]{729}$
+  \task $\sqrt[8]{1296}$
+  \task $\sqrt[16]{6561}$
+  \task $\sqrt[18]{15\ts 625}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(5)
+  \task $\sqrt[8]{256^3}$
+  \task $\sqrt[6]{4096^5}$
+  \task $\sqrt[3]{216^2}$
+  \task $\sqrt{100^3}$
+  \task $\sqrt[6]{49^3}$
+  \task $\sqrt[6]{125^2}$
+  \task $\sqrt[8]{1,44^4}$
+  \task $\sqrt[4]{0,01^8}$
+  \task $\sqrt[14]{128^3}$
+  \task $\sqrt[20]{59049^7}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $\sqrt[6]{a^4}$
+  \task $\sqrt[15]{x^{20}}$
+  \task $\sqrt[2n]{a^{3n}}$
+  \task $\sqrt[4]{25 x^2 y^6}$
+  \task $\sqrt[8]{16 m^{12} n^4}$
+  \task $\sqrt[21]{p^{21k} q^{7n}}$
+  \task $\sqrt[3n]{v^n}$
+  \task $\sqrt[m+2]{u^{5m+10}}$
+  \task $\sqrt[p]{u^{kp-p} v^{kp+p}}$
+  \task*(3) $\sqrt[12]{64 a^{24} b^{18} c^{15} d^{12} e^{10} x^9 y^8 z^6 u^4 v^3 w^2}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 126
+% -----------------------------------------------------------------------------
+\aufgabe Erweitere den Wurzelexponenten auf die Zahl, die neben der Aufgabe in Klammern steht:
+\begin{tasks}(4)
+  \task $\sqrt{u} \quad (6)$
+  \task $\sqrt[3]{v^2} \quad (12)$
+  \task $\sqrt[4]{x^3 y} \quad (8)$
+  \task $\sqrt[7]{a^5 b^2 c^6} \quad (21)$
+  \task $\sqrt[5]{a + b} \quad (20)$
+  \task $\sqrt[3]{k^2} \quad (4)$
+  \task*(2) $\sqrt[6]{a^2 b^3 - c} \quad (18)$
+  \task $\sqrt{x - y} \quad (4)$
+  \task $\sqrt[4]{m n^3} \quad (13)$
+  \task*(2) $\sqrt[9]{a^2 - b^2} \quad (18)$
+\end{tasks}
+
+\aufgabe Beseitige die Doppelwurzeln:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\sqrt{\sqrt[5]{x^4}}$
+  \task $\sqrt[4]{\sqrt[3]{16}}$
+  \task $\sqrt[5]{\sqrt[3]{-32}}$
+  \task $\sqrt[7]{\sqrt[3]{a^3}}$
+  \task*(2) $\sqrt[3]{\sqrt[5]{u^3 - 3 u^2 v + 3 u v^2 - v^3}}$
+  \task $\sqrt[5]{\sqrt[3]{p^{10} q^5}}$
+  \task $\sqrt[6]{\sqrt[3]{m^3 n^6}}$
+  \task $\sqrt[3]{\sqrt[5]{a^6 b^3 c^9}}$
+  \task $\sqrt[3]{\dfrac{a}{\sqrt{a}}}$
+  \task*(2) $\sqrt[5]{\sqrt[3]{x^5 y^{10} z^{15}}}$
+\end{tasks}
+
+\aufgabe Berechne
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\sqrt[16]{6561}$
+  \task $\sqrt[18]{262144}$
+  \task $\sqrt[4]{1296}$
+  \task $\sqrt{\dfrac{a}{b} \cdot \sqrt{\dfrac{b}{a} \cdot \sqrt{\dfrac{a}{b}}}}$
+  \task $\sqrt{\dfrac{x}{y} \cdot \sqrt{\dfrac{x}{y} \cdot \sqrt[3]{\dfrac{y^3}{x}}}}$
+  \task $\sqrt[3]{\dfrac{u}{v} \cdot \sqrt{\dfrac{v^2}{u} \cdot \sqrt{\dfrac{1}{u^2}}}}$
+  \task $\sqrt[3]{m^2 \sqrt{m \sqrt[5]{m^8 \sqrt[4]{m^3}}}}$
+  \task*(2) $\sqrt[4]{a \cdot \sqrt[3]{a^2 \cdot \sqrt{a}}} : \sqrt{a \cdot \sqrt[8]{a^5 \cdot \sqrt[3]{a}}}$
+  \task $\sqrt[6]{\sqrt[3]{u}} \cdot \sqrt[9]{\sqrt{u^4}} \cdot \sqrt[18]{u^7} \cdot \sqrt[9]{u^3}$
+  \task*(2) $\dfrac{\sqrt[6]{x^5 \cdot \sqrt[3]{x^2}}}{\sqrt[3]{x^2 \cdot \sqrt[6]{x^4}}} : \dfrac{\sqrt{x^3 \cdot \sqrt[9]{x^7}}}{\sqrt[9]{x^7 \cdot \sqrt{x}}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $\sqrt{2} \cdot \sqrt[4]{4}$
+  \task $\sqrt[3]{5} \cdot \sqrt{2}$
+  \task $\sqrt[4]{2} \cdot \sqrt[3]{3}$
+  \task $\sqrt{\dfrac{2}{3}} \cdot \sqrt[3]{\dfrac{3}{2}}$
+  \task $\sqrt[3]{\dfrac{1}{2}} \cdot \sqrt[4]{\dfrac{4}{5}} \cdot \sqrt[6]{5}$
+  \task $\sqrt[5]{16} : \sqrt{2}$
+  \task $\sqrt{3} : \sqrt[3]{2}$
+  \task $\sqrt[6]{32} : \sqrt[3]{2}$
+  \task $\sqrt[5]{6} : \sqrt[6]{5}$
+  \task $\sqrt[7]{\dfrac{64}{15}} : \sqrt[4]{\dfrac{8}{5}}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](3)
+  \task $\sqrt[4]{x^3} \cdot \sqrt[5]{x}$
+  \task $\sqrt[5]{u^2 v} \cdot \sqrt[3]{u v^4} \cdot \sqrt[10]{u v^2}$
+  \task $\sqrt[3]{m^2} \cdot \sqrt{m^2 n^3} \cdot \sqrt[4]{n^9}$
+  \task $\dfrac{\sqrt[4]{2} \cdot \sqrt{3} \cdot \sqrt[6]{2}}{\sqrt{2} \cdot \sqrt[4]{3}}$
+  \task $(3\sqrt{10} - 2 \cdot \sqrt[3]{4} + \sqrt[4]{25}) \cdot \sqrt[4]{2}$
+  \task $(\sqrt{2} + \sqrt[3]{3})(\sqrt[3]{2} - \sqrt{3})$
+  \task $(4\sqrt{8} + 6 \cdot \sqrt[3]{2}) : \sqrt{2}$
+  \task*(2) $(2\sqrt{12} + 4 \cdot \sqrt[3]{4} - 6 \cdot \sqrt[4]{32}) : 2 \cdot \sqrt[4]{2}$
+  \task $\dfrac{\sqrt[3]{16} \cdot \sqrt[4]{8}}{\sqrt[12]{2}}$
+  \task*(2) $(\sqrt{2} - 1) \cdot \sqrt[3]{5\sqrt{2} + 7}$
+\end{tasks}
+
+\end{aufgabenblock}

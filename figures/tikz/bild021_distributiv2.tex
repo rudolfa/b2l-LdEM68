@@ -1,0 +1,37 @@
+% Bild 21: Geometrische Veranschaulichung (a+b)(c+d) = ac + ad + bc + bd (Original S. 71)
+\begin{tikzpicture}[scale=0.88, font=\footnotesize]
+  % Rechteck (links a=1.55, rechts b=2.15 -> gesamt 3.7; unten c=1.95, oben d=1.15 -> gesamt 3.1)
+  \draw[line width=0.95pt] (0,0) rectangle (3.7,3.1);
+  \draw[line width=0.85pt] (1.55,0) -- (1.55,3.1);
+  \draw[line width=0.85pt] (0,1.95) -- (3.7,1.95);
+
+  % Flaechenbeschriftungen
+  \node at (0.775, 2.525) {$a \cdot d$};
+  \node at (2.625, 2.525) {$b \cdot d$};
+  \node at (0.775, 0.975) {$a \cdot c$};
+  \node at (2.625, 0.975) {$b \cdot c$};
+
+  % Masshilfslinien unten (a, b und a+b)
+  \draw[lehrgang aux] (0,0) -- (0,-0.88);
+  \draw[lehrgang aux] (1.55,0) -- (1.55,-0.45);
+  \draw[lehrgang aux] (3.7,0) -- (3.7,-0.88);
+
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (0,-0.32) -- node[fill=white, inner sep=1.5pt] {$a$} (1.55,-0.32);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (1.55,-0.32) -- node[fill=white, inner sep=1.5pt] {$b$} (3.7,-0.32);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (0,-0.75) -- node[fill=white, draw=black, line width=0.45pt, inner sep=1.5pt] {$a+b$} (3.7,-0.75);
+
+  % Masshilfslinien rechts (c, d und c+d)
+  \draw[lehrgang aux] (3.7,0) -- (4.65,0);
+  \draw[lehrgang aux] (3.7,1.95) -- (4.25,1.95);
+  \draw[lehrgang aux] (3.7,3.1) -- (4.65,3.1);
+
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (4.10,0) -- node[fill=white, inner sep=1pt, rotate=90] {$c$} (4.10,1.95);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (4.10,1.95) -- node[fill=white, inner sep=1pt, rotate=90] {$d$} (4.10,3.1);
+  \draw[{Stealth[length=2mm,width=1.1mm]}-{Stealth[length=2mm,width=1.1mm]}, line width=0.5pt]
+    (4.52,0) -- node[fill=white, draw=black, line width=0.45pt, inner sep=1.5pt, rotate=90] {$c+d$} (4.52,3.1);
+\end{tikzpicture}

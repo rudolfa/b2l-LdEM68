@@ -1,0 +1,1439 @@
+% =============================================================================
+% Kapitel 29.3.1 - 29.3.3: Krummflaechner (Kreiszylinder, Kreiskegel,
+% Kegelstumpf) - Originalseiten 376-399
+% =============================================================================
+
+\section{Krummflächner}\index{Krummflächner}
+
+\subsection{Kreiszylinder}\index{Kreiszylinder}\index{Zylinder}
+
+\subsubsection{Gerader Voll- und Hohlzylinder}\index{Vollzylinder}\index{Hohlzylinder}\index{Zylinder!gerader}
+
+\begin{formelmerksatz}[Volumen des geraden Vollzylinders:]
+\begin{equation}
+  \kastenformel{V = \pi r^2 h}
+  \label{eq:zylinder-volumen}
+\end{equation}
+$r$ ist der Radius der Grund- bzw.\ Deckfläche, $h$ die Höhe des Zylinders.
+\end{formelmerksatz}
+
+\beweis Aus der Volumenformel (119) für das Prisma
+\[
+  V = A h
+\]
+erhält man wegen
+\[
+  A = \pi r^2
+\]
+sofort
+\[
+  V = \pi r^2 h.
+\]
+
+\begin{formelmerksatz}[Mantel des geraden Vollzylinders:]\index{Mantelfläche!Zylinder}
+\begin{equation}
+  \kastenformel{M = 2\pi r h}
+  \label{eq:zylinder-mantel}
+\end{equation}
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+\beweis Der an der Mantellinie $s$ aufgeschnittene und in die Ebene abgewickelte Zylindermantel ist eine Rechteckfläche mit den Seiten $s = h$ und $U = 2\pi r$ (Bild~\ref{fig:bild390}). Deshalb gilt $M = U s = 2\pi r h$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild390}%
+\centering
+\includegraphics[width=0.95\linewidth]{figures/scans/bild390.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Oberfläche des geraden Vollzylinders:]\index{Oberfläche!Zylinder}
+\begin{equation}
+  \kastenformel{O = 2\pi r (r + h)}
+  \label{eq:zylinder-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Mit der Grund- und Deckfläche $2A = 2\pi r^2$ und dem Mantel $M = 2\pi r h$ wird aus
+\[
+  O = 2A + M = 2\pi r^2 + 2\pi r h
+\]
+oder
+\[
+  O = 2\pi r(r + h)
+\]
+erhalten.
+
+\begin{formelmerksatz}[Volumen des geraden Hohlzylinders:]
+\begin{equation}
+  \kastenformel{V = \pi h (r_1^2 - r_2^2)}
+  \label{eq:hohlzylinder-volumen}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Sind $r_1$ und $r_2$ die beiden Radien und ist $h$ die Höhe des Hohlzylinders, so wird mit $r_1 > r_2$ (Bild~\ref{fig:bild391})
+\[
+  V = \pi r_1^2 h - \pi r_2^2 h
+\]
+oder
+\[
+  V = \pi h (r_1^2 - r_2^2).
+\]
+Entsprechend verfährt man bei der Ableitung der Formeln für den Mantel und die Oberfläche.
+
+\begin{formelmerksatz}[Mantel des geraden Hohlzylinders:]
+\begin{equation}
+  \kastenformel{M = 2\pi h (r_1 + r_2)}
+  \label{eq:hohlzylinder-mantel}
+\end{equation}
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.42\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild391}%
+\centering
+\includegraphics[width=0.78\linewidth]{figures/scans/bild391.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild392}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild392.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Oberfläche des geraden Hohlzylinders:]
+\begin{equation}
+  \kastenformel{O = 2\pi\bigl[(r_1^2 - r_2^2) + h(r_1 + r_2)\bigr] = 2\pi(r_1 + r_2)(r_1 - r_2 + h)}
+  \label{eq:hohlzylinder-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\begin{beispiele}
+\textbf{1.} \textit{Berechne die Schnittfläche $A$, die entsteht, wenn ein gerader Kreiszylinder durch eine Ebene derart geschnitten wird, daß diese einen willkürlich gewählten Radius der Grundfläche halbiert und senkrecht zu ihm und der Grundfläche steht (Bild~\ref{fig:bild392}). Gib außerdem die Volumen $V_1$ und $V_2$ der beiden Zylinderteile an. Rechne mit $h = 2r$.}
+
+\loesung Ist $a$ die in der Grundfläche liegende Seite der Schnittfläche, dann ergibt sich aus dem gleichseitigen Dreieck $ABM$ mit der Seitenlänge $r$:
+\[
+  \frac{a}{2} = \frac{r}{2}\sqrt{3} \quad \text{und damit} \quad a = r\sqrt{3}.
+\]
+Hieraus folgt die Schnittfläche zu
+\begin{align*}
+  A &= a h = r\sqrt{3} \cdot 2r \\
+  \doppelunter{A} &\doppelunter{{} = 2r^2\sqrt{3}}.
+\end{align*}
+Der geführte Schnitt zerlegt die Grund- und Deckfläche in zwei kongruente Segmente mit den Höhen $h_1$ und $h_2$. Die Flächeninhalte und Bögen dieser Segmente seien $A_1$ und $A_2$ bzw.\ $b_1$ und $b_2$. Für $A_1$ gilt:
+\[
+  A_1 = \frac{1}{2}(b_1 r - s r + s h_1)
+\]
+und wegen
+\[
+  s = a = r\sqrt{3}, \quad h_1 = \frac{r}{2} \quad \text{und} \quad b_1 = \frac{120^\circ \pi r}{180^\circ} = \frac{2}{3}\pi r
+\]
+\[
+  A_1 = \frac{r^2}{12}\bigl(4\pi - 3\sqrt{3}\bigr).
+\]
+Damit ergibt sich das Volumen $V_1$ aus $V_1 = A_1 \cdot h$ zu
+\[
+  \doppelunter{V_1 = \frac{r^3}{6}\bigl(4\pi - 3\sqrt{3}\bigr)}.
+\]
+Für $A_2$ gilt:
+\[
+  A_2 = \frac{1}{2}(b_2 r - s r + s h_2)
+\]
+und wegen
+\[
+  s = r\sqrt{3}, \quad h_2 = \frac{3}{2}r \quad \text{und} \quad b_2 = \frac{240^\circ \pi r}{180^\circ} = \frac{4}{3}\pi r
+\]
+\[
+  A_2 = \frac{r^2}{12}\bigl(8\pi + 3\sqrt{3}\bigr).
+\]
+Damit ergibt sich das Volumen $V_2$ aus $V_2 = A_2 h$ zu
+\[
+  \doppelunter{V_2 = \frac{r^3}{6}\bigl(8\pi + 3\sqrt{3}\bigr)}.
+\]
+
+\textbf{2.} \textit{Ein Zylinder mit der Höhe $h = r$ soll einem Hohlzylinder volumen- und höhengleich sein. Außerdem soll $r_1 > r_2$ und $r_2 = r$ für die Radien des Hohlzylinders gelten. Berechne $r_1$.}
+
+\loesung Für den Vollzylinder gilt:
+\begin{align*}
+  V &= \pi r^2 h \quad \text{und mit } h = r \\
+  V &= \pi r^3. \tag{I}
+\end{align*}
+Für den Hohlzylinder gilt:
+\begin{align*}
+  V &= \pi h(r_1^2 - r_2^2) \quad \text{und mit } h = r \text{ und } r_2 = r \\
+  V &= \pi r(r_1^2 - r^2). \tag{II}
+\end{align*}
+Durch Gleichsetzen von (I) und (II) ergibt sich
+\begin{align*}
+  \pi r^3 &= \pi r(r_1^2 - r^2) \\
+  r_1^2 &= 2r^2
+\end{align*}
+und
+\[
+  \doppelunter{r_1 = r\sqrt{2}}.
+\]
+\end{beispiele}
+
+\begin{aufgabenblock}{641}{682}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Das Volumen eines Zylinders sei $V = 100\text{ cm}^3$, seine Höhe $h = 5\text{ cm}$. Berechne seinen Durchmesser $d$.
+
+\aufgabe Ein Zylinder hat einen quadratischen Achsenschnitt. Die Seiten der Schnittfläche sind $a = 4\text{ cm}$. Berechne sein Volumen $V$ und seine Oberfläche $O$.
+
+\aufgabe Drücke das Volumen $V$ eines Zylinders durch seinen Mantel $M = 100\text{ cm}^2$ und seine Höhe $h = 10\text{ cm}$ aus. Berechne außerdem sein Volumen $V$.
+
+\aufgabe Berechne das Volumen $V$ und den Mantel $M$ eines Zylinders für den Fall, daß $r : h = m : n = 3 : 5$ und der Radius des Grundkreises $r = 2\text{ cm}$ gegeben sind.
+
+\aufgabe Ein Zylinder mit dem Radius $r_1 = 5\text{ cm}$ und der Höhe $h_1 = 8\text{ cm}$ soll einem Zylinder volumengleich sein, von dem $r_2 : h_2 = m : n = 3 : 5$ bekannt sind. Berechne $r_2$ und $h_2$.
+
+\aufgabe Das Volumen eines Hohlzylinders soll gleich dem Volumen des inneren Hohlraumes sein. In welchem Verhältnis stehen für diesen Fall die Radien $r_1$ und $r_2$ des Hohlzylinders?
+
+\aufgabe Wie verhalten sich die Mäntel $M_1$ und $M_2$ von Hohlzylinder und innerem Hohlraum für den Fall der Aufgabe 646?
+
+\aufgabe Von einem Hohlzylinder sind das Volumen $V = 20\text{ cm}^3$, der Mantel $M = 40\text{ cm}^2$ und die Höhe $h = 4\text{ cm}$ bekannt. Berechne die beiden Radien $r_1$ und $r_2$.
+
+\aufgabe Ein Vollzylinder soll einem Hohlzylinder volumen- und höhengleich sein. Wie groß ist der Radius $r$ des Vollzylinders zu machen, wenn die Radien $r_1 = 3\text{ cm}$ und $r_2 = 2\text{ cm}$ des Hohlzylinders gegeben sind?
+
+\aufgabe Die Radien eines Hohlzylinders stehen im Verhältnis $r_1 : r_2 = m : n = 4 : 3$. Berechne sein Volumen $V$ und seinen Mantel $M$ für $r_1 = 4\text{ cm}$ und $h = 6\text{ cm}$.
+
+\aufgabe Aus einem $20\text{ cm}$ breiten, $30\text{ cm}$ hohen und $1\text{ m}$ langen Stahlblock soll $30\text{ mm}$ dicker Rundstahl gewalzt werden. Wieviel laufende Meter ergeben sich unter der Annahme, daß keinerlei Abfall entsteht?
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild393}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild393.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\refstepcounter{buchbild}\label{fig:bild394}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild394.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+\refstepcounter{buchbild}\label{fig:bild395}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild395.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Berechne die Masse $m$ für 100 Stück aus Messing hergestellte Lagerbüchsen (Bild~\ref{fig:bild393}). ($\varrho = 8,5\text{ g/cm}^3$)
+
+\aufgabe Wie groß ist der Materialbedarf $A$ für eine Schutzhaube (Bild~\ref{fig:bild394})? Berechne außerdem den von ihr eingeschlossenen Raum $V$.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\aufgabe Berechne die Masse $m$ eines aus Grauguß gegossenen Hebels (Bild~\ref{fig:bild395}). ($\varrho = 7,2\text{ g/cm}^3$)
+
+\aufgabe Wie groß ist der Materialbedarf $V$ eines aus Beton gegossenen Kappengewölbes von $30\text{ cm}$ Dicke und $180\text{ m}$ Länge (Bild~\ref{fig:bild396})?
+
+\aufgabe Aus Sechskantstahl von $17\text{ mm}$ Schlüsselweite und $60\text{ mm}$ Länge soll ein Schraubenrohling mit $10\text{ mm}$ Nenndurchmesser herausgedreht werden. Der Schraubenkopf soll $8\text{ mm}$ hoch sein. Berechne den Materialabfall $V$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild396}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild396.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein quadratisches Blech von $25\text{ cm}$ Seitenlänge und $4\text{ mm}$ Dicke wird nach entsprechender Abschrägung zweier gegenüberliegender Kanten so zu einem Hohlzylinder zusammengebogen und stumpf geschweißt, daß der Umfang $25\text{ cm}$ beträgt. Wie groß sind sein Außendurchmesser $d_1$, sein Innendurchmesser $d_2$ und der von ihm eingeschlossene Raum $V$?
+
+\aufgabe Aus einer Aluminiumplatine von $35\text{ mm}$ Durchmesser und $15\text{ mm}$ Höhe soll durch Kaltspritzen (Fließpressen) ein Becher von $34\text{ mm}$ Innendurchmesser und $1\text{ mm}$ dickem Boden hergestellt werden. Berechne seine Gesamthöhe $h$.
+
+\aufgabe $180\text{ kg}$ Grauguß ($\varrho = 7,2\text{ g/cm}^3$) werden im Schleudergußverfahren zu einem Rohr von $10\text{ mm}$ Wanddicke und $120\text{ mm}$ lichter Weite verarbeitet. Berechne die Rohrlänge $l$.
+
+\aufgabe Zwei Bleiwalzen von $34\text{ mm}$ Durchmesser und $48\text{ mm}$ Höhe werden in einen Würfel umgeschmolzen. Gib dessen Kantenlänge $a$ an.
+
+\aufgabe Ein zylindrisches Standgefäß von $30\text{ mm}$ lichter Weite soll mit Teilstrichen für je $1\text{ cm}^3$ Fassungsvermögen versehen werden. In welchen Abständen $a$ voneinander müssen diese angebracht werden?
+
+\aufgabe Eine zylindrische Büchse faßt $1\text{ dm}^3$ Flüssigkeit. Ihr Innendurchmesser $d$ ist doppelt so groß wie ihre Höhe $h$. Berechne $d$ und $h$.
+
+\aufgabe Wieviel laufende Meter $l$ einer Abflußrinne (Bild~\ref{fig:bild397}) können aus $1\text{ m}^3$ Beton hergestellt werden?
+
+\aufgabe $20\text{ cm}^3$ Wasser werden in ein zylindrisches Gefäß von $24\text{ mm}$ lichtem Durchmesser gegossen. Berechne den Wasserstand $h$.
+
+\aufgabe Das Standgefäß einer \person{Mohr}schen Waage zur Bestimmung der Dichten von Flüssigkeiten hat $40\text{ mm}$ lichten Durchmesser. Wenn der Senkkörper vollständig eintaucht, hebt sich die Flüssigkeitsoberfläche um $3,5\text{ mm}$. Berechne das Volumen $V$ des Schwimmers.
+
+\aufgabe Aus einem $28\text{ mm}$ langen Rundstab von $8\text{ mm}$ Durchmesser wird durch fortgesetztes Ziehen ein Draht von $0,3\text{ mm}$ Durchmesser gewonnen. Gib dessen Länge $l$ unter der Voraussetzung an, daß keine Materialverluste auftreten.
+
+\aufgabe Ein $8\text{ m}$ tiefer Brunnen wird aus einer $25\text{ cm}$ dicken ringförmigen Mauer hochgezogen. Berechne den Ziegelbedarf $V$ für einen lichten Durchmesser von $1,2\text{ m}$.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.42\linewidth}
+\aufgabe In einem Transformator sind $8,4\text{ kg}$ Kupferdraht von $3\text{ mm}$ Durchmesser verarbeitet worden. Berechne die Länge $l$ des Drahtes. ($\varrho = 8,9\text{ g/cm}^3$)
+
+\aufgabe In einem Rundsockel von $60\text{ cm}$ Höhe sind $1,4\text{ m}^3$ Beton verarbeitet worden. Gib seinen Durchmesser $d$ an.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild397}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild397.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild398}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild398.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Ein Bleiring von $15\text{ mm}$ Höhe, $38\text{ mm}$ Innen- und $62\text{ mm}$ Außendurchmesser soll bei gleichbleibender Höhe auf $45\text{ mm}$ Innendurchmesser ausgewalzt werden. Berechne den neuen Außendurchmesser $d$.
+
+\aufgabe In einem einseitig durch einen Kolben abgeschlossenen Gefäß dehnt sich Gas bei konstantem Druck um $210\text{ cm}^3$ aus. Berechne den dadurch verursachten Kolbenhub $h$ bei einem Durchmesser des Zylinderraumes von $75\text{ mm}$.
+
+\aufgabe Berechne die Masse $m$ einer $80\text{ cm}$ langen Achse (Bild~\ref{fig:bild398}). ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe Eine $720\text{ mm}$ lange Achse aus Vierkantstahl mit quadratischem Querschnitt (Seitenlänge $a = 3\text{ cm}$) wird beiderseits abgedreht, so daß zylindrische Zapfen von $18\text{ mm}$ Durchmesser und $58\text{ mm}$ Länge entstehen. Berechne die Masse $m$ von 100 Stück fertig bearbeiteten Achsen und den dabei auftretenden Materialverlust $m_1$. ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe Zwei durch Kolben abgeschlossene Zylinder sind durch eine Rohrleitung verbunden.
+\begin{tasks}(1)
+  \task Um welchen Betrag $h_1$ hebt sich der große Kolben mit dem Durchmesser $d_1 = 26,0\text{ cm}$, wenn mit dem kleinen Kolben vom Durchmesser $d_2 = 4,2\text{ cm}$ bei einem Hub $h_2 = 7,5\text{ cm}$ Flüssigkeit in den großen Zylinder gedrückt wird?
+  \task Wieviel Hübe $z$ müssen mit dem kleinen Kolben ausgeführt werden, damit sich der große Kolben um $h_3 = 64\text{ cm}$ hebt?
+\end{tasks}
+
+\aufgabe Das größte Volumen, das von einem Kolben in einem Zylinder mit kreisförmigem Querschnitt eingeschlossen wird, beträgt $V_1 = 1,5\text{ dm}^3$, das kleinste $V_2 = 0,11\text{ dm}^3$. Berechne den Kolbenhub $h$ für den Kolbendurchmesser $d = 65\text{ mm}$.
+
+\aufgabe Berechne die Masse $m$ eines Stahldrahthakens. (Bild~\ref{fig:bild399}) ($\varrho = 7,2\text{ g/cm}^3$)
+
+\aufgabe Stelle eine Formel für das Volumen $V$ eines Nockens auf. (Bild~\ref{fig:bild400})
+
+\aufgabe Welche Masse $m$ hat ein gußeiserner Reiter (Bild~\ref{fig:bild401}). ($\varrho = 7,2\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild399}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild399.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\refstepcounter{buchbild}\label{fig:bild400}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild400.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+\refstepcounter{buchbild}\label{fig:bild401}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild401.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Ein zylindrisches Führungsstück aus Stahl ($\varrho = 7,85\text{ g/cm}^3$) hat die Länge $l = 150\text{ mm}$ (Bild~\ref{fig:bild402}). Berechne seine Masse $m$ für $d_1 = 80\text{ mm}$, $d_2 = 40\text{ mm}$ und $a = 30\text{ mm}$.
+
+\aufgabe Berechne die Masse $m$ eines Kupplungsteiles (Bild~\ref{fig:bild403}). ($\varrho = 7,2\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+\refstepcounter{buchbild}\label{fig:bild402}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild402.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.27\linewidth}
+\refstepcounter{buchbild}\label{fig:bild403}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild403.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.22\linewidth}
+\refstepcounter{buchbild}\label{fig:bild404}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild404.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.24\linewidth}
+\refstepcounter{buchbild}\label{fig:bild405}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild405.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Aus dem Normalschnitt durch einen Rundstab (Bild~\ref{fig:bild404}) von der Länge $l = 540\text{ mm}$ ist die Masse des Stabes zu berechnen. ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe Ein Kanalgewölbe (Bild~\ref{fig:bild405}) ist $45\text{ m}$ lang.
+\begin{tasks}(1)
+  \task Welche Betonmenge $V$ muß dafür hergestellt werden?
+  \task Wie groß ist der Holzbedarf $A$ für die Verschalung der gekrümmten Gewölbeflächen?
+\end{tasks}
+\end{aufgabenblock}
+
+\subsubsection{Schiefer Voll- und Hohlzylinder}\index{Zylinder!schiefer}
+
+Nach dem Satz des \person{Cavalieri} gelten für das Volumen des schiefen Voll- und Hohlzylinders die Formeln für das Volumen des geraden Voll- und Hohlzylinders.
+
+Der Mantel und die Oberfläche des schiefen Voll- und Hohlzylinders lassen sich nicht durch einfache Formeln ausdrücken.
+
+\begin{beispiele}
+\textbf{1.} \textit{Berechne das Volumen $V$ eines schiefen Vollzylinders, dessen Grund- und Deckfläche so gegeneinander versetzt sind, daß ihre Projektionen einander gerade berühren (Bild~\ref{fig:bild406}). Die Mantellinie ist mit $s = 4r$ gegeben.}
+
+\loesung Im rechtwinkligen Dreieck $ABC$ ist $h$ die Kathete und ergibt sich demzufolge aus
+\begin{align*}
+  h^2 &= s^2 - (2r)^2 = (4r)^2 - (2r)^2 = 12r^2 \\
+  h &= 2r\sqrt{3}.
+\end{align*}
+Damit wird das gesuchte Volumen
+\begin{align*}
+  V &= \pi r^2 h \\
+  V &= \pi r^2 \cdot 2r\sqrt{3} \\
+  \doppelunter{V} &\doppelunter{{} = 2\pi r^3\sqrt{3}}.
+\end{align*}
+
+\textbf{2.} \textit{Ermittle den halben Durchmesser $b$ der Schnittellipse $E$, die durch den Normalschnitt an einem schiefen Kreiszylinder entsteht (Bild~\ref{fig:bild406}).}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild406}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild406.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\loesung $\triangle ABC \sim \triangle FDB$
+\[
+  \text{somit} \qquad b : \frac{h}{2} = 2r : s
+\]
+\[
+  \doppelunter{b = \frac{h r}{s}}
+\]
+\vspace{6pt}
+\refstepcounter{buchbild}\label{fig:bild407}%
+\centering
+\includegraphics[width=0.68\linewidth]{figures/scans/bild407.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+Setzt man für $h$ und $s$ die im Beispiel 1 angegebenen Werte ein, so folgt
+\[
+  \doppelunter{b = \frac{r}{2}\sqrt{3}}.
+\]
+\end{beispiele}
+
+\begin{aufgabenblock}{683}{685}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Berechne das Volumen $V$ eines schiefen Zylinders, dessen Achse mit der Grundfläche den Winkel von $60^\circ$ einschließt (Bild~\ref{fig:bild407}).
+
+\aufgabe Drücke das Volumen $V$ eines schiefen Zylinders durch die gegebenen Stücke aus (Bild~\ref{fig:bild408}).
+
+\aufgabe Berechne das Volumen $V$ eines schiefen Zylinders, dessen Normalschnitt mit der Grundfläche den Winkel $45^\circ$ einschließt (Bild~\ref{fig:bild409}).
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.34\linewidth}
+\refstepcounter{buchbild}\label{fig:bild408}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild408.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild409}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild409.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\refstepcounter{buchbild}\label{fig:bild410}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild410.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+\end{aufgabenblock}
+
+\subsubsection{Schief geschnittener gerader Zylinder}\index{Zylinder!schief geschnittener}
+
+\begin{formelmerksatz}[Volumen des schief geschnittenen Zylinders:]
+\begin{equation}
+  \kastenformel{V = \pi r^2 \frac{h_1 + h_2}{2}}
+  \label{eq:zylinder-schiefgeschn-volumen}
+\end{equation}
+$r$ ist der Radius der kreisförmigen Grundfläche, $h_1$ und $h_2$ sind die kürzeste und längste Mantellinie des Zylinders.
+\end{formelmerksatz}
+
+\beweis Trennt man durch einen ebenen Schnitt, der parallel zur kreisförmigen Grundfläche und durch den Ellipsendurchmesser $2b$ der Deckfläche geführt wird, den Zylinderhuf $CDB$ ab (Bild~\ref{fig:bild410}), so läßt sich der verbleibende Restkörper durch den Huf zu einem Zylinder mit zwei parallelen kreisförmigen Flächen als Grund- und Deckfläche ergänzen. Dessen Höhe $h$ ist das arithmetische Mittel aus den Höhen $h_1$ und $h_2$ der durch die Endpunkte $A$ und $B$ des großen Ellipsendurchmessers $2a$ bestimmten kürzesten und längsten Mantellinien. Damit folgt aus
+\[
+  V = \pi r^2 h \qquad \text{sofort} \qquad V = \pi r^2 \frac{h_1 + h_2}{2}.
+\]
+
+\begin{formelmerksatz}[Mantel des schief geschnittenen Zylinders:]
+\begin{equation}
+  \kastenformel{M = \pi r (h_1 + h_2)}
+  \label{eq:zylinder-schiefgeschn-mantel}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Aus
+\[
+  M = 2\pi r h \qquad \text{wird mit} \qquad h = \frac{h_1 + h_2}{2}
+\]
+\[
+  M = \pi r (h_1 + h_2).
+\]
+
+\begin{formelmerksatz}[Oberfläche des schief geschnittenen Zylinders:]
+\begin{equation}
+  \kastenformel{O = \pi r\biggl(r + h_1 + h_2 + \frac{1}{2}\sqrt{4r^2 + (h_2 - h_1)^2}\biggr)}
+  \label{eq:zylinder-schiefgeschn-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Die Integralrechnung liefert für die Fläche $A$ der Ellipse (Bild~\ref{fig:bild410})
+\[
+  A = \pi a b
+\]
+oder mit $b = r$ und $a = \frac{1}{2}\sqrt{4r^2 + (h_2 - h_1)^2}$ auch
+\[
+  A = \frac{\pi}{2}\,r\sqrt{4r^2 + (h_2 - h_1)^2}.
+\]
+Damit ergibt sich
+\begin{align*}
+  O &= \pi r^2 + A + M \\
+  O &= \pi r\biggl(r + h_1 + h_2 + \frac{1}{2}\sqrt{4r^2 + (h_2 - h_1)^2}\biggr).
+\end{align*}
+
+\begin{beispiele}
+\textbf{1.} \textit{Wie groß sind das Volumen $V$, der Mantel $M$ und die Oberfläche $O$ eines doppelseitig schief geschnittenen geraden Kreiszylinders (Bild~\ref{fig:bild411})?}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\loesung Für $h_1$ gilt laut Zeichnung:
+\[
+  h_1 = 5r.
+\]
+Für $h_2$ ergibt sich
+\begin{align*}
+  h_2 &= h_1 + 2(\overline{AB} + \overline{CD}) \\
+  h_2 &= 5r + 2\Bigl(\sqrt{(r\sqrt{2})^2 - r^2} + \sqrt{(r\sqrt{5})^2 - r^2}\Bigr) \\
+  h_2 &= 11r.
+\end{align*}
+Damit folgt für das Volumen
+\[
+  V = \pi r^2 \frac{h_1 + h_2}{2} = \pi r^2 \frac{5r + 11r}{2}, \qquad \doppelunter{V = 8\pi r^3}.
+\]
+Aus $M = \pi r(h_1 + h_2)$ ergibt sich die Mantelfläche zu
+\[
+  M = \pi r(5r + 11r), \qquad \doppelunter{M = 16\pi r^2}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild411}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild411.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+Damit wird die Oberfläche nach (\ref{eq:zylinder-schiefgeschn-oberflaeche})
+\begin{align*}
+  O &= \pi r\biggl(r + 5r + 11r + \frac{1}{2}\sqrt{4r^2 + (11r - 5r)^2}\biggr) \\
+  \doppelunter{O} &\doppelunter{{} = \pi r^2\bigl(17 + \sqrt{10}\bigr)}.
+\end{align*}
+
+\textbf{2.} \textit{Berechne die Höhen $h$, $h_1$ und $h_2$ eines schief geschnittenen geraden Kreiszylinders mit dem Volumen $V = 8\pi r^3$ (Bild~\ref{fig:bild412}).}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\loesung Durch Gleichsetzen von
+\[
+  V = 8\pi r^3 \quad \text{und} \quad V = \pi r^2 \cdot \frac{h_1 + h_2}{2}
+\]
+ergibt sich
+\[
+  h_2 + h_1 = 16r
+\]
+und mit $x = 2r$ auch
+\[
+  h_2 - h_1 = 2r
+\]
+und somit
+\[
+  \doppelunter{h_1 = 7r}, \qquad \doppelunter{h_2 = 9r}, \qquad \doppelunter{h = 8r}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild412}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild412.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{beispiele}
+
+\begin{aufgabenblock}{686}{692}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Die Höhen $h_1$ und $h_2$ eines einseitig schief geschnittenen Zylinders stehen im Verhältnis $h_1 : h_2 = m : n = 3 : 1$. Berechne $h_1$ und $h_2$ für den Fall, daß das Volumen $V = 40\text{ cm}^3$ und der Radius $r = 2\text{ cm}$ gegeben sind.
+
+\aufgabe Ein Zylinder mit der Höhe $h_1 = 16\text{ cm}$ und dem Radius $r = 2\text{ cm}$ soll derart einseitig schief geschnitten werden, daß seine Höhe $h_1$ erhalten bleibt und daß er volumengleich wird einem Zylinder mit der Höhe $h_3 = 3\text{ cm}$ und dem Radius $r_3 = 4\text{ cm}$. Berechne die andere Höhe $h_2$ des schief geschnittenen Zylinders.
+
+\aufgabe Berechne die Masse $m$ des Kreuzstückes eines Kardangelenkes (Bild~\ref{fig:bild413}). ($\varrho = 7,2\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.28\linewidth}
+\refstepcounter{buchbild}\label{fig:bild413}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild413.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+\refstepcounter{buchbild}\label{fig:bild414}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild414.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\refstepcounter{buchbild}\label{fig:bild415}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild415.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Berechne das Volumen $V$ eines aus dünnem Blech gefertigten Rohres ohne Berücksichtigung der Blechdicke (Bild~\ref{fig:bild414}).
+
+\aufgabe Zwei $80\text{ cm}$ lange Bleirohre wurden bisher an je einer Stirnseite unter dem Winkel $45^\circ$ abgeschrägt und dann zusammengelötet (Bild~\ref{fig:bild415}). Neuerdings werden sie durch einen Rohrkrümmer ersetzt (Strichlinien im Bild~\ref{fig:bild415}).
+\begin{tasks}(1)
+  \task Berechne die Materialeinsparung $m$. ($\varrho = 11,34\text{ g/cm}^3$)
+  \task Um welche Länge $l$ könnte der Krümmer durch diese Einsparung beiderseits geradlinig verlängert werden?
+\end{tasks}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\aufgabe Eine schräg aufgestellte zylindrische Tonne (Bild~\ref{fig:bild416}) ist mit Wasser gefüllt. Berechne das Wasservolumen $V$ und gib außerdem $h$ an.
+
+\aufgabe Ein auf einer Seite schief geschnittener Zylinder hat die Abmessungen $r = 11\text{ cm}$, $h_1 = 27\text{ cm}$ und $h_2 = 32\text{ cm}$. Er soll durch einen Normalschnitt in zwei volumengleiche Teile zerlegt werden. In welchem Abstand $h$ vom Grundkreis ist dieser Schnitt zu führen?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild416}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild416.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{aufgabenblock}
+
+\subsection{Zylinderhuf}\index{Zylinderhuf}
+
+\begin{formelmerksatz}[Volumen des Zylinderhufes:]
+\begin{equation}
+  \kastenformel{V = \frac{2}{3} r^2 h}
+  \label{eq:zylinderhuf-volumen}
+\end{equation}
+$r$ ist der Radius der halbkreisförmigen Grundfläche, $h$ die Höhe des Hufes.
+\end{formelmerksatz}
+
+\beweis Formel (125) ist, wie hier nicht gezeigt werden kann, auch auf Krummflächner anwendbar. Stellt man die Grundkante $AB$ des Hufes senkrecht (Bild~\ref{fig:bild417}), so lassen sich $A$ und $B$ als Grundfläche $A_1 = 0$ und Deckfläche $A_2 = 0$ auffassen. Mit dem Mittelschnitt $A_m = \frac{r h}{2}$ und $h = \overline{AB} = 2r$ folgt dann aus (125)
+\[
+  V = \frac{2r}{6}\biggl(0 + 4\,\frac{r h}{2} + 0\biggr) = \frac{2}{3}\,r^2 h.
+\]
+
+\begin{formelmerksatz}[Mantel des Zylinderhufes:]
+\begin{equation}
+  \kastenformel{M = 2 r h}
+  \label{eq:zylinderhuf-mantel}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Legt man durch den Halbierungspunkt $F$ der Grundkante möglichst viele, beispielsweise $n$ Schnitte senkrecht zur Grundfläche (Bild~\ref{fig:bild418}), so entstehen bei großem $n$ Körper, die als Pyramiden mit der Höhe $h = r$ angesehen werden können und deren Spitzen sämtlich in $F$ liegen.
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+Dann gelten für den Mantel des Hufes
+\[
+  M = m_1 + m_2 + \dots + m_n
+\]
+und für sein Volumen
+\begin{align*}
+  V &= \frac{r}{3}(m_1 + m_2 + \dots + m_n) \\
+    &= \frac{r}{3}\,M.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild417}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild417.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild418}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild418.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Damit folgt unter Berücksichtigung von (\ref{eq:zylinderhuf-volumen})
+\[
+  V = \frac{2}{3}\,r^2 h = \frac{r}{3}\,M
+\]
+oder
+\[
+  M = 2 r h.
+\]
+
+\begin{beispiele}
+\textbf{1.} \textit{Wie groß sind das Volumen $V$ und der Mantel $M$ eines Zylinderhufes, wenn der Neigungswinkel $\alpha$ der Schnittebene (Bild~\ref{fig:bild419})
+a) $45^\circ$, b) $60^\circ$ beträgt?}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\loesung
+a) Mit $h = r$ folgt aus $V = \frac{2}{3} r^2 h$
+\[
+  \doppelunter{V = \frac{2}{3} r^3}.
+\]
+Aus $M = 2 r h$ folgt $\doppelunter{M = 2 r^2}$.
+
+b) Mit $h = r\sqrt{3}$ folgt aus $V = \frac{2}{3} r^2 h$
+\[
+  \doppelunter{V = \frac{2}{3} r^3\sqrt{3}}.
+\]
+Aus $M = 2 r h$ folgt $\doppelunter{M = 2 r^2\sqrt{3}}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild419}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild419.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild420}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild420.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\textbf{2.} \textit{Ermittle die Höhe $h_2$ eines Körpers mit dem Volumen $V = \pi r^2 h_1$ (Bild~\ref{fig:bild420}).}
+
+\loesung Betrachtet man den Körper als Halbzylinder mit der Höhe $h_2$, von dem ein Zylinderhuf mit der Höhe $(h_2 - h_1)$ abgetrennt wurde, dann gelten sowohl
+\[
+  V = \pi r^2 h_1 \qquad \text{als auch} \qquad V = \frac{\pi r^2 h_2}{2} - \frac{2}{3}\,r^2(h_2 - h_1).
+\]
+Durch Gleichsetzen findet man
+\[
+  \doppelunter{h_2 = h_1\,\frac{6\pi - 4}{3\pi - 4}}.
+\]
+\end{beispiele}
+
+\begin{aufgabenblock}{693}{700}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Drücke das Volumen $V$ eines Zylinderhufes durch seinen Mantel $M$ und seine Höhe $h$ aus.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.72\linewidth}
+\aufgabe Von einem Zylinderhuf sind der Radius $r = 5\text{ cm}$ und der Mantel $M = 20\text{ cm}^2$ bekannt. Berechne seine Höhe $h$ und sein Volumen $V$.
+
+\aufgabe Der Symmetrieschnitt eines Zylinderhufes ist ein rechtwinkliges Dreieck mit den Hypotenusenabschnitten $q$ und $p$ (Bild~\ref{fig:bild421}). Berechne das Volumen $V$ und den Mantel des Hufes für $q : p = m : n = 4 : 3$ und $c = q + p = 3\text{ cm}$.
+
+\aufgabe Ein Zylinderhuf mit dem Radius $r = 4\text{ cm}$ soll einem Würfel mit der Kante $a = 8\text{ cm}$ volumengleich sein. Wie groß ist die Höhe $h$ des Hufes für diesen Fall zu machen?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild421}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild421.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe In einer Parkanlage wird an einem unter $30^\circ$ geneigten Steilhang ein halbkreisförmiger Platz mit horizontalem Boden und $1,8\text{ m}$ Radius ausgehoben. Die gekrümmte Rückwand steht vertikal. Berechne die Menge $V$ der zu entfernenden Erde.
+
+\aufgabe Berechne die Masse $m$ eines Stahlbolzens (Bild~\ref{fig:bild422}). ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe Ermittle das Volumen $V$ und den Mantel $M$ eines Körpers mit dem Radius $r = 46\text{ mm}$ und $a = 18\text{ mm}$ (Bild~\ref{fig:bild423}).
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild422}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild422.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+\refstepcounter{buchbild}\label{fig:bild423}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild423.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.37\linewidth}
+\refstepcounter{buchbild}\label{fig:bild424}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild424.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Welchen Raum $V$ schließt ein hufförmiges Dachfenster ein und wie groß ist seine gekrümmte Fläche $A$ (Bild~\ref{fig:bild424})?
+\end{aufgabenblock}
+
+\subsection{Gerader und schiefer Kegel}\index{Kegel}\index{Kreiskegel}
+
+\begin{formelmerksatz}[Volumen des geraden und schiefen Kegels:]
+\begin{equation}
+  \kastenformel{V = \frac{\pi}{3} r^2 h}
+  \label{eq:kegel-volumen}
+\end{equation}
+$r$ ist der Radius der Grundfläche, $h$ die Höhe des Kegels.
+\end{formelmerksatz}
+
+\beweis Aus Formel (121) folgt mit $A = \pi r^2$ sofort
+\[
+  V = \frac{\pi}{3} r^2 h.
+\]
+
+\begin{formelmerksatz}[Mantel des geraden Kegels:]\index{Mantelfläche!Kegel}
+\begin{equation}
+  \kastenformel{M = \pi r s}
+  \label{eq:kegel-mantel}
+\end{equation}
+$s$ ist die Mantellinie des Kegels.
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.60\linewidth}
+\beweis Der längs einer Mantellinie $s$ aufgeschnittene und in die Ebene gelegte Mantel des Kegels ergibt einen Kreisausschnitt mit dem Radius $r_1 = s$ und dem Bogen $b = 2\pi r$ (Bild~\ref{fig:bild425}), dessen Fläche mit $M = \frac{b r_1}{2}$
+\[
+  M = \frac{2\pi r s}{2} = \pi r s
+\]
+ist.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild425}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild425.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Oberfläche des geraden Kegels:]\index{Oberfläche!Kegel}
+\begin{equation}
+  \kastenformel{O = \pi r (r + s)}
+  \label{eq:kegel-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Mit der Grundfläche $A = \pi r^2$ wird
+\[
+  O = A + M = \pi r^2 + \pi r s = \pi r(r + s)
+\]
+erhalten.
+
+Mantel und Oberfläche des schiefen Kegels lassen sich nicht durch einfache algebraische Formeln ausdrücken.
+
+\begin{formelmerksatz}[Höhe des geraden Kegels:]
+\begin{equation}
+  \kastenformel{h = \sqrt{s^2 - r^2}}
+  \label{eq:kegel-hoehe}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Nach dem Satz des \person{Pythagoras} ergibt sich aus dem rechtwinkligen Dreieck $AMS$ (Bild~\ref{fig:bild426}) sofort $h = \sqrt{s^2 - r^2}$.
+
+\noindent
+\begin{minipage}[t]{0.62\linewidth}
+Mit (\ref{eq:kegel-hoehe}) nimmt (\ref{eq:kegel-volumen}) die Form
+\[
+  V = \frac{\pi}{3} r^2 \sqrt{s^2 - r^2}
+\]
+an und aus (\ref{eq:kegel-mantel}) und (\ref{eq:kegel-oberflaeche}) werden wegen
+\begin{align*}
+  s &= \sqrt{h^2 + r^2} \\
+  M &= \pi r \sqrt{h^2 + r^2} \\
+  \text{und} \qquad O &= \pi r\bigl(r + \sqrt{h^2 + r^2}\bigr).
+\end{align*}
+Ferner gilt $\displaystyle \frac{r}{s} = \frac{A}{M} = \frac{\alpha}{360^\circ}$,
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild426}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild426.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+worin $\alpha$ den Mantelöffnungswinkel darstellt (Bild~\ref{fig:bild426}).
+
+\beweis Nach (\ref{eq:kegel-mantel}) ist $M = \pi r s$ der Kegelmantel.
+
+Nach Seite 294 ist $M = \dfrac{\pi s^2 \alpha}{360^\circ}$ die Fläche des Kreisausschnittes.
+
+Durch Gleichsetzen folgt $\dfrac{r}{s} = \dfrac{\alpha}{360^\circ}$.
+
+Mit $A = \pi r^2$ als Grundfläche und nach (\ref{eq:kegel-mantel}) mit $M = \pi r s$ als Kegelmantel folgt durch Division auch $\dfrac{r}{s} = \dfrac{A}{M}$.
+
+\begin{beispiele}
+\textbf{1.} \textit{Berechne das Volumen $V$, den Mantel $M$ und die Oberfläche $O$ eines geraden Kegels, dessen Grundfläche den Radius $r$ hat und der von einer Symmetrieebene in einem gleichseitigen Dreieck geschnitten wird.}
+
+\loesung Die Höhe des Kegels ist Höhe in einem gleichseitigen Dreieck und mithin
+\[
+  h = \frac{1}{2} \cdot 2r\sqrt{3} = r\sqrt{3}.
+\]
+Aus $V = \frac{\pi}{3} r^2 h$ folgt damit
+\[
+  V = \frac{\pi}{3} r^2 r\sqrt{3} \qquad \text{oder} \qquad \doppelunter{V = \frac{\pi}{3} r^3\sqrt{3}}.
+\]
+Mit $s = 2r$ folgt aus $M = \pi r s$
+\[
+  \doppelunter{M = 2\pi r^2}.
+\]
+Aus $O = \pi r(r + s)$ erhält man außerdem
+\begin{align*}
+  O &= \pi r(2r + r) \\
+  \doppelunter{O} &\doppelunter{{} = 3\pi r^2}.
+\end{align*}
+
+\textbf{2.} \textit{Wie groß ist das Volumen $V$ eines schiefen Kegels, dessen Grundfläche den Radius $r$ hat und der durch seine Symmetrieebene in einem rechtwinklig-gleichschenkligen Dreieck geschnitten wird (Bild~\ref{fig:bild427})?}
+
+\loesung Wegen $h = 2r$ folgt aus $V = \frac{\pi}{3} r^2 h$
+\[
+  \doppelunter{V = \frac{2}{3}\pi r^3}.
+\]
+
+\textbf{3.} \textit{Berechne das Volumen $V$ des geraden Kegels, dem ein Würfel mit dem Volumen $V_{\mathrm{W}} = \frac{r^3}{27}$ derart einbeschrieben ist, daß eine seiner Seitenflächen mit der Kegelgrundfläche und die vier dieser Seitenfläche gegenüberliegenden Ecken mit dem Mantel des Kegels zusammenfallen (Bild~\ref{fig:bild428}). Der Radius der Kegelgrundfläche sei $r$.}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\loesung Aus der Ähnlichkeit der Dreiecke $ABC$ und $DFC$ folgt
+\[
+  r : \frac{b}{2}\sqrt{2} = h : (h - b)
+\]
+und hieraus
+\[
+  h = \frac{2 b r}{2r - \sqrt{2}\,b}.
+\]
+Aus $V = \frac{\pi}{3} r^2 h$ folgt damit
+\[
+  V = \frac{\pi}{3} r^2 \frac{2 b r}{2r - \sqrt{2}\,b} = \frac{2\pi r^3 b}{3(2r - \sqrt{2}\,b)}
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.20\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild427}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild427.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild428}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild428.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+und mit $b = \sqrt[3]{V_{\mathrm{W}}} = \sqrt[3]{\dfrac{r^3}{27}} = \dfrac{r}{3}$
+\begin{align*}
+  V &= \pi\,\frac{6 + \sqrt{2}}{51}\,r^3 \\
+  \doppelunter{V} &\doppelunter{{} = \frac{\pi}{51}\bigl(6 + \sqrt{2}\bigr) r^3}.
+\end{align*}
+\end{beispiele}
+
+\begin{aufgabenblock}{701}{717}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Der Achsenschnitt eines geraden Kegels ist ein gleichschenkliges Dreieck mit der Höhe $h = 3\text{ cm}$ und der Schenkellänge $s = 5\text{ cm}$. Berechne das Volumen $V$ und den Mantel $M$ des Kegels.
+
+\aufgabe Berechne die Höhe $h_1$ eines Zylinders, der einem geraden Kegel mit der Höhe $h = 6\text{ cm}$ volumen- und grundflächengleich ist.
+
+\aufgabe Ein Hohlzylinder mit den Radien $r_1 = 3\text{ cm}$ und $r_2 = 1\text{ cm}$ und der Höhe $h_1 = 5\text{ cm}$ soll einem geraden Kegel volumengleich sein, dessen Radius $r$
+\begin{tasks}(1)
+  \task das arithmetische Mittel,
+  \task das geometrische Mittel
+\end{tasks}
+der Radien des Hohlzylinders ist. Berechne die Höhen $h$ des Kegels für beide Fälle.
+
+\aufgabe Welche Oberfläche $O$ hat ein gerader Kegel, von dem der Mantel $M = 20\text{ cm}^2$ und die Mantellinie $s = 5\text{ cm}$ bekannt sind? Berechne ferner sein Volumen $V$.
+
+\aufgabe Das Volumen eines geraden Kegels wird durch eine zu seiner Grundfläche parallele Ebene halbiert. Drücke den Radius $r_2$ der Schnittfläche durch den Radius $r_1$ der Grundfläche aus.
+
+\aufgabe Eine kegelförmige Abraumhalde hat bei einem Böschungswinkel von $45^\circ$ eine Höhe von $23\text{ m}$ erreicht. Gib die Abraummenge $V$ an.
+
+\aufgabe Aus einem dünnen, kreisförmigen Blech von $75\text{ cm}$ Durchmesser wird ein Sektor mit dem Mittelpunktswinkel $60^\circ$ herausgeschnitten. Aus dem verbleibenden Blechstück wird ein Kegel gebogen. Gib dessen Höhe $h$, den Radius $r$ der Grundfläche und das Volumen $V$ an.
+
+\aufgabe Die aus Blech gefertigte Haube eines Entlüftungsrohres hat die Form eines Kegels. Der Durchmesser des Grundkreises beträgt $35\text{ cm}$ und die Höhe ist $12\text{ cm}$. Wie groß ist der Blechbedarf $A$, und welchen Radius $r$ muß das kreisförmige Blechstück haben, aus dem diese Haube geformt ist?
+
+\aufgabe Der Innenraum eines kegelförmigen Meßgefäßes hat als Achsenschnitt ein gleichseitiges Dreieck mit $10\text{ cm}$ Seitenlänge. Im Inneren sollen drei Teilstriche angebracht werden, die eine Füllung von $30\text{ cm}^3$, $60\text{ cm}^3$ und $90\text{ cm}^3$ angeben. Gib die Abstände $a$, $b$ und $c$ dieser Marken, von der Kegelspitze aus gerechnet, an.
+
+\aufgabe Aus einem halbkreisförmigen Blech von $16\text{ cm}$ Radius wird ein Kegel gebogen. Welches Volumen $V$ schließt er ein?
+
+\aufgabe Eine kegelförmige Abdeckung (Bild~\ref{fig:bild429}) soll aus Beton gegossen werden. Berechne ihre Masse $m$. ($\varrho = 2,2\text{ g/cm}^3$)
+
+\aufgabe Aus einem Holzzylinder, dessen Masse $290\text{ g}$ beträgt, soll der denkbar größte Kegel gedreht werden. Wie groß ist dessen Masse $m$?
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.52\linewidth}
+\refstepcounter{buchbild}\label{fig:bild429}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild429.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.44\linewidth}
+\refstepcounter{buchbild}\label{fig:bild430}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild430.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Berechne die Oberfläche eines Daches (Bild~\ref{fig:bild430}). Die Grundfläche ist mit zu berücksichtigen.
+
+\aufgabe Aus einem Zylinder, dessen Achsenschnitt ein Quadrat von $4,5\text{ cm}$ Seitenlänge ist, wird der größtmögliche Kegel gedreht. Berechne das Kegelvolumen $V$.
+
+\aufgabe Ein gerader Kegel mit dem Radius $r = 4,9\text{ cm}$ seiner Grundfläche und der Höhe $h = 13,2\text{ cm}$ wird so bearbeitet, daß eine regelmäßige vierseitige Pyramide gleicher Höhe und größtmöglicher Grundfläche entsteht. Welche Volumenverminderung $V$ ergibt sich dadurch?
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.42\linewidth}
+\refstepcounter{buchbild}\label{fig:bild431}%
+\centering
+\includegraphics[width=0.78\linewidth]{figures/scans/bild431.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+\refstepcounter{buchbild}\label{fig:bild432}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild432.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Ein Stab, der in $A$ an einer Achse befestigt ist (Bild~\ref{fig:bild431}), rotiert um diese Achse. Gib das Volumen $V$ des dadurch entstehenden Doppelkegels für $a + b = 12\text{ cm}$ und $a : b = b : (a + b)$ an.
+
+\aufgabe Gib eine Formel für das Volumen des keilförmigen Körpers (Bild~\ref{fig:bild432}) an.
+\end{aufgabenblock}
+
+\subsection{Kegelstumpf}\index{Kegelstumpf}
+
+\begin{formelmerksatz}[Volumen des geraden und schiefen Kegelstumpfes:]
+\begin{equation}
+  \kastenformel{V = \frac{\pi}{3} h\bigl(r_1^2 + r_1 r_2 + r_2^2\bigr)}
+  \label{eq:kegelstumpf-volumen}
+\end{equation}
+$r_1$ und $r_2$ sind die Radien der Grund- und Deckfläche, $h$ ist die Höhe des Stumpfes.
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\beweis (Bild~\ref{fig:bild433}): Aus Formel (123) erhält man mit
+\[
+  A_1 = \pi r_1^2 \qquad \text{und} \qquad A_2 = \pi r_2^2
+\]
+und $\sqrt{A_1 A_2} = \pi r_1 r_2$ direkt
+\[
+  V = \frac{\pi}{3} h\bigl(r_1^2 + r_1 r_2 + r_2^2\bigr).
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild433}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild433.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Mantel des geraden Kegelstumpfes:]\index{Mantelfläche!Kegelstumpf}
+\begin{equation}
+  \kastenformel{M = \pi s (r_1 + r_2)}
+  \label{eq:kegelstumpf-mantel}
+\end{equation}
+$s$ ist die Mantellinie des Stumpfes.
+\end{formelmerksatz}
+
+\beweis Der in die Ebene gelegte Mantel des Stumpfes (Bild~\ref{fig:bild434}) ist die Differenz zweier Kreisausschnitte. Deshalb gilt zunächst
+\[
+  M = \pi r_1 (s + s_e) - \pi r_2 s_e \tag{I}
+\]
+und wegen $\dfrac{s_e}{s + s_e} = \dfrac{r_2}{r_1}$ oder $s_e = \dfrac{s r_2}{r_1 - r_2}$ erhält man durch Einsetzen in (I) und Umformung
+\[
+  M = \pi s(r_1 + r_2).
+\]
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.58\linewidth}
+\refstepcounter{buchbild}\label{fig:bild434}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild434.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+\refstepcounter{buchbild}\label{fig:bild435}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild435.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\begin{formelmerksatz}[Oberfläche des geraden Kegelstumpfes:]\index{Oberfläche!Kegelstumpf}
+\begin{equation}
+  \kastenformel{O = \pi\bigl[r_1^2 + r_2^2 + s(r_1 + r_2)\bigr]}
+  \label{eq:kegelstumpf-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Mit $A_1 = \pi r_1^2$, $A_2 = \pi r_2^2$ und $M = \pi s(r_1 + r_2)$ wird
+\[
+  O = A_1 + A_2 + M = \pi\bigl[r_1^2 + r_2^2 + s(r_1 + r_2)\bigr]
+\]
+erhalten.
+
+Mantel und Oberfläche des schiefen Kegelstumpfes lassen sich nicht durch einfache algebraische Formeln ausdrücken.
+
+\begin{beispiele}
+\textbf{1.} \textit{a) Wie groß ist der Radius $a$ des Durchdringungskreises zweier Kegel mit den Radien $r_1$ und $r_2$ und der gemeinsamen Höhe $h$ (Bild~\ref{fig:bild435})?\\
+b) Berechne das Volumen $V$ von einem der beiden entstehenden Kegelstümpfe für $r_1 = r_2 = r$.}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\loesung
+zu a) Die Aufgabe läßt sich in der Ebene lösen (Bild~\ref{fig:bild436}):
+\begin{align*}
+  \triangle CDE &\sim \triangle ABE,\ \text{folglich } a : r_1 = h_2 : (h_1 + h_2) \tag{I} \\
+  \triangle CDB &\sim \triangle FEB,\ \text{folglich } a : r_2 = h_1 : (h_1 + h_2) \tag{II}
+\end{align*}
+Durch Addieren von (I) und (II) ergibt sich
+\begin{align*}
+  \frac{a}{r_1} + \frac{a}{r_2} &= 1 \\
+  a\,\frac{r_1 + r_2}{r_1 r_2} &= 1 \\
+  \doppelunter{a} &\doppelunter{{} = \frac{r_1 r_2}{r_1 + r_2}}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild436}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild436.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+Zu b) Für $r_1 = r_2 = r$ wird $a = \dfrac{r^2}{2r} = \dfrac{r}{2}$ und für die Höhe des Stumpfes gilt $h_1 = h_2 = \dfrac{h}{2}$. Damit folgt aus
+\begin{align*}
+  V &= \frac{\pi}{3} h\bigl(r_1^2 + r_1 r_2 + r_2^2\bigr) \\
+  V &= \frac{\pi}{3}\,\frac{h}{2}\biggl[r^2 + r\,\frac{r}{2} + \Bigl(\frac{r}{2}\Bigr)^2\biggr] \\
+  \doppelunter{V} &\doppelunter{{} = \frac{27}{4}\pi r^2 h}.
+\end{align*}
+
+\textbf{2.} \textit{Berechne die Radien $r_1$ und $r_2$ sowie die Höhe $h$ eines geraden Kegelstumpfes, dem ein Kegel derart einbeschrieben ist, daß er mit dem Stumpf die größere Grundfläche gemeinsam hat und seine Spitze in der Kante der anderen Grundfläche liegt. Die beiden Mantellinien $s_1$ und $s_2$ sind bekannt und bilden bei $C$ einen Rechten (Bild~\ref{fig:bild437}).}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.62\linewidth}
+\loesung Aus dem rechtwinkligen Dreieck $ABC$ folgt sofort
+\[
+  (2r_1)^2 = s_1^2 + s_2^2
+\]
+und hieraus
+\[
+  \doppelunter{r_1 = \frac{\sqrt{s_1^2 + s_2^2}}{2}}. \tag{I}
+\]
+$\triangle ABC \sim \triangle CBD$, folglich $h : s_2 = s_1 : 2r_1$ und hieraus $h = \dfrac{s_1 s_2}{2r_1}$ oder mit (I)
+\[
+  \doppelunter{h = \frac{s_1 s_2}{\sqrt{s_1^2 + s_2^2}}}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild437}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild437.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Außerdem ist $x : s_2 = s_2 : 2r_1$ und somit $x = \dfrac{s_2^2}{2r_1} = \dfrac{s_2^2}{\sqrt{s_1^2 + s_2^2}}$.
+Wegen $r_2 = r_1 - x$ folgt
+\[
+  \doppelunter{r_2 = \frac{s_1^2 - s_2^2}{2\sqrt{s_1^2 + s_2^2}}}.
+\]
+\end{beispiele}
+
+\begin{formelmerksatz}[1.\ Näherungsformel für das Volumen des Kegelstumpfes:]
+\begin{equation*}
+  \kastenformel{V \approx \frac{\pi}{2} h\bigl(r_1^2 + r_2^2\bigr)}
+  \tag{141\,a}\label{eq:kegelstumpf-naeherung1}
+\end{equation*}
+\end{formelmerksatz}
+
+\beweis Setzt man in die Näherungsformel (123\,a) für das Volumen eines Pyramidenstumpfes $A_1 = \pi r_1^2$ und $A_2 = \pi r_2^2$ ein, so ergibt sich ohne weiteres (\ref{eq:kegelstumpf-naeherung1}).
+
+Die nach (\ref{eq:kegelstumpf-naeherung1}) gewonnenen Ergebnisse sind folglich ebenso wie die nach Formel (123\,a) für den Pyramidenstumpf berechneten immer größer als die genauen, aber um so genauer, je weniger $r_1$ und $r_2$ voneinander abweichen.
+
+\begin{formelmerksatz}[2.\ Näherungsformel für das Volumen des Kegelstumpfes:]
+\begin{equation*}
+  \kastenformel{V \approx \frac{\pi}{4} h(r_1 + r_2)^2}
+  \tag{141\,b}\label{eq:kegelstumpf-naeherung2}
+\end{equation*}
+\end{formelmerksatz}
+
+\beweis Faßt man den Stumpf als Zylinder mit dem Radius $\dfrac{r_1 + r_2}{2}$ auf, so erhält man aus (\ref{eq:zylinder-volumen})
+\[
+  V \approx \frac{\pi}{4} h(r_1 + r_2)^2.
+\]
+Für $r_1 = r_2 = r$ ergibt sich aus (\ref{eq:zylinder-volumen})
+\[
+  V = \pi r^2 h,
+\]
+d.\,h., der Kegelstumpf geht in einen Zylinder über und Formel (\ref{eq:kegelstumpf-naeherung2}) liefert dann für diesen Fall fehlerfreie Ergebnisse.
+
+Für $r_1 = r$ und $r_2 = 0$ erhält man aus (\ref{eq:kegelstumpf-naeherung2})
+\[
+  V = \frac{\pi}{4} r^2 h,
+\]
+d.\,h., der Kegelstumpf wird zum Kegel und Formel (\ref{eq:kegelstumpf-naeherung2}) liefert dann gegenüber dem genauen Wert $\frac{\pi}{3} r^2 h$ ein um $25\%$ kleineres Ergebnis. Demzufolge werden mit (\ref{eq:kegelstumpf-naeherung2}) immer zu kleine Ergebnisse erhalten, die aber mit den nach (\ref{eq:kegelstumpf-volumen}) berechneten um so besser übereinstimmen, je weniger $r_1$ und $r_2$ voneinander abweichen.
+
+\begin{beispiel}[3]
+\aufgabentext{Berechne das Volumen $V$ eines Kegelstumpfes mit $r_1 = 3\text{ cm}$, $r_2 = 2\text{ cm}$ und $h = 6\text{ cm}$.}
+
+\textbf{Lösung nach (\ref{eq:kegelstumpf-volumen}):} Aus $V = \dfrac{\pi}{3} h(r_1^2 + r_1 r_2 + r_2^2)$ folgt
+\begin{align*}
+  V &= \frac{\pi}{3} \cdot 6\text{ cm}\,\bigl[(3\text{ cm})^2 + 3\text{ cm} \cdot 2\text{ cm} + (2\text{ cm})^2\bigr] \\
+  \doppelunter{V} &\doppelunter{{} = 119,4\text{ cm}^3}.
+\end{align*}
+
+\textbf{Lösung nach (\ref{eq:kegelstumpf-naeherung1}):} Aus $V \approx \dfrac{\pi}{2} h(r_1^2 + r_2^2)$ folgt
+\begin{align*}
+  V &\approx \frac{\pi}{2} \cdot 6\text{ cm} \cdot \bigl[(3\text{ cm})^2 + (2\text{ cm})^2\bigr] \\
+  \doppelunter{V} &\doppelunter{{} \approx 122,5\text{ cm}^3}.
+\end{align*}
+
+\textbf{Lösung nach (\ref{eq:kegelstumpf-naeherung2}):} Aus $V \approx \dfrac{\pi}{4} h(r_1 + r_2)^2$ folgt
+\begin{align*}
+  V &\approx \frac{\pi}{4} \cdot 6\text{ cm}\,(3\text{ cm} + 2\text{ cm})^2 \\
+  \doppelunter{V} &\doppelunter{{} \approx 117,8\text{ cm}^3}.
+\end{align*}
+In beiden Fällen ist der Fehler gegenüber dem genauen Ergebnis nicht größer als $2,5\%$.
+\end{beispiel}
+
+\begin{aufgabenblock}{718}{736}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Berechne den Mittelschnitt $A_m$ eines Kegelstumpfes aus den Radien $r_1$ und $r_2$ der Grund- und Deckfläche.
+
+\aufgabe Ein gerader Kegel wird durch eine zu seiner Grundfläche parallele Ebene so geschnitten, daß seine Höhe $h$, von der Spitze aus gerechnet, im Verhältnis $m : n$ geteilt wird. In welchem Verhältnis stehen dann die Radien $r_1$ und $r_2$ des Stumpfes und des Ergänzungskegels?
+
+\aufgabe Ein gerader Kegel und ein Zylinder durchdringen einander (Bild~\ref{fig:bild438}). Wie groß ist
+\begin{tasks}(1)
+  \task $x$, wenn $r_1$, $r_2$ und $h$ bekannt sind,
+  \task $r_2$, wenn $x$, $r_1$ und $h$ bekannt sind,
+  \task $x$, wenn $r_1 : r_2$ und $h$ bekannt sind,
+  \task $x$, wenn die schraffierte Kreisringfläche der Grundfläche des Zylinders gleich ist,
+  \task $x$, wenn der unter der Durchdringungsfläche liegende Zylinder dem darüberliegenden Kegel volumengleich ist,
+  \task $x$, wenn der über der Durchdringungsfläche liegende Kegel dem unter dieser Fläche liegenden Restkörper aus Kegelstumpf und Zylinder volumengleich ist?
+\end{tasks}
+
+\aufgabe Berechne das Volumen $V$ des Aufnahmekegels für eine Drehmaschine (Bild~\ref{fig:bild439}).
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.28\linewidth}
+\refstepcounter{buchbild}\label{fig:bild438}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild438.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+\refstepcounter{buchbild}\label{fig:bild439}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild439.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+\refstepcounter{buchbild}\label{fig:bild440}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild440.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Berechne den Blechbedarf für einen Krug (Bild~\ref{fig:bild440}). Nimm an, daß für die Nahtstellen insgesamt $5\%$ Zuschlag gebraucht werden.
+
+\aufgabe Das Kunstharz für den Preßling (Bild~\ref{fig:bild441}) muß einer Maschine in Form zylindrischer Tabletten von $50\text{ mm}$ Durchmesser vorgelegt werden. Welche Höhe $h$ muß eine solche Tablette für einen Preßling haben?
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.42\linewidth}
+\refstepcounter{buchbild}\label{fig:bild441}%
+\centering
+\includegraphics[width=0.78\linewidth]{figures/scans/bild441.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\linewidth}
+\refstepcounter{buchbild}\label{fig:bild442}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild442.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Ein zylindrischer Bolzen von $280\text{ mm}$ Länge und $40\text{ mm}$ Durchmesser soll beiderseits auf $80\text{ mm}$ Länge konisch abgedreht werden. Berechne den Materialabfall $V$ bei einer vorgeschriebenen Neigung $1 : 10$.
+
+\aufgabe Wie groß ist das Volumen $V$ eines Eimers, dessen großer Durchmesser und Höhe $28\text{ cm}$ und dessen kleiner Durchmesser $19\text{ cm}$ betragen?
+
+\aufgabe In einem Park soll eine Erhebung aufgeschüttet werden (Bild~\ref{fig:bild442}). Berechne den erforderlichen Bedarf $V$ an Erdreich.
+
+\aufgabe Berechne die Masse $m$ einer konischen Büchse (Bild~\ref{fig:bild443}). ($\varrho = 8,3\text{ g/cm}^3$)
+
+\aufgabe Wie groß ist die Masse $m$ von 100 Stück Aluminiumnieten (Bild~\ref{fig:bild444})? ($\varrho = 2,7\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.40\linewidth}
+\refstepcounter{buchbild}\label{fig:bild443}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild443.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.26\linewidth}
+\refstepcounter{buchbild}\label{fig:bild444}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild444.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+\refstepcounter{buchbild}\label{fig:bild445}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild445.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Bestimme den Blechbedarf $A$ für einen Trichter (Bild~\ref{fig:bild445}). Berücksichtige für die Nahtstellen eine Materialzugabe von insgesamt $5\%$.
+
+\aufgabe Aus einem Bleikegel von $5,5\text{ cm}$ Höhe und $1,5\text{ cm}$ Radius der Grundfläche soll ein Kegelstumpf von gleicher Grundfläche gegossen werden, dessen Radius der Deckfläche $0,5\text{ cm}$ beträgt. Berechne die Höhe $h$ des Stumpfes.
+
+\aufgabe Aus Rundstahl von $25\text{ mm}$ Durchmesser soll ein Werkstück (Bild~\ref{fig:bild446}) geschmiedet werden. Berechne die Länge $l$ des Rundstahles und nimm an, daß eine Längenzugabe von $3\%$ für den Abbrand erforderlich ist.
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.26\linewidth}
+\refstepcounter{buchbild}\label{fig:bild446}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild446.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild447}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild447.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\linewidth}
+\refstepcounter{buchbild}\label{fig:bild448}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild448.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Gib das Fassungsvermögen $V$ eines an einem Schornstein befestigten Wasserbehälters an (Bild~\ref{fig:bild447}).
+
+\aufgabe Berechne die Masse $m$ des Kupplungsteiles einer Reibungskupplung (Bild~\ref{fig:bild448}). ($\varrho = 7,2\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild449}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild449.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild450}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild450.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+\refstepcounter{buchbild}\label{fig:bild451}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild451.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+
+\aufgabe Eine Form (Bild~\ref{fig:bild449}) soll mit Blei ausgegossen werden. Das Blei soll nach dem Erstarren die Form bis zu $2/3\,h$ füllen. Welcher Bedarf $V$ an flüssigem Blei ergibt sich? ($\varrho_{\text{fest}} = 11,34\text{ g/cm}^3$, $\varrho_{\text{flüssig}} = 10,64\text{ g/cm}^3$)
+
+\aufgabe Berechne das Volumen $V$ einer Lagerbüchse (Bild~\ref{fig:bild450}).
+
+\aufgabe Bestimme das Volumen $V$ eines Gefäßes (Bild~\ref{fig:bild451}) für $r_1 = 12\text{ cm}$, $r_2 = 21\text{ cm}$, $h = 25\text{ cm}$ und $a = 29\text{ cm}$.
+\end{aufgabenblock}

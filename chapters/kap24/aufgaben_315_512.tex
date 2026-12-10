@@ -1,0 +1,1029 @@
+% =============================================================================
+% Kapitel 24: Berechnung von Flächen und Umfängen — Aufgaben 315 bis 512 (S. 297–314)
+% =============================================================================
+
+\vspace{-4pt}
+\begin{aufgabenblock}{315}{512}
+\setlength{\parskip}{0.4pt}
+\linespread{0.94}\selectfont
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+\renewcommand{\aufgabe}[1][]{%
+  \par\needspace{2\baselineskip}\vspace{1.2pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+\aufgabe[315] Von einem rechtwinkligen Dreieck sind die Kathete $a = 3\text{ cm}$ und die Hypotenuse $c = 6\text{ cm}$ gegeben. Berechne den Flächeninhalt $A$.
+
+\aufgabe[316] Ein gleichschenklig-rechtwinkliges Dreieck mit den Schenkeln $a$ soll einem gleichseitigen Dreieck mit der Seite $b$ flächengleich sein. Drücke $b$ durch $a$ aus.
+
+\aufgabe[317] Ein rechtwinkliges Dreieck mit der Höhe $h = 3\text{ cm}$ hat den Flächeninhalt $A = 12\text{ cm}^2$. Berechne seine Seiten $a$, $b$ und $c$.
+
+\aufgabe[318] Berechne den Flächeninhalt $A$ eines schiefwinkligen Dreiecks aus den Seiten $a = 3\text{ cm}$, $b = 5\text{ cm}$ und $c = 4\text{ cm}$.
+
+\aufgabe[319] Von einem schiefwinkligen Dreieck sind die Seiten $a = 5\text{ cm}$, $b = 3\text{ cm}$ und der Flächeninhalt $A = 5\text{ cm}^2$ gegeben. Berechne die Seite $c$.
+
+\aufgabe[320] In einem gleichschenkligen Dreieck ist die Höhe $h$ gleich der Basis $c$. Welchen Flächeninhalt $A$ hat dieses Dreieck, und wie groß sind seine Schenkel $a$? Drücke $A$ und $a$ durch $c$ aus.
+
+\aufgabe[321] Von einem gleichschenkligen Dreieck sind die Höhe $h_c = 5\text{ cm}$ und die Schenkel $a = 8\text{ cm}$ gegeben. Berechne seinen Flächeninhalt $A$.
+
+\aufgabe[322] Von einem gleichschenkligen Dreieck sind der Flächeninhalt $A = 10\text{ cm}^2$ und die Basis $c = 4\text{ cm}$ bekannt. Wie groß sind die Schenkel $a$ und die Höhe $h_c$?
+
+\aufgabe[323] Die Seiten eines gleichschenkligen Dreiecks stehen im Verhältnis $a : c = m : n = 2 : 1$. Sein Flächeninhalt sei $A = 6\text{ cm}^2$. Berechne die Höhe $h_c$, die Schenkel $a$ und die Basis $c$.
+
+\aufgabe[324] Wie groß ist der Inkreisradius $r_i$ eines gleichschenkligen Dreiecks, von dem der Flächeninhalt $A = 8\text{ cm}^2$ und die Schenkel $a = 5\text{ cm}$ gegeben sind?
+
+\aufgabe[325] Von einem gleichschenkligen Dreieck sind der Umfang $U = 16\text{ cm}$ und die Höhe $h_c = 4\text{ cm}$ bekannt. Wie groß sind seine Schenkel $a$ und die Basis $c$? Berechne außerdem den Flächeninhalt $A$.
+
+\aufgabe[326] Drücke die Schenkel $a$ eines gleichschenkligen Dreiecks und das Lot $f$ vom Fußpunkt der Höhe $h_c$ auf den Schenkel $a$ durch $h_c = 5\text{ cm}$ und $c = 4\text{ cm}$ aus.
+
+\aufgabe[327] Ein gleichschenkliges Dreieck mit der Basis $c = 4\text{ cm}$ und dem Umfang $U = 24\text{ cm}$ soll in ein gleichschenklig-rechtwinkliges Dreieck mit gleichem Umfang verwandelt werden. In welchem Verhältnis $A_1 : A_2$ stehen die Flächeninhalte beider Dreiecke zueinander?
+
+\aufgabe[328] Drücke die Höhe $h_c$ eines gleichschenkligen Dreiecks durch den Schenkel $a$ und die Basis $c$ aus.
+
+\aufgabe[329] In welchem Verhältnis $A_1 : A_2$ teilt die Seitenhalbierende $s_a$ eines gleichschenkligen Dreiecks den Flächeninhalt?
+
+\aufgabe[330] Berechne die Seitenhalbierende $s_a$ eines gleichschenkligen Dreiecks aus der Basis $c = 4,5\text{ cm}$ und dem Schenkel $a = 8,3\text{ cm}$.
+
+\aufgabe[331] Berechne die Gurtlängen $b$ und $c$ des im Bild~\ref{fig:bild187} dargestellten Dachbinders.
+
+\aufgabe[332] Berechne den Querschnitt $A$ der im Bild~\ref{fig:bild188} dargestellten Schiene.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild187}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild187.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild188}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild188.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild189}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild189.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[333] Von einem gleichseitigen Dreieck ist die Seite $a = 3\text{ cm}$ gegeben. Berechne den Inkreisradius $r$ und den Umkreisradius $r_u$.
+
+\aufgabe[334] Drücke den Ankreisradius $r_a$ eines gleichseitigen Dreiecks durch die Dreieckseite $a$ aus (Bild~\ref{fig:bild189}).
+
+\aufgabe[335] Die Seiten $a$ und $b$ zweier gleichseitiger Dreiecke verhalten sich wie $a : b = m : n = 2 : 3$. Berechne das Verhältnis $A_a : A_b$ ihrer Flächeninhalte.
+
+\aufgabe[336] Drücke den Flächeninhalt $A$ und die Höhe $h$ eines gleichseitigen Dreiecks mit der Seite $a$ durch den Umfang $U$ aus.
+
+\aufgabe[337] Der Querschnitt $A$ einer Stahlschiene ist ein gleichseitiges Dreieck. Berechne $A$ für den Umfang $U = 26,4\text{ cm}$.
+
+\aufgabe[338] Die Schlüsselweite einer Sechskantschraube beträgt $s = 21\text{ mm}$. Wie groß ist das Eckenmaß $e$ des Schraubenkopfes?
+
+\aufgabe[339] Der Achsenabstand $a = 345\text{ mm}$ zweier Zahnräder und ihre Teilkreisdurchmesser $d_{0_1} = d_{0_2} = 124\text{ mm}$ sind bekannt. Wie groß muß der Teilkreisdurchmesser $d_{0_3}$ eines dritten Rades gemacht werden, damit es mit den gegebenen kämmt und von diesen gleichen Achsenabstand $a$ hat?
+
+\aufgabe[340] Eine Schraube mit metrischem Spitzgewinde hat $d_1 = 41,504\text{ mm}$ Kerndurchmesser. Die Steigung ist nach Standard mit $h = 5\text{ mm}$ vorgeschrieben. Wie groß ist der Nenndurchmesser $d$ dieser Schraube? Beachte, daß die Gewindetiefe $t_1 = \dfrac{3}{4}\,t$ mit $t = \dfrac{h}{2}\,\sqrt{3}$ ist.
+
+\aufgabe[341] Ein Mast ist in der Höhe $h = 23,4\text{ m}$ durch drei Seile verspannt, von denen jedes die Länge $l = 30\text{ m}$ hat. Die Fußpunkte der Seile bilden die Endpunkte eines gleichseitigen Dreiecks. Welchen Abstand haben die Fußpunkte untereinander?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild190}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild190.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild191}%
+  \includegraphics[width=0.64\linewidth]{figures/scans/bild191.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[342] In die vier Seiten einer quadratischen Platte (Bild~\ref{fig:bild190}) sind Einschnitte eingearbeitet, die die Form gleichseitiger Dreiecke haben. Berechne deren Seite $a$ unter Berücksichtigung der eingetragenen Maße.
+
+\aufgabe[343] In eine Bohrung vom Durchmesser $d = 14,2\text{ mm}$ ist ein Dreikantstahl mit den Seiten $a$ einzupassen. Berechne $a$.
+
+\aufgabe[344]
+\begin{tasks}(1)
+  \task Zeichne das im Bild~\ref{fig:bild191} dargestellte Schubkurbelgetriebe.
+  \task Berechne die Koppellänge $b$ für die eingetragenen Maße.
+  \task Konstruiere die beiden Totlagen (Endstellungen) der Schwinge $c$.\\
+  Hinweis: Unter den Totlagen der Schwinge versteht man die Stellungen des Getriebes, bei denen die Koppel $b$ und die Kurbel $a$ in eine Linie zusammenfallen.
+  \task Berechne den Gelenkpunktabstand $DB$ für die im Bild dargestellte Kurbelstellung.
+  \task Berechne ebenso den Gelenkpunktabstand $AC$.
+\end{tasks}
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.72\linewidth}
+\aufgabe[345] Wie groß ist der Flächeninhalt $A$ des im Bild~\ref{fig:bild192} dargestellten Vierecks, das einem Kreis vom Radius $r = 5\text{ cm}$ einbeschrieben ist und dessen untere Eckpunkte den Abstand $s = 7\text{ cm}$ haben? Wie groß sind außerdem die Seiten $a$ und $b$?
+
+\aufgabe[346] Von einem Rechteck sind die Diagonale $d = 8\text{ cm}$ und die Seite $a = 3\text{ cm}$ bekannt. Berechne die andere Seite $b$ und den Flächeninhalt $A$.
+
+\aufgabe[347] Wie groß sind die Diagonale $d$ und die Seite $b$ eines Rechtecks mit dem Flächeninhalt $A = 8\text{ cm}^2$ und der Seite $a = 2\text{ cm}$?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{0.5pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild192}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild192.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[348] Die Seiten eines Rechtecks sollen sich wie $b : c = m : n = 2 : 3$ verhalten. Außerdem soll das Rechteck einem Quadrat mit der Seite $a = 4\text{ cm}$ flächengleich sein. Bestimme die Seiten $b$ und $c$ und die Diagonale $d$ des Rechtecks.
+
+\aufgabe[349] Ein Rechteck mit den Seiten $b$ und $c$ ist einem Quadrat mit der Seite $a = 4\text{ cm}$ flächengleich. Die Diagonale $e$ des Rechtecks und die Diagonale $d$ des Quadrates sollen im Verhältnis $d : e = m : n = 2 : 3$ stehen. Berechne die Seiten $b$ und $c$ des Rechtecks.
+
+\aufgabe[350] Von einem Rhomboid sind die Seiten $a = 4\text{ cm}$, $b = 8\text{ cm}$ und der Flächeninhalt $A = 12\text{ cm}^2$ bekannt. Wie groß sind seine Höhe $h_a$ und die größere Diagonale $d$?
+
+\aufgabe[351] Wie groß ist die Seite $a$ eines Quadrates, das einem Rechteck mit den Seiten $b = 5\text{ cm}$ und $c = 3\text{ cm}$ flächengleich ist?
+
+\aufgabe[352] Wie groß ist der Flächeninhalt $A$ des schraffierten Quadrates im Bild~\ref{fig:bild193}, und wie groß ist außerdem die Diagonale $d$? Drücke $A$ und $d$ durch $a = 3\text{ cm}$ und $b = 5\text{ cm}$ aus.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild193}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild193.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild194}%
+  \includegraphics[width=0.67\linewidth]{figures/scans/bild194.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild195}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild195.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[353] Einem Quadrat ist ein Rechteck mit den Seiten $b$ und $c$ einbeschrieben (Bild~\ref{fig:bild194}). Berechne $b$ und $c$, wenn die Seite des Quadrates $a = 8\text{ cm}$ beträgt und die Flächeninhalte beider Figuren im Verhältnis $A_{\text{Q}} : A_{\text{R}} = m : n = 3 : 1$ stehen.
+
+\aufgabe[354] Die Diagonalen eines Rhombus sind $e = 4\text{ cm}$ und $f = 6\text{ cm}$. Wie groß sind seine Seiten $a$ und der Flächeninhalt $A$, ausgedrückt durch $e$ und $f$?
+
+\aufgabe[355] Wie groß ist die Höhe $h$ eines Rhombus, wenn seine Seiten $a = 8\text{ cm}$ und die Diagonale $e = 3\text{ cm}$ bekannt sind?
+
+\aufgabe[356] Drücke die Höhe $h$ eines Rhombus durch den Flächeninhalt $A = 16\text{ cm}^2$ und die Seite $a = 6\text{ cm}$ aus.
+
+\aufgabe[357] Die Diagonalen eines rechteckigen Platzes sind $43\text{ m}$ lang und schließen die Winkel $60^\circ$ bzw.\ $120^\circ$ miteinander ein. Berechne die Seiten $a$ und $b$ des Platzes.
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\aufgabe[358] Von dem im Bild~\ref{fig:bild195} gezeigten Gelenkparallelogramm sind der Abstand $h$ zwischen Steg $d$ und Koppel $b$ sowie die beiden Gelenkpunktabstände $AC$ und $BD$ für die eingetragenen Maße zu berechnen.
+
+\aufgabe[359] Wie groß ist der Querschnitt $A$ des im Bild~\ref{fig:bild196} dargestellten Profils?
+
+\aufgabe[360] Berechne den Querschnitt $A$ eines Kastenträgers, dessen Abmessungen aus Bild~\ref{fig:bild197} hervorgehen.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+  \vspace{0.5pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild196}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild196.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[361] 30 Stück Bleche der aus Bild~\ref{fig:bild198} erkennbaren Form sind einseitig zu verchromen. Welcher Preis $T$ ergibt sich dafür, wenn je Quadratmeter $8,20\text{ MDN}$ gezahlt werden müssen?
+
+\aufgabe[362] Aus einem Baumstamm ist ein Balken mit rechteckigem Querschnitt herzustellen. Welchen Durchmesser $d$ muß der Stamm mindestens haben, wenn für den Balkenquerschnitt $b = 5\text{ cm}$ und $h = 12\text{ cm}$ gefordert werden?
+
+\aufgabe[363] Berechne den Inkreisradius $r_i$ eines Rhombus mit den Diagonalen $e = 52\text{ mm}$ und $f = 88\text{ mm}$.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.44\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild197}%
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild197.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.50\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild198}%
+  \includegraphics[width=0.7\linewidth]{figures/scans/bild198.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[364] Wie groß ist die schraffierte Schnittfläche $A$ der im Bild~\ref{fig:bild199} dargestellten Riemenscheibe?
+
+\aufgabe[365] Die im Bild~\ref{fig:bild200} gezeigte Stahlplatte ist mit 8 Bohrungen versehen, deren Mitten durch die Buchstaben $A, B, \ldots, H$ bezeichnet sind. Zur Kontrolle sollen Lehren der neben der Platte erkennbaren Form hergestellt werden. Wie groß müßten die Stichmaße $s$ zur Kontrolle der Abstände a) $AD$, b) $AE$, c) $CE$, d) $AG$, e) $CH$ sein?
+
+\aufgabe[366] Aus einem dünnen Draht ist ein Rechteck zu biegen, dessen eine Seite $6\text{ cm}$ größer ist als die andere. Gib die Rechteckseiten $a$ und $b$ für eine Drahtlänge von $58\text{ cm}$ an.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild199}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild199.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.64\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild200}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild200.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[367] Ein rechteckiger Platz von $6000\text{ m}^2$ Flächeninhalt soll umzäunt werden. Welche Holzmenge $G$ wird dafür benötigt, wenn die Diagonale des Platzes $115\text{ m}$ mißt und für den laufenden Meter $0,25\text{ m}^3$ Holz gebraucht werden? Gib außerdem die Seiten $a$ und $b$ des Platzes an.
+
+\aufgabe[368] Die im Bild~\ref{fig:bild201} dargestellten Meßblenden eines Photometers können in der durch die Pfeile gekennzeichneten Richtung verschoben werden, wodurch sich die Blendenöffnung verkleinert. Wie groß muß $a$ gemacht werden, damit $A$
+\begin{tasks}(2)
+  \task auf die Hälfte,
+  \task auf ein Drittel,
+  \task auf ein Viertel,
+  \task auf ein Sechstel
+\end{tasks}
+seiner angegebenen Größe verringert wird?
+
+\aufgabe[369] Von einem Rechteck sind die Seite $a = 44\text{ cm}$ und der Flächeninhalt $A = 484\text{ cm}^2$ bekannt. Ermittle die andere Seite $b$, die Diagonale $d$, die Länge $l$ des Lotes von einem Eckpunkt auf die Diagonale und die beiden Abschnitte $u$ und $v$, in die die Diagonale durch das Lot zerlegt wird.
+
+\aufgabe[370] Gib an, um welchen Betrag $l_1$ sich das im Bild~\ref{fig:bild202} dargestellte Gelenksystem verlängert, wenn die Entfernung $a$ der Punkte $A$ und $B$ auf ein Drittel verkürzt wird.
+
+\aufgabe[371] Zwei Kräfte $F_1 = 12\text{ kp}$ und $F_2 = 7,5\text{ kp}$ schließen den Winkel
+\begin{tasks}(2)
+  \task $\alpha = 45^\circ$,
+  \task $\alpha = 60^\circ$
+\end{tasks}
+miteinander ein. Konstruiere das Kräfteparallelogramm und ermittle zeichnerisch die Resultierende $R$.
+
+\aufgabe[372] Zur Resultierenden $R = 8,4\text{ kp}$ und zur Kraft $F_1 = 2,8\text{ kp}$, die beide den Winkel
+\begin{tasks}(2)
+  \task $\alpha = 72^\circ$,
+  \task $\alpha = 30^\circ$
+\end{tasks}
+einschließen, ist durch Konstruktion des Kräfteparallelogramms die Kraft $F_2$ zu bestimmen.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild201}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild201.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild202}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild202.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild203}%
+  \includegraphics[width=0.7\linewidth]{figures/scans/bild203.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[373] Ein straffgespanntes Seil bildet auf einer Rolle einen Umschlingungswinkel von $145^\circ$. Welchen Winkel $\alpha$ schließen die beiden Seile miteinander ein?
+
+\aufgabe[374] Von einem gleichschenkligen Dreieck mit der Basis $c = 6\text{ cm}$ und den Schenkeln $a = 8\text{ cm}$ wird ein Streifen von $1\text{ cm}$ Breite parallel zu einem Schenkel abgeschnitten. Gib den Flächeninhalt $A_1$ des ursprünglichen und den Flächeninhalt $A_2$ des verkleinerten Dreiecks an.
+
+\aufgabe[375] Ein rechteckiger Bilderrahmen mit den äußeren Abmessungen $a = 64\text{ cm}$ und $b = 92\text{ cm}$ ist aus einfachen Holzleisten zusammengesetzt. Die Länge des unter $45^\circ$ geführten Gehrungsschnittes beträgt $3,54\text{ cm}$. Wie groß ist die innerhalb des Rahmens liegende Fläche $A$, und welche Breite $d$ haben die Leisten?
+
+\aufgabe[376] Stelle eine Beziehung für die im Bild~\ref{fig:bild203} eingetragenen Strecken $a$, $b$, $c$ und $d$ auf.
+
+\aufgabe[377] Von einer rechteckigen Platte mit der Breite $b = 16\text{ cm}$ und der Höhe $h = 5\text{ cm}$ sind an zwei aneinanderstoßenden Seiten Streifen gleicher Breite $a$ abzuschneiden, so daß sich der Flächeninhalt der Platte um den dritten Teil verringert. Berechne $a$.
+
+\aufgabe[378] Aus einem quadratischen Blech mit der Seitenlänge $a = 6\text{ cm}$ soll ein Rhombus ausgeschnitten werden, dessen eine Diagonale mit der des Bleches übereinstimmt und dessen andere Diagonale halb so lang ist wie diese. Berechne den Schnittverlust $A$ und die Seite $b$ des Rhombus.
+
+\aufgabe[379] Stelle eine Formel für den Flächeninhalt $A$ eines gleichschenkligen Trapezes auf, in der die Diagonale $d$ und die Höhe $h$ als bekannte Stücke auftreten.
+
+\aufgabe[380] Wie groß ist die Höhe $h_1$ des gleichschenkligen Trapezes im Bild~\ref{fig:bild204} zu machen, damit das über dem Trapez liegende gleichschenklige Dreieck diesem flächengleich ist? Wähle $h = 8\text{ cm}$ für die Höhe des gleichschenkligen Dreiecks.
+
+\aufgabe[381] Wie lautet die für $h_1$ in Aufgabe 380 erhaltene Beziehung, wenn die Fläche des Trapezes zur darüberliegenden Dreiecksfläche im Verhältnis $A_T : A_D = n : m$ steht?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild204}%
+  \includegraphics[width=0.64\linewidth]{figures/scans/bild204.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild205}%
+  \includegraphics[width=0.64\linewidth]{figures/scans/bild205.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild206}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild206.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[382] Wie groß ist der Flächeninhalt $A$ des im Bild~\ref{fig:bild205} schraffiert gezeichneten gleichschenkligen Trapezes, dessen Grundlinie die Seite eines gleichseitigen Dreiecks ist und dessen andere Grundlinie durch den Mittelpunkt des Dreiecksumkreises geht? Drücke $A$ durch den Radius $r = 6\text{ cm}$ des Umkreises aus.
+
+\aufgabe[383] Von einem rechtwinkligen Dreieck mit den Seiten $a$ und $b$ soll durch eine Parallele zu $a$ ein Trapez abgetrennt werden (Bild~\ref{fig:bild206}), so daß dessen Fläche sich zum darüberliegenden Dreieck wie $A_T : A_D = m : n = 3 : 2$ verhält. Wie groß muß die Höhe $h$ des Trapezes für diesen Fall gemacht werden? Wähle für $b = 8\text{ cm}$.
+
+\aufgabe[384] Von einem gleichschenkligen Trapez sind der Umfang $U$, der Flächeninhalt $A$ und die Schenkel $a$ bekannt. Drücke seine Höhe $h$ und seine beiden Grundlinien $g_1$ und $g_2$ durch diese Größen aus.
+
+\aufgabe[385] Von einem gleichschenkligen Trapez sind die Mittellinie $m = 6\text{ cm}$, der Flächeninhalt $A = 12\text{ cm}^2$ und die Schenkel $a = 3\text{ cm}$ bekannt. Berechne die Grundlinien $g_1$ und $g_2$.
+
+\aufgabe[386] Wie groß sind die Höhe $h$, die Diagonale $d$ und der Schenkel $a$ eines gleichschenkligen Trapezes, wenn $g_1 = 4\text{ cm}$, $g_2 = 2\text{ cm}$ und $A = 8\text{ cm}^2$ bekannt sind?
+
+\aufgabe[387] Ein Trapez mit der Mittellinie $m = 6\text{ cm}$ und der Höhe $h_T = 4\text{ cm}$ soll einem gleichseitigen Dreieck mit der Seite $a$ flächengleich sein. Wie groß ist $a$ für diesen Fall zu machen, und in welchem Verhältnis stehen die Höhen $h_T$ und $h_D$ beider Figuren?
+
+\aufgabe[388] Ein Trapez habe einen senkrecht zu seinen Grundlinien stehenden Schenkel $a$ und einen zu diesen geneigten Schenkel $b$. Berechne die Grundlinie $g_2$ ($g_2 < g_1$) und die Seite $b$, wenn die Mittellinie $m = 4\text{ cm}$, die Grundlinie $g_1 = 3\text{ cm}$ und die Höhe $h = 4\text{ cm}$ gegeben sind.
+
+\aufgabe[389] Gib den Querschnitt $A$ der im Bild~\ref{fig:bild207} gezeigten Schwalbenschwanzführung an.
+
+\aufgabe[390] Das im Bild~\ref{fig:bild208} dargestellte Blech wird aus vorgeschnittenen Stücken von $38\text{ mm}$ Breite und $46\text{ mm}$ Höhe hergestellt. Berechne den auftretenden Schnittverlust $A$ für 100 Bleche.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.54\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild207}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild207.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild208}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild208.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[391] Ein gleichschenkliges Dreieck mit der Höhe $h = 12\text{ cm}$ wird durch drei parallel zur Basis verlaufende Strichmarken in zwei gleichschenklige Trapeze und ein gleichschenkliges Dreieck geteilt. Berechne die auf die Basis bezogenen Abstände $h_1$ und $h_2$ dieser Marken für den Fall, daß die Teilflächen gleich groß werden.
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[b]{0.66\linewidth}
+\aufgabe[392] Berechne den Flächeninhalt $A$ des im Bild~\ref{fig:bild209} gezeigten Bleches.
+
+\aufgabe[393] Wie groß sind der Flächeninhalt $A$ und der Umfang $U$ des im Bild~\ref{fig:bild210} gezeigten Bleches?
+
+\vspace{1pt}
+\begin{minipage}[b]{0.62\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild209}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild209.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild210}%
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild210.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild211}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild211.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[394] Berechne die Schnittfläche $A$ der im Bild~\ref{fig:bild211} gezeigten Keilriemenscheibe.
+
+\aufgabe[395] Berechne die Länge $a$ der Kurbeln des im Bild~\ref{fig:bild212} dargestellten Doppelkurbelgetriebes.
+
+\aufgabe[396] Ein Wasserkanal hat den Querschnitt eines gleichschenkligen Trapezes. Die beiden Uferränder sind $27\text{ m}$ voneinander entfernt, und die Kanalsohle hat eine Breite von $12\text{ m}$. Die Tiefe des Kanals beträgt, von der Uferoberkante aus gerechnet, bis zur Sohle $4,8\text{ m}$.
+\begin{tasks}(1)
+  \task Berechne den Querschnitt $A$ des Kanalbettes.
+  \task Wie groß ist das Böschungsstück $a$, das nicht von Wasser überspült wird, wenn der Kanal einen Wasserstand von $2,6\text{ m}$ aufweist?
+\end{tasks}
+
+\aufgabe[397] Berechne die Fläche $A$ des im Bild~\ref{fig:bild213} wiedergegebenen Flurstückes.
+
+\aufgabe[398] Im Bild~\ref{fig:bild214} ist ein Knotenblech dargestellt, das zur Verbindung von Stahlträgern dient. Berechne die fehlende Seite $a$ und gib den Blechbedarf $A$ an.
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[b]{0.54\linewidth}
+\aufgabe[399] Bild~\ref{fig:bild215} zeigt die Seitenansicht eines Geradsichtprismas, das aus Kron- und Flintglasprismen zusammengesetzt ist. Berechne die Strecken $a$ und $b$.
+
+\aufgabe[400] Eine rechteckige Platte mit den Abmessungen $a = 4\text{ cm}$ und $b = 13\text{ cm}$ ist durch einen Schnitt so in zwei Trapeze zu zerlegen, daß deren Grundlinien $a$ und $b - a$ werden. Berechne die Länge $l$ des Schnittes.
+
+\vspace{1pt}
+\centering
+\refstepcounter{buchbild}\label{fig:bild212}%
+\includegraphics[width=0.59\linewidth]{figures/scans/bild212.png}\par
+\vspace{0.5pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild213}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild213.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[401] Berechne den Querschnitt $A$ einer gemauerten Rinne, deren Abmessungen aus Bild~\ref{fig:bild216} hervorgehen.
+
+\aufgabe[402] Berechne den Querschnitt $A$ des im Bild~\ref{fig:bild217} dargestellten Winkeleisens.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.26\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild214}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild214.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild215}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild215.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild216}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild216.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[403] Ein Paßstück, das den Querschnitt eines gleichschenkligen Trapezes hat, sitzt in einer entsprechend ausgebildeten Nut (Bild~\ref{fig:bild218}). Berechne die Maße $a$ und $b$ und gib außerdem den zwischen Nut und Paßstück frei bleibenden Querschnitt $A$ an.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild217}%
+  \includegraphics[width=0.67\linewidth]{figures/scans/bild217.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild218}%
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild218.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild219}%
+  \includegraphics[width=0.67\linewidth]{figures/scans/bild219.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[404] Berechne die Eintauchtiefe $a$ des im Bild~\ref{fig:bild219} wiedergegebenen Schwimmers.
+
+\aufgabe[405] Von einem gleichschenkligen Trapez soll die eine Grundlinie zweimal und die andere dreimal so groß sein wie einer der Schenkel $a = 3\text{ cm}$. Gib den Umfang $U$ und den Flächeninhalt $A$ dieses Trapezes an.
+
+\aufgabe[406] Welchen Winkel $\alpha$ schließen zwei aufeinanderfolgende Seiten
+\begin{tasks}(1)
+  \task eines regelmäßigen Zwölfecks,
+  \task eines regelmäßigen Vierzehnecks,
+  \task eines regelmäßigen Fünfzehnecks,
+  \task eines regelmäßigen Achtzehnecks
+\end{tasks}
+ein?\\
+Berechne außerdem die Spitzenwinkel $\gamma$ der Bestimmungsdreiecke dieser Vielecke.
+
+\aufgabe[407] Wie groß sind die Winkel $\alpha$ und $\beta$ des im Bild~\ref{fig:bild220} dargestellten Pentagonsternes? Stelle außerdem die Formeln für die Strecken $b$ und $c$ und den Flächeninhalt $A$ des Sternes auf. Nimm die Seite $a$ des regelmäßigen Fünfecks als bekannt an.
+
+\aufgabe[408] Einem Kreis mit dem Radius $r = 12\text{ cm}$ ist ein regelmäßiges Achteck einbeschrieben. Berechne die Seite $s$, den Flächeninhalt $A$ und den Radius $r_i$ des einbeschriebenen Kreises.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild220}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild220.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild221}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild221.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.20\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild222}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild222.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild223}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild223.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[409] Einem Kreis ist ein regelmäßiges Dreieck mit der Seite $s = 4\text{ cm}$ einbeschrieben. Wie groß ist die Seite $s_6$ des dem gleichen Kreis einbeschriebenen Sechsecks?
+
+\aufgabe[410] Ein Quadrat und ein regelmäßiges Sechseck sollen flächengleich sein. Wie groß ist für diesen Fall die Seite $b$ des Sechsecks zu machen, wenn die Quadratseite $a = 10\text{ cm}$ gegeben ist?
+
+\aufgabe[411] Drücke den Flächeninhalt $A$ eines regelmäßigen
+\begin{tasks}(4)
+  \task Fünfecks,
+  \task Sechsecks,
+  \task Achtecks,
+  \task Zehnecks
+\end{tasks}
+durch den Umfang $U$ aus.
+
+\aufgabe[412] Einem regelmäßigen Sechseck mit der Seite $a = 8\text{ cm}$ ist ein Quadrat mit der Seite $b$ einbeschrieben. Drücke $b$ durch $a$ aus und gib eine Konstruktion für $b$ an (Bild~\ref{fig:bild221}).
+
+\aufgabe[413] Einem gleichseitigen Dreieck mit der Seite $a = 3\text{ cm}$ ist ein Quadrat mit der Seite $b$ einbeschrieben. Drücke $b$ durch $a$ aus (Bild~\ref{fig:bild222}).
+
+\aufgabe[414] Einem regelmäßigen Achteck mit der Seite $a$ ist ein gleichschenkliges Dreieck einbeschrieben. Drücke die Stücke $b$, $s$, $h$ und den Flächeninhalt $A$ des Dreiecks durch $a = 6\text{ cm}$ aus (Bild~\ref{fig:bild223}).
+
+\aufgabe[415] Ein regelmäßiges Sechseck und ein regelmäßiges Achteck sollen gleichen Umfang haben. Berechne die Achteckseite $b$ und die Flächeninhalte $A_6$ und $A_8$ des Sechs- und Achtecks für diesen Fall. Die Sechseckseite sei $a = 2\text{ cm}$.
+
+\aufgabe[416] Einem Kreis mit dem Radius $r$ sind ein regelmäßiges Fünf- und Zehneck einbeschrieben. Bestimme die Verhältnisse ihrer Flächeninhalte, Umfänge und Seiten.
+
+\aufgabe[417] Zwei nach Bild~\ref{fig:bild224} in ein Quadrat einbeschriebene gleichseitige Dreiecke begrenzen das schraffiert gezeichnete unregelmäßige Sechseck. Drücke dessen Flächeninhalt $A$ durch die Quadratseite $a = 5\text{ cm}$ aus.
+
+\aufgabe[418] Von einem regelmäßigen Fünfeck ist der Umfang $U_5 = 15\text{ cm}$ gegeben. Wie groß sind seine Seite $s_5$, sein Umkreisradius $r_5$ und sein Flächeninhalt $A_5$?
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.76\linewidth}
+\aufgabe[419] Die Grundfläche eines alten Brunnens, der die Form eines regelmäßigen Achtecks hat, beträgt $15,4\text{ m}^2$. Wie groß ist seine Seite $s$?
+
+\aufgabe[420] Der Querschnitt einer Säule ist ein regelmäßiges Sechseck mit der Seite $s = 32\text{ cm}$. Sie ruht auf einem zylindrischen Sockel. Berechne dessen Durchmesser $d$ für den Fall, daß er beiderseits um je $6\text{ cm}$ über die größte Diagonale des Säulenquerschnitts übersteht.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.20\linewidth}
+  \vspace{0.5pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild224}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild224.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[421] Der Boden eines aus Blech gefertigten Ziergefäßes bildet ein regelmäßiges Fünfeck mit dem Umfang $U = 20\text{ cm}$. Er soll durch einen solchen von der Form eines regelmäßigen Zehnecks mit gleichem Umfang ersetzt werden. Berechne den Umkreisradius $r$ des neuen Bodens.
+
+\aufgabe[422] Einem Kreis vom Radius $r = 6\text{ cm}$ ist ein Hexagramm (zwei entgegengesetzt parallele regelmäßige Dreiecke) einbeschrieben. Zeichne es und berechne seinen Flächeninhalt $A$.
+
+\aufgabe[423] Ein Abdeckblech hat die Form eines regelmäßigen Fünfecks mit der Seite $s = 3,2\text{ cm}$. Es ist zu groß und wird deshalb beschnitten. Die Schnitte werden allseits parallel zu den Seiten in $5\text{ mm}$ Abstand vom Rand geführt. Welchen Flächeninhalt $A$ und welche Seite $s_1$ hat das bearbeitete Blech?
+
+\aufgabe[424] Der Querschnitt eines Dreikantstahles beträgt $A = 8\text{ cm}^2$. Er soll durch einseitiges Abfräsen auf $5\text{ cm}^2$ verringert werden. Welche Anstelltiefe $a$ des Fräsers muß gewählt werden, wenn die Form des regelmäßigen Dreiecks erhalten bleiben soll?
+
+\aufgabe[425] Ein Pavillon besteht aus drei Etagen, deren Grundrisse regelmäßige Sechsecke bilden. Die Seite der untersten Etage ist $s = 3\text{ m}$. Wie groß sind die Seiten $s_1$ und $s_2$ der beiden nächsten Etagen, wenn jede von ihnen gleichmäßig um $0,5\text{ m}$ von der vorhergehenden zurücksteht?
+
+\aufgabe[426] Mit einem Faden von $45\text{ m}$ Länge soll ein regelmäßiges Zehneck abgesteckt werden. Wie groß wird dessen Flächeninhalt $A$?
+
+\aufgabe[427] Mit einem Draht von $15\text{ cm}$ Länge werden nacheinander ein regelmäßiges Dreieck, Viereck, Fünfeck und Sechseck gebildet. Berechne die Flächeninhalte dieser Figuren.
+
+\aufgabe[428] Das Seitenfenster einer Wartehalle bildet ein regelmäßiges Sechseck. Es ist aus Leisten von $5\text{ cm}$ Breite gezimmert. Sein äußerer Umfang beträgt $3\text{ m}$. Welche Fläche $A$ steht für den Lichteinfall zur Verfügung, wenn die Verkittung unberücksichtigt bleibt?
+
+\aufgabe[429] Ein quadratisches Blech mit $16\text{ cm}$ Seitenlänge wird an seinen Ecken so beschnitten, daß ein regelmäßiges Achteck entsteht. Wie groß ist dessen Fläche $A$?
+
+\aufgabe[430] 12 Stück Bleche von der Form eines regelmäßigen Sechsecks werden so bearbeitet, daß 12 regelmäßige Dreieckbleche mit größtmöglicher Seite entstehen. Berechne den Schnittverlust $A$, wenn die Sechseckseite $14,5\text{ cm}$ beträgt.
+
+\aufgabe[431] Die Irisblende einer Kamera besteht aus zehn Lamellen, so daß eine Blendenöffnung von der Form eines regelmäßigen Zehnecks entsteht. Bei der Blendenstellung 3,5 ist die Seite dieses Zehnecks $8\text{ mm}$ lang. Wie groß wird diese Seite $s$ für die nächste Blendenstellung 4, bei der die Blendenöffnung bekanntlich um die Hälfte von der bei Stellung 3,5 reduziert wird?
+
+\aufgabe[432] Für Straßenleuchten sollen Steinsäulen hergestellt werden, deren Querschnitt ein regelmäßiges Zehneck ist. Wie groß muß eine Seite $s$ dieses Zehnecks sein, wenn für den Abstand zweier paralleler Seiten $45\text{ cm}$ vorgeschrieben sind?
+
+\aufgabe[433] Eine Kachel von der Form eines regelmäßigen Achtecks hat einen Flächeninhalt $A = 250\text{ cm}^2$. Berechne eine Seite $s$ der Kachel.
+
+\aufgabe[434] Aus einem runden Stamm von $56\text{ cm}$ Durchmesser soll ein Balken hergestellt werden, dessen Querschnitt die Form eines regelmäßigen Sechsecks hat. Berechne den Umfang $U$ des Querschnitts für den Fall, daß die Schnittverluste möglichst klein gehalten werden.
+
+\aufgabe[435] Die acht einzelnen Spiegel eines achteckigen Drehspiegels werden aus $3\text{ mm}$ dickem Glas geschnitten und so auf einer Walze montiert, daß sie ein regelmäßiges Achteck bilden. Berechne den Walzendurchmesser $d$. Berücksichtige, daß die Spiegelrückseiten die Walze berühren, zwischen den aneinanderstoßenden Spiegelkanten kein Zwischenraum bleibt und der Abstand von Kante zu Kante $3,5\text{ cm}$ beträgt.
+
+\aufgabe[436] Einem Kreis vom Radius $r = 8\text{ cm}$ ist ein Sehnenviereck einbeschrieben. Berechne den Flächeninhalt $A$, den Umfang $U$ und die Diagonale $e$ des Vierecks für $n = r/2$ (Bild~\ref{fig:bild225}).
+
+\aufgabe[437] Der Flächeninhalt des Sehnenvierecks im Bild~\ref{fig:bild225} sei $A = 36\text{ cm}^2$. Wie groß ist sein Umkreisradius $r$, wenn seine Diagonalen senkrecht aufeinanderstehen und die Diagonale $e$ die Diagonale $f$ im Verhältnis $e : f = m : n = 4 : 3$ teilt?
+
+\aufgabe[438] Welchen Durchmesser $d$ hat ein Kreis mit dem Flächeninhalt $A = 30\text{ cm}^2$?
+
+\aufgabe[439] Drücke den Umfang $U$ eines Kreises durch den Flächeninhalt $A = 8\text{ cm}^2$ aus.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild225}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild225.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.22\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild226}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild226.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.25\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild227}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild227.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild228}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild228.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[440] Um die Eckpunkte eines Quadrates mit der Seite $a$ sind vier Kreise mit dem Radius $r = a/2$ geschlagen. Gib eine Formel für den Inhalt der schraffierten Fläche $A$ an (Bild~\ref{fig:bild226}).
+
+\aufgabe[441] Einem Halbkreis mit dem Radius $r$ ist ein Kreis einbeschrieben. Gib eine Formel für den Inhalt der schraffierten Fläche $A$ an (Bild~\ref{fig:bild227}).
+
+\aufgabe[442] Von einem Kreis sind die Sehne $s = 4\text{ cm}$ und die Höhe $h = 1\text{ cm}$ des zu dieser Sehne gehörigen Bogens bekannt. Berechne den Radius $r$ des Kreises.
+
+\aufgabe[443] Drücke die Sehne $s$ eines Kreises durch die Höhe $h$ des zur Sehne gehörigen Bogens und durch den Kreisumfang $U$ aus.
+
+\aufgabe[444] Die Strecke $AB = 2r_3$ ist durch den Teilpunkt $T$ stetig geteilt. In welchem Verhältnis stehen die Flächen $A_1$, $A_2$ und $A_3$ der über den drei Strecken geschlagenen Kreise (Bild~\ref{fig:bild228}).
+
+\aufgabe[445] Von einem Kreisring sind der innere Radius $r_2 = 5\text{ cm}$ und der Flächeninhalt $A = 12\text{ cm}^2$ gegeben. Berechne den äußeren Radius $r_1$.
+
+\aufgabe[446] Zwei Kreise mit den Flächeninhalten $A_1$ und $A_2$ sollen einem Kreisring flächengleich sein. $r_3$ ist der größere, $r_4$ der kleinere Radius des Ringes. Drücke $r_3$ und $r_4$ durch $A_1$ und $A_2$ für folgende Fälle aus:
+\begin{tasks}(1)
+  \task $r_4$ ist das arithmetische Mittel,
+  \task $r_4$ ist das geometrische Mittel,
+  \task $r_4$ ist das harmonische Mittel
+\end{tasks}
+der Radien $r_1$ und $r_2$ der gegebenen Kreise.
+
+\aufgabe[447] Die Summe der Radien eines Kreisringes sei $a = r_1 + r_2 = 20\text{ cm}$. Berechne $r_1$ und $r_2$, wenn außerdem der Flächeninhalt $A = 40\text{ cm}^2$ des Ringes bekannt ist.
+
+\aufgabe[448] Stelle den Flächeninhalt $A$ eines Kreisringes als Fläche eines Trapezes mit der Höhe $h = 2\pi \cdot (r_1 - r_2)$ dar.
+
+\aufgabe[449] Welche Beziehung besteht zwischen den Radien $r_1$ und $r_2$ eines Kreisringes, wenn die Fläche des Ringes dem inneren Kreis mit dem Radius $r_2$ flächengleich ist?
+
+\aufgabe[450] Die Höhe $h$ eines gleichseitigen Dreiecks ist gleich dem inneren Radius $r_2$ eines Kreisringes. Die Seite $a$ des Dreiecks ist gleich dem äußeren Radius $r_1$ des Ringes. In welchem Verhältnis steht für diesen Fall die Fläche $A_1$ des Ringes zur Fläche $A_2$ des inneren Kreises?
+
+\aufgabe[451] Ein Kupferdraht von $2\text{ mm}^2$ Querschnitt soll durch einen Aluminiumdraht von dreifachem Querschnitt ersetzt werden. Welchen Durchmesser $d$ muß der Aluminiumdraht erhalten?
+
+\aufgabe[452] Das prall mit Luft gefüllte Rad eines Autos muß 400 Umdrehungen ausführen, um einen Kilometer zurückzulegen. Welchen Durchmesser $d$ hat es demzufolge?
+
+\aufgabe[453] Der Außendurchmesser eines Autoreifens beträgt $92\text{ cm}$. Wieviel mehr Umdrehungen $u$ muß dieser je Kilometer machen, wenn er nach dem Entweichen von Luft nur noch einen wirksamen Außendurchmesser von $88\text{ cm}$ hat?
+
+\aufgabe[454] Aus einem Blech von $35\text{ cm}$ Breite soll ein Rohr gebogen werden, dessen lichte Weite $10\text{ cm}$ beträgt. Berechne den für den Falz übrigbleibenden Rest $a$.
+
+\aufgabe[455] In einem Rohr sollen stündlich $500\text{ m}^3$ Wasser mit einer Geschwindigkeit von $0,11\text{ m/s}$ gefördert werden. Welchen Innendurchmesser $d$ muß das Rohr haben?
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.78\linewidth}
+\aufgabe[456] Wie groß ist der Blechbedarf $A$ für das im Bild~\ref{fig:bild229} gezeigte Werkstück?
+
+\aufgabe[457] Gib die in einer Minute ausgeführten Umdrehungen $n$ eines Rades von $78\text{ cm}$ Durchmesser an, wenn es sich mit einer Geschwindigkeit von $42\text{ km/h}$ fortbewegt.
+
+\aufgabe[458] Gib die Durchmesser $d_1$, $d_2$ und $d_3$ einer Stufenscheibe an, deren Drehzahl $50\text{ min}^{-1}$ beträgt und deren einzelne Stufen die Umfangsgeschwindigkeiten $100\text{ m/min}$, $72\text{ m/min}$ und $60\text{ m/min}$ haben sollen.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.19\linewidth}
+  \vspace{0.5pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild229}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild229.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[459] Die Teilkreisumfänge zweier Stirnzahnräder mit Evolventenverzahnung sind $U_{01} = 328\text{ mm}$ und $U_{02} = 142\text{ mm}$. Berechne den Achsenabstand $a$ der Räder.
+
+\aufgabe[460] An der wirksamen Fläche des Tellers eines Sicherheitsventiles tritt bei einem Druck von $15\text{ kp/cm}^2$ eine Druckkraft von $156\text{ kp}$ auf. Welchen Durchmesser $d$ hat diese Fläche?
+
+\aufgabe[461] Berechne die Bruchlast $\sigma_{\text{b}}$ eines Werkstoffes, von dem ein kreisrunder Stab mit $1,4\text{ cm}$ Durchmesser bei einer Belastung von $600\text{ kp}$ zerreißt.
+
+\aufgabe[462] Um eine Scheibe vom Durchmesser $d$ wird eine Schnur im gleichmäßigen Abstand $b$ gelegt. Um welchen Betrag $a$ ist die Schnur gegenüber dem Scheibenumfang länger zu machen?
+
+\aufgabe[463] Bild~\ref{fig:bild230} zeigt den Querschnitt durch den Anodenzylinder einer Senderöhre, der eine Höhe von $65\text{ mm}$ hat. Berechne den Blechbedarf $A$ unter Vernachlässigung der Blechdicke.
+
+\aufgabe[464] Welchen Durchmesser $d$ muß ein Kupferdraht haben, der bei einer Länge von $40\text{ m}$ einen Widerstand von $24\text{ }\Omega$ aufweisen soll? ($\varrho = 0,017\text{ }\Omega\,\text{mm}^2/\text{m}$)
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\aufgabe[465] Eine rechteckige Schiene mit der Breite $15\text{ mm}$ und der Höhe $24\text{ mm}$ soll durch eine kreisrunde Stange von gleichem Querschnitt ersetzt werden. Welchen Durchmesser $d$ muß diese haben?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0.5pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild230}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild230.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[466] Zwei kleine Kanalisationsrohre mit den lichten Weiten $24\text{ cm}$ und $38\text{ cm}$ sollen durch ein einziges Rohr mit gleichem Querschnitt ersetzt werden. Berechne dessen Durchmesser $d$.
+
+\aufgabe[467] An einem Wagen beträgt der Durchmesser der Vorderräder $32\text{ cm}$ und der der Hinterräder $38\text{ cm}$. Berechne die Zahl $n$ der Umdrehungen, die die Vorderräder mehr ausführen müssen, wenn der Wagen eine Strecke von $8,4\text{ km}$ zurücklegt.
+
+\aufgabe[468] Der Achsenabstand zweier Reibräder beträgt $47\text{ cm}$. Berechne den Durchmesser $d$ des einen Rades, wenn der Umfang des anderen $60\text{ cm}$ beträgt.
+
+\aufgabe[469] Von einer Welle mit dem Umfang $U = 21\text{ cm}$ wird eine $0,5\text{ cm}$ dicke Schicht abgedreht. Um welchen Betrag $A$ verringert sich der Querschnitt der Welle, und wie groß ist der neue Umfang $U_1$?
+
+\aufgabe[470] Berechne den entstehenden Schnittverlust $A$, wenn das im Bild~\ref{fig:bild231} dargestellte Blech aus vorgeschnittenen Rechteckplatten von $48\text{ mm}$ Breite und $64\text{ mm}$ Höhe herausgearbeitet wird.
+
+\aufgabe[471] Berechne die Grundfläche $A$ des im Bild~\ref{fig:bild232} dargestellten Brückenpfeilers.
+
+\aufgabe[472] Gib den Querschnitt $A$ des im Bild~\ref{fig:bild233} gezeigten Profilstahles an.
+
+\aufgabe[473] Die Teilkreisdurchmesser zweier Zahnräder mit Evolventenverzahnung betragen $7,2\text{ cm}$ und $9,6\text{ cm}$. Ihr Achsenabstand wurde mit $13\text{ cm}$ gemessen. Welchen Teilkreisumfang $U$ müßte ein Zwischenrad haben, das mit beiden Rädern im Eingriff steht und dessen Mittelpunkt auf der Geraden liegt, die durch die Mittelpunkte der gegebenen Räder bestimmt ist?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild231}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild231.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.26\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild232}%
+  \includegraphics[width=0.64\linewidth]{figures/scans/bild232.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild233}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild233.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[474] Eine Stahlwelle von $32\text{ mm}$ Durchmesser soll eine quadratische Aussparung erhalten, so daß sich der Wellenquerschnitt um die Hälfte verringert. Gib die Quadratseite $a$ an.
+
+\aufgabe[475] Ein nahtlos gewalztes Rohr hat eine Wanddicke von $14\text{ mm}$ und einen lichten Durchmesser von $75\text{ mm}$. Gib den Materialquerschnitt $A$ an.
+
+\aufgabe[476] Ein Brunnen mit kreisringförmigem Querschnitt hat einen äußeren Umfang von $9,5\text{ m}$ und einen inneren Umfang von $7,2\text{ m}$. Berechne die Wanddicke $a$ und den Querschnitt $A$ des Mauerwerkes.
+
+\aufgabe[477] Eine Bremstrommel von $42\text{ cm}$ Umfang wird mit Bremsbelag von $6\text{ mm}$ Dicke belegt. Welchen Umfang $U$ und welchen Durchmesser $d$ erhält dadurch die Trommel?
+
+\aufgabe[478] Eine Stahlwelle von $84\text{ mm}$ Durchmesser soll so ausgebohrt werden, daß der ursprüngliche Querschnitt auf die Hälfte reduziert wird. Berechne den Bohrungsdurchmesser $d$.
+
+\aufgabe[479] Über ein Vierkanteisen mit quadratischem Querschnitt und der Seitenlänge $a = 31\text{ mm}$ soll eine zylindrische Hülse von $150\text{ mm}$ äußerem Umfang geschoben werden. Berechne die Wanddicke $a$ der Hülse und gib ihre inneren und äußeren Durchmesser $d_1$ und $d_2$ an.
+
+\aufgabe[480] Ein Teleskopstativ ist aus drei ineinander verschiebbaren Rohren von $0,8\text{ mm}$ Wanddicke zusammengesetzt. Gib die Querschnitte $A_1$, $A_2$ und $A_3$ der Rohre an, wenn der Innendurchmesser des kleinsten Rohres $d_3 = 7\text{ mm}$ mißt.
+
+\aufgabe[481] Aus einem Blechstreifen von $1,5\text{ m}$ Länge und $3\text{ cm}$ Breite sollen Ringe von $24\text{ mm}$ Außendurchmesser und $12\text{ mm}$ Innendurchmesser ausgestanzt werden. Wie groß ist der Abfall $A$, wenn zwischen je zwei Ringen und vom Anfang und Ende des Streifens ein Abstand von $3\text{ mm}$ eingehalten werden muß?
+
+\aufgabe[482] Die Schleifringe eines Drehstromgenerators sollen eine Dicke von $4\text{ mm}$ und einen inneren Umfang von $118\text{ mm}$ haben. Berechne ihre Umfangsgeschwindigkeit $v$ am äußeren Umfang bei einer Drehzahl von $n = 1500\text{ min}^{-1}$.
+
+\aufgabe[483] Gib den Querschnitt $A$ der im Bild~\ref{fig:bild234} dargestellten Schelle an. Fasse die Laschen als Rechtecke auf.
+
+\aufgabe[484] Von einem Kreis sind der Bogen $b = 6\text{ cm}$ und der Radius $r = 4\text{ cm}$ bekannt. Wie groß ist der zum Bogen gehörige Mittelpunktswinkel $\alpha$, und wie groß ist der Flächeninhalt $A$ des entsprechenden Sektors?
+
+\aufgabe[485] Wie groß ist der Flächeninhalt $A$ der drei Segmente, die entstehen, wenn einem Kreis mit dem Radius $r = 8\text{ cm}$ ein gleichseitiges Dreieck einbeschrieben wird?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.52\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild234}%
+  \includegraphics[width=0.64\linewidth]{figures/scans/bild234.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild235}%
+  \includegraphics[width=0.55\linewidth]{figures/scans/bild235.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[486] Der Bogen $b$ eines Sektors mit dem Radius $r = 4\text{ cm}$ sei ebenfalls $r$. Wie groß sind der Flächeninhalt $A$ des Sektors und der Radius $r_1$ eines Kreises, der dem Sektor flächengleich ist?
+
+\aufgabe[487] Wie groß ist das schraffiert gezeichnete Flächenstück $A$ im Bild~\ref{fig:bild235}, wenn $r = 6\text{ cm}$ gegeben ist?
+
+\aufgabe[488] Die Flächeninhalte eines Sektors und eines Segmentes, die beide zu dem gleichen Kreis gehören, sollen flächengleich sein. Wie groß ist der Bogen $b_1$ des Sektors für diesen Fall zu machen, wenn vom Segment der Bogen $b_2 = 5\text{ cm}$, die Bogenhöhe $h = 1\text{ cm}$ und die Sehne $s = 4\text{ cm}$ gegeben sind?
+
+\aufgabe[489] Wie groß ist die im Bild~\ref{fig:bild236} schraffiert gezeichnete Fläche $A$, wenn $r = 6\text{ cm}$ gegeben ist?
+
+\aufgabe[490] Welche Beziehung besteht zwischen dem Flächeninhalt $A_1$ der im Bild~\ref{fig:bild237} schraffiert gezeichneten Fläche und dem Flächeninhalt $A_2$ des rechtwinkligen Dreiecks $ABC$?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.26\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild236}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild236.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.26\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild237}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild237.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.20\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild238}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild238.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.18\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild239}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild239.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[491] Berechne den Flächeninhalt $A$ der im Bild~\ref{fig:bild238} schraffiert gezeichneten Fläche. Die Seite des Quadrates sei $a = 3\text{ cm}$.
+
+\aufgabe[492] Wie groß ist der Flächeninhalt $A$ der im Bild~\ref{fig:bild239} schraffiert gezeichneten Fläche, wenn die Seite $a = 8\text{ cm}$ des gleichseitigen Dreiecks bekannt ist?
+
+\aufgabe[493] Berechne die gestreckte Länge $l$ des im Bild~\ref{fig:bild240} dargestellten Rohrbogenausgleichers.
+
+\aufgabe[494] Wie groß ist der Flächeninhalt $A$ des im Bild~\ref{fig:bild241} dargestellten Bleches?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild240}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild240.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild241}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild241.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.26\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild242}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild242.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[495] Berechne den schraffierten Querschnitt $A$ einer Welle, dessen Abmessungen aus Bild~\ref{fig:bild242} hervorgehen.
+
+\aufgabe[496] Welchen Umfang $U$ hat das im Bild~\ref{fig:bild243} dargestellte Werkstück?
+
+\aufgabe[497] Bestimme den Durchflußquerschnitt $A$ des im Bild~\ref{fig:bild244} dargestellten Kanalisationsrohres.
+
+\aufgabe[498] Berechne das fehlende Maß $s$ im Bild~\ref{fig:bild245} und gib den Querschnitt $A$ des Doppel-T-Ankers an.
+
+\aufgabe[499] Ergänze $\alpha$, $b_1$ und $b_2$ im Bild~\ref{fig:bild246}.
+
+\aufgabe[500] Wie groß ist der Schnitt $A$ einer plankonvexen Linse, deren Abmessungen aus Bild~\ref{fig:bild247} hervorgehen?
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild243}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild243.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild244}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild244.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild245}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild245.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[501] Berechne den Materialbedarf $A$ der im Bild~\ref{fig:bild248} dargestellten Kondensatorplatte.
+
+\aufgabe[502] Im Bild~\ref{fig:bild249} ist die Platte eines Schmetterlingskreises dargestellt, der in der Dezimeterwellentechnik zur Kapazitäts- und Induktivitätsänderung von Schwingkreisen benutzt wird. Berechne den Materialbedarf $A$ für 80 solcher Platten.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild246}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild246.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.24\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild247}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild247.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild248}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild248.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[503] Ermittle den Umfang $U$ und den Blechbedarf $A$ des im Bild~\ref{fig:bild250} gezeigten Werkstückes.
+
+\aufgabe[504] Aus einem Blech von $24\text{ mm}$ Durchmesser soll ein gleichseitiges Dreieck herausgeschnitten werden, dessen Ecken auf dem Kreisumfang liegen. Berechne den Flächeninhalt $A$ eines der drei entstehenden Segmente.
+
+\aufgabe[505] Gib den Materialbedarf $A$ der vier im Bild~\ref{fig:bild251} dargestellten Lamellen eines Stromwenders an.
+
+\par\vspace{1pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild249}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild249.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild250}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild250.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild251}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild251.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{1pt}
+
+\aufgabe[506] Berechne die fehlenden Maße $a$ und $b$ des im Bild~\ref{fig:bild252} dargestellten Bremsklotzes.
+
+\aufgabe[507] Der Durchmesser einer Bremstrommel beträgt $250\text{ mm}$. Ein auf der Trommel liegendes Bremsband berührt ihren Umfang auf einer Länge von $540\text{ mm}$. Berechne den Umschlingungswinkel $\alpha$ des Bandes.
+
+\aufgabe[508] Eine waagerecht liegende Tonne von $340\text{ mm}$ Durchmesser ist bis zu zwei Drittel ihres Durchmessers mit Wasser gefüllt. Die Wasseroberfläche unterteilt den zur Achse senkrechten Schnitt durch die Tonne demnach in zwei Segmente. Berechne deren gemeinsame Sehne $s$ und den Wasserstand $h$.
+
+\par\vspace{0.5pt}\noindent
+\begin{minipage}[t]{0.42\linewidth}
+\aufgabe[509] An der Oberfläche einer Welle von $40\text{ mm}$ Durchmesser ist parallel zur Achse eine Fläche anzufräsen, die in dem zur Achse senkrechten Schnitt eine Breite von $20\text{ mm}$ haben soll. Wie groß muß die Anstelltiefe $h$ des Fräsers gewählt werden?
+
+\aufgabe[510] Ein Zahnrad mit dem Teilkreisdurchmesser $d_0 = 288\text{ mm}$ hat 36 Zähne. Berechne Modul $m$ und Teilung $t$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \vspace{1pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild252}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild252.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}
+  \vspace{1pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild253}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild253.png}\par
+  \vspace{0.5pt}
+  {\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\par\vspace{0.5pt}
+
+\aufgabe[511] Aus einer Scheibe von $67\text{ mm}$ Durchmesser soll ein Sektor derart herausgeschnitten werden, daß der Scheibenumfang auf einer Bogenlänge von $51\text{ mm}$ unterbrochen wird. Welchen Mittelpunktswinkel $\alpha$ muß der Sektor demzufolge haben?
+
+\aufgabe[512] Berechne den Blechabfall $A$, der entsteht, wenn die im Bild~\ref{fig:bild253} dargestellte Lehre aus einer kreisförmigen Platte von $76\text{ mm}$ Durchmesser herausgearbeitet wird.
+
+\end{aufgabenblock}

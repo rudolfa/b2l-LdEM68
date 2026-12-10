@@ -1,0 +1,23 @@
+% Bild 23: Das rechtwinklige Koordinatensystem mit Quadranten I--IV (Original S. 222)
+\begin{tikzpicture}[scale=0.52, font=\footnotesize]
+  % Achsen
+  \draw[lehrgang axis] (-5.3,0) -- (5.8,0) node[right] {$x$};
+  \draw[lehrgang axis] (0,-4.4) -- (0,4.8) node[right] {$y$};
+
+  % Ticks auf x-Achse
+  \foreach \x in {-5,-4,-3,-2,-1,1,2,3,4,5} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.16) node[below] {$\x$};
+  }
+  \node[below right=1pt] at (0,0) {$0$};
+
+  % Ticks auf y-Achse
+  \foreach \y in {-4,-3,-2,-1,1,2,3,4} {
+    \draw[lehrgang tick] (0,\y) -- (0.16,\y) node[right] {$\y$};
+  }
+
+  % Quadrantenbezeichnungen
+  \node[font=\small] at (2.7, 2.5) {I};
+  \node[font=\small] at (-2.7, 2.5) {II};
+  \node[font=\small] at (-2.7, -2.5) {III};
+  \node[font=\small] at (2.7, -2.5) {IV};
+\end{tikzpicture}

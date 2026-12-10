@@ -1,0 +1,710 @@
+% Original S. 287--296: Kapitel 24 Theorie (24.1.--24.5.)
+% Gleichungen (77)--(94), Bilder 170--185
+
+\section{Verschiedene Vierecke}
+
+\textit{Satz 1:}
+\begin{merksatz}
+Die \textit{Fläche des Rechteckes}\index{Flächeninhalt!Rechteck}\index{Rechteck!Flächeninhalt} ist gleich dem Produkt zweier benachbarter Seiten.
+\begin{equation}
+  \kastenformel{A = a \cdot b}
+  \label{eq:flaeche-rechteck}
+\end{equation}
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\vspace{0pt}
+\textbf{Beweis:} (Bild~\ref{bild:170}). Die Rechteckseiten $a$ und $b$ seien ganzzahlige Vielfache der Längeneinheit. Dann läßt sich das Rechteck in $a$ Streifen zu je $b$ Flächeneinheiten zerlegen. Damit ist $a \cdot b$ die Anzahl der Flächeneinheiten, wie man abzählen kann.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:170}%
+\includegraphics[width=\linewidth]{figures/scans/bild170.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Auf die Fallunterscheidungen, die nötig werden, wenn $a$ und $b$ nicht ganze Zahlen, sondern Brüche oder irrationale Zahlen sind, soll hier nicht näher eingegangen werden.
+
+\begin{merksatz}
+Der \textit{Umfang}\index{Umfang!Rechteck}\index{Rechteck!Umfang} ist zusammengesetzt aus
+\begin{equation}
+  \kastenformel{u = 2a + 2b = 2(a + b)}
+  \label{eq:umfang-rechteck}
+\end{equation}
+\end{merksatz}
+
+\textit{Satz 2:}
+\begin{merksatz}
+Die \textit{Fläche des Quadrates}\index{Flächeninhalt!Quadrat}\index{Quadrat!Flächeninhalt} ist gleich dem Quadrat einer Seite.
+\begin{equation}
+  \kastenformel{A = a^2}
+  \label{eq:flaeche-quadrat}
+\end{equation}
+\textit{Umfang} des Quadrates:\index{Umfang!Quadrat}\index{Quadrat!Umfang}
+\begin{equation}
+  \kastenformel{U = 4a}
+  \label{eq:umfang-quadrat}
+\end{equation}
+\end{merksatz}
+
+\beweis Man setzt in den entsprechenden Formeln für das Rechteck $a = b$ ein!
+
+\textit{Satz 3:}
+\begin{merksatz}
+Die \textit{Fläche des Parallelogrammes}\index{Flächeninhalt!Parallelogramm}\index{Parallelogramm!Flächeninhalt} ist gleich dem Produkt aus einer Seite, Grundlinie genannt, und der zugehörigen Höhe.
+\begin{equation}
+  \kastenformel{A = g \cdot h}
+  \label{eq:flaeche-parallelogramm}
+\end{equation}
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.57\linewidth}
+\vspace{0pt}
+\textbf{Beweis:} In Bild~\ref{bild:171} ist das Rechteck $EFCD$ flächengleich dem Parallelogramm $ABCD$, da $\triangle AED \cong \triangle BFC$.
+
+\medskip
+Also gilt: \quad $\overline{EF} \cdot \overline{ED} = \overline{AB} \cdot \overline{ED}$ \hfill w.\,z.\,b.\,w.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:171}%
+\includegraphics[width=\linewidth]{figures/scans/bild171.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\textit{Satz 4:}
+\begin{merksatz}
+Die \textit{Fläche des Trapezes}\index{Flächeninhalt!Trapez}\index{Trapez!Flächeninhalt} ist gleich dem Produkt aus Mittellinie und Höhe.
+\begin{equation}
+  \kastenformel{A = m \cdot h = \frac{a + c}{2} \cdot h}
+  \label{eq:flaeche-trapez}
+\end{equation}
+\end{merksatz}
+
+\beweis In Bild~\ref{bild:172} ist
+\[
+  \overline{AH} = \overline{DH}, \qquad \overline{BG} = \overline{CG}, \qquad \text{und Hilfslinie} \quad \overline{EF} \parallel \overline{AD}.
+\]
+Daraus ergibt sich das Parallelogramm $AFED$ mit
+\[
+  \overline{AF} = \overline{HG} = \overline{DE} = m.
+\]
+
+\noindent
+\begin{minipage}[t]{0.60\linewidth}
+\vspace{0pt}
+Aus der Gleichheit von
+\begin{align*}
+  \sphericalangle FBG &= \sphericalangle ECG &&\text{als Wechselwinkel} \\
+  \text{und} \qquad \sphericalangle FGB &= \sphericalangle EGC &&\text{als Scheitelwinkel}
+\end{align*}
+ergibt sich, daß
+\[
+  \triangle FBG \cong \triangle ECG.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:172}%
+\includegraphics[width=\linewidth]{figures/scans/bild172.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\vspace{0pt}
+Daraus folgt die Flächengleichheit des Parallelogrammes $AFED$ und des Trapezes $ABCD$:
+\[
+  A = \overline{AF} \cdot h = m \cdot h.
+\]
+Mit $\overline{AB} = a$, $\overline{CD} = c$ und $\overline{FB} = \overline{CE} = x$ ergibt sich weiter:
+\begin{align*}
+  m &= \overline{AF} = a - x, \\
+  m &= \overline{DE} = c + x,
+\end{align*}
+und durch Addition beider Gleichungen
+\[
+  2m = a + c \qquad \text{oder} \qquad m = \frac{a + c}{2},
+\]
+womit der Satz vollständig bewiesen ist.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:173}%
+\includegraphics[width=\linewidth]{figures/scans/bild173.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\textit{Satz 5:}
+\begin{merksatz}
+Die \textit{Fläche des Rhombus}\index{Flächeninhalt!Rhombus}\index{Rhombus!Flächeninhalt} und des \textit{Drachenvierecks}\index{Flächeninhalt!Drachenviereck}\index{Drachenviereck!Flächeninhalt} ist gleich dem halben Produkt beider Diagonalen.
+\begin{equation}
+  \kastenformel{A = \frac{1}{2}\,ef}
+  \label{eq:flaeche-rhombus}
+\end{equation}
+\end{merksatz}
+
+\beweis Jedes Teilrechteck des umbeschriebenen Rechtecks in Bild~\ref{bild:173} wird durch die Seiten des Drachenvierecks halbiert. Daraus ergibt sich unmittelbar die Formel. Durch Parallelverschiebung der kurzen Diagonale ändert sich an diesen Beziehungen nichts. Daher gilt die Formel auch für den Spezialfall, den Rhombus.
+
+
+\section{Dreiecke}
+
+\textit{Satz 1:}
+\begin{merksatz}
+Die \textit{Fläche des Dreiecks}\index{Flächeninhalt!Dreieck}\index{Dreieck!Flächeninhalt} ist gleich dem halben Produkt aus einer Seite, Grundlinie genannt, und der zugehörigen Höhe.
+\begin{equation}
+  \kastenformel{A = \frac{1}{2}\,g \cdot h}
+  \label{eq:flaeche-dreieck}
+\end{equation}
+\end{merksatz}
+
+\beweis In Bild~\ref{bild:174} zerlegt die Diagonale $BD$ das Parallelogramm $ABCD$ in zwei kongruente Dreiecke. Die Dreiecksfläche ist also gleich der halben Parallelogrammfläche.
+
+\textit{Satz 2:}
+\begin{merksatz}
+Die \textit{Fläche des rechtwinkligen Dreiecks}\index{Dreieck!rechtwinkliges} ist gleich dem halben Produkt beider Katheten.
+\begin{equation}
+  \kastenformel{A = \frac{1}{2}\,a \cdot b}
+  \label{eq:flaeche-dreieck-rechtwinklig}
+\end{equation}
+\end{merksatz}
+
+\beweis Er ergibt sich, wenn man im letzten Beweis das Parallelogramm durch ein Rechteck ersetzt.
+
+\textit{Satz 3:}
+\begin{merksatz}
+\textit{Fläche des gleichseitigen Dreiecks:}\index{Dreieck!gleichseitiges}
+\begin{equation}
+  \kastenformel{A = \frac{a^2}{4}\sqrt{3}}
+  \label{eq:flaeche-dreieck-gleichseitig}
+\end{equation}
+\end{merksatz}
+
+\beweis Durch Einsetzen der Formel für die Höhe des gleichseitigen Dreiecks (vgl.\ Abschnitt~22., Beispiel~2!) in die Flächenformel des allgemeinen Dreiecks ergibt sich:
+
+\noindent
+\begin{minipage}[t]{0.33\linewidth}
+\vspace{0pt}
+\begin{align*}
+  A &= \frac{a}{2} \cdot \frac{a}{2}\sqrt{3} \\
+    &= \frac{a^2}{4}\sqrt{3}
+\end{align*}
+w.\,z.\,b.\,w.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:174}%
+\includegraphics[width=\linewidth]{figures/scans/bild174.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:175}%
+\includegraphics[width=\linewidth]{figures/scans/bild175.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\person{Heron}ische\footnote{\person{Heron}, um 100 u.\,Z.} \textit{Formel für die Dreiecksfläche:}\index{Heronsche Formel@\person{Heron}sche Formel}
+\begin{equation}
+  \kastenformel{A = \sqrt{s(s - a)(s - b)(s - c)} \quad \text{mit} \quad s = \frac{1}{2}(a + b + c) = \frac{U}{2}}
+  \label{eq:heron}
+\end{equation}
+
+\beweis (Bild~\ref{bild:175}). Aus dem linken Teildreieck erhält man:
+\begin{align*}
+  q^2 &= b^2 - h^2 \tag{I} \\
+  \text{bzw.} \qquad h^2 &= b^2 - q^2, \qquad h = \sqrt{b^2 - q^2} = \sqrt{(b + q)(b - q)} \tag{II}
+\end{align*}
+und aus dem rechten Teildreieck:
+\begin{align*}
+  a^2 &= h^2 + (c - q)^2 \\
+  a^2 &= h^2 + c^2 - 2cq + q^2.
+\end{align*}
+Gleichung (I) einsetzen:
+\[
+  a^2 = h^2 + c^2 - 2cq + b^2 - h^2.
+\]
+Für $q$ erhält man daraus:
+\[
+  q = \frac{b^2 + c^2 - a^2}{2c}.
+\]
+Dieser Wert wird in Gleichung (II) eingesetzt:
+\begin{align*}
+  h &= \sqrt{\left(b + \frac{b^2 + c^2 - a^2}{2c}\right)\left(b - \frac{b^2 + c^2 - a^2}{2c}\right)} \\
+  h &= \frac{1}{2c}\sqrt{(2bc + b^2 + c^2 - a^2)(2bc - b^2 - c^2 + a^2)}.
+\end{align*}
+Umformung durch Anwendung der binomischen Formeln:
+\begin{align*}
+  h &= \frac{1}{2c}\sqrt{\bigl([b + c]^2 - a^2\bigr)\bigl(a^2 - [b - c]^2\bigr)} \\
+  h &= \frac{1}{2c}\sqrt{(b + c + a)(b + c - a)(a - b + c)(a + b - c)}
+\end{align*}
+Aus \quad $2s = a + b + c$ \quad folgt:
+\begin{align*}
+  2(s - a) &= b + c - a \\
+  2(s - b) &= a - b + c \\
+  2(s - c) &= a + b - c
+\end{align*}
+Damit erhält man weiterhin:
+\begin{align*}
+  h &= \frac{2}{c}\sqrt{s(s - a)(s - b)(s - c)} \\
+  \frac{h \cdot c}{2} = A &= \sqrt{s(s - a)(s - b)(s - c)} \qquad\qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+\begin{beispiel}
+\aufgabentext{Wie groß ist die Fläche eines Dreiecks mit den Seiten $a = 10\,\text{cm}$, $b = 8\,\text{cm}$ und $c = 14\,\text{cm}$?}
+\loesung $s = 16\,\text{cm}$
+\begin{align*}
+  s - a &= 6\,\text{cm} \\
+  s - b &= 8\,\text{cm} \\
+  s - c &= 2\,\text{cm} \\
+  A &= \sqrt{16\,\text{cm} \cdot 6\,\text{cm} \cdot 8\,\text{cm} \cdot 2\,\text{cm}} = 16\sqrt{6}\,\text{cm}^2 \approx \doppelunter{39,2\,\text{cm}^2}
+\end{align*}
+\end{beispiel}
+
+
+\section{Unregelmäßige Vielecke}
+
+Eine allgemeine Formel läßt sich im Rahmen dieses Buches nicht angeben. Zeichnerisch kann man dieses Problem lösen\index{Vieleck!unregelmäßiges}
+
+\noindent
+\begin{minipage}[t]{0.38\linewidth}
+\vspace{0pt}
+durch Zerlegung des Vielecks in Dreiecke (Bild~\ref{bild:176})
+
+\medskip
+oder
+
+\medskip
+durch Zerlegung des Vielecks in Dreiecke und rechtwinklige Trapeze (Bild~\ref{bild:177}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:176}%
+\includegraphics[width=\linewidth]{figures/scans/bild176.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:177}%
+\includegraphics[width=\linewidth]{figures/scans/bild177.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Die Maße der Teilflächen entnimmt man der Zeichnung. Dabei erweist sich das zweite Verfahren für Vielecke mit mehr als fünf Ecken als rationeller, da man weniger Messungen benötigt.
+
+
+\section{Regelmäßige Vielecke}
+
+\textit{Definition:}
+\begin{merksatz}
+Ein regelmäßiges Vieleck, dessen Seiten \textit{Sehnen} eines Kreises, seines \textit{Umkreises}, sind, heißt \textbf{Sehnenvieleck}.\index{Sehnenvieleck}\index{Vieleck!regelmäßiges}
+
+Ein regelmäßiges Vieleck, dessen Seiten \textit{Tangenten} eines Kreises, seines \textit{Inkreises}, sind, heißt \textbf{Tangentenvieleck}.\index{Tangentenvieleck}
+\end{merksatz}
+
+\textit{Satz 1:}
+\begin{merksatz}
+Die \textit{Fläche des regelmäßigen Sehnenvielecks} ist
+\begin{equation}
+  \kastenformel{A_s = \frac{n}{4}\,s\sqrt{4r^2 - s^2}}
+  \qquad
+  \begin{aligned}
+    s &\text{ Seitenlänge,} \\
+    r &\text{ Radius des Umkreises,} \\
+    n &\text{ Zahl der Ecken.}
+  \end{aligned}
+  \label{eq:flaeche-sehnenvieleck}
+\end{equation}
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\vspace{0pt}
+\textbf{Beweis:} (Bild~\ref{bild:178}). Für die Fläche $A_b$ des Bestimmungsdreiecks gilt:
+\begin{align*}
+  A_b &= \frac{1}{2}\,sh \\
+  \text{mit} \qquad h &= \sqrt{r^2 - \left(\frac{s}{2}\right)^2} = \frac{1}{2}\sqrt{4r^2 - s^2} \\
+  A_s &= n A_b = \frac{1}{4}\,ns\sqrt{4r^2 - s^2} \qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:178}%
+\includegraphics[width=\linewidth]{figures/scans/bild178.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\textit{Satz 2:}
+\begin{merksatz}
+Die \textit{Fläche des regelmäßigen Tangentenvielecks} ist
+\begin{equation}
+  \kastenformel{A_t = \frac{1}{2}\,sn\varrho}
+  \qquad
+  \begin{aligned}
+    s &\text{ Seitenlänge,} \\
+    \varrho &\text{ Radius des Inkreises,} \\
+    n &\text{ Zahl der Ecken.}
+  \end{aligned}
+  \label{eq:flaeche-tangentenvieleck}
+\end{equation}
+\end{merksatz}
+
+\beweis (Bild~\ref{bild:179}). Für die Fläche $A_b$ des Bestimmungsdreiecks gilt:
+\begin{align*}
+  A_b &= \frac{1}{2}\,s\varrho \\
+  A_t &= n A_b = \frac{1}{2}\,sn\varrho \qquad\qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+Beide Formeln sind \textit{überbestimmt}, d.\,h., die Größen $s$, $n$ und $r$ bzw.\ $s$, $n$ und $\varrho$ dürfen nicht willkürlich gewählt werden, da sie voneinander abhängig sind. Da diese Abhängigkeit durch den Winkel an der Spitze der Bestimmungsdreiecke vermittelt wird, kann eine allgemeine Formel in beiden Fällen nur mit Hilfe der Sätze der Trigonometrie angegeben werden. Das gilt ebenfalls für allgemeine Formeln zur Berechnung der Seitenlängen von Sehnen- und Tangentenvielecken. (Vgl.\ dazu Abschnitt~26.4., Beispiel~9!)
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:179}%
+\includegraphics[width=\linewidth]{figures/scans/bild179.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:180}%
+\includegraphics[width=\linewidth]{figures/scans/bild180.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:181}%
+\includegraphics[width=\linewidth]{figures/scans/bild181.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Für bestimmte Werte von $n$ kommt man ohne die Hilfsmittel der Trigonometrie zum Ziel.
+
+\begin{beispiele}
+\aufgabentext{Man berechne Seitenlänge und Fläche regelmäßiger Achtecke in Abhängigkeit von Umkreis- bzw.\ Inkreisradius!}
+
+\textbf{1. Lösung für das Sehnenachteck:} (Bild~\ref{bild:180})
+\begin{align*}
+  \overline{AC}^2 &= 2r^2 & \overline{AD} &= \overline{DM} \quad \text{da} \quad \sphericalangle DAM = \sphericalangle DMA = 45^\circ \\
+  \overline{AC} &= r\sqrt{2} & \overline{AD} &= \frac{1}{2}\,\overline{AC} = \frac{r}{2}\sqrt{2}
+\end{align*}
+\begin{align*}
+  \overline{AB}^2 &= \overline{AD}^2 + (r - \overline{DM})^2 = \\
+                  &= \frac{r^2}{2} + \left(r - \frac{r}{2}\sqrt{2}\right)^2 = \\
+                  &= \frac{r^2}{2} + r^2 - r^2\sqrt{2} + \frac{r^2}{2} = r^2\bigl(2 - \sqrt{2}\bigr)
+\end{align*}
+\[
+  \doppelunter{\overline{AB} = s_8 = r\sqrt{2 - \sqrt{2}}}
+\]
+\begin{align*}
+  A_8 &= 2r\sqrt{2 - \sqrt{2}}\sqrt{4r^2 - \bigl(2 - \sqrt{2}\bigr)r^2} = \\
+      &= 2r^2\sqrt{2 - \sqrt{2}}\sqrt{2 + \sqrt{2}} \qquad\qquad \doppelunter{A_8 = 2r^2\sqrt{2}}
+\end{align*}
+
+\textbf{2. Lösung für das Tangentenachteck:} (Bild~\ref{bild:181})
+\begin{align*}
+  \overline{AC}^2 &= s^2 = 2\,\overline{AB}^2 \\
+  \overline{AB} &= \frac{s}{2}\sqrt{2}, & \overline{DB} &= \varrho = \frac{s}{2} + \overline{AB} \\
+  & & \overline{DB} &= \varrho = \frac{s}{2} + \frac{s}{2}\sqrt{2}
+\end{align*}
+ergibt \quad $\doppelunter{s_8} = \dfrac{2\varrho}{1 + \sqrt{2}}$ \quad und nach Rationalmachen des Nenners \quad $\doppelunter{2\varrho\bigl(\sqrt{2} - 1\bigr)}$
+\[
+  \doppelunter{A_8} = 4 \cdot 2\varrho^2\bigl(\sqrt{2} - 1\bigr) = \doppelunter{8\varrho^2\bigl(\sqrt{2} - 1\bigr)}.
+\]
+\end{beispiele}
+
+
+\section{Kreis und Kreisteile}
+
+Legt man in einen Kreis ein regelmäßiges Sehnenvieleck und um den Kreis ein regelmäßiges Tangentenvieleck mit gleicher Eckenzahl, so erhält man folgende Beziehung für deren Umfänge:
+\[
+  U_s < U_{\text{Kreis}} < U_t.
+\]
+Durch Erhöhung der Eckenzahl nähern sich die Umfänge beider Vielecke immer mehr dem dazwischenliegenden Umfang des Kreises. Dieses Verfahren geht zurück auf \person{Archimedes}. Durch zahlenmäßige Berechnung erhält man
+
+\textit{Satz 1:}
+\begin{merksatz}
+\textit{Der Umfang des Kreises}\index{Kreisumfang}\index{Umfang!Kreis} beträgt
+\begin{equation}
+  \kastenformel{U = 2\pi r}\,, \qquad \pi \approx 3,14159\dots
+  \label{eq:kreisumfang}
+\end{equation}
+\end{merksatz}
+
+Der Faktor $\pi$ ist eine \textit{irrationale Zahl}, läßt sich also nicht genau durch eine endliche oder periodische Dezimalzahl ausdrücken. Für die meisten Berechnungen genügt als Näherungswert $\pi \approx 3,14$.
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\vspace{0pt}
+\textit{Satz 2:}
+\begin{merksatz}
+Die \textit{Fläche des Kreises}\index{Kreisfläche}\index{Flächeninhalt!Kreis} ist
+\begin{equation}
+  \kastenformel{A = \pi r^2}\,.
+  \label{eq:kreisflaeche}
+\end{equation}
+\end{merksatz}
+
+\textbf{Beweis:} Bild~\ref{bild:182} zeigt die Zerlegung des Kreises in Kreisausschnitte, die bei genügend feiner Unterteilung als Dreiecke mit $b_1, b_2, \dots, b_n$ als Grundlinie und $r$ als Höhe aufgefaßt werden können.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:182}%
+\includegraphics[width=\linewidth]{figures/scans/bild182.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Für deren Flächen $A_1, A_2, \dots, A_n$ gilt:
+\begin{align*}
+  A_1 &= \frac{1}{2}\,b_1 r \\
+  A_2 &= \frac{1}{2}\,b_2 r \\
+  &\;\;\vdots \\
+  \underline{A_n} &\underline{\;= \frac{1}{2}\,b_n r}
+\end{align*}
+Durch Addition ergibt sich:
+\begin{align*}
+  A_1 + A_2 + \dots + A_n = A_{\text{Kreis}} &= \frac{1}{2}(b_1 + b_2 + \dots + b_n)r = \\
+  &= \frac{1}{2}\,U \cdot r = \pi r^2 \qquad\qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+\textit{Definition:}
+\begin{merksatz}
+Ein \textbf{Kreisausschnitt (Kreissektor)}\index{Kreisausschnitt}\index{Kreissektor} wird durch zwei Radien aus dem Kreis herausgeschnitten.
+
+Ein \textbf{Kreisabschnitt (Kreissegment)}\index{Kreisabschnitt}\index{Kreissegment} wird durch eine Sehne vom Kreis abgeschnitten.
+\end{merksatz}
+
+\textit{Satz 3:}
+\begin{merksatz}
+Die \textit{Länge des Kreisbogens}\index{Kreisbogen} beim Mittelpunktwinkel $\varphi$ ist
+\begin{equation}
+  \kastenformel{b = \pi r\,\frac{\varphi}{180^\circ}}\,.
+  \label{eq:kreisbogen}
+\end{equation}
+\end{merksatz}
+
+\beweis Aus der Proportionalität von Bogenlänge und Mittelpunktwinkel folgt:
+\begin{align*}
+  b : U &= \varphi : 360^\circ \\
+  b &= U\,\frac{\varphi}{360^\circ} = 2\pi r\,\frac{\varphi}{360^\circ} = \pi r\,\frac{\varphi}{180^\circ} \qquad\qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+\textit{Satz 4:}
+\begin{merksatz}
+Die \textit{Fläche des Kreisausschnittes}\index{Kreisausschnitt!Flächeninhalt} mit dem Bogen $b$ bzw.\ dem Mittelpunktwinkel $\varphi$ ist
+\begin{equation}
+  \kastenformel{A = \frac{1}{2}\,br = \pi r^2\,\frac{\varphi}{360^\circ}}
+  \label{eq:kreisausschnitt}
+\end{equation}
+\end{merksatz}
+
+\beweis Es gilt folgende Proportion, wenn man die Fläche des Kreisausschnittes mit $A$ bezeichnet:
+\begin{align*}
+  A : \text{Kreisfläche} &= \text{Bogenlänge} : \text{Kreisumfang} \\
+  A : \pi r^2 &= \pi r\,\frac{\varphi}{180^\circ} : 2\pi r
+\end{align*}
+Durch Auflösen nach $A$ erhält man Formel~(\ref{eq:kreisausschnitt}).
+
+\textit{Satz 5:}
+\begin{merksatz}
+Die \textit{Fläche des Kreisabschnittes}\index{Kreisabschnitt!Flächeninhalt} ist
+\begin{equation}
+  \kastenformel{A = \pi r^2\,\frac{\varphi}{360^\circ} - \frac{1}{2}\,s(r - h) = \frac{r}{2}(b - s) + \frac{1}{2}\,sh}
+  \label{eq:kreisabschnitt}
+\end{equation}
+\begin{tabular}{@{}ll}
+  mit & $s$ Sehnenlänge und \\
+      & $h$ Pfeilhöhe $=$ Höhe des Kreisabschnittes.
+\end{tabular}
+\end{merksatz}
+
+\beweis Die Fläche ergibt sich als Differenz zwischen der Fläche des Kreisausschnittes und der des zugehörigen Dreiecks (Bild~\ref{bild:183}). Die letzte Formel ist wiederum \textit{überbestimmt}, da die Größen $r$, $\varphi$, $b$, $h$ und $s$ voneinander abhängig sind. Zur Bestimmung all dieser Größen benutzt man Tabellen, denen stets der \textit{Einheitskreis}\footnote{Der Einheitskreis ist ein Kreis, dessen Radius die Länge der Einheit hat.}\index{Einheitskreis} zugrunde gelegt ist. Dort kann man in Abhängigkeit vom Mittelpunktwinkel $\varphi$ alle übrigen Werte ablesen.
+
+\begin{beispiele}
+\noindent
+\begin{minipage}[t]{0.47\linewidth}
+\vspace{0pt}
+\textbf{1.} \textit{Ein Stück Blech hat die Gestalt eines gleichseitigen Dreiecks mit der Seite $a$. Die Ecken werden durch Kreise mit dem Radius $r$ abgerundet. Wieviel Prozent Verlust treten dadurch auf?}
+
+\medskip
+\textit{Gegeben sind:} $a = 10\,\text{cm}$, \quad $r = 1\,\text{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:183}%
+\includegraphics[width=\linewidth]{figures/scans/bild183.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:184}%
+\includegraphics[width=\linewidth]{figures/scans/bild184.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\loesung In Bild~\ref{bild:184} beträgt der Winkel $PAD$ $30^\circ$. Daraus ergibt sich, daß das Dreieck $APD$ die Hälfte eines gleichseitigen Dreiecks mit $\overline{PD} = r$ als halber Seite und $\overline{AP}$ als Höhe ist. Daraus folgt:
+\[
+  \overline{AP} = \overline{PD}\sqrt{3} = r\sqrt{3}
+\]
+Ferner gilt:
+\[
+  \overline{DE} = \overline{PQ} = a - 2\,\overline{AP} = a - 2r\sqrt{3}
+\]
+Die Fläche $A_B$ des verbleibenden Blechstückes setzt sich folgendermaßen zusammen:
+\begin{align*}
+  A_B &= A_{DEF} + 3\,A_{PQED} + 3 \cdot \frac{1}{3}\,A_{\text{Kreis}} = \\
+      &= \frac{1}{4}\sqrt{3}\,\overline{DE}^2 + 3r \cdot \overline{DE} + \pi r^2 = \\
+      &= \frac{1}{4}\sqrt{3}\bigl(a - 2r\sqrt{3}\bigr)^2 + 3r\bigl(a - 2r\sqrt{3}\bigr) + \pi r^2
+\end{align*}
+Zahlenbeispiel:
+\begin{align*}
+  A_B &= \left(\frac{1}{4}\sqrt{3}\bigl(10 - 2\sqrt{3}\bigr)^2 + 3\bigl(10 - 2\sqrt{3}\bigr) + \pi\right)\text{cm}^2 \\
+  \underline{A_B} &\underline{\;\approx 41,15\,\text{cm}^2}
+\end{align*}
+Die Fläche $A_{ABC}$ des gesamten Dreiecks beträgt:
+\[
+  \underline{A_{ABC}} = \frac{1}{4}\sqrt{3}\,a^2 = 25\sqrt{3}\,\text{cm}^2 \approx \underline{43,30\,\text{cm}^2}
+\]
+Die Fläche $A_A$ des Abfalles ergibt sich als Differenz zwischen der Fläche des gesamten Dreiecks und der des restlichen Bleches:
+\[
+  A_A = A_{ABC} - A_B
+\]
+Der prozentuale Abfall, d.\,h.\ der Verlust $V$, ergibt sich folgendermaßen:
+\begin{align*}
+  V &= \frac{A_A}{A_{ABC}} \cdot 100\,\% = \left(\frac{A_{ABC} - A_B}{A_{ABC}}\right) \cdot 100\,\% \\
+  V &= \left(1 - \frac{A_B}{A_{ABC}}\right) \cdot 100\,\% \approx \left(1 - \frac{41,15}{43,30}\right) \cdot 100\,\% \\
+  \doppelunter{V} &\doppelunter{\;\approx 5\,\%}
+\end{align*}
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\vspace{0pt}
+\textbf{2.} \textit{Man berechne die Länge des in Bild~\ref{bild:185} dargestellten Korbbogens sowie die von ihm und der Strecke $AD$ eingeschlossene Fläche! Der Korbbogen besteht aus drei Kreisbögen, deren Mittelpunkte nacheinander in $B$, $M$ und $C$ liegen und die an den Stellen, wo ein Kreisbogen in den anderen übergeht, also in $G$ und $E$, gemeinsame Tangenten besitzen.}
+
+\medskip
+\textit{Gegeben sind:} $\overline{AB} = \overline{BC} = \overline{CD} = a$, \quad $\sphericalangle BMC = 90^\circ$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:185}%
+\includegraphics[width=\linewidth]{figures/scans/bild185.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\loesung Aus der Konstruktion folgt:
+\[
+  \overline{BG} = \overline{CE} = a.
+\]
+Aus \quad $\sphericalangle BMC = 90^\circ$ \quad folgt:
+\begin{gather*}
+  \sphericalangle ABG = \sphericalangle DCE = \frac{1}{2}(180^\circ - 90^\circ) = 45^\circ \\
+  \underline{\overparen{AG} = \overparen{ED} = \frac{1}{4}\,\pi a}\,.
+\end{gather*}
+Aus dem rechtwinkligen Dreieck $BMC$ ergibt sich:
+\[
+  \overline{MB}^2 = \frac{1}{2}\,\overline{BC}^2 = \frac{1}{2}\,a^2
+\]
+und daraus:
+\[
+  \overline{MB} = \frac{1}{2}\,a\sqrt{2}.
+\]
+Es ist
+\begin{align*}
+  \overline{MG} &= \overline{MB} + a = a\left(1 + \frac{1}{2}\sqrt{2}\right) \\
+  \overparen{GE} &= \frac{1}{2}\,\overline{MG}\,\pi = \underline{\frac{1}{2}\,\pi a\left(1 + \frac{1}{2}\sqrt{2}\right)}\,.
+\end{align*}
+Länge $b$ des Gesamtbogens:
+\begin{align*}
+  b &= \overparen{AG} + \overparen{GE} + \overparen{ED} = \frac{1}{2}\,\pi a\left(2 + \frac{1}{2}\sqrt{2}\right) \\
+  \doppelunter{b} &\doppelunter{\;\approx 4,24\,a}\,.
+\end{align*}
+Die Fläche $A$ setzt sich folgendermaßen zusammen:
+\begin{align*}
+  A &= A_{ABG} + A_{ECD} + A_{MEG} - A_{BMC} = \\
+    &= 2 \cdot \frac{1}{8}\,\pi a^2 + \frac{1}{4}\,\overline{MG}^2\pi - \frac{1}{2}\,\overline{MB}^2 = \\
+    &= \frac{1}{4}\,\pi a^2 + \frac{1}{4}\,\pi a^2\left(1 + \frac{1}{2}\sqrt{2}\right)^2 - \frac{1}{4}\,a^2 = \\
+    &= \frac{1}{4}\,\pi a^2\left(\frac{5}{2} + \sqrt{2}\right) - \frac{1}{4}\,a^2
+\end{align*}
+und daraus
+\[
+  \doppelunter{A \approx 2,82\,a^2}.
+\]
+
+\medskip
+\aufgabentext{3. Welche Fläche bedeckt das in Bild~\ref{bild:186} dargestellte Bogendreieck? Die Eckpunkte des Dreiecks sind Mittelpunkte der Kreisbögen. Gegeben ist die Dreieckseite $a$.}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\vspace{0pt}
+\loesung Das Dreieck $ABC$ ist gleichseitig. Daher gilt:
+\[
+  \sphericalangle BAC = 60^\circ.
+\]
+Die Fläche $A_1$ des schraffierten Kreisabschnittes beträgt
+\[
+  A_1 = \frac{1}{6}\,\pi a^2 - \frac{1}{4}\,a^2\sqrt{3} = a^2\left(\frac{1}{6}\,\pi - \frac{1}{4}\,\sqrt{3}\right).
+\]
+Die Gesamtfläche $A$ setzt sich folgendermaßen zusammen:
+\begin{align*}
+  A &= 3 A_1 + A_{\text{Dreieck } ABC} = \\
+    &= 3 a^2\left(\frac{1}{6}\,\pi - \frac{1}{4}\,\sqrt{3}\right) + \frac{1}{4}\,a^2\sqrt{3} = \\
+    &= \frac{1}{2}\,a^2\left(\pi - \sqrt{3}\right)
+\end{align*}
+\[
+  \doppelunter{A \approx 0,71\,a^2}.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\centering
+\refstepcounter{buchbild}\label{bild:186}%
+\includegraphics[width=0.92\linewidth]{figures/scans/bild186.png}\par
+\vspace{1pt}
+{\raggedright\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+\end{beispiele}

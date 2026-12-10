@@ -1,0 +1,774 @@
+\chapter{Funktionen}\label{chap:funktionen}
+
+\section{Der Funktionsbegriff}\label{sec:funktionsbegriff}
+
+\subsection{Einführendes Beispiel}
+
+Beim Haushaltstarif für elektrische Energie setzt sich der Strompreis $P$ zusammen aus dem Arbeitspreis $A = 0,08\text{ MDN/kWh}$ und einem Grundpreis $G$, der sich nach der Anzahl der beleuchteten Räume richtet. Bei einem Haushalt mit sechs beleuchteten Zimmern beträgt dieser Grundpreis $G = 3,00\text{ MDN}$, so daß der Strompreis in diesem Falle für die verbrauchte Energie $n$
+\[
+  P = (n \cdot A + G)
+\]
+beträgt.
+
+Aus der folgenden Tabelle kann für bestimmte Werte von $n$ der zu zahlende Strompreis entnommen werden.
+
+\tafelkopf{}{tab:tafel4}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{l|*{11}{c|}}
+$n$ in kWh & $0$ & $5$ & $10$ & $15$ & $20$ & $25$ & $30$ & $35$ & $40$ & $45$ & $50$ \\
+\hline
+$P$ in MDN & $3,00$ & $3,40$ & $3,80$ & $4,20$ & $4,60$ & $5,00$ & $5,40$ & $5,80$ & $6,20$ & $6,60$ & $7,00$ \\
+\end{tabular}
+\end{center}
+
+Während die beiden Größen $A$ und $G$ in diesem Beispiel \emph{feste Werte} besitzen, man bezeichnet sie daher als \textbf{Konstante}\index{Konstante}\footnote{constans (lat.) unveränderlich, fest.}, nehmen die beiden Größen $n$ und $P$ je nach dem monatlichen Stromverbrauch \emph{verschiedene Werte} an.
+
+\begin{merksatz}
+Größen, die keinen festen Wert besitzen, sondern verschiedene Werte annehmen können, heißen \textbf{Veränderliche}\index{Veränderliche} oder \textbf{Variable}\index{Variable}\footnote{variabilis (lat.) veränderlich.}.
+\end{merksatz}
+
+\newpage
+\noindent
+\begin{minipage}[t]{0.42\linewidth}
+  In unserem Beispiel besteht ein Zusammenhang zwischen den beiden Veränderlichen $n$ und $P$: zu jedem bestimmten Wert von $n$ (verbrauchte Energie) gehört ein durch $n$ festgelegter Wert von $P$ (Strompreis). \emph{Es ist also jedem Wert von $n$ ein ganz bestimmter Strompreis $P$ eindeutig zugeordnet.}
+
+  \smallskip
+  Eine derartige Zuordnung zweier veränderlicher Größen zueinander nennt man eine \textbf{Funktion}\index{Funktion}\footnote{functio (lat.) die Verrichtung.}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild022}%
+  \input{figures/tikz/bild022_strompreis.tex}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Größen, die innerhalb gewisser Grenzen willkürlich verändert werden können (im Beispiel ist $n$ nur für positive Werte sinnvoll), werden \textbf{unabhängige Veränderliche}\index{Veränderliche!unabhängige} genannt. Die der unabhängigen Veränderlichen zugeordnete Größe (im Beispiel $P$) heißt die \textbf{abhängige Veränderliche}\index{Veränderliche!abhängige}.
+
+Damit ergibt sich folgende \emph{Begriffserklärung für die Funktion}:
+
+\begin{merksatz}
+Jede Funktion stellt eine eindeutige Zuordnung zwischen mehreren veränderlichen Größen dar.
+\end{merksatz}
+
+Diese Zuordnung kann u.\,a.
+\begin{enumerate}[label=\alph*),leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \emph{tabellarisch} in Form einer \textbf{Tabelle} (auch \emph{Wertetabelle}\index{Wertetabelle} genannt),
+  \item \emph{grafisch} in Form eines \textbf{Schaubildes} (vgl.\ Bild~\ref{fig:bild022}) oder
+  \item \emph{analytisch}\footnote{analysis (griech.) die Auflösung.} in Form einer \textbf{Funktionsgleichung}\index{Funktionsgleichung} geschehen.
+\end{enumerate}
+
+Die Funktionsgleichung würde in unserem Falle
+\[
+  P = G + n \cdot A
+\]
+lauten.
+
+Funktionen, bei denen die gegenseitige Zuordnung der veränderlichen Größen durch Messungen, Beobachtungen usw.\ ermittelt wurde, heißen \emph{empirische}\footnote{empeiria (griech.) die Erfahrung.} \emph{Funktionen}\index{Funktion!empirische}. (Beispiele: Temperaturverlauf im Laufe eines Jahres, Abhängigkeit der durchschnittlichen Körpergröße vom Lebensalter eines Menschen usw.) Läßt sich wie im einführenden Beispiel eine \emph{Rechenvorschrift} angeben, durch die die beiden Veränderlichen einander zugeordnet sind, so nennt man diese Rechenvorschrift die Funktionsgleichung. Will man andeuten, daß jedem Wert einer veränderlichen Größe $x$ innerhalb eines bestimmten Bereiches durch irgendeine Vorschrift eindeutig ein bestimmter Wert einer anderen Veränderlichen $y$ zugeordnet ist, so verwendet man häufig das Zeichen $y = f(x)$, das „$f$ von $x$“ gelesen wird.
+
+\subsection{Funktions- und Bestimmungsgleichungen}
+
+Zu den bereits behandelten Arten von Gleichungen, den identischen Gleichungen und den Bestimmungsgleichungen (vgl.\ Abschnitt~8.1.\,ff.), tritt nunmehr eine weitere Art hinzu: die \emph{Funktionsgleichung}.
+
+\emph{Durch eine Funktionsgleichung wird einem innerhalb bestimmter Grenzen willkürlich wählbaren Wert einer Veränderlichen ein ganz bestimmter Wert einer anderen Veränderlichen zugeordnet.}
+
+So wird beispielsweise durch die Funktionsgleichung $y = 2 x + 3$ dem willkürlich gewählten Wert $x = 1$ der Wert $y = 2 \cdot 1 + 3 = 5$ zugeordnet, während die Funktionsgleichung $y = \sqrt{1 - x^2}$ dem gleichen Wert $x = 1$ den Wert $y = 0$ zuordnet.
+
+Eine Funktionsgleichung wird zu einer Bestimmungsgleichung, wenn man zu einem bestimmten Wert der einen Veränderlichen den dazugehörigen Wert der anderen Veränderlichen ermitteln will.
+
+\begin{beispiel}
+\aufgabentext{Für welchen Wert nimmt die Funktion $y = x^2 - 5 x + 10$ den Wert $y = 4$ an?}
+\loesung Der gesuchte Wert sei $x_0$. Dann muß
+\begin{align*}
+  4 &= x_0^2 - 5 x_0 + 10 \\
+  x_0^2 - 5 x_0 + 6 &= 0 \\
+  x_{01} &= 2 \qquad x_{02} = 3
+\end{align*}
+sein.
+
+Die Funktion $y = x^2 - 5 x + 10$ nimmt demnach sowohl für $x = 2$ als auch für $x = 3$ den Wert $y = 4$ an.
+\end{beispiel}
+
+\subsection{Definitionsbereich einer Funktion}
+
+Bei den Funktionen $y = 2 x + 3$ und $y = x^2 - 5 x + 10$ unterliegt die unabhängige Veränderliche $x$ keinerlei Einschränkungen. Durch die beiden Funktionsgleichungen ist \emph{jedem} endlichen Wert von $x$ ein ganz bestimmter $y$-Wert zugeordnet. Man sagt, der \textbf{Definitionsbereich}\index{Definitionsbereich} der Funktion gehe von $-\infty$ bis $+\infty$, oder anders geschrieben: Der Definitionsbereich der beiden Funktionen ist $-\infty < x < +\infty$.
+
+\begin{merksatz}
+Der Definitionsbereich einer Funktion umfaßt die Gesamtheit aller Werte, die die unabhängige Veränderliche annehmen darf.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \emph{Der Definitionsbereich der Funktion $y = \sqrt{x}$ ist $0 \leqq x < \infty$, da $y$ für negative $x$-Werte nicht berechnet werden kann.}
+  \item \emph{Der Definitionsbereich der Funktion $y = \sqrt{1 - x^2}$ ist $-1 \leqq x \leqq +1$. (Für alle übrigen $x$-Werte kann $y$ nicht berechnet werden.)}
+  \item \emph{Der Definitionsbereich der Funktion $P = G + n \cdot A$ ist $0 \leqq n < \infty$, da die Funktion für negative Werte von $n$ keine praktische Bedeutung besitzt.}
+  \item \emph{Die monatliche Produktion eines Betriebes, während eines Jahres zusammengestellt, ist eine empirische Funktion. Ihr Definitionsbereich ist auf einzelne Werte beschränkt, nämlich auf die einzelnen Monate.}
+\end{enumerate}
+\end{beispiele}
+
+\section{Das rechtwinklige Koordinatensystem}\label{sec:koordinatensystem}
+
+Um einen Punkt in einer Ebene eindeutig und auf möglichst einfache Weise festlegen zu können, bedient man sich eines Koordinatensystems.
+
+Beim \textbf{rechtwinkligen Koordinatensystem}\index{Koordinatensystem!rechtwinkliges}\footnote{coordinare (lat.) gegenseitig zuordnen.} schneiden sich zwei senkrecht aufeinanderstehende Zahlengeraden in einem gemeinsamen Nullpunkt. Die waagerecht liegende Achse wird \textbf{Abszissenachse}\index{Abszissenachse}\footnote{abscindere (lat.) abschneiden; Abszisse: Abschnitt.}, die dazu senkrechte Achse wird \textbf{Ordinatenachse}\index{Ordinatenachse}\footnote{ordinare (lat.) zuordnen; Ordinate: zugeordneter Abschnitt.} genannt.
+
+\tikzbildumflossen[r]{0.56\textwidth}{figures/tikz/bild023_quadranten.tex}{fig:bild023}
+Häufig bezeichnet man die Abszissenachse auch als \emph{$x$-Achse}, die Ordinatenachse als \emph{$y$-Achse}.
+
+Es ist üblich, die \emph{positive Zählrichtung} auf der Abszissenachse \emph{nach rechts}, auf der Ordinatenachse \emph{nach oben} anzutragen. Durch das \emph{Achsenkreuz} wird die Ebene in vier Felder, die vier \textbf{Quadranten}\index{Quadrant}, aufgeteilt, die im Bild~\ref{fig:bild023} mit I, II, III und IV bezeichnet sind. Die Zählrichtung der vier Quadranten erfolgt stets \emph{im mathematisch positiven Sinne} (im Gegenzeigersinn).
+
+Ein Punkt $P$ ist im $x,y$-Koordinatensystem durch seine \emph{Abstände von den Koordinatenachsen} bestimmt. Der Abstand des Punktes von der Ordinatenachse ist die \textbf{Abszisse $x$}\index{Abszisse}, der Abstand von der Abszissenachse ist die \textbf{Ordinate $y$}\index{Ordinate} des Punktes. Man nennt diese beiden Zahlen $x$ und $y$, die die Lage eines Punktes $P$ im Koordinatensystem eindeutig bestimmen, die \textbf{Koordinaten des Punktes $P$}\index{Koordinaten} und schreibt dafür kurz $P(x;\,y)$ (gelesen: $P$ mit den Koordinaten $x$ und $y$). \emph{Dabei ist die Reihenfolge der Koordinatenangaben genau zu beachten: an erster Stelle steht die Abszisse, an zweiter Stelle die Ordinate.}
+
+In welchem Quadranten des Koordinatensystems ein Punkt liegt, ist aus den Vorzeichen der Koordinaten dieses Punktes zu erkennen. Im Bild~\ref{fig:bild024} sind die Punkte $P_1(3;\,4)$, $P_2(-2;\,5)$, $P_3(-4;\,-4)$, $P_4(1;\,-3)$, $P_5(0;\,1,5)$ und $P_6(-2,5;\,0)$ eingetragen.
+
+\tikzbildeingabe{figures/tikz/bild024_punkte.tex}{fig:bild024}
+\begin{merksatz}
+Jedem Punkt in der Ebene sind eindeutig zwei Zahlenangaben, seine Koordinaten, zugeordnet. Umgekehrt wird durch ein Zahlenpaar, die Koordinaten eines Punktes, der zugehörige Punkt in der Ebene genau und eindeutig festgelegt.
+\end{merksatz}
+
+Die Zuordnung eines Punktes zu seinen Koordinaten ist demnach eindeutig und eindeutig umkehrbar.
+
+Das rechtwinklige Koordinatensystem wird häufig auch nach dem französischen Mathematiker \person{René Descartes}\index{Descartes, René} (latinisierte Form: \person{Cartesius}\index{Cartesius}; 1596 bis 1650) als \emph{Kartesisches Koordinatensystem}\index{Koordinatensystem!Kartesisches} bezeichnet.
+
+\section{Darstellung von Funktionen im rechtwinkligen Koordinatensystem}\label{sec:darstellung_funktionen}
+
+\subsection{Darstellung empirischer Funktionen}
+
+Da die grafische Darstellung von Meßreihen als bekannt vorausgesetzt werden kann, sollen hier nur zwei Beispiele vorgeführt werden.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+  \item \emph{Bei einem Turbinenversuch, durch den der Dampfverbrauch $S$ in $\text{kg/h}$ in Abhängigkeit von der Nutzleistung $N$ in $\text{kW}$ des mit der Turbine gekoppelten Wechselstromgenerators ermittelt werden sollte, ergaben sich folgende Meßwerte:}
+
+  \tafelkopf{}{tab:tafel5}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{l|r|r}
+  \toprule
+  Belastung & \multicolumn{1}{l|}{Nutzleistung} & \multicolumn{1}{l}{Dampfverbrauch} \\
+            & \multicolumn{1}{l|}{$N$ in kW}    & \multicolumn{1}{l}{$S$ in kg/h} \\
+  \midrule
+  Leerlauf        &    $0$ &  $920$ \\
+  Viertellast     &  $250$ & $1880$ \\
+  Halblast        &  $500$ & $2890$ \\
+  Dreiviertellast &  $750$ & $3770$ \\
+  Vollast         & $1000$ & $4540$ \\
+  Überbelastung   & $1200$ & $5240$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \loesung Aus dieser Zusammenstellung ist erkennbar, daß der Dampfverbrauch $S$ eine Funktion der erzielten Nutzleistung $N$ ist. Um sich ein anschauliches Bild dieses Zusammenhanges zwischen $N$ und $S$ zu verschaffen, trägt man die zusammengehörigen Meßwerte von $N$ und $S$ als Punkte in ein $N,S$-Koordinatensystem ein (Bild~\ref{fig:bild025}).
+
+  Der zur Verfügung stehende Platz wird dabei gut ausgenutzt, wenn man auf den Achsen folgende Maßstäbe benutzt: Abszissenachse ($N$-Achse) $1\text{ cm} \entspricht 200\text{ kW}$; Ordinatenachse ($S$-Achse) $1\text{ cm} \entspricht 1000\text{ kg/h}$.
+
+  \bild[0.62\linewidth]{figures/scans/bild025.png}{fig:bild025}
+  Da sich natürlich auch außer den gemessenen Werten auch jede andere Nutzleistung zwischen $0$ und $1200\text{ kW}$ erreichen läßt, verbindet man die gefundenen Punkte durch einzelne Streckenzüge. Dabei stellen allerdings diese Streckenzüge eine mehr oder weniger gute \emph{Annäherung} des Funktionsverlaufes zwischen den durch die Meßwerte (bis auf etwaige Meßungenauigkeiten) gesicherten Punkten dar. Die zwischen den Meßwerten liegenden Funktionswerte einer empirischen Funktion lassen sich demnach aus dem Schaubild nur angenähert ermitteln.
+
+  Der geübte Betrachter derartiger Kurven wird aus dieser Darstellung leicht erkennen, daß der Dampfverbrauch in gleichem Maße ansteigt, wie die Nutzleistung der Turbine erhöht wird, daß der Dampfverbrauch linear von der Nutzleistung abhängig ist. Die geringfügigen Abweichungen vom geradlinigen Verlauf der Meßkurve sind durch Meßungenauigkeiten zu erklären.
+
+  \item \emph{Tafel~\ref{tab:tafel6} gibt an, bei welcher Temperatur $t$ (in $\text{°C}$) der Siedepunkt des Wassers bei verschiedenen Luftdruckwerten $p$ (in $\text{Torr}$) liegt.}
+
+  \bild[0.62\linewidth]{figures/scans/bild026.png}{fig:bild026}
+  \loesung Um den Zusammenhang zwischen $t$ und $p$ grafisch darstellen zu können, wäre es unvorteilhaft, auf der $t$- und auf der $p$-Achse jeweils mit $0$ zu beginnen. (Warum?) Es ist sinnvoller, auf beiden Achsen nur diejenigen Abschnitte herauszugreifen, die in der Tabelle erfaßt sind (Bild~\ref{fig:bild026}).
+
+  Zweckmäßige Wahl der Einheiten auf den Achsen: $p$-Achse: $1\text{ cm} \entspricht 20\text{ Torr}$; $t$-Achse: $1\text{ cm} \entspricht 1\text{ °C}$.
+\end{enumerate}
+\end{beispiele}
+
+\tafelkopf{}{tab:tafel6}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{c|*{13}{c|}}
+$\dfrac{p}{\text{in Torr}}$ & $680$ & $690$ & $700$ & $710$ & $720$ & $730$ & $740$ & $750$ & $760$ & $770$ & $780$ & $790$ & $800$ \\
+\hline
+$t$ in °C & $96,91$ & $97,31$ & $97,71$ & $98,10$ & $98,49$ & $98,87$ & $99,25$ & $99,63$ & $100,00$ & $100,37$ & $100,73$ & $101,09$ & $101,44$ \\
+\end{tabular}%
+}
+\end{center}
+
+Die grafische Darstellung einer Funktion wird \textbf{Kurve}\index{Kurve}\footnote{linea curva (lat.) die gekrümmte Linie.} der Funktion (oder kurz \emph{Kurve} bzw.\ \emph{Funktionskurve}\index{Funktionskurve}) genannt.
+
+Man spricht auch in dem Falle noch von einer Kurve, wenn die Funktion durch eine Gerade dargestellt wird.
+
+\subsection{Darstellung von Funktionen, die durch eine Funktionsgleichung gegeben sind}
+
+Um eine durch eine Funktionsgleichung gegebene Funktion zeichnen zu können, ist es oft zunächst erforderlich, eine Wertetabelle für diese Funktion aufzustellen. Allerdings läßt sich durch eine derartige Wertetabelle, und damit auch durch den Kurvenverlauf, selten die gesamte Funktion erfassen. In den meisten Fällen kann man nur einen \emph{Ausschnitt aus dem Gesamtkurvenverlauf} herausgreifen.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+  \item $y = 2 x + 3$
+
+  \loesung Zur Aufstellung der Wertetabelle wählt man für die unabhängige Veränderliche $x$ eine Anzahl von Werten aus und errechnet mit Hilfe der Funktionsgleichung die zugehörigen $y$-Werte. Da $x$ vollkommen willkürlich gewählt werden darf, verwendet man für die Wertetabelle solche $x$-Werte, bei denen möglichst wenig Rechenarbeit bei der Berechnung von $y$ erforderlich ist.
+
+  \begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{c|*{10}{r|}}
+  $x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ \\
+  \hline
+  $y$ & $-5$ & $-3$ & $-1$ & $+1$ & $+3$ & $+5$ & $+7$ & $+9$ & $+11$ & $+13$ \\
+  \end{tabular}
+  \end{center}
+
+  Die zusammengehörigen Zahlenpaare der Wertetabelle werden als Punkte in das Koordinatensystem übertragen (Bild~\ref{fig:bild027}). Man erhält so einzelne Punkte der Kurve $y = 2 x + 3$.
+
+  Durch fortgesetzte Verfeinerung der Einteilung der Wertetabelle würden die entstehenden Punkte der Kurve im Koordinatensystem immer enger aneinanderrücken. Alle diese Punkte liegen auf einer Geraden. Daher ist die im Bild~\ref{fig:bild027} dargestellte Gerade das Bild der Funktion $y = 2 x + 3$.
+
+  \par\needspace{10\baselineskip}\vspace{4pt}
+  \begin{center}
+  \begin{minipage}[b]{0.46\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild027}%
+    \includegraphics[width=0.74\linewidth]{figures/scans/bild027.png}\par
+    \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.46\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild028}%
+    \includegraphics[width=0.70\linewidth]{figures/scans/bild028.png}\par
+    \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \end{center}
+  \vspace{4pt}
+
+  \item $y = x^2 - 5 x + 4$
+
+  \loesung Zunächst wird eine Wertetabelle für ganzzahlige $x$-Werte aufgestellt (Wertetabelle~a).
+
+  \emph{Tabelle a}
+  \begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{c|*{8}{r|}}
+  $x$ & $-1$ & $0$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ & $+6$ \\
+  \hline
+  $y$ & $+10$ & $+4$ & $0$ & $-2$ & $-2$ & $0$ & $+4$ & $+10$ \\
+  \end{tabular}
+  \end{center}
+
+  Es zeigt sich, daß die so entstehenden Punkte nicht mehr in einer geraden Linie liegen. Daher wäre es verfehlt, die gefundenen Punkte durch Streckenzüge miteinander zu verbinden. Eine Verfeinerung der Wertetabelle (Wertetabelle~b) zeigt nämlich, daß die Punkte sich in einer gekrümmten Linie aneinanderfügen (Bild~\ref{fig:bild028}). Das Bild der Funktion $y = x^2 - 5 x + 4$ ist die im Bild~\ref{fig:bild028} dargestellte Parabel.
+
+  \emph{Tabelle b}
+  \begin{center}
+  \scriptsize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{c|*{11}{c|}}
+  $x$ & $2,0$ & $2,1$ & $2,2$ & $2,3$ & $2,4$ & $2,5$ & $2,6$ & $2,7$ & $2,8$ & $2,9$ & $3,0$ \\
+  \hline
+  $y$ & $-2,00$ & $-2,09$ & $-2,16$ & $-2,21$ & $-2,24$ & $-2,25$ & $-2,24$ & $-2,21$ & $-2,16$ & $-2,09$ & $-2,00$ \\
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Zusammenhang zwischen Funktion und zugehöriger Kurve}\label{sec:zusammenhang_funktion_kurve}
+
+Aus der Art und Weise, wie das zu einer Funktion gehörende Kurvenbild mit Hilfe einer Wertetabelle gezeichnet wurde, folgt:
+
+\begin{merksatz}
+Erfüllt ein Wertepaar $x;\,y$ die Funktionsgleichung, so liegt der Punkt $P(x;\,y)$ auf der zugehörigen Kurve; erfüllt ein Wertepaar $x;\,y$ die Funktionsgleichung nicht, so kann der Punkt $P(x;\,y)$ auch nicht auf der Kurve liegen.
+\end{merksatz}
+
+Man sagt dafür auch:
+
+\begin{merksatz}
+Die Kurve ist der geometrische Ort aller Punkte, deren Koordinaten die Kurvengleichung erfüllen.
+\end{merksatz}
+
+Umgekehrt gilt auch:
+
+\begin{merksatz}
+Liegt ein Punkt $P(x;\,y)$ auf einer Kurve, so muß das Wertepaar $x;\,y$ (die Koordinaten des Punktes) auch die zur Kurve gehörende Funktionsgleichung erfüllen; liegt ein Punkt $P(x;\,y)$ außerhalb einer Kurve, so erfüllen die Koordinaten $x;\,y$ die zur Kurve gehörende Funktionsgleichung nicht.
+\end{merksatz}
+
+Dieser Zusammenhang zwischen Kurve und Funktionsgleichung ist für die gesamte höhere Mathematik von besonderer Bedeutung.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+  \item \emph{Der Punkt $P(-2,5;\,-2)$ liegt auf der Geraden $y = 2 x + 3$, denn durch $x = -2,5$ und $y = -2$ wird die Funktionsgleichung erfüllt:}
+  \[
+    -2 = 2 \cdot (-2,5) + 3
+  \]
+  \emph{Dagegen liegt der Punkt $Q(0,5;\,-1)$ außerhalb der Geraden $y = 2 x + 3$, denn es ist}
+  \[
+    -1 \neq 2 \cdot (+0,5) + 3.
+  \]
+  \emph{(Vgl.\ Bild~\ref{fig:bild027}!)}
+
+  \item \emph{Um nachzuprüfen, ob die Kurve $y = 0,5 x - 2,5$ durch die Punkte $P(3;\,-1)$, $Q(-5;\,-4)$ und $R(-1;\,-3)$ hindurchgeht, ist es nicht notwendig, die Kurve zu zeichnen. Durch Einsetzen der Koordinaten der drei Punkte in die Funktionsgleichung $y = 0,5 x - 2,5$ ergibt sich}
+  \begin{align*}
+    \text{für } P(3;\,-1)\colon &\qquad -1 = 0,5 \cdot 3 - 2,5, \\
+    \text{für } Q(-5;\,-4)\colon &\qquad -4 \neq 0,5 \cdot (-5) - 2,5 \qquad \text{und} \\
+    \text{für } R(-1;\,-3)\colon &\qquad -3 = 0,5 \cdot (-1) - 2,5.
+  \end{align*}
+  \emph{$P$ und $R$ liegen demnach auf der Kurve, da die Koordinaten dieser Punkte die Funktionsgleichung erfüllen. Die Koordinaten von $Q$ erfüllen die Funktionsgleichung nicht, folglich kann $Q$ nicht auf der Kurve liegen.}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Der Schnittpunkt zweier Kurven}
+
+Der Schnittpunkt $S(x_s;\,y_s)$ zweier Kurven liegt auf jeder der beiden Kurven. Nach \ref{sec:zusammenhang_funktion_kurve}.\ müssen demnach die Koordinaten $x_s$ und $y_s$ des Schnittpunktes auch \emph{beide Funktionsgleichungen} erfüllen. Auf diese Weise ergeben sich zwei Bestimmungsgleichungen für $x_s$ und $y_s$, aus denen sich die Schnittpunktskoordinaten berechnen lassen.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+  \item \emph{Wo schneiden sich die beiden Geraden $y = 2 x + 3$ und $y = -0,5 x + 0,5$?}
+
+  \noindent
+  \begin{minipage}[t]{0.66\linewidth}
+    \loesung Der Schnittpunkt der beiden Geraden sei $S(x_s;\,y_s)$. Da $S$ auf der Geraden $y = 2 x + 3$ liegt, muß
+    \[
+      y_s = 2 x_s + 3
+    \]
+    sein. Da $S$ gleichzeitig auch auf der Geraden $y = -0,5 x + 0,5$ liegt, muß auch
+    \[
+      y_s = -0,5 x_s + 0,5
+    \]
+    gelten.
+
+    Aus dem Gleichungssystem
+    \[
+      \left|\begin{aligned}
+        y_s &= 2 x_s + 3 \\
+        y_s &= -0,5 x_s + 0,5
+      \end{aligned}\right|
+    \]
+    folgt $x_s = -1$, $y_s = +1$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild029}%
+    \includegraphics[width=\linewidth]{figures/scans/bild029.png}\par
+    \vspace{2pt}
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{3pt}
+
+  Die beiden Geraden schneiden sich demnach im Punkt $S(-1;\,+1)$. Dem Leser wird empfohlen, die beiden Geraden selbst zu zeichnen und so das Ergebnis zeichnerisch nachzuprüfen (Bild~\ref{fig:bild029}).
+
+  \item \emph{Wo schneidet die Kurve $y = x^2 - 5 x + 4$ die $x$-Achse?}
+
+  \loesung Im Schnittpunkt einer Kurve mit der $x$-Achse ist der zugehörige $y$-Wert Null. Daraus folgt für die Abszisse $x_s$ des Schnittpunktes die Bestimmungsgleichung
+  \[
+    0 = x_s^2 - 5 x_s + 4,
+  \]
+  woraus $x_{s_1} = 1$, $x_{s_2} = 4$ folgt. Demnach wird die $x$-Achse von der Kurve $y = x^2 - 5 x + 4$ in den beiden Punkten mit der Abszisse $1$ bzw.\ der Abszisse $4$ geschnitten. (Siehe Bild~\ref{fig:bild028}!)
+
+  \anmerkung Bei derartigen Berechnungen ist es üblich, den Index $s$ bei $x_s$ und $y_s$ fortzulassen. Man mache sich jedoch bei jeder Aufgabe den Zusammenhang klar, anstatt nach irgendeinem Rezept zu rechnen.
+\end{enumerate}
+\end{beispiele}
+
+\section{Die lineare Funktion}\label{sec:lineare_funktion}
+
+\subsection{Begriffserklärungen}
+
+Funktionen, bei denen die Veränderlichen in \emph{keiner höheren als der ersten Potenz} auftreten, heißen \textbf{Funktionen ersten Grades}\index{Funktion!ersten Grades}.
+
+So sind z.\,B.
+\[
+  y = 2 x + 3, \qquad y = -0,37 x + 4,62, \qquad 0,5 x - 0,2 y + 1,4 = 0
+\]
+Funktionen ersten Grades.
+
+Für die Funktionen ersten Grades gilt der Satz:
+
+\begin{merksatz}
+Das Bild jeder Funktion ersten Grades ist eine Gerade.
+\end{merksatz}
+
+Aus diesem Grunde werden die Funktionen ersten Grades auch \textbf{lineare Funktionen}\index{Funktion!lineare}\index{lineare Funktion} genannt.
+
+Da eine Gerade stets durch zwei Punkte bestimmt ist, genügen stets zwei Punkte, um eine lineare Funktion grafisch darstellen zu können.
+
+\begin{merksatz}
+Als \emph{Normalform}\index{Normalform!der linearen Funktion} der linearen Funktion bezeichnet man die nach der abhängigen Veränderlichen $y$ aufgelöste Form
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:lineare_normalform}
+  y = m x + b,
+\end{empheq}
+worin die Größen $m$ und $b$ beliebige konstante Werte annehmen dürfen.
+\end{merksatz}
+
+Jede lineare Funktion der Form $A x + B y + C = 0$ mit $B \neq 0$ läßt sich in die Normalform umformen. So erhält man z.\,B.\ aus $0,5 x - 0,2 y + 1,4 = 0$ durch Auflösen nach $y$ die Normalform $y = 2,5 x + 7$.
+
+\subsection{Die Funktion $y = m x$}
+
+\noindent
+\begin{minipage}[t]{0.47\linewidth}
+  Im Bild~\ref{fig:bild030} sind die Funktionen
+  \begin{align*}
+    y &= \tfrac{1}{4} x, & y &= \tfrac{1}{2} x, \\
+    y &= \tfrac{3}{4} x, & y &= x, \\
+    y &= 2 x, & y &= 4 x, \\
+    y &= -4 x, & y &= -2 x, \\
+    y &= -x, & y &= -\tfrac{3}{4} x, \\
+    y &= -\tfrac{1}{2} x \text{ und} & y &= -\tfrac{1}{4} x
+  \end{align*}
+  dargestellt.
+
+  \smallskip
+  {\footnotesize Der Leser prüfe die einzelnen Geraden nach, indem er jeweils zwei Punkte jeder Geraden berechnet.\par}
+
+  \smallskip
+  Alle Geraden gehen \emph{durch den Nullpunkt} des Koordinatensystems hindurch.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild030}%
+  \includegraphics[width=\linewidth]{figures/scans/bild030.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Für positive Werte von $m$ steigt die Gerade (Blickrichtung in positiver Richtung der $x$-Achse); für negative $m$ fällt die Gerade.
+
+Je größer $m$ ist, um so steiler verläuft die Gerade.
+
+Aus diesen Gründen nennt man $m$ den \textbf{Anstieg}\index{Anstieg einer Geraden} der Geraden.
+
+Aus den beiden Wertetabellen für die Funktionen $y = 2 x$ und $y = m x$
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|*{9}{c}}
+$x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\hline
+$y = 2 x$ & $-8$ & $-6$ & $-4$ & $-2$ & $0$ & $2$ & $4$ & $6$ & $8$ \\
+\hline
+$y = m x$ & $-4 m$ & $-3 m$ & $-2 m$ & $-m$ & $0$ & $m$ & $2 m$ & $3 m$ & $4 m$ \\
+\end{tabular}
+\end{center}
+erkennt man, daß sich $y$ jeweils um $2$ bzw.\ um $m$ Einheiten verändert, wenn man $x$ um eine Einheit vergrößert.
+
+Damit gilt:
+
+\begin{merksatz}
+Die Funktion $y = m x$ wird dargestellt durch eine Gerade durch den Nullpunkt des Koordinatensystems, die den Anstieg $m$ besitzt. Der Anstieg $m$ ist dabei der Wert, um den sich $y$ ändert, wenn $x$ um eine Einheit vergrößert wird.
+\end{merksatz}
+
+Greift man irgendeinen Punkt $P(x;\,y)$ der Geraden $y = m x$ heraus, so kommt man nach Bild~\ref{fig:bild031} auf folgende bessere Erklärung des Anstiegs einer Geraden: Aus Bild~\ref{fig:bild031} ist zu erkennen, daß
+\[
+  \tan \alpha = \frac{y}{x} = \frac{m x}{x} = m
+\]
+ist. Demnach gilt:
+
+\begin{merksatz}
+Der Anstieg $m$ einer Geraden $y = m x$ stimmt mit dem Tangens des Winkels überein, den die Gerade mit der positiven Richtung der $x$-Achse bildet.
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:anstieg_tan}
+  \tan \alpha = m
+\end{empheq}
+\end{merksatz}
+
+\par\needspace{10\baselineskip}\vspace{4pt}
+\begin{center}
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild031}%
+  \includegraphics[width=0.52\linewidth]{figures/scans/bild031.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild032}%
+  \includegraphics[width=0.56\linewidth]{figures/scans/bild032.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{center}
+\vspace{4pt}
+
+\subsection{Die Funktion $y = m x + b$}
+
+Im Bild~\ref{fig:bild032} sind die Funktionen
+\begin{align*}
+  y &= \frac{2}{3} x - 2, & y &= \frac{2}{3} x - 1, & y &= \frac{2}{3} x, \\
+  y &= \frac{2}{3} x + 1 \qquad\text{und} & y &= \frac{2}{3} x + 2 & &
+\end{align*}
+dargestellt.
+
+Alle Geraden verlaufen \emph{parallel} zur Geraden $y = \dfrac{2}{3} x$.
+
+Die Absolutglieder der Funktionen stimmen mit der Ordinate des Punktes überein, in dem die Gerade die $y$-Achse schneidet.
+
+Allgemein gilt:
+
+\begin{merksatz}
+Die Funktion $y = m x + b$ wird dargestellt durch eine Gerade mit dem Anstieg $m$, die die $y$-Achse im Punkte $P(0;\,b)$ schneidet.
+\end{merksatz}
+
+\subsection{Grafische Darstellung einer linearen Funktion}
+
+Um eine lineare Funktion $y = m x + b$ grafisch darzustellen, ist keine Wertetabelle mehr erforderlich. Da man weiß, daß jede lineare Funktion eine Gerade ergibt, genügt es, zwei Punkte dieser Geraden auf möglichst einfache Weise zu bestimmen.
+
+Der erste dieser beiden Punkte ist der Schnittpunkt der Geraden mit der $y$-Achse, den man aus dem Absolutglied $b$ der Funktionsgleichung ablesen kann. Einen zweiten Punkt erhält man, indem man vom Schnittpunkt $P(0;\,b)$ mit der $y$-Achse um eine Einheit in Richtung der positiven $x$-Achse und von da aus um $m$ Einheiten in Richtung der $y$-Achse weitergeht (dabei ist das Vorzeichen von $m$ zu beachten) bis zum Punkte $Q$ (Bild~\ref{fig:bild033}). Die Verbindungsgerade $PQ$ ist dann das gesuchte Bild der Funktion $y = m x + b$.
+
+\par\needspace{10\baselineskip}\vspace{4pt}
+\begin{center}
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild033}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild033.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild034}%
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild034.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{center}
+\vspace{4pt}
+
+Im Bild~\ref{fig:bild034} sind die beiden Funktionen $y = 2 x + 3$ und $y = -0,75 x - 1,25$ auf diese Weise gezeichnet worden.
+
+\subsection{Grafische Lösung von linearen Gleichungen sowie von linearen Gleichungssystemen mit zwei Unbekannten}\label{sec:grafische_loesung_linear}
+
+Mit Hilfe der grafischen Darstellung linearer Funktionen können lineare Gleichungen sowie lineare Gleichungssysteme mit zwei Unbekannten grafisch gelöst werden.
+
+\begin{beispiel}[1]
+\aufgabentext{Die Gleichung $2 x + 3 = 0$ ist grafisch zu lösen.}
+\loesung An Stelle der \emph{Bestimmungsgleichung} $2 x + 3 = 0$ betrachtet man die \emph{Funktionsgleichung} $y = 2 x + 3$. Die zugehörige Gerade schneidet die $x$-Achse im Punkt mit der Abszisse $x = -1,5$ (Bild~\ref{fig:bild035}). Dieser Wert ist die Lösung der gegebenen Bestimmungsgleichung, denn für $x = -1,5$ nimmt die Funktion $y = 2 x + 3$ den Wert $y = 0$ an, wie es die Bestimmungsgleichung verlangt.
+\end{beispiel}
+
+Bezeichnet man den Schnittpunkt einer Kurve mit der $x$-Achse als \textbf{Nullstelle}\index{Nullstelle} der zugehörigen Funktion, so gilt:
+
+\begin{merksatz}
+Die Lösung einer Bestimmungsgleichung mit einer Unbekannten stimmt mit der Nullstelle der zugehörigen Funktion überein.
+\end{merksatz}
+
+Für die Lösung einer linearen Gleichung mit einer Unbekannten bringt dieses grafische Verfahren keinerlei Vorteile. Es gewinnt jedoch an Bedeutung bei Gleichungen höheren Grades, bei denen man in vielen Fällen erst durch grafische Verfahren zur Lösung gelangt.
+
+\par\needspace{10\baselineskip}\vspace{4pt}
+\begin{center}
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild035}%
+  \includegraphics[width=0.62\linewidth]{figures/scans/bild035.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild036}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild036.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{center}
+\vspace{4pt}
+
+\begin{beispiel}[2]
+\aufgabentext{Das Gleichungssystem $\left|\begin{aligned} 3 x + 2 y &= 12 \\ 2 x - 3 y &= -5 \end{aligned}\right|$ ist grafisch zu lösen.}
+\loesung An Stelle der beiden \emph{Bestimmungsgleichungen} $3 x + 2 y = 12$ und $2 x - 3 y = -5$ betrachtet man die \emph{Funktionsgleichungen}
+\[
+  3 x + 2 y = 12 \qquad\text{und}\qquad 2 x - 3 y = -5,
+\]
+oder auf die Normalform gebracht
+\[
+  y = -\frac{3}{2} x + 6 \qquad\text{und}\qquad y = \frac{2}{3} x + \frac{5}{3}.
+\]
+Die beiden zugehörigen Geraden schneiden sich im Punkte $S(2;\,3)$. Die Koordinaten $x_s = 2$ und $y_s = 3$ des Schnittpunktes dieser beiden Geraden (Bild~\ref{fig:bild036}) stimmen mit der Lösung des gegebenen Gleichungssystems überein.
+
+\textbf{Begründung:} Da der Schnittpunkt der beiden Geraden auf jeder der beiden Geraden liegt, müssen seine Koordinaten nach \ref{sec:zusammenhang_funktion_kurve}.\ beide zugehörigen Funktionsgleichungen erfüllen. Da aber die Funktionsgleichungen formal mit den gegebenen Bestimmungsgleichungen übereinstimmen, müssen sie damit auch die Bestimmungsgleichungen erfüllen. Damit sind $x_s$ und $y_s$ die Lösungen des Gleichungssystems.
+\end{beispiel}
+
+Auch dieses Lösungsverfahren läßt sich ohne weiteres auf kompliziertere Gleichungssysteme mit zwei Unbekannten übertragen. Für Gleichungssysteme mit mehr als zwei Unbekannten ist es \emph{nicht} anwendbar.
+
+\section{Die quadratische Funktion}\label{sec:quadratische_funktion}
+
+\subsection{Begriffserklärungen}
+
+Eine Funktion der Form
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:quadratische_funktion}
+  y = A x^2 + B x + C,
+\end{empheq}
+bei der $A$, $B$ und $C$ beliebige konstante Werte bedeuten ($A \neq 0$), wird eine \textbf{quadratische Funktion}\index{Funktion!quadratische}\index{quadratische Funktion} genannt. Wie bei den quadratischen Gleichungen heißen
+\begin{align*}
+  A x^2 &\quad \text{\emph{quadratisches Glied}}, \\
+  B x   &\quad \text{\emph{lineares Glied} und} \\
+  C     &\quad \text{\emph{Absolutglied}}
+\end{align*}
+der Funktion.
+
+Die zu einer quadratischen Funktion gehörende Kurve ist eine \textbf{quadratische Parabel}\index{Parabel!quadratische} (auch Parabel zweiter Ordnung genannt).
+
+\subsection{Die Normalparabel $y = x^2$}
+
+Die zur einfachsten quadratischen Funktion $y = x^2$ gehörende Kurve\footnote{Dem Leser wird dringend empfohlen, für alle Funktionen, deren Wertetabellen im Buche nicht aufgeführt sind, die fehlenden Wertetafeln selbst aufzustellen und die gefundenen Werte mit den Kurvenpunkten zu vergleichen.} verläuft symmetrisch zur $y$-Achse und ist nach oben geöffnet (Bild~\ref{fig:bild037}). Ihr tiefster Punkt, der \emph{Scheitel}\index{Scheitel einer Parabel} der Parabel, liegt im Koordinatenursprung. Im Scheitel besitzt die Parabel ihre größte Krümmung.
+
+\par\needspace{12\baselineskip}\vspace{4pt}
+\begin{center}
+\begin{minipage}[b]{0.52\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild037}%
+  \input{figures/tikz/bild037_normalparabel.tex}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild038}%
+  \includegraphics[width=0.54\linewidth]{figures/scans/bild038.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{center}
+\vspace{4pt}
+
+Die Kurve $y = x^2$ wird auch \emph{quadratische Normalparabel}\index{Normalparabel} genannt.
+
+Um einige Kurvenpunkte einer quadratischen Normalparabel schnell zeichnen zu können, beachte man folgenden Hinweis: Vergrößert man $x$, vom Scheitel ausgehend, schrittweise jeweils um eine Einheit, so wachsen die zugehörigen $y$-Werte zunächst um eine, dann um drei, um fünf, um sieben usw.\ Einheiten an (Bild~\ref{fig:bild038}).
+
+\subsection{Die Parabel $y = x^2 + q$}
+
+Die Funktionsgleichung der Parabel $y = x^2 + q$ unterscheidet sich von der der Normalparabel $y = x^2$ durch das Absolutglied $q$.
+
+\bildumflossen[r]{0.34\textwidth}{figures/scans/bild039.png}{fig:bild039}
+Jeder $y$-Wert der Parabel $y = x^2 + q$ ist demnach um $q$ größer (wenn $q > 0$) bzw.\ um $|q|$ kleiner (wenn $q < 0$) als der zur gleichen Abszisse gehörende $y$-Wert der Normalparabel. Daraus folgt, daß das Absolutglied $q$ lediglich eine \emph{Verschiebung der Normalparabel in Richtung der $y$-Achse} bewirkt, so daß der Scheitel der Parabel $y = x^2 + q$ im Punkte $S(0;\,q)$ liegt.
+
+Diese Verschiebung der Normalparabel in Richtung der $y$-Achse wird im Bild~\ref{fig:bild039} an den Parabeln
+\[
+  y = x^2, \qquad y = x^2 + 3 \qquad\text{und}\qquad y = x^2 - 2
+\]
+veranschaulicht.
+
+\subsection{Die Parabel $y = x^2 + p x + q$}
+
+Im Bild~\ref{fig:bild040} sind die drei Parabeln
+\[
+  y = x^2, \qquad y = (x - 2)^2 \qquad\text{und}\qquad y = (x - 2)^2 + 4
+\]
+nebeneinander dargestellt.
+
+Die drei Kurven sind einander trotz der verschiedenartigen Funktionsgleichungen kongruent, d.\,h., sie besitzen alle die gleiche Gestalt. Alle drei Kurven sind \emph{Normalparabeln}. Sie unterscheiden sich voneinander lediglich durch ihre Lage im Koordinatensystem:
+
+\bild[0.78\textwidth]{figures/scans/bild040.png}{fig:bild040}
+
+Die Parabel $y = x^2$ hat ihren Scheitel im Koordinatenursprung. Die Parabel $y = (x - 2)^2$ hat ihren Scheitel im Punkte $S(2;\,0)$; sie ist im Vergleich zur Parabel $y = x^2$ lediglich in Richtung der $x$-Achse verschoben. Der Scheitel der Parabel $y = (x - 2)^2 + 4$ liegt im Punkte $S(2;\,4)$; die Parabel ist im Vergleich zur Parabel $y = x^2$ sowohl in $x$-Richtung als auch in $y$-Richtung verschoben.
+
+Allgemein gilt:
+
+\begin{merksatz}
+Die zur quadratischen Funktion
+\[
+  y = (x - x_s)^2 + y_s
+\]
+gehörende Kurve ist eine quadratische Normalparabel, deren Scheitel im Punkte $S(x_s;\,y_s)$ liegt und deren Symmetrieachse parallel zur $y$-Achse verläuft.
+\end{merksatz}
+
+Durch eine geeignete Umformung (quadratische Ergänzung) läßt sich jede quadratische Funktion der Form
+\[
+  y = x^2 + p x + q
+\]
+auf die obige Form
+\[
+  y = (x - x_s)^2 + y_s
+\]
+bringen, so daß auch jede Funktion $y = x^2 + p x + q$ durch eine quadratische Normalparabel dargestellt wird.
+
+\noindent
+\begin{minipage}[t]{0.50\linewidth}
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.4em,itemsep=2pt,topsep=1pt]
+  \item \emph{Die Funktion $y = x^2 - 4 x + 5$ ist zu zeichnen.}
+
+  \loesung Umformung der Funktionsgleichung mit Hilfe der quadratischen Ergänzung:
+  \begin{align*}
+    y &= x^2 - 4 x + 4 + 1 \\
+    y &= (x - 2)^2 + 1.
+  \end{align*}
+  Daraus liest man ab: $x_s = 2;\; y_s = 1$.
+  Die Parabel hat demnach ihren Scheitelpunkt im Punkte $S(2;\,1)$. Sie ist im Bild~\ref{fig:bild041} dargestellt.
+
+  \item \emph{Die Funktion $y = x^2 + 5 x - 1$ ist zu zeichnen.}
+
+  \loesung Es ist
+  \begin{align*}
+    y &= x^2 + 5 x - 1 = \\
+      &= x^2 + 5 x + 2,5^2 - 7,25 \\
+    y &= (x + 2,5)^2 - 7,25.
+  \end{align*}
+  Scheitelpunktskoordinaten: $S(-2,5;\,-7,25)$.
+  Die Parabel ist ebenfalls im Bild~\ref{fig:bild041} dargestellt.
+\end{enumerate}
+\end{beispiele}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild041}%
+  \includegraphics[width=\linewidth]{figures/scans/bild041.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\subsection{Grafische Lösung quadratischer Gleichungen}
+
+Zur grafischen Lösung quadratischer Gleichungen gibt es zwei Verfahren, die am Beispiel der Gleichung
+\[
+  x^2 + x - 2 = 0
+\]
+vorgeführt werden sollen.
+
+1.~Verfahren: An Stelle der \emph{Bestimmungsgleichung} $x^2 + x - 2 = 0$ betrachtet man die \emph{Funktionsgleichung}
+\[
+  y = x^2 + x - 2
+\]
+und bestimmt zeichnerisch deren Nullstellen (vgl.\ Abschnitt~\ref{sec:grafische_loesung_linear}.\ Beispiel~1!):
+
+Der Scheitelpunkt der Parabel $y = x^2 + x - 2$ liegt im Punkte $S(-0,5;\,-2,25)$. Aus der Kurve liest man die Nullstellen
+\[
+  x_1 = -2 \qquad\text{und}\qquad x_2 = +1
+\]
+ab (Bild~\ref{fig:bild042}).
+
+\par\needspace{10\baselineskip}\vspace{4pt}
+\begin{center}
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild042}%
+  \includegraphics[width=0.59\linewidth]{figures/scans/bild042.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild043}%
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild043.png}\par
+  \vspace{2pt}{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{center}
+\vspace{4pt}
+
+Dieses Verfahren ist wegen der umfangreichen Rechenarbeit bei der Bestimmung des Scheitelpunktes nicht sehr vorteilhaft.
+
+2.~Verfahren: Man bringt in der quadratischen Gleichung das quadratische Glied allein auf eine Seite
+\[
+  x^2 = -x + 2
+\]
+und betrachtet an Stelle dieser \emph{Bestimmungsgleichung} die \emph{beiden Funktionsgleichungen}
+\[
+  y_1 = x^2 \qquad\text{und}\qquad y_2 = -x + 2.
+\]
+Die zu diesen beiden Funktionsgleichungen gehörenden Kurven lassen sich leicht zeichnen. (Es ist günstig, wenn man sich für derartige Aufgaben eine Schablone für die Normalparabel $y = x^2$ anfertigt.) Die Maßzahlen der Abszissen der Schnittpunkte beider Kurven (Bild~\ref{fig:bild043}) sind die Lösungen der gegebenen Bestimmungsgleichung. In den Schnittpunkten stimmen nämlich die $y$-Werte der beiden Funktionen überein, so daß aus
+\[
+  y_1 = y_2
+\]
+die Beziehung
+\[
+  x^2 = -x + 2
+\]
+oder
+\[
+  x^2 + x - 2 = 0
+\]
+folgt, was ja nach der Aufgabenstellung gefordert war.
+
+Quadratische Gleichungen, die rechnerisch mit den uns zur Verfügung stehenden Zahlen nicht gelöst werden können, lassen sich natürlich auch grafisch nicht lösen.
+
+So ist z.\,B.\ die Gleichung
+\[
+  x^2 + x + 2 = 0
+\]
+für uns zunächst nicht lösbar.
+
+Bei der grafischen Lösung der Gleichung mit Hilfe des zweiten Verfahrens wären die Schnittpunkte der Normalparabel $y = x^2$ mit der Geraden $y = -x - 2$ zu ermitteln. Diese Gerade läuft jedoch links unten an der Normalparabel vorbei (Bild~\ref{fig:bild043}).

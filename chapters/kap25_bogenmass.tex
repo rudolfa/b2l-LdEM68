@@ -1,0 +1,75 @@
+% Original S. 315--316: 25. Das Bogenmaß
+\chapter{Das Bogenmaß}\index{Bogenmaß}
+
+\textit{Definition:}
+\begin{merksatz}
+Das \textbf{Bogenmaß} $\widehat{\alpha}$\footnote{Lies: alpha Bogen.} oder $\operatorname{arc}\alpha$\footnote{Lies: arcus alpha.} ist das Verhältnis der Bogenlänge zum Radius am Kreisausschnitt mit dem Mittelpunktswinkel $\alpha$.
+\begin{equation}\label{eq:bogenmass-def}
+  \kastenformel{\widehat{\alpha} = \operatorname{arc}\alpha = \frac{b}{r}}
+\end{equation}
+\end{merksatz}
+
+Das Bogenmaß ist als Quotient zweier Strecken \textit{dimensionslos}. Da alle Kreisausschnitte mit gleichem Mittelpunktswinkel ähnlich sind (Bild~\ref{fig:bild254}) und da der Bogen dem zugehörigen Mittelpunktswinkel proportional ist, läßt sich das Bogenmaß als Maß für den Winkel verwenden.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.65\linewidth}
+  \vspace{0pt}%
+  \textit{Satz:}
+  \begin{merksatz}
+    \textit{Berechnung des Bogenmaßes:}
+    \begin{equation}\label{eq:bogenmass-ber}
+      \kastenformel{\widehat{\alpha} = \frac{\pi \cdot \alpha}{180^\circ} = \alpha \cdot 0,01745\,\mathrm{Grad}^{-1}}
+    \end{equation}
+  \end{merksatz}
+  \beweis Man setzt in der laut Definition angegebenen Gleichung $b = \dfrac{\pi r \alpha}{180^\circ}$ ein.
+
+  Für einige ausgewählte Winkel ergeben sich folgende Werte:
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}%
+  \refstepcounter{buchbild}\label{fig:bild254}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild254.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{l|l|l|l|l|l|l|l|l}
+    \hline
+    Gradmaß & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ & $270^\circ$ & $360^\circ$ \\
+    \hline
+    \multirow{2}{*}{Bogenmaß}
+      & $0$ & $\dfrac{\pi}{6} \approx$ & $\dfrac{\pi}{4} \approx$ & $\dfrac{\pi}{3} \approx$ & $\dfrac{\pi}{2} \approx$ & $\pi \approx$ & $\dfrac{3}{2}\pi \approx$ & $2\pi \approx$ \\[4pt]
+      & $0,0000$ & $0,5236$ & $0,7854$ & $1,0472$ & $1,5708$ & $3,1416$ & $4,7124$ & $6,2832$ \\
+  \end{tabular}
+\end{center}
+
+\begin{beispiel}
+  \aufgabentext{Welcher Winkel hat das Bogenmaß $1$? Oder anders formuliert: Bei welchem Winkel ist die Bogenlänge gleich dem Radius?}
+  \loesung
+  \begin{align*}
+    b &= \pi r \frac{x}{180^\circ} = r \\
+    \text{ergibt}\qquad x &= \frac{180^\circ}{\pi} \approx \doppelunter{57^\circ 17' 43''}.
+  \end{align*}
+\end{beispiel}
+
+\textit{Definition:}
+\begin{merksatz}
+Der Winkel, dessen Bogenmaß gleich $1$ ist, heißt \textbf{Radiant}\index{Radiant}, bezeichnet mit $1\,\mathrm{rad}$. (Vgl. Anhang!)
+\end{merksatz}
+
+Praktisch bestimmt man das Bogenmaß mit Hilfe der Tabelle für die Bogenlänge. Da ihr der Einheitskreis zugrunde liegt, ist dort die Maßzahl der Bogenlänge gleich dem Bogenmaß.
+
+Auf fast jedem Rechenstab ist eine Marke $\varrho$ eingraviert. Sie dient zur Umrechnung von Bogen- in Gradmaß und umgekehrt. Es ist nämlich
+\[
+  \varrho = \frac{180^\circ}{\pi},
+\]
+so daß für die Umrechnung folgende einfache Beziehungen gelten:
+\[
+  \widehat{\alpha} = \frac{\alpha}{\varrho} \qquad\text{und}\qquad \alpha = \varrho \cdot \widehat{\alpha}.
+\]

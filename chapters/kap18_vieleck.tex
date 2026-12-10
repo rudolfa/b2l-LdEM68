@@ -1,0 +1,53 @@
+% Original S. 263: 18. Das Vieleck
+\chapter{Das Vieleck}\label{chap:vieleck}
+
+\section{Unregelmäßiges Vieleck}\label{sec:unregelmaessiges_vieleck}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein \textbf{$n$-Eck}\index{Vieleck}\index{n-Eck@$n$-Eck} ist ein von $n$ Strecken, seinen \textbf{Seiten}, begrenztes Stück einer Ebene. Dabei gilt $n \geqq 3$, ganzzahlig.
+\end{merksatz}
+
+\emph{Satz:}
+\begin{merksatz}
+Die Winkelsumme im $n$-Eck\index{Winkelsumme!im $n$-Eck} beträgt $(n - 2) \cdot 180^\circ$.
+\end{merksatz}
+
+\textbf{Beweis:} Er ergibt sich durch Zerlegung in Dreiecke, soll aber wegen der zahlreichen Fallunterscheidungen, die je nach Gestalt des $n$-Ecks erforderlich wären, nicht durchgeführt werden. (Vgl.~\ref{sec:regelmaessige_vielecke}.)
+
+\section{Regelmäßige Vielecke}\label{sec:regelmaessige_vielecke}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein \textbf{regelmäßiges $n$-Eck}\index{Vieleck!regelmäßiges} ist ein von $n$ \emph{gleichen Strecken}, seinen Seiten, begrenztes Stück einer Ebene, wobei alle Eckpunkte auf einem Kreis, dem \textbf{Umkreis} des regelmäßigen $n$-Ecks, liegen. Wiederum gilt $n \geqq 3$, ganzzahlig.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.62\textwidth}
+  \vspace{0pt}
+  Verbindet man den Mittelpunkt des Umkreises mit allen Eckpunkten des regelmäßigen $n$-Ecks, so wird dieses in $n$ gleichschenklige Dreiecke zerlegt, die sogenannten \emph{Bestimmungsdreiecke}\index{Bestimmungsdreieck}. Deren Spitzen liegen im Mittelpunkt des Umkreises, ihre Schenkel sind gleich dessen Radius $r$ und ihre Basen gleich der Seite $s_n$ des regelmäßigen $n$-Ecks (Bild~\ref{fig:bild097}).
+
+  Aus dieser Zerlegung und der Winkelsumme im Dreieck folgen die
+
+  \medskip
+  \emph{Sätze:}
+  \begin{merksatz}
+  \begin{enumerate}[label=\arabic*.,leftmargin=1.4em,itemsep=2pt,topsep=0pt]
+    \item Im Bestimmungsdreieck des regelmäßigen $n$-Ecks beträgt der Winkel an der Spitze $\gamma = \dfrac{1}{n} \cdot 360^\circ$ und der Basiswinkel $\alpha = \left(1 - \dfrac{2}{n}\right) \cdot 90^\circ$.
+    \item Jeder Winkel im regelmäßigen $n$-Eck beträgt $\omega = 2\alpha = \left(1 - \dfrac{2}{n}\right) \cdot 180^\circ$.
+  \end{enumerate}
+  \end{merksatz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}
+  \vspace{28pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild097}%
+  \includegraphics[width=\linewidth]{figures/scans/bild097.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Aus dem letzten Satz ergibt sich ein Beweis für den Satz von der Winkelsumme im regelmäßigen $n$-Eck:
+\[
+  \text{Winkelsumme} = n \cdot \omega = (n - 2) \cdot 180^\circ.
+\]

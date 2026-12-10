@@ -1,0 +1,1415 @@
+% =============================================================================
+% Original S. 127--148: 7. Logarithmenrechnung
+% Abschnitte 7.1 bis 7.4 sowie Aufgaben 180 bis 212
+% Formelnummern im Original: (44) bis (53)
+% =============================================================================
+
+\chapter{Logarithmenrechnung}
+
+% -----------------------------------------------------------------------------
+% Original S. 127
+% -----------------------------------------------------------------------------
+\section{Logarithmieren als zweite Umkehrung des Potenzierens}
+
+\subsection{Begriffserklärungen}
+
+Ist aus der Potenzgleichung
+\[
+  a^n = b
+\]
+bei bekannter Grundzahl $a$ und bekanntem Potenzwert $b$ die Hochzahl $n$ zu bestimmen, so nennt man die zugehörige Rechenart \textbf{Logarithmenrechnung}\index{Logarithmenrechnung}\footnote{logos (griech.) Vernunft, richtige Beziehung; arithmos (griech.) Zahl. Der Logarithmus ist demnach die Zahl, die zwischen Basis und Potenzwert die richtige Beziehung herstellt.} oder \textbf{Logarithmieren}\index{Logarithmieren} und schreibt
+\refstepcounter{footnote}%
+\begin{equation}\label{eq:log_def}
+  \kastenformel{n = \log_a b}\textsuperscript{\thefootnote}
+\end{equation}
+\footnotetext{In der älteren Literatur findet man für den Logarithmus von $b$ zur Basis $a$ meist das Zeichen ${}^a\!\log b$. Inzwischen wurde die den internationalen Gepflogenheiten entsprechende Schreibweise $\log_a b$ durch TGL~0--1302 für verbindlich erklärt.}
+
+(gelesen: $n$ ist der Logarithmus von $b$ zur Basis $a$).
+
+\textbf{Folgerung:}
+
+\begin{merksatz}
+Der Logarithmus ist eine Hochzahl.
+\end{merksatz}
+
+In $n = \log_a b$ nennt man
+
+\medskip
+\noindent\hspace*{14mm}\begin{tabular}{@{}l@{}}
+  $a$ die \textbf{Grundzahl}\index{Grundzahl!des Logarithmus} oder die \textbf{Basis}\index{Basis!des Logarithmus} des Logarithmus, \\
+  $b$ den \textbf{Numerus}\index{Numerus}\footnotemark\ und \\
+  $n$ den \textbf{Logarithmus}\index{Logarithmus}.
+\end{tabular}
+\footnotetext{Eigentlich: „numerus logarithmandus“ (lat.), die zu logarithmierende Zahl.}
+\medskip
+
+Das Zeichen $\log$ ist das \textit{Rechensymbol}, das angibt, welche Rechenart ausgeführt werden soll. Es ist beispielsweise vergleichbar mit dem Wurzelzeichen der Wurzelrechnung. Mit diesen neuen Begriffen kann die \textbf{Definition des Logarithmus} genauer formuliert werden:
+
+\begin{merksatz}
+Der Logarithmus einer Zahl $b$ zur Basis $a$ ist diejenige Hochzahl, mit der die Basis $a$ zu potenzieren ist, wenn man den Numerus $b$ erhalten will.
+\end{merksatz}
+
+Die beiden Gleichungen
+\[
+  a^n = b \qquad\text{und}\qquad n = \log_a b
+\]
+drücken demnach denselben Sachverhalt aus; sie sind nur nach verschiedenen Zahlen aufgelöst.
+
+% -----------------------------------------------------------------------------
+% Original S. 128
+% -----------------------------------------------------------------------------
+Aus diesem Zusammenhang zwischen Potenz- und Logarithmenrechnung folgen die beiden wichtigen Beziehungen
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_umkehr}
+  a^{\log_a b} = \log_a (a^b) = b
+\end{empheq}
+
+Logarithmieren und Potenzieren mit den gleichen Grundzahlen heben sich gegenseitig auf, d.\,h.,
+
+\medskip
+\noindent\hspace*{4mm}\textit{das Logarithmieren ist die zweite Umkehrung des Potenzierens.}
+\medskip
+
+Hiervon wird Gebrauch gemacht, wenn die Richtigkeit eines ermittelten Logarithmus überprüft werden soll.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}r@{\;\;}l@{\quad}c@{\quad}l@{}}
+  1. & $\log_5 625 = 4,$ & \textit{denn} & $5^4 = 625.$ \\[4pt]
+  2. & $\log_8 0,5 = -\dfrac{1}{3},$ & \text{„} & $8^{-\frac{1}{3}} = \dfrac{1}{8^{\frac{1}{3}}} = \dfrac{1}{\sqrt[3]{8}} = \dfrac{1}{2} = 0,5.$ \\[12pt]
+  3. & $\log_{0,2} 5 = -1,$ & \text{„} & $0,2^{-1} = \dfrac{1}{0,2} = 5.$ \\[8pt]
+  4. & $\log_{100} 10 = \dfrac{1}{2},$ & \text{„} & $100^{\frac{1}{2}} = \sqrt{100} = 10.$ \\[8pt]
+  5. & $\log_k(k^2) = 2,$ & \text{„} & $k^2 = k^2.$ \\[6pt]
+  6. & $\log_{\frac{1}{k}}(k^2) = -2,$ & \text{„} & $\left(\dfrac{1}{k}\right)^{-2} = k^2.$
+\end{tabular}
+\end{beispiele}
+
+\textbf{Sonderfälle:}
+
+Aus $a^1 = a$ folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_basis}
+  \log_a a = 1
+\end{empheq}
+
+\begin{merksatz}
+Der Logarithmus der Basis ist stets Eins.
+\end{merksatz}
+
+Aus $a^0 = 1$ folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_eins}
+  \log_a 1 = 0
+\end{empheq}
+
+\begin{merksatz}
+Der Logarithmus von Eins ist bei jeder Basis gleich Null.
+\end{merksatz}
+
+Da es im Endlichen keine Hochzahl $n$ gibt, für die $a^n = 0$ ist, ist $\log_a 0$ \textit{nicht erklärt}.
+
+\anmerkung Als Basis eines Logarithmus ist jede von Null und Eins verschiedene \textit{positive} Zahl geeignet.
+
+Da jede Potenz einer positiven Grundzahl wieder positiv ist, gibt es keine Logarithmen von negativen Zahlen.
+
+Aber beachte: Es gibt negative Logarithmen. (Vgl.\ Beispiele~2, 3 und 6!)
+
+Es sei noch einmal der Zusammenhang zwischen den drei Rechenarten dritter Stufe herausgestellt:
+
+% -----------------------------------------------------------------------------
+% Original S. 129
+% -----------------------------------------------------------------------------
+\textit{Sind $a$ und $b$ nicht negative Zahlen, so besagen die drei Gleichungen}
+
+\medskip
+\noindent\hspace*{14mm}\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \node[draw, line width=0.55pt, inner sep=5pt] (top) at (0, 1.35) {$a^n = b$};
+  \node[draw, line width=0.55pt, inner sep=5pt] (bl)  at (-1.25, 0) {$a = \sqrt[n]{b}$};
+  \node[draw, line width=0.55pt, inner sep=5pt] (br)  at (1.25, 0) {$n = \log_a b$};
+  \draw[<->, >=stealth, line width=0.5pt] (-0.35, 0.90) -- (-0.85, 0.48);
+  \draw[<->, >=stealth, line width=0.5pt] (0.35, 0.90) -- (0.85, 0.48);
+  \draw[<->, >=stealth, line width=0.5pt] (bl.east) ++(0.15, 0) -- ([xshift=-0.15cm]br.west);
+\end{tikzpicture}
+\medskip
+
+\textit{alle dasselbe; sie sind nur jeweils nach einer anderen der drei Größen $a$, $b$ und $n$ aufgelöst.}
+
+\subsection{Logarithmengesetze}\index{Logarithmengesetze}
+
+Es seien $x$ und $y$ zwei beliebige positive Zahlen. Dann lassen sich zu einer gegebenen Grundzahl $a$ stets zwei Hochzahlen $u$ und $v$ so finden, daß
+\[
+  x = a^u \qquad\text{und}\qquad y = a^v
+\]
+wird, woraus
+\[
+  u = \log_a x \qquad\text{und}\qquad v = \log_a y
+\]
+folgt.
+
+Es ist dann
+\[
+  x \cdot y = a^u \cdot a^v = a^{u+v}.
+\]
+
+Löst man diese Gleichung nach der Hochzahl $u + v$ auf, so erhält man
+\[
+  \log_a(x \cdot y) = u + v,
+\]
+woraus wegen $u = \log_a x$ und $v = \log_a y$ folgt
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_prod}
+  \log_a(x \cdot y) = \log_a x + \log_a y
+\end{empheq}
+
+\begin{merksatz}
+Der Logarithmus eines Produkts stimmt mit der Summe der Logarithmen der einzelnen Faktoren überein.
+\end{merksatz}
+
+Was hier für zwei Faktoren gezeigt wurde, läßt sich auf beliebig viele Faktoren erweitern:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_prod_n}
+  \begin{aligned}
+    \log_a(x_1 \cdot x_2 \cdot x_3 \cdot \dots \cdot x_n) &= \log_a x_1 + \log_a x_2 + \log_a x_3 +{} \\
+    &\quad + \dots + \log_a x_n
+  \end{aligned}
+\end{empheq}
+
+Bildet man statt des Produktes $x \cdot y$ den Quotienten $\dfrac{x}{y}$, so erhält man nach einer ähnlichen Rechnung wie oben
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_quot}
+  \log_a \frac{x}{y} = \log_a x - \log_a y
+\end{empheq}
+
+\begin{merksatz}
+Der Logarithmus eines Bruches stimmt mit der Differenz der Logarithmen des Zählers und des Nenners überein.
+\end{merksatz}
+
+% -----------------------------------------------------------------------------
+% Original S. 130
+% -----------------------------------------------------------------------------
+Setzt man in~\eqref{eq:log_prod_n} $x_1 = x_2 = x_3 = \dots = x_n = x$, so ergibt sich
+\[
+  \log_a(x^n) = \underbrace{\log_a x + \log_a x + \log_a x + \dots + \log_a x}_{n\text{ Summanden}}.
+\]
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_pot}
+  \log_a(x^n) = n \cdot \log_a x
+\end{empheq}
+
+\begin{merksatz}
+Um den Logarithmus einer Potenz zu bestimmen, kann man den Logarithmus der Grundzahl mit der Hochzahl multiplizieren.
+\end{merksatz}
+
+Wegen $\sqrt[n]{x} = x^{\frac{1}{n}}$ folgt daraus schließlich für den Logarithmus einer Wurzel:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:log_wurz}
+  \log_a \sqrt[n]{x} = \frac{1}{n} \cdot \log_a x
+\end{empheq}
+
+\begin{merksatz}
+Um den Logarithmus einer Wurzel zu bestimmen, kann man den Logarithmus des Radikanden durch den Wurzelexponenten teilen.
+\end{merksatz}
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=4pt, topsep=2pt]
+  \item \textit{Mit Hilfe der Logarithmen $\log_2 4 = 2$, $\log_2 16 = 4$ und $\log_2 64 = 6$ soll für jedes Logarithmengesetz ein Beispiel gebildet werden.}\\[2pt]
+    \begin{tabular}{@{}l@{\;}l@{\;=\;}l@{}}
+      a) & $\log_2(4 \cdot 16)$ & $\log_2 4 + \log_2 16 = 2 + 4 = 6 = \log_2 64$ \\[2pt]
+      b) & $\log_2(64 : 2)$     & $\log_2 64 - \log_2 2 = 6 - 1 = 5 = \log_2 32$ \\[2pt]
+      c) & $\log_2(4^3)$        & $3 \cdot \log_2 4 = 3 \cdot 2 = 6 = \log_2 64$ \\[4pt]
+      d) & $\log_2\sqrt{16}$    & $\dfrac{1}{2} \cdot \log_2 16 = \dfrac{1}{2} \cdot 4 = 2 = \log_2 4$
+    \end{tabular}
+
+  \item $\begin{aligned}[t]
+      \log_a(x y^2 z^5) &= \log_a x + \log_a(y^2) + \log_a(z^5) = && [\text{\textit{nach~\eqref{eq:log_prod_n}}}] \\
+                        &= \log_a x + 2 \cdot \log_a y + 5 \cdot \log_a z && [\text{\textit{nach~\eqref{eq:log_pot}}}]
+    \end{aligned}$
+
+  \item $\log_p \dfrac{p^2 q^3}{r s^4} = \log_p(p^2 q^3) - \log_p(r s^4) =$ \hfill $[\text{\textit{nach~\eqref{eq:log_quot}}}]$\\[2pt]
+    $= 2 \cdot \log_p p + 3 \cdot \log_p q - (\log_p r + 4 \cdot \log_p s)$ \hfill $[\text{\textit{nach~\eqref{eq:log_prod_n} und~\eqref{eq:log_pot}}}]$\\[2pt]
+    \textit{Wegen $\log_p p = 1$ folgt daraus schließlich:}\\[2pt]
+    $= 2 + 3 \cdot \log_p q - \log_p r - 4 \cdot \log_p s$
+
+  \item $\log_c \dfrac{1}{k} = \log_c 1 - \log_c k = -\log_c k \qquad (\text{\textit{denn }}\log_c 1 = 0)$
+
+  \item $\log_r \sqrt[3]{\dfrac{a^2 b \cdot \sqrt{c}}{d^3 \cdot \sqrt[4]{e^3}}} = \dfrac{1}{3} \cdot \left(2 \cdot \log_r a + \log_r b + \dfrac{1}{2} \cdot \log_r c - 3 \cdot \log_r d - \dfrac{3}{4} \cdot \log_r e\right)$
+
+  \item $\log_a x + \log_a y - \log_a z$ \textit{läßt sich zusammenfassen zu} $\log_a \dfrac{x y}{z}$.
+
+  \item $s \cdot \log_x a + \dfrac{1}{3} \cdot \log_x b - r \cdot \log_x c - \dfrac{3}{2} \cdot \log_x d = \log_x \dfrac{a^s \cdot \sqrt[3]{b}}{c^r \cdot \sqrt{d^3}}$
+
+  \item $\log_a(x^2 + y^2)$ \textit{läßt sich nicht in einzelne Logarithmen aufspalten, da es kein Logarithmengesetz für den Logarithmus einer Summe gibt.}
+
+  \item $\log_a x + \log_b x$ \textit{kann zunächst nicht zusammengefaßt werden, da sich die beiden Logarithmen auf verschiedene Basen beziehen.}
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 131
+% -----------------------------------------------------------------------------
+\section{Die dekadischen Logarithmen}\index{Logarithmus!dekadischer}
+
+\subsection{Begriffserklärungen}
+
+Die Gesamtheit aller Logarithmen zur Basis $a$ nennt man das \textit{Logarithmensystem zur Basis $a$}\index{Logarithmensystem}. Als Basis für ein Logarithmensystem ist jede Zahl $a > 0$ außer $a = 1$ geeignet.
+
+Für logarithmische Berechnungen eignet sich vor allem das \textbf{dekadische Logarithmensystem} (auch \textit{dekadische}, \textit{Zehner-} oder \person{Briggs}\textit{sche Logarithmen}\index{Logarithmus!Briggsscher@\person{Briggs}scher} genannt), dessen Basis die Zahl 10 ist.
+
+Für die \underline{dekadischen Logarithmen} schreibt man nach TGL~0--1302 statt $\log_{10} x$ kurz $\lg x$:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:lg_def}
+  \log_{10} x = \lg x
+\end{empheq}
+
+Es ist dann
+
+\medskip
+\noindent\hspace*{10mm}\begin{tabular}[t]{@{}l@{\;=\;}l@{\;=\;}l@{\quad}l@{}}
+  $\lg 1$     & $\lg 10^0$ & $0$ & \\
+  $\lg 10$    & $\lg 10^1$ & $1$ & \\
+  $\lg 100$   & $\lg 10^2$ & $2$ & \\
+  $\lg 1000$  & $\lg 10^3$ & $3$ & \\
+  $\lg 10000$ & $\lg 10^4$ & $4$ & usw.
+\end{tabular}%
+\hfill
+\begin{tabular}[t]{@{}l@{\;=\;}l@{\;=\;}r@{\quad}l@{}}
+  & & & \\
+  $\lg 0,1$    & $\lg (10^{-1})$ & $-1$ & \\
+  $\lg 0,01$   & $\lg (10^{-2})$ & $-2$ & \\
+  $\lg 0,001$  & $\lg (10^{-3})$ & $-3$ & \\
+  $\lg 0,0001$ & $\lg (10^{-4})$ & $-4$ & usw.
+\end{tabular}
+\medskip
+
+Aus dieser kurzen Zusammenstellung spezieller dekadischer Logarithmen erkennt man:
+
+\begin{quote}\setlength{\leftmargin}{6mm}
+Die dekadischen Logarithmen der Zehnerpotenzen sind ganze Zahlen. Die dekadischen Logarithmen der Zahlen zwischen $1$ und $10$ liegen zwischen Null und Eins. Die dekadischen Logarithmen der echten Dezimalbrüche sind negativ. Die dekadischen Logarithmen der in der obigen Zusammenstellung nicht aufgeführten Numeri zwischen $0,0001$ und $10000$ müssen zwischen den Werten $-4$ und $+4$ liegen.
+\end{quote}
+
+Die meisten dekadischen Logarithmen sind \textit{irrationale Zahlen}, die man im allgemeinen als gerundete Dezimalzahlen schreibt.
+
+Die besondere Bedeutung der dekadischen Logarithmen beruht auf folgenden Eigenschaften:
+
+Kennt man die Logarithmen der Zahlen von $1$ bis $10$, so lassen sich daraus die Logarithmen aller anderen Zahlen leicht ermitteln. So folgt beispielsweise aus
+\[
+  \sqrt[3]{10} = 10^{\frac{1}{3}} \approx 10^{0,33333} \approx 2,1544,
+\]
+daß
+\[
+  \lg 2,1544 = 0,33333
+\]
+ist.
+
+Nach den Logarithmengesetzen ergibt sich daraus
+\begin{align*}
+  \lg 21,544 &= \lg (10 \cdot 2,1544) = \lg 10 + \lg 2,1544 = 1 + 0,33333 = \\
+             &= 1,33333 \\
+  \lg 215,44 &= \lg (100 \cdot 2,1544) = \lg 100 + \lg 2,1544 = 2 + 0,33333 = \\
+             &= 2,33333 \\
+  \lg 2154,4 &= \lg (1000 \cdot 2,1544) = \lg 1000 + \lg 2,1544 = 3 + 0,33333 = \\
+             &= 3,33333 \qquad\text{usw.}
+\end{align*}
+
+% -----------------------------------------------------------------------------
+% Original S. 132
+% -----------------------------------------------------------------------------
+Entsprechend erhält man
+\begin{align*}
+  \lg 0,21544   &= \lg \frac{2,1544}{10}   = \lg 2,1544 - \lg 10   = 0,33333 - 1 \\
+  \lg 0,021544  &= \lg \frac{2,1544}{100}  = \lg 2,1544 - \lg 100  = 0,33333 - 2 \\
+  \lg 0,0021544 &= \lg \frac{2,1544}{1000} = \lg 2,1544 - \lg 1000 = 0,33333 - 3 \quad\text{usw.}
+\end{align*}
+
+In den letzten drei Beispielen hätte man die Differenzen $0,33333 - 1$, $0,33333 - 2$ und $0,33333 - 3$ noch umrechnen können in $-0,66667$, $-1,66667$ und $-2,66667$. Das wäre jedoch sehr unvorteilhaft, denn es ist aus den angeführten Beispielen zu erkennen, daß für die gleiche Ziffernfolge 2--1--5--4--4 im Numerus unabhängig von der Kommastellung immer wieder die Ziffernfolge 3--3--3--3--3 im Logarithmus erscheint.
+
+Es läßt sich allgemein zeigen, daß der dekadische Logarithmus folgende Eigenschaften besitzt:
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=2pt, topsep=3pt]
+  \item \textit{Jeder dekadische Logarithmus besteht aus zwei Teilen: einer positiven oder negativen ganzen Zahl, der \textbf{\upshape Kennziffer}\index{Kennziffer}, sowie einem aus einer Irrationalzahl durch Runden entstandenen echten Dezimalbruch, der \textbf{\upshape Mantisse}\index{Mantisse}\footnote{mantissa (lat.) das Bleibende.}.}
+  \item \textit{Numeri mit der gleichen Ziffernfolge besitzen unabhängig von der Kommastellung dieselbe Mantisse.}
+  \item \textit{Ist der Numerus $\geqq 1$, so ist die zugehörige Kennziffer eine positive ganze Zahl oder Null.}
+  \item \textit{Ist der Numerus ein echter Dezimalbruch, so ist die zugehörige Kennziffer eine negative ganze Zahl.}
+\end{enumerate}
+
+Für die \textit{Bestimmung der Kennziffer} gilt folgende einfache Regel:
+
+\begin{merksatz}
+Die Kennziffer eines dekadischen Logarithmus stimmt mit der Hochzahl des Stellenwertes der ersten von Null verschiedenen Ziffer des Numerus überein.
+\end{merksatz}
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=3pt, topsep=2pt]
+  \item $\lg 7259$ \textit{hat die Kennziffer $3$, da die erste geltende Ziffer, die $7$, den Stellenwert $10^3$ besitzt.}\\
+    $(7259 = 7 \cdot 10^3 + 2 \cdot 10^2 + 5 \cdot 10^1 + 9 \cdot 10^0)$
+  \item $\lg 46\ts 203\ts 405$ \textit{hat die Kennziffer $7$, da die $4$ den Stellenwert $10^7$ besitzt.}
+  \item $\lg 0,024315$ \textit{hat die Kennziffer $-2$, da die erste von Null verschiedene Ziffer, die $2$, den Stellenwert $10^{-2}$ besitzt.}
+  \item $\lg 0,000\ts 007251$ \textit{hat die Kennziffer $-6$,}\\
+    $\lg 7\ts 352\ts 026\ts 869$ \textit{hat die Kennziffer $9$,}\\
+    $\lg 2,000\ts 004\ts 061$ \textit{hat die Kennziffer $0$.}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Die Logarithmentafel}\index{Logarithmentafel}
+
+\subsubsection{Die Einrichtung der Logarithmentafel}
+
+Da sich die Kennziffern der dekadischen Logarithmen leicht ermitteln lassen, enthalten die „Logarithmentafeln“ im allgemeinen keine Logarithmen, sondern nur die Mantissen.
+
+% -----------------------------------------------------------------------------
+% Original S. 133
+% -----------------------------------------------------------------------------
+\textit{Den folgenden Beispielen wurde das Tafelwerk „Fünfstellige Logarithmen und andere mathematische Tafeln“, bearbeitet von} Dr.~\person{Fritz Müller}, \textit{erschienen im VEB Fachbuchverlag, zugrunde gelegt.}
+
+Die fünfstelligen Tafeln enthalten die Mantissen aller vierziffrigen Numeri auf fünf Stellen genau. Die ersten drei Ziffern des Numerus findet man in der äußersten linken und der äußersten rechten Spalte, während die vierte Ziffer des Numerus in der obersten bzw.\ untersten Zeile jeder Seite aufzusuchen ist. Von der Mantisse sind im allgemeinen nur die letzten drei Ziffern aufgeführt. Da die ersten beiden Ziffern der Mantisse für mehrere Zeilen gleich lauten, sind sie der besseren Übersicht wegen nur einmal am Anfang der Zeile gedruckt, in der sie erstmalig auftreten.
+
+Ein Stern (*) vor den letzten drei Ziffern einer Mantisse deutet darauf hin, daß als erste und zweite Ziffer der Mantisse nicht mehr diejenigen Ziffern niederzuschreiben sind, die noch für den Anfang der Zeile galten, sondern bereits die beiden Ziffern, die am Anfang der nächsten Zeile stehen.
+
+\begin{beispiele}
+\noindent\begin{tabular}[t]{@{}l@{\;}c|c@{}}
+  1. & \textit{Ziffernfolge} & \textit{Mantisse} \\
+     & \textit{des Numerus}  &                   \\ \cline{2-3}
+     & \rule{0pt}{10pt}5--9--3--7 & $77357$ \\
+     & 1--0--0--8 & $00346$ \\
+     & 4--3--0--2 & $63367$ \\
+     & 5--0--1--1 & $69992$ \\
+     & 5--0--1--2 & $70001$ \\
+     & 6--1--6--6 & $79000$
+\end{tabular}%
+\qquad\qquad
+\begin{tabular}[t]{@{}l@{\;}c|c@{}}
+  2. & \textit{Mantisse} & \textit{Ziffernfolge} \\
+     &                   & \textit{des Numerus}  \\ \cline{2-3}
+     & \rule{0pt}{10pt}$84466$ & 6--9--9--3 \\
+     & $93435$ & 8--5--9--7 \\
+     & $46240$ & 2--9--0--0 \\
+     & $64777$ & 4--4--4--4 \\
+     & $56003$ & 3--6--3--1 \\
+     & $35005$ & 2--2--3--9
+\end{tabular}
+
+\smallskip
+\noindent\textit{(In den letzten Beispielen jeder Aufgabe sind die Sterne vor den Mantissen zu beachten!)}
+\end{beispiele}
+
+Es sei noch auf die \textit{Tafel der natürlichen Werte und der Logarithmen häufig gebrauchter Zahlen} (Seite 1 bis 2) hingewiesen, mit deren Hilfe sich manche Rechnung abkürzen läßt.
+
+\subsubsection{Das Aufsuchen der Logarithmen}
+
+Wenn der Logarithmus einer Zahl bestimmt werden soll, schreibt man zweckmäßigerweise \textit{erst die Kennziffer} nieder und setzt dann die Ziffernfolge der dem Numerus entsprechenden Mantisse dazu.
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=3pt, topsep=2pt]
+  \item $\lg 27,35 = \text{?}$ \quad \textit{Kennziffer:} $1$ \quad \textit{Mantisse:} $43696$\\
+    $\lg 27,35 = 1,43696$
+  \item $\lg 0,5847 = \text{?}$ \quad \textit{Kennziffer:} $-1$ \quad \textit{Mantisse:} $76693$\\
+    $\lg 0,5847 = 0,76693 - 1$
+  \item $\lg 7945\ts 000 = 6,90009$ \quad (\textit{Stern beachten!})
+  \item $\lg 65\ts 170 = 4,81405$
+  \item $\lg 0,000012 = 0,07918 - 5$
+  \item $\lg 1,446 = 0,16017$
+  \item $\lg 0,001518 = 0,18127 - 3$
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 134
+% -----------------------------------------------------------------------------
+\subsubsection{Das Aufsuchen des Numerus}
+
+Wenn zu einem gegebenen Logarithmus der zugehörige Numerus bestimmt werden soll, ermittelt man aus der Mantisse zunächst die \textit{Ziffernfolge des Numerus} und legt dann die Kommastellung mit Hilfe der Kennziffer fest.
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=3pt, topsep=2pt]
+  \item \textit{Welchen Wert besitzt $x$, wenn $\lg x = 3,19645$ ist?}\\
+    \textbf{Lösung:} Zur Mantisse $19\ts 645$ gehört die Ziffernfolge 1--5--7--2 für den Numerus. Die Kennziffer ist $3$, folglich ist $x = 1572$.
+  \item \textit{Desgl.\ für $\lg x = 0,64028 - 4$.}\\
+    \textbf{Lösung:} Zur Mantisse $64\ts 028$ gehört die Ziffernfolge 4--3--6--8 für den Numerus (Stern beachten!). Die Kennziffer ist $-4$, folglich ist $x = 0,0004368$.
+\end{enumerate}
+
+\noindent\begin{tabular}{@{}r@{\;\;}l@{\qquad}l@{\qquad}l@{}}
+  3. & $\lg x = 5,80003$     & $x = 631\ts 000$           & \\[2pt]
+  4. & $\lg x = 0,81003$     & $x = 6,457$                & (\textit{Stern beachten!}) \\[2pt]
+  5. & $\lg x = 0,99078 - 1$ & $x = 0,9790$               & \\[2pt]
+  6. & $\lg x = 25,89020$    & $x = 7,766 \cdot 10^{25}$  & \\[2pt]
+  7. & $\lg x = 0,70001 - 12$& $x = 5,012 \cdot 10^{-12}$ &
+\end{tabular}
+\end{beispiele}
+
+\subsubsection{Interpolation}\index{Interpolation!bei Logarithmentafeln}
+
+Die fünfstelligen Logarithmentafeln sind so fein unterteilt, daß auch die \textit{Logarithmen von fünfziffrigen Numeri mit guter Genauigkeit durch lineare Interpolation} gefunden werden können.
+
+Besitzt jedoch ein Numerus mehr als fünf geltende Ziffern, so ist er \textit{vor} der Bestimmung des Logarithmus \textit{auf fünf geltende Ziffern zu runden}.
+
+Das Verfahren der linearen Interpolation, das bereits im Abschnitt 3.6.8.\ erwähnt wurde, soll an einigen Beispielen vorgeführt werden.
+
+\begin{beispiel}[1]
+\hspace*{4mm}$\lg 356,27 = \text{?}$
+\loesung Die Kennziffer ist $2$.
+
+In der Logarithmentafel findet man als Nachbarwerte
+\[
+  \lg 356,20 = 2,55169 \qquad\text{und}\qquad \lg 356,30 = 2,55182.
+\]
+Die „Tafeldifferenz“ (Mantissendifferenz) ist demnach $D = 13$ Einheiten der letzten Stelle. Die zugehörigen Numeri wachsen von $356,20$ auf $356,30$ um $10$ Einheiten der letzten Stelle an.
+
+\noindent\begin{tabular}{@{}l@{\;}r@{\;}l@{}}
+  Auf & $10$ & Numerus-Einheiten kommen demnach $13$ Mantissen-Einheiten; \\
+  auf & $1$  & Numerus-Einheit kommen demnach $1,3$ Mantissen-Einheiten; \\
+  auf & $7$  & Numerus-Einheiten kommen demnach $7 \cdot 1,3 = 9,1 \approx 9$ Mantissen-Einheiten.
+\end{tabular}
+
+($7$ Einheiten deshalb, weil sich der gegebene Numerus $356,27$ um $7$ Einheiten vom in der Tabelle stehenden Numerus $356,20$ unterscheidet.) Es ist somit
+
+\smallskip
+\noindent\hspace*{12mm}\begin{tabular}{@{}l@{\;=\;}r@{}}
+  $\lg 356,27$ & $2,55169$ \\
+  \multicolumn{1}{r}{$+$} & $9$ \\ \cline{2-2}
+  $\lg 356,27$ & $2,55178.$
+\end{tabular}
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+% Original S. 135
+% -----------------------------------------------------------------------------
+Ist $D$ die Tafeldifferenz (Mantissendifferenz), $d$ der gesuchte Mantissenzuwachs und $n$ die fünfte Ziffer des Numerus, so erhält man nach einer entsprechenden Überlegung die Proportion
+\[
+  d : D = n : 10,
+\]
+aus der sich
+\[
+  d = \frac{D}{10} \cdot n
+\]
+ergibt.
+
+Diese Umrechnung kann man sich jedoch ersparen, indem man die „\textit{Proportionaltäfelchen}“\index{Proportionaltäfelchen} benutzt, die am Rande jeder Seite stehen. In diesen Proportionaltafeln sind für die auf der betreffenden Seite auftretenden Tafeldifferenzen für alle $n$ von $1$ bis $9$ die zugehörigen $d$-Werte ausgerechnet. So steht z.\,B.\ in der Proportionaltafel für $D = 13$ neben der $7$ der im Beispiel~1 berechnete Wert $9,1$.
+
+\begin{beispiel}[2]
+\hspace*{4mm}$\lg 0,309028914 = \text{?}$
+\loesung Der Numerus wird zunächst auf fünf geltende Ziffern gerundet:
+\[
+  \lg 0,309028914 \approx \lg 0,30903
+\]
+Kennziffer: $-1$
+
+Benachbarte Logarithmen:
+
+\smallskip
+\noindent\hspace*{2mm}\begin{tabular}{@{}l@{\;}r@{\;=\;}r@{\;}l@{}}
+  & $\lg 0,30900$ & $0,48996$ & $-\;1$ \\
+  & $\lg 0,30910$ & $0,49010$ & $-\;1$ \\ \cline{2-4}
+  Tafeldifferenz & $D$ & $14$ &
+\end{tabular}
+\smallskip
+
+Aus der Proportionaltafel für $D = 14$ entnimmt man den zur fünften Ziffer $n = 3$ gehörenden Mantissenzuwachs $d = 4,2 \approx 4$, so daß
+
+\smallskip
+\noindent\hspace*{12mm}\begin{tabular}{@{}r@{\;=\;}r@{\;}l@{}}
+  $\lg 0,30903$ & $0,48996$ & $-\;1$ \\
+  $+$ & $4$ & \\ \cline{2-3}
+  $\lg 0,30903$ & $0,49000$ & $-\;1$
+\end{tabular}
+\smallskip
+
+wird.
+\end{beispiel}
+
+Die umgekehrte Aufgabe, zu einem gegebenen Logarithmus den zugehörigen Numerus auf fünf Ziffern genau zu bestimmen, löst man entsprechend.
+
+\begin{beispiel}[3]
+\aufgabentext{Welchen Wert besitzt $x$, wenn $\lg x = 3,81500$?}
+\loesung In der Tabelle findet man die der gegebenen Mantisse $81\ts 500$ benachbarten Werte $81498$ und $81505$, zu denen folgende Ziffernfolgen für die Numeri gehören: 6--5--3--1--0 und 6--5--3--2--0.
+
+\smallskip
+\noindent\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+  Tafeldifferenz: & $D = 7$ & (Differenz zwischen $81498$ und $81505$) \\[2pt]
+  Mantissenzuwachs: & $d = 2$ & (Differenz zwischen $81498$ und $81500$)
+\end{tabular}
+\smallskip
+
+In der Proportionaltafel für $D = 7$ findet man links neben dem dem Mantissenzuwachs $d = 2$ am nächsten liegenden Wert $2,1$ die fünfte Ziffer $n = 3$ des Numerus. Somit ist die zur Mantisse $81500$ gehörende Ziffernfolge für den Numerus 6--5--3--1--3.
+
+Festlegung des Kommas (Kennziffer ist $3$) ergibt
+\[
+  x = 6531,3.
+\]
+Der Leser bestimme $x$ zur Übung auch ohne Benutzung der Proportionaltafeln!
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+% Original S. 136
+% -----------------------------------------------------------------------------
+\begin{beispiel}[4]
+\aufgabentext{Man bestimme $x$ aus $\lg x = 0,40000 - 8$!}
+\loesung Benachbarte Werte sind:
+
+\smallskip
+\noindent\begin{tabular}{@{}l@{\;\;}l@{\qquad}l@{\;\;}l@{}}
+  Mantisse: & $39985$ & Numerus: & 2--5--1--1--0 \\
+            & $40002$ &          & 2--5--1--2--0
+\end{tabular}
+\smallskip
+
+\noindent Tafeldifferenz: $D = 17$ (Differenz zwischen $39985$ und $40002$)\\
+Mantissendifferenz: $d = 15$ (Differenz zwischen $39985$ und $40000$).
+
+Daraus folgt $n = 9$. (Die $15$ liegt näher an $15,3$ als an $13,6$.)
+\[
+  x = 2,5119 \cdot 10^{-8}
+\]
+\end{beispiel}
+
+\section{Das Rechnen mit dekadischen Logarithmen}
+
+Da durch die Logarithmengesetze jede Rechenart \textit{auf die nächst niedrigere Stufe zurückgeführt} wird, eignen sich die Logarithmen besonders dazu, umfangreiche Zahlenrechnungen zu erleichtern und zu verkürzen.
+
+Bevor die Anwendung der Logarithmen bei den Grundrechenarten erläutert wird, soll an einem Beispiel das \textit{Prinzip aller logarithmischen Berechnungen} ausführlich erläutert werden.
+
+\begin{beispiel}
+\aufgabentext{Es soll das Produkt $x = 3,1479 \cdot 12,3165 \cdot 9,43$ berechnet werden.}
+\loesung Überschlag: $x \approx 3 \cdot 12 \cdot 10 = 360$
+
+Statt des Produkts $x$ ermittelt man zunächst den Logarithmus des Produkts. (Statt zu multiplizieren, braucht man nur zu addieren.)
+\begin{align*}
+  \lg x &= \lg (3,1479 \cdot 12,3165 \cdot 9,43) = \\
+        &= \lg 3,1479 + \lg 12,3165 + \lg 9,43 = \\
+        &= 0,49802 + 1,09047 + 0,97451 \\
+  \lg x &= 2,56300
+\end{align*}
+Durch den Übergang zum zugehörigen Numerus erhält man das Ergebnis $x$ der gestellten Multiplikationsaufgabe:
+\[
+  x = 365,59
+\]
+Das Ergebnis stimmt in der Größenordnung gut mit dem Überschlag überein.
+\end{beispiel}
+
+Es empfiehlt sich, den Rechengang in folgenden Schritten durchzuführen:
+
+\begin{enumerate}[label=\arabic*.\ Schritt:, leftmargin=5.5em, itemsep=4pt, topsep=3pt]
+  \item Überschlag.
+  \item Aufstellen eines \textit{Rechenschemas für die logarithmische Berechnung}\index{Rechenschema, logarithmisches}. In dieses Schema werden sofort die Numeri und die zugehörigen Kennziffern eingetragen sowie die vorzunehmenden Rechenoperationen vermerkt.
+
+    \smallskip
+    \noindent\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{Num} & Log & \\ \hline
+      \rule{0pt}{10pt}$3$  & $1479$ & $0,$ & $+$ \\
+      $12$ & $316$  & $1,$ & $+$ \\
+      $9$  & $43$   & $0,$ & $+$ \\ \hline
+      \multicolumn{2}{@{}c@{\quad}|@{\quad}}{\rule{0pt}{10pt}$x$} & &
+    \end{tabular}
+
+% -----------------------------------------------------------------------------
+% Original S. 137
+% -----------------------------------------------------------------------------
+  \item Eintragen der Mantissen und Ausführen der vorgesehenen Rechenoperationen:
+
+    \smallskip
+    \noindent\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{Num} & Log & \\ \hline
+      \rule{0pt}{10pt}$3$  & $1479$ & $0,49802$ & $+$ \\
+      $12$ & $316$  & $1,09047$ & $+$ \\
+      $9$  & $43$   & $0,97451$ & $+$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}$x =$} & $2,56300$ &
+    \end{tabular}
+
+  \item Bestimmung des Numerus $x = 365,59$.\\
+    Dieser Wert wird in das Schema eingetragen.
+  \item Vergleich mit der Überschlagsrechnung.
+\end{enumerate}
+
+Voraussetzung für ein erfolgreiches Rechnen mit Logarithmen ist die sichere Beherrschung sämtlicher Logarithmengesetze sowie eine peinliche Sauberkeit und Ordnung beim Aufstellen und Ausfüllen der Rechenschemata.
+
+\subsection{Logarithmische Berechnung von Produkten}
+
+\begin{beispiel}
+\aufgabentext{Man berechne das Produkt}
+$x = 45,3 \cdot 72,65 \cdot 0,0469 \cdot 0,00328 \cdot 27,384$!
+
+\loesung Überschlag: $x \approx 4 \cdot 10 \cdot 7 \cdot 10 \cdot 5 \cdot 10^{-2} \cdot 3 \cdot 10^{-3} \cdot 3 \cdot 10$\\
+\phantom{\textbf{Lösung:}\ Überschlag:\ }$x \approx 1400 \cdot 10^{-2} = 14$
+
+Logarithmische Berechnung:
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+  \rule{0pt}{10pt}$45$ & $3$     & $1,65610$     & $+$ \\
+  $72$ & $65$    & $1,86124$     & $+$ \\
+  $0$  & $0469$  & $0,67117 - 2$ & $+$ \\
+  $0$  & $00328$ & $0,51587 - 3$ & $+$ \\
+  $27$ & $384$   & $1,43749$     & $+$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 13,864$}} & \multicolumn{2}{@{}l}{$6,14187 - 5 = 1,14187$}
+\end{tabular}
+\smallskip
+
+Das Ergebnis stimmt gut mit dem Überschlag überein.
+\end{beispiel}
+
+\textbf{Anmerkungen:}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+  \item Auch die negativen Kennziffern sind mit zu addieren!
+  \item Der Logarithmus des Ergebnisses $6,14187 - 5$ wird umgeformt in $1,14187$.
+\end{enumerate}
+
+\subsection{Logarithmische Berechnung von Quotienten}
+
+\begin{beispiel}[1]
+\aufgabentext{Man berechne den Quotienten $x = \dfrac{378,46}{16,754}$!}
+\loesung Überschlag: $x \approx 400 : 20 = 20$
+
+% -----------------------------------------------------------------------------
+% Original S. 138
+% -----------------------------------------------------------------------------
+Logarithmische Berechnung:
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+  \rule{0pt}{10pt}$378$ & $46$  & $2,57802$ & $+$ \\
+  $16$  & $754$ & $1,22411$ & $-$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 22,589$}} & $1,35391$ &
+\end{tabular}
+\smallskip
+
+Gute Übereinstimmung mit Überschlag.
+\end{beispiel}
+
+\begin{beispiel}[2]
+\aufgabentext{Man bestimme den Quotienten $x = \dfrac{16,754}{378,46}$!}
+\loesung Überschlag: $x \approx 20 : 400 = 0,05$
+
+Logarithmische Berechnung:
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+  \rule{0pt}{15pt}$16$  & $754$ & $\overset{3}{\cancel{1}},22411\;\overset{-2}{\phantom{-2}}$ & $+$ \\[2pt]
+  $378$ & $46$  & $2,57802$ & $-$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 0,044268$}} & $0,64609 - 2$ &
+\end{tabular}
+\smallskip
+\end{beispiel}
+
+\anmerkung Wenn der Nenner größer ist als der Zähler, läßt sich die Subtraktion der Logarithmen nicht ohne weiteres ausführen. Um negative Mantissen zu vermeiden, vergrößert man die Kennziffer des Zählers um so viel, daß sich die Subtraktion durchführen läßt und zieht den vorn hinzugefügten Betrag in Form einer negativen Kennziffer wieder ab. (Vgl.\ Beispiel~2!)
+
+\begin{beispiel}[3]
+\aufgabentext{Man berechne den Quotienten $x = \dfrac{0,036901}{0,00075482}$!}
+\loesung Überschlag: $x \approx \dfrac{350}{7} = 50$ (Kommaverschiebung!)
+
+Logarithmische Berechnung:
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\quad}c@{\quad}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+  \rule{0pt}{15pt}$0$ & $036901$   & $\overset{1}{\cancel{0}},56704 - \overset{3}{\cancel{2}}$ & $+$ \\[2pt]
+  $0$ & $00075482$ & $0,87784 - 4$ & $-$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 50,027$}} & \multicolumn{2}{@{}l}{$0,68920 + 1 = 1,68920$}
+\end{tabular}
+\smallskip
+
+Gute Übereinstimmung mit dem Überschlag.
+\end{beispiel}
+
+\anmerkung Man beachte die Subtraktion der negativen Kennziffern!
+
+Durch geschickte Anordnung des Rechenschemas lassen sich auch zusammengesetzte Ausdrücke, in denen Produkte und Quotienten auftreten, leicht logarithmisch berechnen.
+
+% -----------------------------------------------------------------------------
+% Original S. 139
+% -----------------------------------------------------------------------------
+\begin{beispiel}[4]
+\aufgabentext{Man berechne $x = \dfrac{74,36 \cdot 0,3105 \cdot 93,57}{5,279 \cdot 0,824 \cdot 12,62}$!}
+\loesung Überschlag: $x \approx \dfrac{7 \cdot 10 \cdot 3 \cdot 10^{-1} \cdot 10^2}{5 \cdot 1 \cdot 10} = 42$
+
+Logarithmische Berechnung:
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\;\;}|@{\;\;}c@{\;\;}|@{\;\;}c@{\;\;}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \multicolumn{2}{@{}c}{} \\ \hline
+  \rule{0pt}{10pt}$74$ & $36$   & $1,87134$     & $+$ & \\
+  $0$  & $3105$ & $0,49206 - 1$ & $+$ & \\
+  $93$ & $57$   & $1,97114$     & $+$ & \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$Z$} & $3,33454$\footnotemark & & $+$ \\ \hline
+  \rule{0pt}{10pt}$5$  & $279$  & $0,72255$     & $+$ & \\
+  $0$  & $824$  & $0,91593 - 1$ & $+$ & \\
+  $12$ & $62$   & $1,10106$     & $+$ & \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$N$} & $1,73954$\textsuperscript{\thefootnote} & & $-$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 39,355$}} & \multicolumn{3}{@{}l}{$1,59500$}
+\end{tabular}
+\footnotetext{Da die Zahlenwerte des Zählers und des Nenners nicht interessieren, wurde im Rechenschema der Zähler durch $Z$, der Nenner durch $N$ angedeutet.}
+\smallskip
+
+Gute Übereinstimmung mit dem Überschlag.
+\end{beispiel}
+
+\subsection{Logarithmische Berechnung von Potenzen}
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=6pt, topsep=2pt]
+  \item \textit{Man berechne $x = 64,25^5$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}c@{\quad}|@{\quad}l@{\quad}|@{\;\;}l@{\qquad}}
+      Num & Log & \\ \hline
+      \rule{0pt}{10pt}$64,25$ & $1,80787$ & $\cdot\;5$ \\[2pt]
+      \doppelunter{$x = 1,0948 \cdot 10^9$} & $9,03935$ &
+    \end{tabular}
+
+  \item \textit{Man berechne $x = 0,03725^4$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}c@{\quad}|@{\quad}l@{\;\;}|@{\;\;}l@{}}
+      Num & Log & \\ \hline
+      \rule{0pt}{10pt}$0,03725$ & $0,57113 - 2$ & $\cdot\;4$ \\[2pt]
+      \doppelunter{$x = 1,9254 \cdot 10^{-6}$} & \multicolumn{2}{@{}l}{$2,28452 - 8 = 0,28452 - 6$}
+    \end{tabular}
+
+  \item \textit{Man berechne $x = \left(\dfrac{37,155 \cdot 482,39 \cdot 0,04692}{485,36 \cdot 0,5273 \cdot 3,36471}\right)^6$!}
+
+% -----------------------------------------------------------------------------
+% Original S. 140
+% -----------------------------------------------------------------------------
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\;\;}|@{\;\;}c@{\;\;}|@{\;\;}c@{\;\;}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \multicolumn{2}{@{}c}{} \\ \hline
+      \rule{0pt}{10pt}$37$  & $155$   & $1,57002$     & $+$ & \\
+      $482$ & $39$    & $2,68340$     & $+$ & \\
+      $0$   & $04692$ & $0,67136 - 2$ & $+$ & \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$Z$} & $4,92478 - 2$ & & $+$ \\ \hline
+      \rule{0pt}{10pt}$485$ & $36$    & $2,68606$     & $+$ & \\
+      $0$   & $5273$  & $0,72206 - 1$ & $+$ & \\
+      $3$   & $3647$  & $0,52695$     & $+$ & \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$N$} & $3,93507 - 1$ & & $-$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$\text{Br}$} & $0,98971 - 1$ & \multicolumn{2}{@{}l}{\;$\cdot\;6$} \\[2pt]
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\doppelunter{$x = 0,86748$}} & \multicolumn{3}{@{}l}{$5,93826 - 6 = 0,93826 - 1$}
+    \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Logarithmische Berechnung von Wurzeln}
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=6pt, topsep=2pt]
+  \item \textit{Man bestimme $x = \sqrt[3]{267,45}$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}c@{\quad}|@{\quad}l@{\quad}|@{\;\;}l@{\qquad}}
+      Num & Log & \\ \hline
+      \rule{0pt}{10pt}$267,45$ & $2,42724$ & $:\;3$ \\[2pt]
+      \doppelunter{$x = 6,4429$} & $0,80908$ &
+    \end{tabular}
+
+  \item \textit{Man bestimme $x = \sqrt[7]{1,3652 \cdot 10^{-11}}$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}c@{\quad}|@{\quad}l@{\;\;}|@{\;\;}l@{\qquad}}
+      Num & Log & \\ \hline
+      \rule{0pt}{15pt}$1,3652 \cdot 10^{-11}$ & $\overset{3}{\cancel{0}},13519 - \overset{14}{\cancel{11}}$ & $:\;7$ \\[2pt]
+      \doppelunter{$x = 0,028047$} & $0,44788 - 2$ &
+    \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+\anmerkung Da die negative Kennziffer ihrer Bedeutung nach nur eine ganze Zahl sein kann, ist sie gegebenenfalls vor der Division durch den Wurzelexponenten so umzuformen, daß die Division ganzzahlig aufgeht (vgl.\ Beispiel~2!).
+
+\begin{beispiel}[3]
+\aufgabentext{Man berechne $x = \sqrt[3]{\left(\dfrac{7,35 \cdot 13,68 \cdot 864,3}{24,59 \cdot 93,35 \cdot 7082,6}\right)^2}$!}
+
+% -----------------------------------------------------------------------------
+% Original S. 141
+% -----------------------------------------------------------------------------
+\loesung
+
+\smallskip
+\noindent\hspace*{10mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\;\;}|@{\;\;}c@{\;\;}|@{\;\;}c@{\;\;}}
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \multicolumn{2}{@{}c}{} \\ \hline
+  \rule{0pt}{10pt}$7$    & $35$ & $0,86629$ & $+$ & \\
+  $13$   & $68$ & $1,13609$ & $+$ & \\
+  $864$  & $3$  & $2,93666$ & $+$ & \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{15pt}\hspace*{3mm}$Z$} & $\overset{7}{4},93904\;\overset{-3}{\phantom{-3}}$ & & $+$ \\ \hline
+  \rule{0pt}{10pt}$24$   & $59$ & $1,39076$ & $+$ & \\
+  $93$   & $35$ & $1,97011$ & $+$ & \\
+  $7082$ & $6$  & $3,85020$ & $+$ & \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$N$} & $7,21107$ & & $-$ \\ \hline
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$\text{Br}$} & $0,72797 - 3$ & \multicolumn{2}{@{}l}{\;$\cdot\;2$} \\
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}$(\text{Br})^2$} & $1,45594 - 6$ & \multicolumn{2}{@{}l}{\;$:\;3$} \\[2pt]
+  \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\doppelunter{$x = 0,030571$}} & $0,48531 - 2$ & \multicolumn{2}{@{}l}{}
+\end{tabular}
+\end{beispiel}
+
+\subsection{Logarithmische Berechnung komplizierterer Ausdrücke}
+
+Bei technischen Problemen, vor allem in der Wärmelehre, treten häufig Potenzen auf, deren Hochzahlen Dezimalbrüche sind.
+
+\begin{beispiele}
+\noindent\begin{enumerate}[label=\arabic*., leftmargin=1.5em, itemsep=6pt, topsep=2pt]
+  \item \textit{Man bestimme $x = \left(\dfrac{35,24}{24,75}\right)^{1,4}$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\quad}|@{\;\;}l@{\quad}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+      \rule{0pt}{10pt}$35$ & $24$ & $1,54704$ & $+$ \\
+      $24$ & $75$ & $1,39358$ & $-$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$\text{Br}$} & $0,15346$ & $\cdot\;1,4$ \\[2pt]
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\doppelunter{$x = 1,6400$}} & $0,21484$ &
+    \end{tabular}
+
+  \item \textit{Man berechne $x = \left(\dfrac{0,00372}{0,01764}\right)^{1,147}$!}
+    \loesung
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\;\;}|@{\;\;}l@{}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+      \rule{0pt}{10pt}$0$ & $00372$ & $0,57054 - 3$ & $+$ \\
+      $0$ & $01764$ & $0,24650 - 2$ & $-$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$\text{Br}$} & $0,32404 - 1$ & $\cdot\;1,147$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}\hspace*{3mm}$(\text{Br})^{1,147}$} & \multicolumn{2}{@{}l}{$0,37167 - 1,147$} \\
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{} & \multicolumn{2}{@{}l}{$-0,147\phantom{00} + 0,147$} \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{11pt}\doppelunter{$x = 0,16775$}} & \multicolumn{2}{@{}l}{$0,22467 - 1$}
+    \end{tabular}
+
+% -----------------------------------------------------------------------------
+% Original S. 142
+% -----------------------------------------------------------------------------
+    \smallskip
+    Nebenrechnung zur Ermittlung des Produkts (Pr) $0,32404 \cdot 1,147$:
+
+    \smallskip
+    \noindent\hspace*{8mm}\begin{tabular}{@{}r@{,}l@{\quad}|@{\quad}l@{\;\;}|@{\;\;}c@{\qquad}}
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\hspace*{3mm}Num} & Log & \\ \hline
+      \rule{0pt}{10pt}$0$ & $32404$ & $0,51060 - 1$ & $+$ \\
+      $1$ & $147$   & $0,05956$     & $+$ \\ \hline
+      \multicolumn{2}{@{}l@{\quad}|@{\quad}}{\rule{0pt}{10pt}$\text{Pr:}\;\;0,37167$} & $0,57016 - 1$ &
+    \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+\anmerkung Da durch die Multiplikation der negativen Kennziffer mit der gebrochenen Hochzahl ein Dezimalbruch entstand, mußte der Logarithmus des Ergebnisses erst noch so umgeformt werden, daß sich eine ganzzahlige negative Kennziffer ergab. (Vor- und drittletzte Zeile des Rechenschemas der Hauptrechnung.)
+
+\begin{beispiel}[3]
+\aufgabentext{Man berechne $x = \sqrt[3]{\dfrac{16,24^2 \cdot \sqrt[4]{276,4} \cdot 23,4^3}{472,5^2 \cdot 23,7^4 \cdot \sqrt[3]{982,3}}}$!}
+\loesung
+
+\smallskip
+\noindent\hspace*{4mm}\begin{tabular}{@{}c@{\;\;}|@{\;\;}l@{\;\;}l@{\;\;}|@{\;\;}l@{\;\;}|@{\;\;}c@{\;\;}|@{\;\;}l@{}}
+  Num & \multicolumn{5}{c}{Log} \\ \hline
+  \rule{0pt}{11pt}$16,24^2$         & $1,21059$ & $\cdot\;2$ & $2,42118$ & $+$ & \\
+  $\sqrt[4]{276,4}$ & $2,44154$ & $:\;4$     & $0,61039$ & $+$ & \\
+  $23,4^3$          & $1,36922$ & $\cdot\;3$ & $4,10766$ & $+$ & \\ \hline
+  \rule{0pt}{15pt}$Z$ & & & $\overset{12}{\cancel{7}},13923\;\overset{-5}{\phantom{-5}}$ & & $+$ \\ \hline
+  \rule{0pt}{11pt}$472,5^2$         & $2,67440$ & $\cdot\;2$ & $5,34880$ & $+$ & \\
+  $23,7^4$          & $1,37475$ & $\cdot\;4$ & $5,49900$ & $+$ & \\
+  $\sqrt[3]{982,3}$ & $2,99224$ & $:\;3$     & $0,99741$ & $+$ & \\ \hline
+  \rule{0pt}{10pt}$N$ & & & $11,84521$ & & $-$ \\ \hline
+  \rule{0pt}{15pt}$\text{Br}$ & & & $\overset{1}{\cancel{0}},29402 - \overset{6}{\cancel{5}}$ & & $:\;3$ \\[2pt]
+  \doppelunter{$x = 0,026999$} & & & $0,43134 - 2$ & \multicolumn{2}{@{}l}{}
+\end{tabular}
+\end{beispiel}
+
+Wenn in einer Aufgabe Summen oder Differenzen auftreten, die sich nicht in ein Produkt umformen lassen, muß die logarithmische Berechnung der Summanden einzeln erfolgen.
+
+\begin{beispiel}[4]
+\aufgabentext{Man berechne $x = \dfrac{\sqrt[3]{0,09325} - \sqrt{0,004701}}{\sqrt[5]{0,000973}}$!}
+
+% -----------------------------------------------------------------------------
+% Original S. 143
+% -----------------------------------------------------------------------------
+\loesung
+
+\smallskip
+\noindent\hspace*{4mm}\begin{tabular}{@{}l@{\;\;}|@{\;\;}l@{\;\;}|@{\;\;}c@{\;\;}|@{\;\;}l@{\;\;}|@{\;\;}c@{}}
+  \hspace*{3mm}Num & \multicolumn{4}{c}{Log} \\ \hline
+  \rule{0pt}{10pt}$0,09325$                     & $1,96965 - 3$ & $:\;3$ & & \\
+  $\sqrt[3]{0,09325} = 0,45347$ & $0,65655 - 1$ & & & \\ \hline
+  \rule{0pt}{10pt}$0,004701$                    & $1,67219 - 4$ & $:\;2$ & & \\
+  $\sqrt{0,004701} = 0,06857$   & $0,83610 - 2$ & & & \\ \hline
+  \rule{0pt}{10pt}\hspace*{10mm}$Z = 0,38490$ & & & $0,58535 - 1$ & $+$ \\
+  \hspace*{10mm}$\sqrt[5]{0,000973}$ & $1,98811 - 5$ & $:\;5$ & $0,39762 - 1$ & $-$ \\ \hline
+  \rule{0pt}{11pt}\hspace*{10mm}\doppelunter{$x = 1,5407$} & \multicolumn{2}{@{}l|@{\;\;}}{} & \multicolumn{2}{@{}l}{$0,18773$}
+\end{tabular}
+\end{beispiel}
+
+\anmerkung Die logarithmische Berechnung der Quadratwurzel ergibt genauer den Wert $0,068566$. Da aber die dritte Wurzel nur bis zur fünften Stelle hinter dem Komma genau angegeben werden kann, muß auch die Quadratwurzel auf diese Stellenzahl gerundet werden.
+
+\section{Ausblick auf andere Logarithmensysteme}
+
+Alle bisherigen Aufgaben wurden mit Logarithmen zur Basis $10$, mit den dekadischen Logarithmen, gelöst. Dieses Logarithmensystem ist für das praktische Zahlenrechnen deshalb besonders geeignet, weil man für alle Zahlen mit der gleichen Ziffernfolge -- unabhängig von der Kommastellung -- denselben Zahlenwert aus der Logarithmentafel entnehmen kann und man dazu dann nur noch die zugehörige Kennziffer festlegen muß.
+
+Logarithmensysteme mit einer von $10$ verschiedenen Basis besitzen diese vorteilhafte Eigenschaft nicht.
+
+Es sei aber darauf hingewiesen, daß sich jede positive Zahl $\ne 1$ als Basis für ein Logarithmensystem eignet, mit dem man dann nach den gleichen Logarithmengesetzen rechnen kann. Es ist nur zu beachten, daß innerhalb einer Rechnung nicht mit Logarithmen aus verschiedenen Logarithmensystemen gerechnet werden darf. Auf die Zusammenhänge zwischen den verschiedenen Logarithmensystemen soll im Rahmen dieses Buches nicht eingegangen werden.
+
+% =============================================================================
+% Aufgaben 180 bis 212 (Original S. 143--148)
+% =============================================================================
+\begin{aufgabenblock}{180}{212}
+\settasks{after-item-skip=1.0pt, before-skip=1pt, after-skip=1pt}
+\renewcommand{\aufgabe}[1][]{%
+  \par\needspace{2.5\baselineskip}\vspace{2pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+\aufgabe Die folgenden Potenzgleichungen sind in Logarithmengleichungen umzuwandeln:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $2^4 = 16$
+  \task $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$
+  \task $0,2^{-2} = 25$
+  \task $(-5)^2 = 25$
+  \task $6^{-2} = \dfrac{1}{36}$
+  \task $a^{-7} = x$
+  \task $8^3 = 512$
+  \task $x^0 = 1$
+  \task*(2) $0,01^4 = 0,00000001$
+  \task*(2) $(-3)^{-x} = -y$
+\end{tasks}
+
+\aufgabe Es ist nachzuprüfen, ob die folgenden Logarithmen stimmen:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\log_4 64 \stackrel{?}{=} 3$
+  \task $\log_{10} 100 \stackrel{?}{=} 2$
+  \task $\log_{50} 50 \stackrel{?}{=} 1$
+  \task $\log_{0,5} 0,25 \stackrel{?}{=} 2$
+  \task $\log_{0,2} 5 \stackrel{?}{=} 1$
+  \task $\log_{0,5} 8 \stackrel{?}{=} -4$
+  \task*(2) $\log_{10} 0,0000001 \stackrel{?}{=} -7$
+  \task $\log_{\frac{1}{k}} k^2 \stackrel{?}{=} -2$
+  \task $\log_{625} 5 \stackrel{?}{=} 0,25$
+  \task*(2) $\log_2 0,7071 \stackrel{?}{=} -\dfrac{1}{2}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 144
+% -----------------------------------------------------------------------------
+\aufgabe Die Wurzelgleichungen sind in Logarithmengleichungen umzuwandeln:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\sqrt{64} = 8$
+  \task $\sqrt[5]{243} = 3$
+  \task $\sqrt[3]{0,001} = 0,1$
+  \task $\sqrt[8]{390\ts 625} = 5$
+  \task $\sqrt[p]{k} = q$
+  \task*(3) $\sqrt[3]{a^2} = b$
+  \task $\sqrt[4]{\dfrac{1}{x}} = y$
+  \task $\sqrt[n]{p^6} = r$
+  \task $\sqrt[k]{\dfrac{1}{m}} = n$
+  \task $\sqrt[r]{\dfrac{1}{s^3}} = t$
+\end{tasks}
+
+\aufgabe Bestimme den Wert folgender Logarithmen:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\log_3 81$
+  \task $\log_{0,5} \dfrac{1}{64}$
+  \task $\log_{10} 0,0001$
+  \task $\log_{0,07} 0,0049$
+  \task $\log_9 6561$
+  \task $\log_6 6$
+  \task $\log_4 \dfrac{1}{4}$
+  \task $\log_4 0,0625$
+  \task $\log_a \dfrac{1}{a}$
+  \task $\log_q \dfrac{1}{q^n}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\log_4 2$
+  \task $\log_{81} 3$
+  \task $\log_{64} 0,5$
+  \task $\log_{100} 0,1$
+  \task $\log_{729} 1$
+  \task $\log_5 0,008$
+  \task $\log_9 (-81)$
+  \task $\log_{27} 3$
+  \task*(2) $\log_{70} 8,3666$
+  \task*(2) $\log_{3,42} \dfrac{1}{40,001688}$
+\end{tasks}
+
+\aufgabe Bestimme $x$ aus folgenden Gleichungen:
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\log_2 x = 5$
+  \task $\log_6 x = 6$
+  \task $\log_{64} x = \dfrac{1}{3}$
+  \task $\log_x 25 = 2$
+  \task $\log_x 0,5 = -1$
+  \task $\log_3 x = -2$
+  \task $\log_{\frac{1}{2}} x = -10$
+  \task $\log_{\frac{1}{9}} x = -0,5$
+  \task*(2) $\log_x 0,000001 = -6$
+  \task*(2) $\log_x a = 1$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](4)
+  \task $\log_9 x = 1$
+  \task $\log_{0,3} x = 4$
+  \task $\log_{2401} x = -\dfrac{1}{4}$
+  \task $\log_x 2197 = 3$
+  \task $\log_x \dfrac{1}{a} = -1$
+  \task $\log_m m^3 = x$
+  \task $x = \log_r \sqrt[n]{r}$
+  \task $\log_2 x = 4$
+  \task $\log_x 243 = 5$
+  \task*(3) $x = \log_c \dfrac{1}{c} + \log_{\frac{1}{c}} c$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](3)
+  \task $x = \log_p \dfrac{1}{p^4}$
+  \task $\log_4 x = 0,5$
+  \task $\log_x 4096 = 6$
+  \task $x = \log_a \dfrac{1}{\sqrt[n]{a^m}}$
+  \task $\log_3 x = -1$
+  \task $\log_{64} x = -\dfrac{1}{3}$
+  \task $\log_x 19\ts 683 = 9$
+  \task $x = \log_k \dfrac{1}{k^n}$
+  \task $\log_x 1 = 0$
+  \task $x = \log_5 0,0016$
+\end{tasks}
+
+\aufgabe Für die Basis $2$ sind die Logarithmen folgender Zahlen zu bestimmen:
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $16$
+  \task $64$
+  \task $2$
+  \task $0,5$
+  \task $\dfrac{1}{32}$
+  \task $1,4142$
+  \task $0,25$
+  \task $-32$
+  \task $1024$
+  \task $1,2599$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 145
+% -----------------------------------------------------------------------------
+\aufgabe Für die Basis $0,5$ sind die Logarithmen folgender Zahlen zu bestimmen:
+\begin{tasks}[after-item-skip=5pt](5)
+  \task $1$
+  \task $\sqrt{2}$
+  \task $2$
+  \task $\sqrt[5]{2^7}$
+  \task $16$
+  \task $0,125$
+  \task $\sqrt{2^{10}}$
+  \task $256$
+  \task $0,5$
+  \task $0,7071$
+\end{tasks}
+
+\aufgabe Folgende Ausdrücke sind soweit wie möglich aufzuspalten:
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\log_a \dfrac{x^2 \sqrt{y}}{z^3 \cdot \sqrt[4]{u}}$
+  \task $\log_m \dfrac{3 u^2}{4 \sqrt{v}}$
+  \task $\log_p \sqrt{\dfrac{4 a^3 \cdot \sqrt{p}}{b^5 q^7}}$
+  \task $\log_{10} \dfrac{x^2 - y^2}{x^2 + y^2}$
+  \task $\log_c (x + y)$
+  \task $\log_x \dfrac{5}{x^2 \cdot y^3}$
+  \task $\log_y \dfrac{a \cdot \sqrt{b}}{c^2}$
+  \task $\log_r \left(x \cdot \sqrt[8]{x + y}\right)$
+  \task $\log_5 (3 a)^5$
+  \task $\log_y \dfrac{1}{\sqrt[4]{x^5 y^3}}$
+\end{tasks}
+
+\aufgabe Zu einem einzigen Logarithmus ist zusammenzufassen:
+\begin{tasks}[after-item-skip=6pt](2)
+  \task $\log_k a + \log_k b - \log_k c - \log_k d$
+  \task $2 \cdot \log_a x + 3 \cdot \log_a y - \log_a u - 4 \cdot \log_a v$
+  \task $\dfrac{1}{2} \cdot \log_x u + \dfrac{1}{3} \cdot \log_x v$
+  \task $\dfrac{1}{2} \cdot \left(\log_x u + \dfrac{1}{3} \cdot \log_x v\right)$
+  \task* $\dfrac{1}{3} \cdot \log_m a - \dfrac{1}{4} \cdot \log_m b + \dfrac{2}{3} \cdot \log_m c - \dfrac{3}{4} \cdot \log_m d$
+  \task $p \cdot \log_a q - q \cdot \log_a p$
+  \task $-k \cdot \log_z x - \dfrac{1}{k} \cdot \log_z y$
+  \task* $n \cdot \log_r a + (n - 1) \cdot \log_r b + (n - 2) \cdot \log_r c$
+  \task $\dfrac{p}{q} \cdot \log_z r - \dfrac{q}{p} \cdot \log_z s$
+  \task $\dfrac{b}{a} \cdot \log_d c + \dfrac{b}{c} \cdot \log_d a - \dfrac{c}{a} \cdot \log_d b - 3$
+\end{tasks}
+
+\aufgabe Mit Hilfe von $\lg 4,036 = 0,60595$ sind folgende Logarithmen zu ermitteln:
+\begin{tasks}(4)
+  \task $\lg 403,6$
+  \task $\lg 403\ts 600$
+  \task $\lg 0,4036$
+  \task $\lg 4036$
+  \task $\lg 0,004036$
+  \task $\lg 40,36$
+  \task $\lg 0,04036^2$
+  \task $\lg \sqrt{40360}$
+  \task $\lg 0,0004036^3$
+  \task $\lg \sqrt[3]{4,036}$
+\end{tasks}
+
+\aufgabe Welche Kennziffern gehören zu den Logarithmen folgender Zahlen:
+\begin{tasks}(3)
+  \task $72,5$
+  \task $0,000004$
+  \task $1,00000063$
+  \task $37120,6$
+  \task $200,75$
+  \task $0,001000000084$
+  \task $0,04736$
+  \task $18003259$
+  \task $9$
+  \task $0,000100054$
+\end{tasks}
+
+\aufgabe Welche Stellenzahl besitzt der Numerus, wenn die Kennziffer des dekadischen Logarithmus folgenden Wert besitzt:
+\begin{tasks}(5)
+  \task $4$
+  \task $0$
+  \task $17$
+  \task $2$
+  \task $-1$
+  \task $-3$
+  \task $1$
+  \task $n$
+  \task $-2$
+  \task $-k$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 146
+% -----------------------------------------------------------------------------
+\aufgabe Bestimme folgende Logarithmen:
+\begin{tasks}(4)
+  \task $\lg 60,05$
+  \task $\lg 947\ts 000$
+  \task $\lg 120\ts 400\ts 000$
+  \task $\lg 725,6$
+  \task $\lg 9333$
+  \task $\lg 7,766$
+  \task $\lg 45720$
+  \task $\lg 10,01$
+  \task $\lg 0,2239$
+  \task $\lg 0,005784$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(3)
+  \task $\lg 0,001234$
+  \task $\lg (2,345 \cdot 10^{-8})$
+  \task $\lg 0,9999$
+  \task $\lg 0,008319$
+  \task $\lg 0,000\ts 045\ts 700$
+  \task $\lg 23$
+  \task $\lg 1,2$
+  \task $\lg 0,005$
+  \task $\lg 0,07009$
+  \task* $\lg 0,000\ts 000\ts 000\ts 000\ts 000\ts 000\ts 000\ts 004579$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $\lg 1956$
+  \task $\lg 0,2456$
+  \task $\lg 91200$
+  \task $\lg 735400$
+  \task $\lg (4 \cdot 10^{-6})$
+  \task $\lg 0,000\ts 000\ts 087$
+  \task $\lg 17,18$
+  \task $\lg 229,8$
+  \task $\lg 8,319$
+  \task $\lg 0,09333$
+\end{tasks}
+
+\aufgabe Bestimme die Numeri zu folgenden Logarithmen:
+\begin{tasks}(4)
+  \task $4,91286$
+  \task $0,62066$
+  \task $2,51746$
+  \task $0,99978 - 4$
+  \task $0,90956 - 7$
+  \task $12,66001$
+  \task $0,00043 - 5$
+  \task $0,60065 - 1$
+  \task $3,92101$
+  \task $0,68833 - 2$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $0,44654 - 3$
+  \task $1,81358$
+  \task $0,72477 - 10$
+  \task $0,59373 - 8$
+  \task $18,00000$
+  \task $0,01030 - 8$
+  \task $0,20003 - 2$
+  \task $7,77779$
+  \task $0,99991 - 1$
+  \task $2,26269$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(4)
+  \task $0,92210$
+  \task $0,33304 - 2$
+  \task $0,96459 - 4$
+  \task $5,69399$
+  \task $3,76035$
+  \task $0,55558 - 7$
+  \task $1,93982$
+  \task $0,49248 - 5$
+  \task $0,01072 - 10$
+  \task $0,99961 - 1$
+\end{tasks}
+
+\aufgabe Bestimme folgende Logarithmen (Berücksichtigung der letzten Stelle durch Interpolation)
+\begin{tasks}(4)
+  \task $\lg 13\ts 574$
+  \task $\lg 648,72$
+  \task $\lg 9746\ts 500$
+  \task $\lg 72547$
+  \task $\lg 813070$
+  \task $\lg 60,002$
+  \task $\lg 851174$
+  \task $\lg 4,0047$
+  \task $\lg 61\ts 659\ts 000$
+  \task $\lg 72,448$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(3)
+  \task $\lg 0,0032894$
+  \task $\lg 0,072648$
+  \task $\lg (2,6304 \cdot 10^{-6})$
+  \task $\lg 0,12006$
+  \task $\lg 853,08$
+  \task $\lg 630,02$
+  \task $\lg 0,579268431$
+  \task $\lg 12884$
+  \task $\lg 0,000\ts 0074652$
+  \task* $\lg 0,000\ts 001584\ts 927403$
+\end{tasks}
+
+\aufgabe Bestimme die Numeri folgender Logarithmen:
+\begin{tasks}(5)
+  \task $3,81375$
+  \task $5,93780$
+  \task $1,96999$
+  \task $0,50000$
+  \task $2,75000$
+  \task $0,91010 - 3$
+  \task $4,80225$
+  \task $0,79004$
+  \task $0,36250 - 2$
+  \task $0,15000$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}(5)
+  \task $0,10000$
+  \task $4,47648$
+  \task $0,66667$
+  \task $1,71595$
+  \task $3,81950$
+  \task $0,01000 - 4$
+  \task $0,57973 - 4$
+  \task $0,25000$
+  \task $0,99999 - 1$
+  \task $0,33333 - 3$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 147
+% -----------------------------------------------------------------------------
+\aufgabe Berechne logarithmisch und führe eine Kontrollrechnung mit dem Rechenstab durch:
+\begin{tasks}(3)
+  \task $463,27 \cdot 12,753$
+  \task $0,1746 \cdot 0,563 \cdot 0,00387$
+  \task $28,64 \cdot 0,0253 \cdot 0,187$
+  \task* $933,28 \cdot 0,00369 \cdot 0,02758 \cdot 0,18624 \cdot 35,271 \cdot 285,09$
+  \task* $638,45 \cdot 2946,4 \cdot 12,402 \cdot 0,00036 \cdot 0,75243$
+  \task* $1765 \cdot 698,23 \cdot 3,4165 \cdot 0,94124 \cdot 0,0061447$
+  \task* $0,2468 \cdot 13,579 \cdot 0,8423 \cdot 0,00096543$
+  \task* $0,00356 \cdot 0,000\ts 7214 \cdot 98,325 \cdot 124,25$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\dfrac{1247,4}{936,26}$
+  \task $\dfrac{1,6745}{82946}$
+  \task $\dfrac{357,24}{0,005367}$
+  \task $\dfrac{0,004670}{0,000579}$
+  \task $\dfrac{0,000\ts 013050}{0,007004}$
+  \task $\dfrac{1}{0,00823}$
+  \task* $\dfrac{0,002746 \cdot 0,000\ts 3914 \cdot 0,9375 \cdot 0,000\ts 07526}{0,000\ts 7483 \cdot 0,001846 \cdot 0,002549 \cdot 0,01957}$
+  \task* $\dfrac{36,72 \cdot 1746 \cdot 0,836}{0,2548 \cdot 100,35 \cdot 8,004}$
+  \task* $\dfrac{1745 \cdot 9472 \cdot 24,73 \cdot 1408 \cdot 3724}{9752 \cdot 3784 \cdot 2,467 \cdot 358,2 \cdot 973,5}$
+  \task* $\dfrac{3,0006 \cdot 0,0072003 \cdot 26,007}{34,06 \cdot 29,031}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](4)
+  \task $0,000\ts 3862^3$
+  \task $1,256^{10}$
+  \task $0,8947^{21}$
+  \task $1,0001^{10\ts 000}$
+  \task*(2) $\left(\dfrac{0,003752 \cdot 738,1 \cdot 0,4673}{31,25 \cdot 0,008124 \cdot 0,03625}\right)^2$
+  \task*(2) $\left(\dfrac{376,8 \cdot 4903 \cdot 8006 \cdot 0,3645}{20,48 \cdot 45004 \cdot 60325 \cdot 0,00412}\right)^4$
+  \task*(2) $\left(\dfrac{7,25 \cdot 3,126 \cdot 0,172}{0,063 \cdot 34,62 \cdot 5,12}\right)^8$
+  \task*(2) $\left(\dfrac{7,285 \cdot 24,036}{3,628}\right)^2$
+  \task*(2) $\left(\dfrac{0,0837}{0,0432 \cdot 6,513}\right)^4$
+  \task*(2) $\left(\dfrac{0,4325 \cdot 7,316}{24,51 \cdot 0,9863}\right)^5$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=5pt](3)
+  \task $\sqrt[3]{186,43}$
+  \task $\sqrt[4]{1957,8}$
+  \task $\sqrt[12]{2}$
+  \task $\sqrt[6]{12,645}$
+  \task $\sqrt{0,000826}$
+  \task $\sqrt[3]{0,000\ts 009723}$
+  \task $\sqrt[5]{0,000\ts 001\ts 642}$
+  \task $\sqrt{0,000\ts 000\ts 197423}$
+  \task $\sqrt[10]{0,1}$
+  \task $\sqrt[6]{0,0005}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](2)
+  \task $\sqrt[4]{42,6 \cdot 97,3 \cdot 62,1 \cdot 50,08}$
+  \task $\sqrt[3]{\dfrac{17,42 \cdot 9,235 \cdot 482,3}{0,00316 \cdot 0,000\ts 1004}}$
+  \task* $\sqrt[7]{\left(\dfrac{0,382 \cdot 6,415 \cdot 106,4 \cdot 0,8102}{0,008573 \cdot 19,37 \cdot 72,08 \cdot 4,03}\right)^4}$
+  \task* $\sqrt[12]{\left(\dfrac{403,2 \cdot 186,37 \cdot 92,14 \cdot 0,6245}{641,8 \cdot 203,5 \cdot 1592 \cdot 0,0052}\right)^5}$
+  \task $\sqrt[7]{\left(\dfrac{1,293 \cdot 0,7602 \cdot 0,00349}{36,07 \cdot 8,603 \cdot 0,01007}\right)^3}$
+  \task $\sqrt[3]{\dfrac{1}{79,25}}$
+  \task $\sqrt[4]{\dfrac{1}{0,00736^3}}$
+  \task $\sqrt{\dfrac{62,36 \cdot 0,725}{1986 \cdot 432,3}}$
+  \task* $\sqrt[8]{\left(\dfrac{1926 \cdot 63,24 \cdot 0,8204}{615 \cdot 8,925 \cdot 0,00124}\right)^5}$
+  \task* $\sqrt[10]{\left(\dfrac{0,608 \cdot 0,3007 \cdot 0,01264 \cdot 0,0073}{14,86 \cdot 9,072 \cdot 0,8001 \cdot 0,006009}\right)^3}$
+\end{tasks}
+
+% -----------------------------------------------------------------------------
+% Original S. 148
+% -----------------------------------------------------------------------------
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=6pt](3)
+  \task $\left(\dfrac{184,2}{275,9}\right)^{0,736}$
+  \task $\left(\pi \cdot \dfrac{0,7263}{0,0625}\right)^{1,2}$
+  \task $\left(\dfrac{0,124 \cdot 0,873}{0,075 \cdot 0,436}\right)^{0,841}$
+  \task $\left(\dfrac{12,53}{84,06}\right)^{0,448}$
+  \task $\left(\dfrac{0,001206}{0,07924}\right)^{4,128}$
+  \task $0,0072^{-0,631}$
+  \task $\left(\dfrac{3,716 \cdot 1,419}{6,028 \cdot 2,513}\right)^{0,41}$
+  \task $\left(\dfrac{271,26}{398,04}\right)^{0,8372}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=8pt](2)
+  \task $\sqrt[3]{\dfrac{62,05^2 \cdot \sqrt[3]{0,0314} \cdot 120,04^3}{147,2^3 \cdot 40,57^4 \cdot \sqrt{25,64}}}$
+  \task $\left(\dfrac{23,5^3 \cdot 17,24^2}{79,8^2 \cdot 8,07^3}\right)^2$
+  \task $\left(\dfrac{\sqrt{1,076} \cdot \sqrt[3]{0,034}}{\sqrt[4]{0,6807} \cdot \sqrt[5]{0,00082}}\right)^3$
+  \task $\sqrt[4]{\dfrac{0,06701 \cdot 6,304^3}{12,635^2 \cdot 1,006^4}}$
+  \task* $\sqrt[5]{\left(\dfrac{31,06^2 \cdot 753,4^3 \cdot \sqrt[6]{7905} \cdot \sqrt[3]{0,0162}}{9,658^3 \cdot \sqrt[5]{972,3} \cdot \sqrt[4]{0,002024} \cdot 86,03^4}\right)^4}$
+\end{tasks}
+
+\aufgabe Desgl.
+\begin{tasks}[after-item-skip=8pt](1)
+  \task $\dfrac{\sqrt[3]{102,4} - \sqrt{10,24}}{1,024^4}$
+  \task $\sqrt[3]{\left(\dfrac{0,074^2 \cdot 6,285^3}{0,602^3 \cdot \sqrt{596,2}} + \dfrac{1,001^5 \cdot 0,0072^2}{0,095^4 \cdot \sqrt[3]{3,001}}\right)^2}$
+  \task $\left(\dfrac{7,125^2 \cdot \sqrt[3]{0,012}}{2,416^3 \cdot \sqrt{0,65}} + \sqrt{\dfrac{36,52^3 \cdot 4,619^2}{109,4^2 \cdot 45,07^3}}\right)^4$
+  \task $\sqrt[3]{\dfrac{4,36^2 \cdot 72,53^3}{\sqrt[3]{75,6 \cdot 604^2}}} + \sqrt{\dfrac{0,076^3 \cdot \sqrt{0,00129}}{0,0024^2 \cdot \sqrt[3]{0,0426}}}$
+  \task $\sqrt[3]{\left(\dfrac{26,48^3 \cdot \sqrt{782,4} \cdot 0,1845^4}{8,47^4 \cdot \sqrt[3]{1574} \cdot 0,0756^2}\right)^3 + \left(\dfrac{176,4^2 \cdot \sqrt[3]{67,23} \cdot 24,75^4}{25,76^3 \cdot \sqrt{30,27} \cdot 603,2^2}\right)^2}$
+\end{tasks}
+
+\end{aufgabenblock}

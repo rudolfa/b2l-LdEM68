@@ -1,0 +1,20 @@
+# Build-Artefakte & LaTeX-Hilfsdateien
+build/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.idx
+*.ilg
+*.ind
+*.out
+*.toc
+*.synctex.gz
+
+# Quell-Scan (nicht ins Repo)
+Lehrgang_der_Elementarmathematik_1968.pdf
+
+# Arbeitsnotizen / Python-Cache
+figures/kap12_inventory.md
+__pycache__/
+*.pyc

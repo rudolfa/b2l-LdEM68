@@ -1,0 +1,429 @@
+\chapter{Sätze vom rechtwinkligen Dreieck}
+
+\par\vspace{3pt}\noindent\textit{Definition:}
+\begin{merksatz}
+Unter der „Höhe des rechtwinkligen Dreiecks“ versteht man die auf die Hypotenuse bezogene Höhe. Sie teilt die Hypotenuse in die beiden \textbf{Hypotenusenabschnitte}\index{Hypotenusenabschnitte}.
+\end{merksatz}
+
+\begin{tcolorbox}[sharp corners, boxrule=0.55pt, colback=white, colframe=black, left=7pt, right=7pt, top=4pt, bottom=4pt, before skip=5pt, after skip=5pt]
+\textbf{Kathetensatz:}\index{Kathetensatz}\index{Euklid!I. Satz des} (I.\ Satz des \person{Euklid})\footnotemark
+
+\vspace{2pt}
+Im rechtwinkligen Dreieck ist das Quadrat einer Kathete gleich dem Produkt, gebildet aus der Hypotenuse und dem der Kathete anliegenden Hypotenusenabschnitt.
+\end{tcolorbox}
+\footnotetext{\person{Euklid} (365 bis 300 v.\,u.\,Z.) griechischer Mathematiker.}
+
+\textbf{Beweis:}\ Aus der Ähnlichkeit der beiden Teildreiecke mit dem Gesamtdreieck in Bild~\ref{fig:bild117} folgt
+\[
+  q : b = b : c \qquad \text{und} \qquad p : a = a : c,
+\]
+\begin{equation}\label{eq:kathetensatz}
+  \kastenformel{b^2 = cq} \qquad \kastenformel{a^2 = cp} \qquad \text{w.\,z.\,b.\,w.}
+\end{equation}
+
+\begin{tcolorbox}[sharp corners, boxrule=0.55pt, colback=white, colframe=black, left=7pt, right=7pt, top=4pt, bottom=4pt, before skip=5pt, after skip=5pt]
+\textbf{Höhensatz:}\index{Höhensatz}\index{Euklid!II. Satz des} (II.\ Satz des \person{Euklid})
+
+\vspace{2pt}
+Im rechtwinkligen Dreieck ist das Quadrat der Höhe gleich dem Produkt der beiden Hypotenusenabschnitte.
+\end{tcolorbox}
+
+\textbf{Beweis:}\ In Bild~\ref{fig:bild117} sind alle vorkommenden Dreiecke ähnlich, da sie in jeweils zwei Winkeln übereinstimmen.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild117}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild117.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.68\linewidth}
+  Aus der Ähnlichkeit beider Teildreiecke folgt
+  \[
+    h : p = q : h,
+  \]
+  \begin{equation}\label{eq:hoehensatz}
+    \kastenformel{h^2 = pq} \qquad \text{w.\,z.\,b.\,w.}
+  \end{equation}
+\end{minipage}\par\vspace{5pt}
+
+\begin{tcolorbox}[sharp corners, boxrule=0.55pt, colback=white, colframe=black, left=7pt, right=7pt, top=4pt, bottom=4pt, before skip=5pt, after skip=5pt]
+\textbf{Satz des \person{Pythagoras}:}\index{Pythagoras, Satz des}\footnotemark
+
+\vspace{2pt}
+Das Quadrat der Hypotenuse ist gleich der Summe der Quadrate der Katheten.
+\end{tcolorbox}
+\footnotetext{\person{Pythagoras} (um 500 v.\,u.\,Z.) griechischer Mathematiker.}
+
+\textbf{Beweis:}\ Durch Addition der beiden Gleichungen~(\ref{eq:kathetensatz}) erhält man
+\begin{align*}
+  a^2 + b^2 &= cp + cq, \\
+  a^2 + b^2 &= c(p + q),
+\end{align*}
+\begin{equation}\label{eq:pythagoras}
+  \kastenformel{a^2 + b^2 = c^2}\,.
+\end{equation}
+
+Das Produkt zweier Strecken kann auch als Fläche des von ihnen bestimmten Rechtecks aufgefaßt werden, bzw.\ das Quadrat einer Seite als Fläche des von ihr bestimmten Quadrates.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*., itemsep=4pt, topsep=2pt]
+  \item \textit{Die Diagonale eines Rechteckes mit den Seiten $a$ und $b$ ist zu berechnen!}
+
+  \textbf{Lösung:}\ (Bild~\ref{fig:bild118})
+  \begin{align*}
+    d^2 &= a^2 + b^2 \\
+    \doppelunter{d} &\doppelunter{{} = \sqrt{a^2 + b^2}}
+  \end{align*}
+  Ist $a = b$, so daß ein Quadrat vorliegt, ergibt sich:
+  \[
+    d = \sqrt{2a^2} = \doppelunter{a\sqrt{2}}
+  \]
+
+  \item \textit{Die Höhe eines gleichseitigen Dreiecks mit der Seite $a$ ist zu berechnen!}
+
+  \textbf{Lösung:}\ (Bild~\ref{fig:bild119})
+  \begin{align*}
+    h^2 &= a^2 - \left(\frac{a}{2}\right)^2 = \frac{3}{4}\,a^2 \\
+    \doppelunter{h} &\doppelunter{{} = \frac{a}{2}\sqrt{3}}
+  \end{align*}
+
+  \par\vspace{4pt}\noindent
+  \begin{minipage}[b]{0.30\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild118}%
+    \includegraphics[width=0.92\linewidth]{figures/scans/bild118.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.30\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild119}%
+    \includegraphics[width=0.88\linewidth]{figures/scans/bild119.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.30\linewidth}
+    \centering
+    \refstepcounter{buchbild}\label{fig:bild120}%
+    \includegraphics[width=0.88\linewidth]{figures/scans/bild120.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\par\vspace{4pt}
+
+  \item \textit{Der Umfang des in Bild~\ref{fig:bild120} dargestellten Drachenvierecks ist zu berechnen!}
+
+  \textbf{Lösung:}\ $U = 2s_1 + 2s_2$
+  \begin{align*}
+    s_1 &= \sqrt{a^2 + b^2}, \qquad s_2 = \sqrt{b^2 + c^2} \\
+    U &= 2\bigl(\sqrt{a^2 + b^2} + \sqrt{b^2 + c^2}\bigr)
+  \end{align*}
+  Zahlenbeispiel:
+  \begin{align*}
+    a &= 6\,\mathrm{m}, \qquad b = 8\,\mathrm{m}, \qquad c = 15\,\mathrm{m} \\
+    U &= 2\bigl(\sqrt{36\,\mathrm{m}^2 + 64\,\mathrm{m}^2} + \sqrt{64\,\mathrm{m}^2 + 225\,\mathrm{m}^2}\bigr) \\
+      &= 2\,(10\,\mathrm{m} + 17\,\mathrm{m}) \\
+      &= \doppelunter{54\,\mathrm{m}}
+  \end{align*}
+
+  \item \textit{Eine Leiter der Länge $l$ wird in der Entfernung $d$ von einer senkrechten Wand aufgestellt. In welcher Höhe $h$ berührt die Leiter die Wand? (Bild~\ref{fig:bild121})}
+
+  \textbf{Lösung:}\ $h^2 = l^2 - d^2$
+
+  Ausdrücke dieser Art lassen sich nach der dritten binomischen Formel sehr zweckmäßig in Produktgestalt umformen, so daß sie sich bequem logarithmisch oder mittels Rechenstabs berechnen lassen.
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.55\linewidth}
+    \begin{align*}
+      h^2 &= (l + d)(l - d) \\
+      h &= \sqrt{(l + d)(l - d)}
+    \end{align*}
+    Zahlenbeispiel:
+    \begin{align*}
+      l &= 6\,\mathrm{m}, \qquad d = 1,3\,\mathrm{m} \\
+      h &= \sqrt{7,3\,\mathrm{m} \cdot 4,7\,\mathrm{m}} \\
+        &\approx \sqrt{34,3\,\mathrm{m}^2} \approx \doppelunter{5,9\,\mathrm{m}}
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.40\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild121}%
+    \includegraphics[width=0.92\linewidth]{figures/scans/bild121.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\par\vspace{3pt}
+
+  \item \textit{Einem Quadrat mit der Seite $a$ ist ein gleichseitiges Dreieck nach der in Bild~\ref{fig:bild122} angegebenen Weise einbeschrieben. Man berechne die Seite $b$ des Dreiecks in Abhängigkeit von $a$!}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.62\linewidth}
+    \textbf{Lösung:}\ Im Dreieck $CDE$ gilt mit $\overline{CD} = \overline{DE} = x$:
+    \[
+      2x^2 = b^2 \qquad \text{bzw.} \qquad x = \frac{b}{2}\sqrt{2}.
+    \]
+    Im Dreieck $ABC$ gilt:
+    \[
+      a^2 + (a - x)^2 = b^2
+    \]
+    und nach Ersetzen von $x$:
+    \begin{align*}
+      2a^2 - ab\sqrt{2} &= \frac{1}{2}\,b^2 \\
+      b^2 + 2\sqrt{2}\,ab - 4a^2 &= 0.
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}
+    \vspace{2pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild122}%
+    \includegraphics[width=0.85\linewidth]{figures/scans/bild122.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\par\vspace{2pt}
+
+  Die beiden Lösungen dieser quadratischen Gleichung in $b$ lauten
+  \[
+    b_1 = a\bigl(-\sqrt{2} + \sqrt{6}\bigr) \qquad \text{und} \qquad b_2 = a\bigl(-\sqrt{2} - \sqrt{6}\bigr).
+  \]
+  Die zweite Lösung ist negativ und scheidet aus, da sie in diesem Zusammenhang (als Länge einer Strecke) gegenstandslos ist. Somit verbleibt als Ergebnis:
+  \[
+    \doppelunter{b = a\bigl(\sqrt{6} - \sqrt{2}\bigr) \approx 1,035\,a.}
+  \]
+
+  \item \textit{Man berechne die in dem gotischen Spitzbogen in Bild~\ref{fig:bild123} vorkommenden Kreisradien in Abhängigkeit von der Basislänge $b$!}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.62\linewidth}
+    \textbf{Lösung:}\ $\doppelunter{r_1 = b}$ \qquad und \qquad $\doppelunter{r_2 = \dfrac{1}{4}\,b}$
+
+    \vspace{2pt}
+    liest man sofort aus der Zeichnung ab.
+
+    Im Dreieck $ACD$ gilt:
+    \[
+      \overline{CD}^2 = \overline{AD}^2 - \overline{AC}^2.
+    \]
+    Im Dreieck $BCD$ gilt:
+    \[
+      \overline{CD}^2 = \overline{BD}^2 - \overline{BC}^2.
+    \]
+    Durch Gleichsetzen der rechten Seiten erhält man:
+    \begin{align*}
+      \overline{AD}^2 - \overline{AC}^2 &= \overline{BD}^2 - \overline{BC}^2 \\
+      (b - r_3)^2 - \left(\frac{b}{2}\right)^2 &= \left(\frac{b}{4} + r_3\right)^2 - \left(\frac{b}{4}\right)^2 \\
+      b^2 - 2br_3 - \frac{b^2}{4} &= \frac{1}{2}\,br_3 \\
+      \doppelunter{r_3} &\doppelunter{{} = \frac{3}{10}\,b.}
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.34\linewidth}
+    \vspace{4pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild123}%
+    \includegraphics[width=0.88\linewidth]{figures/scans/bild123.png}\par
+    \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+\end{enumerate}
+\end{beispiele}
+
+\vspace{-4pt}
+\begin{aufgabenblock}{277}{306}
+\setlength{\parskip}{1.5pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe[277] Wie groß ist die eine Kathete $a$ eines rechtwinkligen Dreiecks, wenn die andere Kathete $b$ und die Hypotenuse $c$ folgende Abmessungen haben:
+\begin{tasks}(2)
+  \task $b = 11\,\mathrm{cm}$, \quad $c = 12,4\,\mathrm{cm}$
+  \task $b = 7,8\,\mathrm{cm}$, \quad $c = 9,8\,\mathrm{cm}$
+  \task $b = 4,53\,\mathrm{dm}$, \quad $c = 6,78\,\mathrm{dm}$
+  \task $b = 46,3\,\mathrm{m}$, \quad $c = 58,1\,\mathrm{m}$
+  \task $b = 0,832\,\mathrm{km}$, \quad $c = 0,986\,\mathrm{km}$
+  \task $b = 45,79\,\mathrm{mm}$, \quad $c = 74,35\,\mathrm{mm}$
+\end{tasks}
+
+\aufgabe[278] Wie groß ist die Hypotenuse $c$ eines rechtwinkligen Dreiecks, wenn die beiden Katheten $a$ und $b$ folgende Abmessungen haben:
+\begin{tasks}(2)
+  \task $a = 7,3\,\mathrm{cm}$, \quad $b = 2,1\,\mathrm{cm}$
+  \task $a = 85,3\,\mathrm{mm}$, \quad $b = 112,2\,\mathrm{mm}$
+  \task $a = 0,85\,\mathrm{m}$, \quad $b = 0,32\,\mathrm{m}$
+  \task $a = 4,321\,\mathrm{km}$, \quad $b = 7,845\,\mathrm{km}$
+  \task $a = 24,1\,\mathrm{dm}$, \quad $b = 12,4\,\mathrm{dm}$
+  \task $a = 0,85\,\mathrm{m}$, \quad $b = 0,76\,\mathrm{m}$
+\end{tasks}
+
+\aufgabe[279] Einem gleichschenklig-rechtwinkligen Dreieck (Bild~\ref{fig:bild124}) ist ein gleichseitiges Dreieck mit der Seite $b$ einbeschrieben. Drücke $b$ durch die Katheten $a$ des rechtwinkligen Dreiecks aus.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.57\linewidth}
+  \aufgabe[280] Einem gleichschenklig-rechtwinkligen Dreieck mit den Katheten $a$ (Bild~\ref{fig:bild125}) ist ein gleichseitiges Dreieck mit der Seite $b$ einbeschrieben. Drücke $b$ durch $a$ aus.
+
+  \aufgabe[281] Die Katheten eines rechtwinkligen Dreiecks stehen im Verhältnis $a : b = m : n = 3 : 4$. Wie groß sind seine Katheten $a$ und $b$ und sein Flächeninhalt $A$, wenn für die Hypotenuse $c = 8\,\mathrm{cm}$ angegeben ist?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.20\linewidth}
+  \vspace{2pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild124}%
+  \includegraphics[width=\linewidth]{figures/scans/bild124.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.20\linewidth}
+  \vspace{2pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild125}%
+  \includegraphics[width=\linewidth]{figures/scans/bild125.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\aufgabe[282] In welchem Verhältnis stehen die Katheten $a$ und $b$ eines rechtwinkligen Dreiecks, das einem gleichseitigen Dreieck flächengleich ist? Die Hypotenuse des rechtwinkligen Dreiecks sei $c = 8\,\mathrm{cm}$ und die Seite des gleichseitigen Dreiecks $d = 6\,\mathrm{cm}$.
+
+\aufgabe[283] Von einem rechtwinkligen Dreieck sind die Hypotenusenabschnitte $q = 4\,\mathrm{cm}$ und $p = 5\,\mathrm{cm}$ bekannt. Berechne die Katheten $a$ und $b$ und den Flächeninhalt $A$.
+
+\aufgabe[284] Von einem rechtwinkligen Dreieck sind die Höhe $h = 5\,\mathrm{cm}$ und der Hypotenusenabschnitt $q = 3\,\mathrm{cm}$ gegeben. Wie groß sind die Seiten $a$, $b$ und $c$ des Dreiecks und sein Flächeninhalt $A$?
+
+\aufgabe[285] Wie groß sind der Inkreisradius $r_i$ und der Ankreisradius $r_a$ eines rechtwinkligen Dreiecks mit den Katheten $a = 6\,\mathrm{cm}$ und $b = 8\,\mathrm{cm}$?
+
+\aufgabe[286] Berechne die Seite $x$ des einem rechtwinkligen Dreieck einbeschriebenen Quadrates (Bild~\ref{fig:bild126}). Drücke $x$
+\begin{tasks}(2)
+  \task durch die Katheten $a$ und $b$,
+  \task durch die Hypotenusenabschnitte $u$ und $v$ aus.
+\end{tasks}
+
+\aufgabe[287] Drücke $r_2$ im Bild~\ref{fig:bild127} durch $r_1$ aus.
+
+\aufgabe[288] Drücke die Stücke $h_1$, $h_2$ und $r_2$ im Bild~\ref{fig:bild128} durch $r_1$ aus.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild126}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild126.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.20\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild127}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild127.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild128}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild128.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.23\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild129}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild129.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\aufgabe[289] Drücke $r_2$, $r_3$ und $r_4$ im Bild~\ref{fig:bild129} durch $r_1$ aus.
+
+\aufgabe[290] Drücke $r_2$ und $r_3$ im Bild~\ref{fig:bild130} durch $r_1$ aus.
+
+\aufgabe[291] Von dem im Bild~\ref{fig:bild131} dargestellten Gefäß ist die Höhe $h$ zu bestimmen. Bekannt sind $g_1 = 6\,\mathrm{dm}$, $g_2 = 8\,\mathrm{dm}$ und $a = 5\,\mathrm{dm}$.
+
+\aufgabe[292] Wie groß ist die Höhe $h$ der im Bild~\ref{fig:bild132} gezeigten Leiter, wenn die Entfernung zwischen ihren Fußpunkten $s = 1,5\,\mathrm{m}$ und ihre Schenkellänge $l = 5\,\mathrm{m}$ beträgt?
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[b]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild130}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild130.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild131}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild131.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild132}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild132.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\aufgabe[293] Berechne die Stücke $b$, $c$ und $d$ des im Bild~\ref{fig:bild133} gezeigten Dachbinders aus den Stücken $a = 12\,\mathrm{m}$ und $h = 4\,\mathrm{m}$.
+
+\aufgabe[294] Die Kräfte $F_1 = 5,34\,\mathrm{kp}$ und $F_2 = 3,81\,\mathrm{kp}$ haben gemeinsamen Angriffspunkt und schließen einen Rechten ein. Berechne ihre Resultierende $R$.
+
+\aufgabe[295] Berechne die Kantenlänge $k$ einer Sechskantschraube mit der Schlüsselweite $s = 17\,\mathrm{mm}$.
+
+\aufgabe[296] Zum Schleifen eines Spiralbohrers von $20\,\mathrm{mm}$ Durchmesser soll eine Lehre nach Bild~\ref{fig:bild134} angefertigt werden. Berechne $h$ für die dort eingetragenen Maße.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[b]{0.33\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild133}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild133.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.25\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild134}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild134.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild135}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild135.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\aufgabe[297] Ein Kasten mit einseitiger Schwerpunktlage hängt an einer gespreizten Kette (Bild~\ref{fig:bild135}). Welche Länge $l$ hat die einen Rechten einschließende Kette, wenn die Kastenlänge (Hakenabstand) $b = 2,68\,\mathrm{m}$ und der Schwerpunktabstand $a = 0,76\,\mathrm{m}$ betragen?
+
+\aufgabe[298] Von dem im Bild~\ref{fig:bild136} dargestellten Drehkran sind die Längen der Träger mit $a = 4,8\,\mathrm{m}$, $b = 4,1\,\mathrm{m}$, $g = 5,9\,\mathrm{m}$ und $h = 2,4\,\mathrm{m}$ gemessen worden. Berechne die Längen der Träger $c$, $d$, $e$, $f$, $i$.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.59\linewidth}
+  \aufgabe[299] Von dem im Bild~\ref{fig:bild137} gezeigten Kegelradpaar sind der Radius $r_1 = 68\,\mathrm{mm}$ und die Kegelerzeugende $MC = 76\,\mathrm{mm}$ bekannt. Berechne $r_2$ und die Radien $e_1$ und $e_2$ der Ergänzungskegel.
+
+  \par\vspace{2pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild136}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild136.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild137}%
+  \includegraphics[width=0.82\linewidth]{figures/scans/bild137.png}\par
+  \vspace{1pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{2pt}
+
+\aufgabe[300] In einer Blechrinne, deren Querschnitt ein gleichschenklig-rechtwinkliges Dreieck von der Höhe $h = 64\,\mathrm{cm}$ ist, fließt Wasser mit der Geschwindigkeit $v = 0,2\,\mathrm{m/s}$. Welche Wassermenge $Q$ liefert die Rinne stündlich bei einem Wasserstand von $\frac{2}{3}\,h$?
+
+\aufgabe[301] Berechne den Anschnitt $a$ des im Bild~\ref{fig:bild138} dargestellten Scheibenfräsers nach den dort eingetragenen Maßen.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.44\linewidth}
+  \aufgabe[302] Berechne die Normalkräfte $F_1$, mit denen ein Keilriemen auf die Flanken der Rillen einer Keilriemenscheibe drückt (Bild~\ref{fig:bild139}).
+
+  \aufgabe[303] Wie groß ist die Eindruckstiefe $h$ einer Kugel, die nach Bild~\ref{fig:bild140} den Eindruckkreis $d_1 = 132\,\mathrm{mm}$ erzeugt und selbst den Durchmesser $d = 154\,\mathrm{mm}$ hat?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild138}%
+  \includegraphics[width=\linewidth]{figures/scans/bild138.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild139}%
+  \includegraphics[width=\linewidth]{figures/scans/bild139.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\par\vspace{3pt}
+
+\aufgabe[304] Von einem schiefwinkligen Dreieck sind die Seiten $a$, $b$ und $c$ bekannt. Drücke die durch $h_c$ auf $c$ gebildeten Abschnitte $q$ und $p$ durch die gegebenen Stücke aus.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.50\linewidth}
+  \aufgabe[305] Drücke die Seite $b$ eines schiefwinklig-spitzwinkligen Dreiecks durch die beiden anderen Seiten $a$ und $c$ und die Projektion $q$ der Seite $b$ auf die Seite $c$ aus.
+
+  \aufgabe[306] Ein Blech, dessen Abmessungen aus Bild~\ref{fig:bild141} hervorgehen, soll beiderseits gestrichen werden. Berechne die Farbmenge $m$, wenn erfahrungsgemäß mit einem Verbrauch von $0,175\,\mathrm{kg/m^2}$ gerechnet wird.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild140}%
+  \includegraphics[width=\linewidth]{figures/scans/bild140.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild141}%
+  \includegraphics[width=\linewidth]{figures/scans/bild141.png}\par
+  \vspace{2pt}\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{aufgabenblock}

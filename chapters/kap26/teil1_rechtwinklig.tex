@@ -1,0 +1,770 @@
+% Original S. 316--327: 26.1. Trigonometrie des rechtwinkligen Dreiecks
+\section{Trigonometrie des rechtwinkligen Dreiecks}\index{Trigonometrie!des rechtwinkligen Dreiecks}
+
+\subsection{Die vier Winkelfunktionen}\index{Winkelfunktionen}\index{Trigonometrische Funktionen}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.26\linewidth}
+  \vspace{0pt}%
+  \refstepcounter{buchbild}\label{fig:bild255}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild255.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.71\linewidth}
+  \vspace{0pt}%
+  Die vier \textbf{trigonometrischen Funktionen}, auch \textbf{Winkelfunktionen} genannt, werden zunächst am rechtwinkligen Dreieck definiert. Dabei bezeichnet man eine Kathete als \textit{Ankathete} oder \textit{Gegenkathete}, je nachdem, ob sie dem betrachteten Winkel anliegt oder gegenüberliegt. Die verwendeten Bezeichnungen sind aus Bild~\ref{fig:bild255} ersichtlich.
+\end{minipage}
+\par\vspace{4pt}
+
+\textit{Definition:}
+\begin{merksatz}
+Der \textbf{Sinus}\index{Sinus} eines Winkels $\alpha$, bezeichnet mit $\sin\alpha$\footnote{Lies: Sinus alpha.}, ist das Verhältnis der Gegenkathete zur Hypotenuse.
+\begin{equation}\label{eq:sin-def}
+  \kastenformel{\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{a}{c}}
+\end{equation}
+
+Der \textbf{Cosinus}\index{Cosinus}\index{Kosinus|see{Cosinus}} eines Winkels $\alpha$, bezeichnet mit $\cos\alpha$\footnote{Lies: Cosinus alpha.}, ist das Verhältnis der Ankathete zur Hypotenuse.
+\begin{equation}\label{eq:cos-def}
+  \kastenformel{\cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{b}{c}}
+\end{equation}
+
+Der \textbf{Tangens}\index{Tangens} eines Winkels $\alpha$, bezeichnet mit $\tan\alpha$\footnote{Lies: Tangens alpha.}, ist das Verhältnis der Gegenkathete zur Ankathete.
+\begin{equation}\label{eq:tan-def}
+  \kastenformel{\tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{a}{b}}
+\end{equation}
+
+Der \textbf{Cotangens}\index{Cotangens}\index{Kotangens|see{Cotangens}} eines Winkels $\alpha$, bezeichnet mit $\cot\alpha$\footnote{Lies: Cotangens alpha.}, ist das Verhältnis der Ankathete zur Gegenkathete.
+\begin{equation}\label{eq:cot-def}
+  \kastenformel{\cot\alpha = \frac{\text{Ankathete}}{\text{Gegenkathete}} = \frac{b}{a}}
+\end{equation}
+\end{merksatz}
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.66\linewidth}
+  \vspace{0pt}%
+  Durch jeden dieser Quotienten wird jedem Winkel ein bestimmter Zahlenwert zugeordnet. Damit sind diese Quotienten \textit{Funktionen} des Winkels.
+
+  Die Funktionswerte $\sin\alpha$, $\cos\alpha$, $\tan\alpha$, $\cot\alpha$ sind als Verhältnisse zweier Strecken reine Zahlen, also \textit{dimensionslos}. Ferner sind sie unabhängig von der Größe des betrachteten Dreiecks, da alle rechtwinkligen Dreiecke, die den Winkel $\alpha$ enthalten, ähnlich sind. In Bild~\ref{fig:bild256} gilt beispielsweise:
+  \[
+    \frac{\overline{B_1 C_1}}{\overline{A B_1}} = \frac{\overline{B_2 C_2}}{\overline{A B_2}} = \frac{\overline{B_3 C_3}}{\overline{A B_3}} = \sin\alpha.
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \vspace{8pt}%
+  \refstepcounter{buchbild}\label{fig:bild256}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild256.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\textit{Satz:}
+\begin{merksatz}
+Der Funktionswert eines Winkels ist gleich dem Funktionswert der Co-Funktion des Komplementwinkels.
+\end{merksatz}
+
+\beweis Entsprechend den Definitionen kann man aus Bild~\ref{fig:bild255} ablesen:
+\begin{align*}
+  \sin\alpha &= \frac{a}{c} = \cos\beta = \cos(90^\circ - \alpha) \\
+  \cos\alpha &= \frac{b}{c} = \sin\beta = \sin(90^\circ - \alpha) \\
+  \tan\alpha &= \frac{a}{b} = \cot\beta = \cot(90^\circ - \alpha) \\
+  \cot\alpha &= \frac{b}{a} = \tan\beta = \tan(90^\circ - \alpha) \qquad\text{w.\,z.\,b.\,w.}
+\end{align*}
+
+Diese Beziehungen werden bei der Einrichtung der Tabellen der Winkelfunktionen ausgenützt.
+
+Zwischen den Winkelfunktionen bestehen folgende weitere Beziehungen:
+\begin{equation}\label{eq:trig-pyth}
+  \kastenformel{\sin^2\alpha + \cos^2\alpha = 1}\text{\footnote{Statt $\sin\alpha \cdot \sin\alpha = (\sin\alpha)^2$ schreibt man nach Vereinbarung $\sin^2\alpha$ (gelesen: sinus Quadrat $\alpha$).}},
+\end{equation}
+\begin{equation}\label{eq:trig-tan}
+  \kastenformel{\frac{\sin\alpha}{\cos\alpha} = \tan\alpha},
+\end{equation}
+\begin{equation}\label{eq:trig-cot}
+  \kastenformel{\tan\alpha = \frac{1}{\cot\alpha}}.
+\end{equation}
+
+\beweis In Bild~\ref{fig:bild255} ist
+\[
+  \sin\alpha = \frac{a}{c} \quad\text{und}\quad \cos\alpha = \frac{b}{c}.
+\]
+Durch Quadrieren und anschließende Addition beider Werte erhält man:
+\[
+  \sin^2\alpha + \cos^2\alpha = \frac{a^2}{c^2} + \frac{b^2}{c^2} = \frac{a^2 + b^2}{c^2} = \frac{c^2}{c^2} = 1.
+\]
+Damit ist Formel~(\ref{eq:trig-pyth}) bewiesen. Für Formel~(\ref{eq:trig-tan}) gilt:
+\[
+  \frac{\sin\alpha}{\cos\alpha} = \frac{\dfrac{a}{c}}{\dfrac{b}{c}} = \frac{a}{b} = \tan\alpha.
+\]
+Formel~(\ref{eq:trig-cot}) folgt unmittelbar aus den Definitionen für $\tan\alpha$ und $\cot\alpha$.
+
+Diese Beziehungen gestatten es, eine Winkelfunktion durch die andere auszudrücken. Beispielsweise folgt aus Formel~(\ref{eq:trig-pyth}):
+\[
+  \sin\alpha = \sqrt{1 - \cos^2\alpha} \quad (\sin\alpha \text{ durch } \cos\alpha \text{ ausgedrückt}).
+\]
+Setzt man diesen Wert in Formel~(\ref{eq:trig-tan}) ein, kann man $\tan\alpha$ durch $\cos\alpha$ ausdrücken:
+\[
+  \tan\alpha = \frac{\sqrt{1 - \cos^2\alpha}}{\cos\alpha}.
+\]
+Löst man diese Formel nach $\cos\alpha$ auf, kann man $\cos\alpha$ durch $\tan\alpha$ ausdrücken usw. In der folgenden Zusammenstellung sind alle möglichen Fälle verzeichnet, deren Herleitung dem Leser überlassen bleibe.
+
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.8}
+  \begin{tabular}{c|c|c|c|c}
+    \hline
+    \text{gesucht} $\backslash$ \text{gegeben} & $\sin\alpha$ & $\cos\alpha$ & $\tan\alpha$ & $\cot\alpha$ \\
+    \hline
+    $\sin\alpha$ & $\sin\alpha$ & $\sqrt{1 - \cos^2\alpha}$ & $\dfrac{\tan\alpha}{\sqrt{1 + \tan^2\alpha}}$ & $\dfrac{1}{\sqrt{1 + \cot^2\alpha}}$ \\[6pt]
+    \hline
+    $\cos\alpha$ & $\sqrt{1 - \sin^2\alpha}$ & $\cos\alpha$ & $\dfrac{1}{\sqrt{1 + \tan^2\alpha}}$ & $\dfrac{\cot\alpha}{\sqrt{1 + \cot^2\alpha}}$ \\[6pt]
+    \hline
+    $\tan\alpha$ & $\dfrac{\sin\alpha}{\sqrt{1 - \sin^2\alpha}}$ & $\dfrac{\sqrt{1 - \cos^2\alpha}}{\cos\alpha}$ & $\tan\alpha$ & $\dfrac{1}{\cot\alpha}$ \\[6pt]
+    \hline
+    $\cot\alpha$ & $\dfrac{\sqrt{1 - \sin^2\alpha}}{\sin\alpha}$ & $\dfrac{\cos\alpha}{\sqrt{1 - \cos^2\alpha}}$ & $\dfrac{1}{\tan\alpha}$ & $\cot\alpha$ \\[6pt]
+  \end{tabular}
+\end{center}
+
+Solange man nur mit spitzen Winkeln arbeitet, gelten die positiven Vorzeichen der Wurzeln.
+
+\begin{beispiel}
+  \aufgabentext{Gegeben ist $\sin\alpha = \frac{1}{2}\sqrt{3}$, gesucht ist $\cot\alpha$.}
+  \loesung
+  \[
+    \cot\alpha = \frac{\sqrt{1 - \dfrac{3}{4}}}{\dfrac{1}{2}\sqrt{3}} = \frac{\sqrt{\dfrac{1}{4}}}{\sqrt{\dfrac{3}{4}}} = \sqrt{\frac{1}{3}} = \doppelunter{\frac{1}{3}\sqrt{3}}
+  \]
+\end{beispiel}
+
+\subsection{Kurvenbilder der Winkelfunktionen}\index{Kurvenbilder der Winkelfunktionen}
+
+Im \textit{Einheitskreis}\index{Einheitskreis} lassen sich die Maßzahlen der Winkelfunktionen durch Strecken darstellen, sofern man nur beachtet, daß der Nenner der Quotienten mit der Strecke zusammenfällt, die als Länge die Einheit hat, nämlich den Radius.
+
+In Bild~\ref{fig:bild257} ergibt sich für die vier Winkelfunktionen:
+\begin{align*}
+  \sin\alpha &= \frac{\overline{AC}}{\overline{MC}} = \frac{\overline{AC}}{r}; & \sin\alpha &\entspricht \overline{AC}. \\
+  \cos\alpha &= \frac{\overline{AM}}{\overline{MC}} = \frac{\overline{AM}}{r}; & \cos\alpha &\entspricht \overline{AM}. \\
+  \tan\alpha &= \frac{\overline{BD}}{\overline{MB}} = \frac{\overline{BD}}{r}; & \tan\alpha &\entspricht \overline{BD}. \\
+  \cot\alpha &= \frac{\overline{EF}}{\overline{MF}} = \frac{\overline{EF}}{r}; & \cot\alpha &\entspricht \overline{EF}.
+\end{align*}
+
+Auf diese Weise könnte man die Zahlenwerte der einzelnen Funktionen für jeden beliebigen Winkel ermitteln. (Tatsächlich bedient man sich dazu jedoch der Mittel der Höheren Mathematik.)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild257}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild257.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.66\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild258}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild258.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Weiterhin kann man mit Hilfe dieser Darstellung die Kurvenbilder der Winkelfunktionen konstruieren (Bilder~\ref{fig:bild258} bis~\ref{fig:bild261}). Bei Konstruktion der Cosinus- und Cotangenskurve dreht man den Einheitskreis aus praktischen Gründen um $90^\circ$ im mathematisch positiven Sinne.
+
+An den Kurvenbildern erkennt man folgende Besonderheiten:
+
+Die Werte von $\sin\alpha$ und $\cos\alpha$ liegen zwischen $0$ und $1$.
+
+Der Wert von $\tan\alpha$ wird bei Annäherung an den Winkel $\alpha = 90^\circ$ immer größer, bis er im Grenzfall unendlich groß geworden ist, $\tan 90^\circ = \infty$. Das gleiche gilt für $\cot\alpha$ bei Annäherung an den Winkel $\alpha = 0^\circ$. Es gilt: $\cot 0^\circ = \infty$.
+
+Die Kurvenbilder einer Funktion und ihrer Co-Funktion zeigen, bedingt durch die Konstruktion, \textit{gleichen} Verlauf, sofern man bei der Co-Funktion die Werte für $\alpha$ entgegengesetzt durchläuft. Daraus ergibt sich eine Veranschaulichung des Satzes aus~26.1., in Bild~\ref{fig:bild262} gezeigt am Beispiel der Sinus- und Cosinusfunktion. Beide Kurvenbilder sind übereinandergezeichnet. Man erkennt:
+\[
+  \sin\alpha = \cos(90^\circ - \alpha).
+\]
+
+\bild[0.64\linewidth]{figures/scans/bild259.png}{fig:bild259}
+
+\bild[0.64\linewidth]{figures/scans/bild260.png}{fig:bild260}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.62\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild261}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild261.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild262}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild262.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\subsection{Zahlenwerte der Winkelfunktionen}\index{Winkelfunktionen!Zahlenwerte}
+
+Für einige besondere Winkel lassen sich die Zahlenwerte der vier Winkelfunktionen auf elementarem Wege berechnen, und zwar aus dem Quadrat bzw.\ aus dem gleichseitigen Dreieck.
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}%
+  Beispielsweise ergibt sich aus Bild~\ref{fig:bild263}:
+  \[
+    \cos 45^\circ = \frac{a}{a\sqrt{2}} = \frac{1}{2}\sqrt{2}.
+  \]
+  Oder aus Bild~\ref{fig:bild264} folgt:
+  \[
+    \tan 60^\circ = \frac{\dfrac{a}{2}\sqrt{3}}{\dfrac{a}{2}} = \sqrt{3}.
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{0pt}%
+  \refstepcounter{buchbild}\label{fig:bild263}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild263.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{0pt}%
+  \refstepcounter{buchbild}\label{fig:bild264}%
+  \centering
+  \includegraphics[width=\linewidth]{figures/scans/bild264.png}\par
+  \vspace{2pt}%
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Alle aus diesen beiden Figuren abzuleitenden Werte sind in der folgenden Tabelle zusammengestellt. Die Berechnung dieser Werte bleibe dem Leser überlassen. Die Werte für $0^\circ$ und $90^\circ$ liest man aus den Kurvenbildern ab.
+
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{7pt}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{c|c|c|c|c|c}
+    \hline
+    Funkt.\ $\backslash$ $\alpha$ & $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ \\
+    \hline
+    $\sin\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{1}{2}\sqrt{2}$ & $\dfrac{1}{2}\sqrt{3}$ & $1$ \\[4pt]
+    \hline
+    $\cos\alpha$ & $1$ & $\dfrac{1}{2}\sqrt{3}$ & $\dfrac{1}{2}\sqrt{2}$ & $\dfrac{1}{2}$ & $0$ \\[4pt]
+    \hline
+    $\tan\alpha$ & $0$ & $\dfrac{1}{3}\sqrt{3}$ & $1$ & $\sqrt{3}$ & $\infty$ \\[4pt]
+    \hline
+    $\cot\alpha$ & $\infty$ & $\sqrt{3}$ & $1$ & $\dfrac{1}{3}\sqrt{3}$ & $0$ \\[4pt]
+  \end{tabular}
+\end{center}
+
+Im allgemeinen entnimmt man die Zahlenwerte der Winkelfunktionen einer Tabelle, der Tafel der \textit{natürlichen Werte} der Winkelfunktionen.
+
+Diese Tafel ist folgendermaßen eingerichtet:
+
+In der linken Spalte stehen, von oben nach unten zählend, die Winkel von $0^\circ$ bis $45^\circ$, rechts davon die vier Funktionswerte. Die Spalten „D“ enthalten die Tafeldifferenzen, die zur Interpolation gebraucht werden.
+
+Wegen der Komplementbeziehung der Winkelfunktionen (Satz in~26.1.) erübrigt es sich, die Funktionswerte der Winkel von $45^\circ$ bis $90^\circ$ gesondert aufzuführen. Es gilt beispielsweise:
+\[
+  \sin 78^\circ 20' = \cos 11^\circ 40' = 0,97934.
+\]
+Um die dafür nötige Umrechnung zu sparen, sind die Winkel von $90^\circ$ bis $45^\circ$, also die Komplementwinkel der Winkel von $0^\circ$ bis $45^\circ$, in der rechten Spalte, von unten nach oben zählend, angegeben. Die zu ihnen gehörenden Funktionsbezeichnungen stehen in der untersten Zeile der Tabelle.
+
+Über die Interpolation siehe Abschnitte~3.6.8. und~7.2.2.4. Im übrigen geben die den Tabellen angefügten Erläuterungen zusätzliche Hinweise.
+
+\begin{beispiele}
+  \aufgabentext{Man bestimme die fehlenden Seiten und Winkel der durch folgende Stücke gegebenen Dreiecke:}
+  \textbf{1.}\ $c = 10\,\mathrm{cm}$,\quad $\alpha = 90^\circ$,\quad $\beta = 25^\circ 40'$
+  \loesung (Bild~\ref{fig:bild265})
+  \begin{align*}
+    \gamma &= 90^\circ - \beta = \doppelunter{64^\circ 20'} \\
+    \frac{b}{c} &= \tan\beta \qquad\text{ergibt}\qquad b = c \cdot \tan\beta = 10\,\mathrm{cm} \cdot 0,48055 \\
+    &\phantom{= \tan\beta \qquad\text{ergibt}\qquad} \doppelunter{b = 4,8\,\mathrm{cm}} \\
+    \frac{c}{a} &= \cos\beta \qquad\text{ergibt}\qquad a = \frac{c}{\cos\beta} = \frac{10\,\mathrm{cm}}{0,90133} \\
+    &\phantom{= \cos\beta \qquad\text{ergibt}\qquad} \doppelunter{a = 11,1\,\mathrm{cm}}
+  \end{align*}
+
+  \par\vspace{3pt}\noindent
+  \begin{minipage}[t]{0.68\linewidth}
+    \vspace{0pt}%
+    \textbf{2.}\ $b = 5\,\mathrm{cm}$,\quad $c = 12\,\mathrm{cm}$,\quad $\alpha = 90^\circ$
+    \loesung (Bild~\ref{fig:bild265})
+    \begin{align*}
+      a &= \sqrt{b^2 + c^2} = \sqrt{169\,\mathrm{cm}^2} = \doppelunter{13\,\mathrm{cm}} \\
+      \tan\beta &= \frac{b}{c} = \frac{5\,\mathrm{cm}}{12\,\mathrm{cm}} = 0,41667 \\
+      \text{ergibt}\qquad &\doppelunter{\beta = 22^\circ 40'} \\
+      \gamma &= 90^\circ - \beta, \qquad \doppelunter{\gamma = 67^\circ 20'}
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}
+    \vspace{4pt}%
+    \refstepcounter{buchbild}\label{fig:bild265}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild265.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+\end{beispiele}
+
+Die \textit{Tabelle der Logarithmen der Winkelfunktionen} ist prinzipiell ebenso eingerichtet wie die der natürlichen Werte. Sie ist lediglich feiner unterteilt, da man mit ihr häufiger arbeitet als mit der Tabelle der natürlichen Werte. Zu den Logarithmen selbst ist folgendes zu bemerken:
+
+Die meisten Werte der Winkelfunktionen sind \textit{kleiner als $1$}, ihre Logarithmen müßten also \textit{negative Kennziffern} erhalten. Aus Gründen der Übersichtlichkeit ist zu allen Logarithmen $10$ \textit{addiert}. Diesen Betrag muß man bei Berechnungen selbstverständlich wieder abziehen. Beispielsweise gilt:
+\begin{align*}
+  \tan 38^\circ &= 0,78129 \\
+  \lg\tan 38^\circ &= \lg 0,78129 = 0,89281 - 1,
+\end{align*}
+nach Addition von $10$ laut Tabelle:
+\[
+  \lg\tan 38^\circ = 9,89281 - 10.
+\]
+
+\begin{beispiele}
+  \aufgabentext{Man bestimme die fehlenden Seiten und Winkel der durch folgende Stücke gegebenen Dreiecke:}
+  \textbf{3.}\ $a = 24,32\,\mathrm{cm}$,\quad $\alpha = 90^\circ$,\quad $\gamma = 38^\circ 17'$
+  \loesung (Bild~\ref{fig:bild265})
+  \begin{align*}
+    \beta &= 90^\circ - \gamma = \doppelunter{51^\circ 43'} \\
+    \frac{b}{a} &= \cos\gamma & \frac{c}{a} &= \cos\beta \\
+    b &= a\cos\gamma & c &= a\cos\beta
+  \end{align*}
+
+  \par\vspace{3pt}\noindent
+  \begin{minipage}[c]{0.60\linewidth}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{l|l|c|c}
+      Num & Log & & \text{\footnote{In der Num-Spalte dieses Schemas und aller folgenden werden sämtliche vorkommenden Größen durch ihre Dimension geteilt. Das hat folgenden Grund: Der Logarithmus ist nur für reine Zahlen erklärt, nicht aber für Größen, die ja bekanntlich das Produkt einer Zahl mit einer Einheit darstellen. Aus Gründen der Platzersparnis wird statt $\frac{a}{\mathrm{cm}}$ geschrieben $a \cdot \mathrm{cm}^{-1}$.}} \\
+      \hline
+      $a \cdot \mathrm{cm}^{-1}$ & $1,38596$ & $+$ & $+$ \\
+      $\cos\gamma$ & $9,89485 - 10$ & $+$ & \\
+      $\cos\beta$ & $9,79208 - 10$ & & $+$ \\
+      \hline\hline
+      $b \cdot \mathrm{cm}^{-1}$ & $1,28081$ & & \\
+      \cline{1-3}
+      $c \cdot \mathrm{cm}^{-1}$ & $1,17804$ & \multicolumn{2}{c}{} \\
+      \hline
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\linewidth}
+    $\doppelunter{b = 19,09\,\mathrm{cm}}$ \\[6pt]
+    $\doppelunter{c = 15,07\,\mathrm{cm}}$
+  \end{minipage}
+  \par\vspace{5pt}
+
+  \textbf{4.}\ $a = 19,23\,\mathrm{cm}$,\quad $b = 8,09\,\mathrm{cm}$,\quad $\alpha = 90^\circ$
+  \loesung (Bild~\ref{fig:bild265})
+  \begin{align*}
+    c &= \sqrt{a^2 - b^2} = \sqrt{(a+b)\cdot(a-b)} = \sqrt{27,32\,\mathrm{cm} \cdot 11,14\,\mathrm{cm}} \\
+    \sin\beta &= \frac{b}{a} = \frac{8,09\,\mathrm{cm}}{19,23\,\mathrm{cm}}, \qquad \gamma = 90^\circ - \beta
+  \end{align*}
+
+  \par\vspace{3pt}\noindent
+  \begin{minipage}[t]{0.49\linewidth}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{l|l|c}
+      Num & Log & \\
+      \hline
+      $(a+b)\,\mathrm{cm}^{-1}$ & $1,43648$ & $+$ \\
+      $(a-b)\,\mathrm{cm}^{-1}$ & $1,04689$ & $+$ \\
+      \hline
+      & $2,48337$ & $:2$ \\
+      \hline
+      $c \cdot \mathrm{cm}^{-1}$ & $1,24169$ & \\
+    \end{tabular}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \footnotesize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{l|l|c}
+      Num & Log & \\
+      \hline
+      $b \cdot \mathrm{cm}^{-1}$ & $0,90795$ & $+$ \\
+      $a \cdot \mathrm{cm}^{-1}$ & $1,28398$ & $-$ \\
+      \hline
+      & $0,62397 - 1$ & \\
+      $\sin\beta$ & $9,62397 - 10$ & \\
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{4pt}
+  $\doppelunter{c = 17,45\,\mathrm{cm}} \qquad\qquad \doppelunter{\beta = 24^\circ 53'} \qquad\qquad \doppelunter{\gamma = 65^\circ 07'}$
+\end{beispiele}
+
+\subsection{Spezielle Berechnungen}
+
+\begin{beispiele}
+  \textbf{1.}\ \textit{Ein Mast wirft bei einem Sonnenstand von $\alpha = 54^\circ$ einen Schatten der Länge $l = 24,8\,\mathrm{m}$. Wie hoch ist der Mast?}
+  \loesung (Bild~\ref{fig:bild266})
+  \[
+    h = l \cdot \tan\alpha = 24,8\,\mathrm{m} \cdot \tan 54^\circ \approx 24,8\,\mathrm{m} \cdot 1,38 \approx 34,1\,\mathrm{m}
+  \]
+  \doppelunter{Die Höhe beträgt $34,1\,\mathrm{m}$.}
+
+  \par\vspace{5pt}\noindent
+  \begin{minipage}[t]{0.67\linewidth}
+    \vspace{0pt}%
+    \textbf{2.}\ \textit{Zwischen zwei Gebäuden, die $d = 38,2\,\mathrm{m}$ entfernt stehen, wird ein Drahtseil von $l = 39,8\,\mathrm{m}$ Länge gespannt. In der Mitte wird eine Lampe von $G = 4,5\,\mathrm{kp}$ Gewicht aufgehängt. Unter welchem Winkel $\gamma$ stellen sich beide Seilstränge gegen die Horizontale ein und wie groß ist in jedem der Seilstränge die Zugkraft $F$? (Das Gewicht des Seiles wird nicht berücksichtigt.)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.30\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild266}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild266.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{4pt}
+
+  \loesung (Bild~\ref{fig:bild267})
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.26\linewidth}
+    \vspace{0pt}%
+    \footnotesize
+    $\cos\gamma = \dfrac{\frac{d}{2}}{\frac{l}{2}} = \dfrac{d}{l}$ \\[6pt]
+    $\dfrac{G}{2} : F = \sin\gamma$ ergibt \\[4pt]
+    $F = \dfrac{G}{2\sin\gamma}$ \\[6pt]
+    $\doppelunter{\gamma = 16^\circ 18'}$ \\[4pt]
+    $\doppelunter{F = 8,02\,\mathrm{kp}}$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.28\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild267}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild267.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.44\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{l|l|c}
+      Num & Log & \\
+      \hline
+      $d \cdot \mathrm{m}^{-1}$ & $1,58206$ & $+$ \\
+      $l \cdot \mathrm{m}^{-1}$ & $1,59988$ & $-$ \\
+      \hline
+      & $0,98218 - 1$ & $(+10)$ \\
+      $\cos\gamma$ & $9,98218 - 10$ & \\
+      \hline\hline
+      $\frac{1}{2}G \cdot \mathrm{kp}^{-1}$ & $0,35218$ & $+$ \\
+      $\sin\gamma$ & $9,44819 - 10$ & $-$ \\
+      \hline
+      $F \cdot \mathrm{kp}^{-1}$ & $0,90399$ & \\
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{3.}\ \textit{Ein Körper mit dem Gewicht $G = 78,5\,\mathrm{kp}$ liegt auf einer schiefen Ebene, die gegen die Horizontale um den Winkel $\alpha = 5^\circ 30'$ geneigt ist. Wie groß sind Hangabtriebskraft $F_{\mathrm{H}}$ und Normalkraft $F_{\mathrm{N}}$?}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.35\linewidth}
+    \vspace{0pt}%
+    \footnotesize
+    \loesung (Bild~\ref{fig:bild268}) \\[2pt]
+    $F_{\mathrm{H}} = G \cdot \sin\alpha$ \\[2pt]
+    $F_{\mathrm{N}} = G \cdot \cos\alpha$ \\[4pt]
+    \doppelunter{Hangabtriebskraft $F_{\mathrm{H}} = 7,52\,\mathrm{kp}$} \\[4pt]
+    \doppelunter{Normalkraft $F_{\mathrm{N}} = 78,14\,\mathrm{kp}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.21\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild268}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild268.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{l|l|c|c}
+      Num & Log & & \\
+      \hline
+      $G \cdot \mathrm{kp}^{-1}$ & $1,89487$ & $+$ & $+$ \\
+      $\sin\alpha$ & $8,98157 - 10$ & $+$ & \\
+      $\cos\alpha$ & $9,99800 - 10$ & & $+$ \\
+      \hline
+      $F_{\mathrm{H}} \cdot \mathrm{kp}^{-1}$ & $0,87644$ & & \\
+      \cline{1-3}
+      $F_{\mathrm{N}} \cdot \mathrm{kp}^{-1}$ & $1,89287$ & \multicolumn{2}{c}{} \\
+      \hline
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{4.}\ \textit{Eine regelmäßige quadratische Pyramide hat die Grundkante $a = 15\,\mathrm{cm}$ und die Höhe $h = 20\,\mathrm{cm}$. Unter welchem Winkel $\alpha$ sind die Seitenflächen, unter welchem Winkel $\beta$ die Seitenkanten gegen die Grundfläche geneigt? Wie groß ist der Winkel $\gamma$ an der Spitze eines der gleichschenkligen Dreiecke, die die Mantelfläche bilden?}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.34\linewidth}
+    \vspace{0pt}%
+    \loesung (Bild~\ref{fig:bild269}) \\[2pt]
+    \footnotesize
+    $\tan\alpha = \dfrac{h}{\frac{a}{2}} = \dfrac{2h}{a}$ \\[6pt]
+    $\tan\beta = \dfrac{h}{\frac{a}{2}\sqrt{2}} = \dfrac{h\sqrt{2}}{a}$ \\[6pt]
+    $H = \sqrt{h^2 + \frac{1}{4}a^2} = \frac{1}{2}\sqrt{4h^2 + a^2}$ \\[6pt]
+    $\tan\dfrac{\gamma}{2} = \dfrac{\frac{a}{2}}{H} = \dfrac{a}{\sqrt{4h^2 + a^2}} = \dfrac{a}{\sqrt{x}}$ \\[6pt]
+    $\doppelunter{\alpha = 69^\circ 27'}$ \\[3pt]
+    $\doppelunter{\beta = 62^\circ 04'}$ \\[3pt]
+    $\doppelunter{\gamma = 38^\circ 42'}$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.22\linewidth}
+    \vspace{8pt}%
+    \refstepcounter{buchbild}\label{fig:bild269}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild269.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{l|l|c|c}
+      Num & Log & & \\
+      \hline
+      $h \cdot \mathrm{cm}^{-1}$ & $1,30103$ & $+$ & \\
+      $a \cdot \mathrm{cm}^{-1}$ & $1,17609$ & $-$ & \\
+      \hline
+      & $0,12494$ & $+$ & $+$ \\
+      $2$ & $0,30103$ & $+$ & \\
+      $\sqrt{2}$ & $0,15052$ & & $+$ \\
+      \cline{1-3}
+      $\tan\alpha$ & $0,42597$ & & \\
+      \cline{1-3}
+      $\tan\beta$ & $0,27546$ & \multicolumn{2}{c}{} \\
+      \hline\hline
+      $x \cdot \mathrm{cm}^{-2}$ & $3,26126$ & & \\
+      \cline{1-3}
+      $\sqrt{x} \cdot \mathrm{cm}^{-1}$ & $1,63063$ & $-$ & \\
+      $a \cdot \mathrm{cm}^{-1}$ & $1,17609$ & $+$ & \\
+      \cline{1-3}
+      $\tan\frac{\gamma}{2}$ & $9,54546 - 10$ & & \\
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{5.}\ \textit{Um zwei Riemenscheiben mit den Radien $R = 365\,\mathrm{mm}$ und $r = 215\,\mathrm{mm}$ und dem Achsenabstand $d = 1850\,\mathrm{mm}$ ist ein Treibriemen gelegt. Wie lang ist er?}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.58\linewidth}
+    \vspace{0pt}%
+    \loesung (Bild~\ref{fig:bild270}) \\[2pt]
+    Umschlungenes Stück des großen Rades $B$ \\
+    Umschlungenes Stück des kleinen Rades $b$ \\
+    Tangentenlänge $l$ \\[2pt]
+    Gesamtlänge $L = 2l + B + b$
+    \begin{align*}
+      l &= \sqrt{d^2 - (R-r)^2} \\
+        &= \sqrt{[d + (R-r)][d - (R-r)]} \\
+      \tan\varphi &= \frac{R-r}{l}
+    \end{align*}
+    Umschlingungswinkel am großen Rad $\quad \alpha = 180^\circ + 2\varphi$ \\
+    Umschlingungswinkel am kleinen Rad $\quad \beta = 180^\circ - 2\varphi$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.39\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild270}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild270.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{4pt}
+
+  \noindent
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{10pt}%
+    \footnotesize
+    $B = \dfrac{R\pi\alpha}{180^\circ}$ \\[6pt]
+    $b = \dfrac{r\pi\beta}{180^\circ}$ \\[6pt]
+    $\underline{l = 1844\,\mathrm{mm}}$ \\[3pt]
+    $\underline{\varphi = 4^\circ 39' = 4,65^\circ}$ \\[3pt]
+    $\underline{\alpha = 189^\circ 18' = 189,30^\circ}$ \\[3pt]
+    $\underline{\beta = 170^\circ 42' = 170,70^\circ}$ \\[3pt]
+    $\underline{B = 1206\,\mathrm{mm}}$ \\[3pt]
+    $\underline{b = 641\,\mathrm{mm}}$ \\[4pt]
+    \doppelunter{Gesamtlänge $L = 5535\,\mathrm{mm}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.60\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{2.5pt}
+    \begin{tabular}{l|l|c|c}
+      Num & Log & & \\
+      \hline
+      $[d+(R-r)]\,\mathrm{mm}^{-1}$ & $3,30103$ & $+$ & \\
+      $[d-(R-r)]\,\mathrm{mm}^{-1}$ & $3,23045$ & $+$ & \\
+      \hline
+      & $6,53148$ & $:2$ & \\
+      $l \cdot \mathrm{mm}^{-1}$ & $3,26574$ & $-$ & \\
+      \hline\hline
+      $(R-r)\,\mathrm{mm}^{-1}$ & $2,17609$ & $+$ & \\
+      \hline
+      & $0,91035 - 2$ & \multicolumn{2}{l}{$(+10)$} \\
+      $\tan\varphi$ & $8,91035 - 10$ & & \\
+      \hline\hline
+      $\pi/180$ & $0,24188 - 2$ & $+$ & $+$ \\
+      $R \cdot \mathrm{mm}^{-1}$ & $2,56229$ & $+$ & \\
+      $\alpha \cdot \mathrm{Grad}^{-1}$ & $2,27715$ & $+$ & \\
+      \cline{1-3}
+      $B \cdot \mathrm{mm}^{-1}$ & $3,08132$ & & \\
+      \cline{1-3}
+      $r \cdot \mathrm{mm}^{-1}$ & $2,33244$ & & $+$ \\
+      $\beta \cdot \mathrm{Grad}^{-1}$ & $2,23223$ & & $+$ \\
+      \cline{1-3}
+      $b \cdot \mathrm{mm}^{-1}$ & $2,80655$ & \multicolumn{2}{c}{} \\
+      \hline
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{6.}\ \textit{Ein Ballon, Durchmesser $d = 2r = 4,2\,\mathrm{m}$, wird beobachtet. Sein scheinbarer oberer bzw.\ unterer Rand werden unter dem Winkel $\alpha = 18^\circ 34'$ bzw.\ $\beta = 16^\circ 28'$ anvisiert. Man berechne Schrägentfernung $e$ und Höhe $h$ des Ballons, bezogen auf seinen Mittelpunkt!}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.65\linewidth}
+    \vspace{0pt}%
+    \loesung (Bild~\ref{fig:bild271})
+    \begin{align*}
+      \frac{r}{e} &= \sin\left(\frac{\alpha-\beta}{2}\right) \text{ ergibt:}\quad e = \frac{r}{\sin\left(\dfrac{\alpha-\beta}{2}\right)} \\
+      \frac{h}{e} &= \sin\left(\frac{\alpha+\beta}{2}\right) \text{ ergibt:}\quad h = e\sin\left(\frac{\alpha+\beta}{2}\right)
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild271}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild271.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{4pt}
+
+  \noindent
+  \begin{minipage}[t]{0.46\linewidth}
+    \vspace{0pt}%
+    $\dfrac{\alpha-\beta}{2} = 1^\circ 03' = \delta$ \\[6pt]
+    $\dfrac{\alpha+\beta}{2} = 17^\circ 31' = \varepsilon$ \\[6pt]
+    \doppelunter{Schrägentfernung $e = 114,6\,\mathrm{m}$} \\[4pt]
+    \doppelunter{Höhe $h = 34,5\,\mathrm{m}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.50\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{l|l|c}
+      Num & Log & \\
+      \hline
+      $r \cdot \mathrm{m}^{-1}$ & $0,32222$ & $+$ \\
+      $\sin\delta$ & $8,26304 - 10$ & $-$ \\
+      \hline
+      $e \cdot \mathrm{m}^{-1}$ & $2,05918$ & $+$ \\
+      $\sin\varepsilon$ & $9,47854 - 10$ & $+$ \\
+      \hline
+      $h \cdot \mathrm{m}^{-1}$ & $1,53772$ & \\
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{7.}\ \textit{Die Spitze eines Turmes erscheint vom Punkt $A$ aus unter dem Winkel $\alpha = 22^\circ 50'$ und von $B$ aus unter dem Winkel $\beta = 31^\circ 10'$. Der Fußpunkt $F$ des Turmes liegt in der Verlängerung der Strecke $AB = d = 38,35\,\mathrm{m}$. Wie hoch ist der Turm?}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.64\linewidth}
+    \vspace{0pt}%
+    \loesung (Bild~\ref{fig:bild272})
+    \begin{align*}
+      \frac{\overline{FB}}{h} &= \cot\beta \\
+      \cot\alpha &= \frac{\overline{AF}}{h} = \frac{\overline{AB}}{h} + \frac{\overline{BF}}{h} = \frac{d}{h} + \cot\beta \\
+      \text{ergibt}\qquad h &= \frac{d}{\cot\alpha - \cot\beta}
+    \end{align*}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild272}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild272.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{4pt}
+
+  \noindent
+  \begin{minipage}[t]{0.46\linewidth}
+    \vspace{0pt}%
+    \footnotesize
+    $\cot\alpha = 2,37504\ +$ \\[2pt]
+    $\cot\beta = \underline{1,65337\ -}$ \\[2pt]
+    $\text{Nenner} = 0,72167$ \\[6pt]
+    \doppelunter{Turmhöhe $h = 53,14\,\mathrm{m}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.50\linewidth}
+    \vspace{0pt}%
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{l|l|c}
+      Num & Log & \\
+      \hline
+      $d \cdot \mathrm{m}^{-1}$ & $1,58377$ & $+$ \\
+      Nenner & $0,85834 - 1$ & $-$ \\
+      \hline
+      $h \cdot \mathrm{m}^{-1}$ & $1,72543$ & \\
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{6pt}
+
+  \textbf{8.}\ \textit{Man berechne Flächeninhalt $A$ und Basislänge $g$ eines gleichschenkligen Dreiecks, von dem bekannt sind}
+  \begin{enumerate}[label=\alph*),nosep,leftmargin=1.6em]
+    \item \textit{die Höhe $h$ und der Winkel $\gamma$ an der Spitze}
+    \item \textit{die Schenkellänge $s$ und der Winkel $\gamma$ an der Spitze.}
+  \end{enumerate}
+
+  \par\vspace{2pt}\noindent
+  \begin{minipage}[t]{0.72\linewidth}
+    \vspace{0pt}%
+    \loesung (Bild~\ref{fig:bild273}) \\[2pt]
+    a) Es gilt:\quad $A = \dfrac{1}{2}gh$\quad und\quad $\dfrac{g}{2} : h = \tan\dfrac{\gamma}{2}$. \\[3pt]
+    Durch Umstellen der zweiten Gleichung ergibt sich:
+    \[
+      \doppelunter{g = 2h\tan\frac{\gamma}{2}}.
+    \]
+    Setzt man das in die erste Gleichung ein, erhält man:
+    \[
+      \doppelunter{A = h^2\tan\frac{\gamma}{2}}.
+    \]
+    b) Es gilt:\quad $A = \dfrac{1}{2}s h_s$\quad und\quad $\dfrac{h_s}{s} = \sin\gamma$ bzw.\ $h_s = s\sin\gamma$. \\[3pt]
+    Ersetzt man $h_s$ im ersten Ausdruck, ergibt sich
+    \[
+      \doppelunter{A = \frac{1}{2}s^2\sin\gamma}.
+    \]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.25\linewidth}
+    \vspace{0pt}%
+    \refstepcounter{buchbild}\label{fig:bild273}%
+    \centering
+    \includegraphics[width=\linewidth]{figures/scans/bild273.png}\par
+    \vspace{2pt}%
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+  \par\vspace{3pt}
+
+  Aus $\dfrac{g}{2} : s = \sin\dfrac{\gamma}{2}$ folgt schließlich noch
+  \[
+    \doppelunter{g = 2s\sin\frac{\gamma}{2}}.
+  \]
+
+  \textbf{9.}\ \textit{Mit Hilfe der in Beispiel~8 gefundenen Beziehungen leite man allgemeine Formeln ab für Flächeninhalt und Seitenlänge}
+  \begin{enumerate}[label=\alph*),nosep,leftmargin=1.6em]
+    \item \textit{des regelmäßigen Tangentenvielecks}
+    \item \textit{des regelmäßigen Sehnenvielecks. (Vgl.\ Abschnitt~24.4.)}
+  \end{enumerate}
+  \loesung
+  a) Tangentenvieleck:
+  \[
+    \doppelunter{A = \varrho^2\tan\frac{180^\circ}{n}} \qquad\qquad \doppelunter{s_n = 2\varrho\tan\frac{180^\circ}{n}}
+  \]
+  b) Sehnenvieleck:
+  \[
+    \doppelunter{A = \frac{1}{2}r^2\sin\frac{360^\circ}{n}} \qquad\qquad \doppelunter{s_n = 2r\sin\frac{180^\circ}{n}}
+  \]
+\end{beispiele}

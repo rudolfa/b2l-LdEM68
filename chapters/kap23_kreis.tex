@@ -1,0 +1,627 @@
+% =============================================================================
+% Kapitel 23: Strecken und Winkel am Kreis (Seiten 278–286)
+% =============================================================================
+
+\chapter{Strecken und Winkel am Kreis}
+\index{Kreis}
+
+\section{Kreis und Gerade}
+
+Kreis und Gerade können \emph{drei} verschiedene Lagen zueinander haben: (Bild~\ref{fig:bild142})
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.28\linewidth}
+  \vspace{0pt}
+  \refstepcounter{buchbild}\label{fig:bild142}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild142.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.68\linewidth}
+  \vspace{0pt}
+  \emph{Fall a):}\quad Die Gerade \emph{schneidet} den Kreis, Gerade und Kreis haben \emph{zwei} Punkte, $P_1$ und $P_2$, gemeinsam.
+
+  \medskip
+  Durch Parallelverschiebung der Geraden wandern $P_1$ und $P_2$ aufeinander zu, bis sie sich im Grenzfall zu Punkt $P$ vereinigen. Diese Grenzlage der Geraden bildet Fall~b).
+
+  \medskip
+  \emph{Fall b):}\quad Die Gerade \emph{berührt} den Kreis, Kreis und Gerade haben nur noch \emph{einen} Punkt, nämlich $P$, gemeinsam.
+\end{minipage}
+
+\medskip
+Durch weitere Parallelverschiebung der Geraden erhält man Fall~c).
+
+\emph{Fall c):}\quad Die Gerade \emph{meidet} den Kreis, beide haben \emph{keinen} Punkt mehr gemeinsam.
+
+\emph{Definition:}
+\begin{merksatz}
+  Eine Gerade, die einen Kreis schneidet, heißt \textbf{Sekante}\index{Sekante}.\\
+  Die Strecke auf einer Sekante, die durch die beiden Schnittpunkte mit dem Kreis begrenzt wird, heißt \textbf{Sehne}\index{Sehne}.\\
+  Eine Gerade, die durch den Mittelpunkt eines Kreises geht, heißt \textbf{Zentrale}\index{Zentrale}.\\
+  Eine Sehne durch den Mittelpunkt des Kreises ist dessen \textbf{Durchmesser}\index{Durchmesser}.\\
+  Eine Gerade, die den Kreis berührt, heißt \textbf{Tangente}\index{Tangente}.\\
+  Die Strecke, die den Mittelpunkt eines Kreises mit dem Berührungspunkt einer Tangente verbindet, heißt deren \textbf{Berührungsradius}\index{Berührungsradius}.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.76\linewidth}
+  \vspace{0pt}
+  \emph{Satz 1:}
+  \begin{merksatz}
+    Der Mittelpunkt eines Kreises liegt auf der Mittelsenkrechten einer jeden Sehne.
+  \end{merksatz}
+
+  \beweis Das Dreieck $ABM$ in Bild~\ref{fig:bild143} ist gleichschenklig, da
+  \[
+    \overline{AM} = \overline{BM} = r.
+  \]
+  Aus den Eigenschaften des gleichschenkligen Dreiecks folgt der Satz.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.20\linewidth}
+  \vspace{0pt}
+  \refstepcounter{buchbild}\label{fig:bild143}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild143.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\emph{Satz 2:}
+\begin{merksatz}
+  Der Mittelpunkt eines Kreises liegt auf der Senkrechten, die man auf jeder Tangente in ihrem Berührungspunkt errichten kann.
+\end{merksatz}
+
+Oder in anderer Formulierung:
+\begin{merksatz}
+  Tangente und Berührungsradius stehen aufeinander senkrecht.
+\end{merksatz}
+
+\beweis Man verlängert die Sehne $AB$ zur Sekante und verschiebt diese parallel bis zur Grenzlage als Tangente (Bild~\ref{fig:bild144}).
+
+\medskip
+Von einem Punkt $S$ außerhalb des Kreises kann man zwei Tangenten an den Kreis legen. Diese berühren den Kreis je in einem Punkt, $T_1$ und $T_2$. Die Entfernungen $ST_1$ und $ST_2$ nennt man die Länge der beiden Tangenten.
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.44\linewidth}
+  \vspace{0pt}
+  \emph{Satz 3:}
+  \begin{merksatz}
+    Die beiden, von einem Punkt an einen Kreis gelegten Tangenten sind gleich lang. Der Kreismittelpunkt liegt auf einer der beiden Winkelhalbierenden der Tangenten.
+  \end{merksatz}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}
+  \vspace{6pt}
+  \refstepcounter{buchbild}\label{fig:bild144}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild144.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+  \vspace{6pt}
+  \refstepcounter{buchbild}\label{fig:bild145}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild145.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\beweis (Bild~\ref{fig:bild145}). Die beiden Dreiecke $SMT_1$ und $SMT_2$ sind kongruent, da sie in $\overline{SM}$ übereinstimmen. Ferner gilt:
+\[
+  \overline{MT_1} = \overline{MT_2} = r \qquad \text{und} \qquad \delta_1 = \delta_2 = 90^\circ.
+\]
+Aus der somit bewiesenen Kongruenz ergeben sich beide Behauptungen des Satzes.
+
+\begin{beispiel}
+  \aufgabentext{Der Mittelpunkt eines Kreises soll rekonstruiert werden!}
+  \loesung (Bild~\ref{fig:bild146}). Man zeichne in den Kreis zwei verschiedene, nicht parallele Sehnen und errichte auf ihnen die Mittelsenkrechten. Deren Schnittpunkt ist der gesuchte Punkt. (Die Sehnen möchten zweckmäßig einen Winkel von etwa $90^\circ$ bilden, damit sich ein günstiger Schnitt ergibt.)
+
+  \medskip
+  \noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \vspace{0pt}
+    \textbf{Praktische Methode:} In der Praxis bedient man sich zur Bestimmung des Mittelpunktes von Kreisscheiben und ähnlichem eines \emph{Zentriergerätes}\index{Zentriergerät} (Bild~\ref{fig:bild147}). Es besteht aus zwei Anlegekanten, die nicht unbedingt einen rechten Winkel zu bilden brauchen, und einer Schablone, die die Winkelhalbierende bildet. Längs dieser
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}
+    \vspace{0pt}
+    \refstepcounter{buchbild}\label{fig:bild146}
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/scans/bild146.png}\par
+    \vspace{2pt}
+    {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.23\linewidth}
+    \vspace{0pt}
+    \refstepcounter{buchbild}\label{fig:bild147}
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/scans/bild147.png}\par
+    \vspace{2pt}
+    {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+  \end{minipage}
+
+  Kante reißt man zweimal an, wobei die Kreisscheibe verschieden eingelegt werden muß. Als Schnitt beider Geraden ergibt sich der gesuchte Punkt.
+
+  Zeichnerisch läßt sich dieses Verfahren nicht realisieren, da man zur geometrisch einwandfreien Konstruktion der Tangenten eben den Mittelpunkt des Kreises braucht. (Vgl. Abschnitt~23.2., Nachsatz zu Beispiel~3.)
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+\section{Winkel am Kreis}
+
+\emph{Definition:}
+\begin{merksatz}
+  Verbindet man die Endpunkte $A$ und $B$ eines Kreisbogens mit dem Mittelpunkt $M$ des zugehörigen Kreises, dann bilden $\overline{AM}$ und $\overline{BM}$ die Schenkel des zum Bogen $AB$ gehörigen \textbf{Zentriwinkels}\index{Zentriwinkel}.\\
+  Verbindet man die Punkte $A$ und $B$ mit einem beliebigen Punkt $P$ auf dem Kreis, so ergibt sich in $P$ der zum Bogen $AB$ gehörige \textbf{Peripheriewinkel}\index{Peripheriewinkel}.
+\end{merksatz}
+
+Wenn man beachtet, daß $M$ und $P$ auf \emph{ein und derselben Seite} der Sehne liegen, gilt der folgende Satz~1.
+
+\emph{Satz 1:}
+\begin{merksatz}
+  Der Zentriwinkel über einem Bogen ist doppelt so groß wie der Peripheriewinkel über dem gleichen Bogen.
+\end{merksatz}
+
+\beweis Aus Bild~\ref{fig:bild148} ergibt sich:
+\begin{align*}
+  \alpha_1 &= \gamma_1 \quad \text{und} \quad \gamma_2 = \beta_1 && \text{als Basiswinkel in gleichschenkligen Dreiecken;}\\
+  \varepsilon_1 &= 2\gamma_1 \quad \text{und} \quad \varepsilon_2 = 2\gamma_2 && \text{als Außenwinkel an Dreiecken.}
+\end{align*}
+
+\medskip
+\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild148}
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild148.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild149}
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild149.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild150}
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild150.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Durch Addition der beiden letzten Gleichungen folgt
+\[
+  \varepsilon_1 + \varepsilon_2 = 2(\gamma_1 + \gamma_2) \qquad \text{w. z. b. w.}
+\]
+
+Es läßt sich zeigen, daß die Gültigkeit des letzten Satzes unabhängig ist von der Lage des Punktes $P$ auf dem Kreis. (Vgl. dazu Aufgabe~307!) Deshalb ändert sich bei Verschiebung von $P$ längs des Kreises der Peripheriewinkel nicht. Daraus folgt der Satz~2.
+
+\emph{Satz 2:}
+\begin{merksatz}
+  Der geometrische Ort der Scheitelpunkte aller gleichen Winkel über einer Strecke ist der Kreisbogen, der die Strecke zur Sehne hat und den Winkel als Peripheriewinkel faßt (Bild~\ref{fig:bild149}).
+\end{merksatz}
+
+\begin{beispiele}
+  \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.5em,itemsep=4pt]
+    \item \emph{Man konstruiere den Kreisbogen, den sogenannten Ortskreis\index{Ortskreis}, der zu einer gegebenen Sehne $AB$ gehört und den gegebenen Winkel $\varphi$ als Peripheriewinkel enthält!}
+
+      \loesung Zur Sehne $AB$ konstruiert man die Mittelsenkrechte. In einem beliebigen Punkt $R$ trägt man $\varphi$ an und zieht zu seinem freien Schenkel durch $A$ eine Parallele. Deren Schnittpunkt $M$ mit der Mittelsenkrechten ist der Mittelpunkt des gesuchten Kreises (Bild~\ref{fig:bild150}).
+
+    \item \emph{Folgendes Problem bezeichnet man in der Vermessungstechnik als Rückwärtseinschneiden\index{Rückwärtseinschneiden}:}
+
+      Von einem festzulegenden Punkt $P$ wird der Winkel $\alpha$ gemessen, unter dem eine der Größe und der Lage nach auf der Karte bekannte Strecke $\overline{AB}$ erscheint. Da $P$ jetzt überall auf dem Ortskreis liegen kann, ist der Punkt dadurch noch nicht bestimmt. Man muß also noch eine zweite, der Lage nach bekannte Strecke $BC$ anvisieren (Blickwinkel $\beta$) und erhält den gesuchten Punkt als Schnittpunkt der beiden sich ergebenden Ortskreise (Bild~\ref{fig:bild151}).
+
+      \medskip
+      \noindent
+      \begin{minipage}[b]{0.46\linewidth}
+        \refstepcounter{buchbild}\label{fig:bild151}
+        \centering
+        \includegraphics[width=0.66\linewidth]{figures/scans/bild151.png}\par
+        \vspace{2pt}
+        {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+      \end{minipage}\hfill
+      \begin{minipage}[b]{0.48\linewidth}
+        \refstepcounter{buchbild}\label{fig:bild152}
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/scans/bild152.png}\par
+        \vspace{2pt}
+        {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+      \end{minipage}
+
+      \medskip
+      Das Verfahren versagt allerdings, wenn der dritte Punkt $C$ bereits auf dem zuerst erhaltenen Ortskreis liegt, d.\,h., dann decken sich beide Ortskreise. Diesen Kreis, auf dem $A$, $B$, $C$ und $P$ liegen, nennt man \emph{„gefährlichen Kreis“}\index{Kreis!gefährlicher} (Bild~\ref{fig:bild152}).
+  \end{enumerate}
+\end{beispiele}
+
+\medskip
+\noindent\lehrgangfbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \textbf{Satz des \person{Thales}}\index{Thales, Satz des}\index{Thaleskreis}\footnotemark\textbf{:}\par\vspace{2pt}
+  Der Peripheriewinkel im Halbkreis beträgt $90^\circ$.%
+}}
+\footnotetext{\person{Thales} von Milet (um 624 bis 547 v.\,u.\,Z.); griechischer Mathematiker.}
+
+\beweis Der Zentriwinkel im Halbkreis beträgt $180^\circ$ (Bild~\ref{fig:bild153}). Der Satz ergibt sich somit als Sonderfall des Satzes vom Peripherie- und Zentriwinkel.
+
+\begin{beispiel}[3]
+  \aufgabentext{Vom Punkt $P$ außerhalb des Kreises sind die Tangenten an den Kreis zu legen!}
+  \loesung (Bild~\ref{fig:bild154}). Da Tangente und Berührungsradius senkrecht aufeinanderstehen, müssen beide Berührungspunkte $T_1$ und $T_2$ und die Punkte $M$ und $P$ auf dem Thaleskreis liegen.
+
+  \medskip
+  \noindent
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{0pt}
+    Dessen Mittelpunkt $N$ ist der Halbierungspunkt der Strecke $MP$. Der Thaleskreis durch $M$ und $P$ schneidet den gegebenen Kreis in $T_1$ und $T_2$. $\overline{PT_1}$ und $\overline{PT_2}$ sind die gesuchten Tangenten.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.25\linewidth}
+    \vspace{0pt}
+    \refstepcounter{buchbild}\label{fig:bild153}
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/scans/bild153.png}\par
+    \vspace{2pt}
+    {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.32\linewidth}
+    \vspace{0pt}
+    \refstepcounter{buchbild}\label{fig:bild154}
+    \centering
+    \includegraphics[width=0.84\linewidth]{figures/scans/bild154.png}\par
+    \vspace{2pt}
+    {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+  \end{minipage}
+
+  \medskip
+  Das bloße „Dranlegen“ der Tangenten ist aus zweierlei Gründen ungenau: Erstens erhält man die Berührungspunkte ungenau, so daß die Länge der Tangenten nicht sicher bestimmt werden kann. Zweitens konstruiert man eine Gerade exakt als Verbindung zweier Punkte oder mit Hilfe eines Punktes und vorgegebener Richtung.
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+\section{Ähnlichkeit am Kreis}
+
+\emph{Sehnen- und Sekantensatz:}\index{Sehnensatz}\index{Sekantensatz}
+\begin{merksatz}
+  Schneiden sich zwei Sehnen oder Sekanten eines Kreises, so ist das Produkt der Abschnitte auf der einen gleich dem Produkt der Abschnitte auf der anderen. Dabei sind sämtliche Abschnitte vom Schnittpunkt der Sehnen bzw. dem der Sekanten aus zu messen.
+\end{merksatz}
+
+\beweis In Bild~\ref{fig:bild155} bzw.~\ref{fig:bild156} gilt:
+
+Da $\beta = \gamma$ als Peripheriewinkel über dem Bogen $AD$ und $\sphericalangle CSA = \sphericalangle BSD$, teils als Scheitelwinkel, ist $\triangle SAC \sim \triangle SDB$.
+
+Daraus folgt
+\begin{align*}
+  \overline{AS} : \overline{DS} &= \overline{SC} : \overline{SB}\\
+  \text{oder} \qquad \overline{AS} \cdot \overline{SB} &= \overline{SC} \cdot \overline{DS} \qquad \text{w. z. b. w.}
+\end{align*}
+
+\medskip
+\noindent
+\begin{minipage}[b]{0.31\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild155}
+  \centering
+  \includegraphics[width=0.81\linewidth]{figures/scans/bild155.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild156}
+  \centering
+  \includegraphics[width=0.81\linewidth]{figures/scans/bild156.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild157}
+  \centering
+  \includegraphics[width=0.81\linewidth]{figures/scans/bild157.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+\emph{Sekanten-Tangenten-Satz:}\index{Sekanten-Tangenten-Satz}
+\begin{merksatz}
+  Schneiden sich Sekante und Tangente an einem Kreis, so ist die Tangente mittlere Proportionale der beiden Sekantenabschnitte, die wiederum vom Schnittpunkt aus zu messen sind.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.72\linewidth}
+  \vspace{0pt}
+  \beweis Der Satz ist ein Sonderfall des Sekantensatzes, sofern man die Tangente als Sonderfall der Sekante betrachtet. Aus Bild~\ref{fig:bild157} ergibt sich unmittelbar:
+  \begin{align*}
+    \overline{SA} : \overline{ST} &= \overline{ST} : \overline{SB}\\
+    \text{oder} \qquad ST^2 &= \overline{SA} \cdot \overline{SB} \qquad \text{w. z. b. w.}
+  \end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{4pt}
+  \refstepcounter{buchbild}\label{fig:bild158}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild158.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\begin{beispiele}
+  \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.5em,itemsep=4pt]
+    \item \emph{Man berechne die Sichtweite $x$ von einem Punkt (Turm, Flugzeug oder Bergspitze), der in der Höhe $h$ über der als Kugelfläche gedachten Erdoberfläche liegt (Bild~\ref{fig:bild158}).}
+
+      \loesung Nach dem Sekanten-Tangenten-Satz ergibt sich sofort:
+      \begin{align*}
+        x^2 &= h(2r + h)\\
+        \text{oder} \qquad x &= \sqrt{2rh + h^2}
+      \end{align*}
+      Da $h$ gegenüber $r$ sehr klein ist, kann man den Summanden $h^2$ vernachlässigen und erhält noch genügend genau:
+      \[
+        x \approx \sqrt{2rh}.
+      \]
+      Zahlenbeispiel:
+      \begin{align*}
+        r &= 6367\text{ km}, \qquad h = 400\text{ m}\\
+        x &\approx \sqrt{12\ts 734\ts 000\text{ m} \cdot 400\text{ m}} \approx 100\ts 900\text{ m}
+      \end{align*}
+      Die Sichtweite beträgt also etwa $\doppelunter{100\text{ km}}$.
+
+    \item \emph{Man bestimme zeichnerisch mit Hilfe des Sekanten-Tangenten-Satzes die mittlere Proportionale der Größen $a$ und $b$!}
+
+      \loesung (Bild~\ref{fig:bild159}). Auf der Strecke $SB = b$ trägt man $\overline{SA} = a$ ab. Um $M$, den Halbierungspunkt von $\overline{AB}$, schlägt man den Kreis mit Radius $\dfrac{1}{2}\overline{AB}$. Der Thaleskreis über $\overline{MS}$ schneidet letzteren in Punkt~$T$. $\overline{ST}$ ist die gesuchte Größe.
+
+    \item \emph{Man löse die Gleichung $b^2 = ax$ zeichnerisch!}
+
+      \loesung Im Endpunkt $T$ der Strecke $TS = b$ errichtet man die Senkrechte und wählt darauf beliebig $M$. Ein Kreis um $M$ mit $\overline{MT}$ und ein Kreis um $S$ mit $a$ schneiden sich in $A$ bzw.~$A_1$. (Damit überhaupt ein Schnitt zustande kommt, muß $\overline{MT}$ genügend groß gewählt werden!)
+
+      \medskip
+      \noindent
+      \begin{minipage}[b]{0.46\linewidth}
+        \refstepcounter{buchbild}\label{fig:bild159}
+        \centering
+        \includegraphics[width=0.66\linewidth]{figures/scans/bild159.png}\par
+        \vspace{2pt}
+        {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+      \end{minipage}\hfill
+      \begin{minipage}[b]{0.46\linewidth}
+        \refstepcounter{buchbild}\label{fig:bild160}
+        \centering
+        \includegraphics[width=0.66\linewidth]{figures/scans/bild160.png}\par
+        \vspace{2pt}
+        {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+      \end{minipage}
+
+      \medskip
+      Die Verbindungsgeraden $SA$ bzw.~$SA_1$ schneiden den Kreis um $M$ in $B$ bzw.~$B_1$. $\overline{SB}$ und $\overline{SB_1}$ sind aus Symmetriegründen gleich und stellen die gesuchte Größe~$x$ dar (Bild~\ref{fig:bild160}).
+  \end{enumerate}
+\end{beispiele}
+
+\textbf{Goldener Schnitt oder Stetige Teilung:}\index{Goldener Schnitt}\index{Stetige Teilung}
+
+Eine Strecke heißt nach dem \emph{Goldenen Schnitt} oder \emph{stetig geteilt}, wenn ihr großer Abschnitt mittlere Proportionale der Gesamtstrecke und des kleinen Abschnittes ist.
+
+Oder mit anderen Worten:
+
+Die Gesamtstrecke verhält sich zum großen Abschnitt wie dieser zum kleinen.
+
+\begin{beispiele}
+  \begin{enumerate}[label=\textbf{\arabic*.},start=4,leftmargin=1.5em,itemsep=4pt]
+    \item \emph{Die Strecke $ST$ ist nach dem Goldenen Schnitt zu teilen!}
+
+      \loesung Im Endpunkt $T$ der Strecke $ST = 2a$ wird die Senkrechte mit der Länge $TM = a$ errichtet. Um $M$ schlägt man einen Kreis mit dem Radius $a$. Die Verbindungsgerade $SM$ schneidet diesen Kreis in den Punkten $A$ und $B$. Nach dem Sekanten-Tangenten-Satz gilt:
+      \begin{align*}
+        ST^2 &= \overline{SA} \cdot \overline{SB} \qquad \text{und da} \qquad ST = \overline{AB} \qquad \text{ist}\\
+        \overline{AB}^2 &= \overline{SA}(\overline{SA} + \overline{AB}),
+      \end{align*}
+      d.\,h., die Strecke $SB$ wird durch $A$ stetig geteilt. Überträgt man $\overline{SA}$ mittels Kreisbogens auf $\overline{ST}$ ergibt sich Punkt~$C$. Die letzte Gleichung schreibt man nun zweckmäßig in der Gestalt:
+      \[
+        ST^2 = SC(SC + ST)
+      \]
+      und erhält durch Umformung:
+      \begin{align*}
+        ST^2 &= SC^2 + \overline{SC} \cdot \overline{ST}\\
+        \overline{SC}^2 &= ST(ST - SC)\\
+        \doppelunter{ST : SC} &\doppelunter{{}= SC : (ST - SC),}
+      \end{align*}
+      womit gezeigt ist, daß die Strecke $\overline{ST}$ durch $C$ im Goldenen Schnitt geteilt ist (Bild~\ref{fig:bild161}).
+  \end{enumerate}
+\end{beispiele}
+
+Der Begriff „stetige“ Teilung erklärt sich aus folgendem Sachverhalt: Trägt man den kleineren Abschnitt $b$ einer nach dem Goldenen Schnitt geteilten Strecke $(a + b)$ auf
+
+\medskip
+\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild161}
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/scans/bild161.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild162}
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild162.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+der größeren Strecke $a$ ab, so wird diese wiederum nach dem Goldenen Schnitt geteilt. Dieses Verfahren läßt sich beliebig fortsetzen, wie im folgenden angedeutet ist:
+
+Bild~\ref{fig:bild162}a. Diese Strecke sei nach dem Goldenen Schnitt geteilt.
+
+Dann ergibt sich:
+\[
+  \frac{a + b}{a} = \frac{a}{b}
+\]
+und als Bestimmungsgleichung des Goldenen Schnittes:
+\[
+  \doppelunter{a^2 - ab - b^2 = 0}.
+\]
+
+Bild~\ref{fig:bild162}b. Wenn diese Strecke wiederum nach dem Goldenen Schnitt geteilt sein soll, muß gelten:
+\[
+  \frac{a}{b} = \frac{b}{a - b}.
+\]
+Durch Umformung erhält man wiederum obige Bestimmungsgleichung, wodurch die Annahme bestätigt wird.
+
+Bild~\ref{fig:bild162}c. Und nochmals:
+\begin{align*}
+  \text{Annahme:} \qquad \frac{b}{a - b} &= \frac{a - b}{2b - a}\\
+  2b^2 - ab &= a^2 - 2ab + b^2\\
+  \text{und} \qquad \doppelunter{a^2 - ab - b^2} &\doppelunter{{}= 0}\\
+  \text{gilt wieder} \qquad & \text{usw.}
+\end{align*}
+
+\emph{Satz 1:}
+\begin{merksatz}
+  Die Seite des regelmäßigen Zehnecks\index{Zehneck, regelmäßiges} ist gleich dem großen Abschnitt des nach dem Goldenen Schnitt geteilten Umkreisradius.
+\end{merksatz}
+
+\beweis Das Bestimmungsdreieck besitzt die in Bild~\ref{fig:bild163} angegebenen Winkel. Trägt man die Winkelhalbierende eines Basiswinkels ein, ergibt sich ein neues Dreieck, das
+
+\medskip
+\noindent
+\begin{minipage}[b]{0.26\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild163}
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild163.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild164}
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild164.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild165}
+  \centering
+  \includegraphics[width=0.77\linewidth]{figures/scans/bild165.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+dem ursprünglichen ähnlich ist (Winkelvergleich). Außerdem gilt:
+\[
+  \overline{AB} = \overline{AD} = \overline{CD}
+\]
+mit $\overline{AB}$ als Zehneckseite und $\overline{AC}$ als Umkreisradius. Aus der Ähnlichkeit der Dreiecke $ABC$ und $BDA$ folgt:
+\[
+  \overline{CB} : \overline{AB} = \overline{AB} : \overline{DB} \qquad \text{w. z. b. w.}
+\]
+
+Die Seite des regelmäßigen Zehnecks läßt sich also nach dem Goldenen Schnitt aus dem Umkreisradius konstruieren (Bild~\ref{fig:bild164}). Durch Überspringen jeder zweiten Ecke entsteht ein regelmäßiges Fünfeck\index{Fünfeck, regelmäßiges}.
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.72\linewidth}
+  \vspace{0pt}
+  \begin{beispiel}
+    \begin{enumerate}[label=\textbf{\arabic*.},start=5,leftmargin=1.5em,itemsep=2pt]
+      \item \emph{Ein regelmäßiges Zehneck ist aus seiner Seite $s$ zu konstruieren!}
+
+        \loesung Man bestimmt mit Hilfe des Goldenen Schnittes aus der gegebenen Seite $ST$ den Umkreisradius $SB$ und erhält durch Abtragen der Strecke $s$ als Sehne das Zehneck (Bild~\ref{fig:bild165}).
+    \end{enumerate}
+  \end{beispiel}
+
+  Zur Konstruktion des regelmäßigen Fünfecks sind folgende Vorbetrachtungen nötig: (Bild~\ref{fig:bild166}).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{0pt}
+  \refstepcounter{buchbild}\label{fig:bild166}
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild166.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\medskip
+Alle Diagonalen sind gleich lang.
+
+Die angegebenen Winkel lassen sich leicht nachrechnen.
+
+Trägt man im Teildreieck $BCD$ von $D$ aus nach $B$ die Seitenlänge $s$ ab, wodurch Punkt~$F$ entsteht, erkennt man:
+
+\emph{Satz 2:}
+\begin{merksatz}
+  Die Seite des regelmäßigen Fünfecks ist gleich dem größeren Abschnitt der nach dem Goldenen Schnitt geteilten Diagonale.
+\end{merksatz}
+
+Daraus läßt sich das regelmäßige Fünfeck konstruieren. (Vgl. Aufgabe~314!)
+
+% -----------------------------------------------------------------------------
+% Aufgaben 307 bis 314
+% -----------------------------------------------------------------------------
+\vspace{-4pt}
+\begin{aufgabenblock}{307}{314}
+\setlength{\parskip}{1.0pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe[307] Beweise den Satz vom Peripherie- und Zentriwinkel für die in Bild~\ref{fig:bild167} angegebenen Lagen des Punktes~$P$!
+
+\aufgabe[308] Konstruiere einen Kreis, der durch zwei gegebene Punkte $A$ und $B$ geht und eine gegebene Gerade $g$ berührt! ($\overline{AB}$ soll nicht parallel zu $g$ verlaufen!)
+
+\textbf{Anleitung:} Verlängere $\overline{AB}$ bis zum Schnitt mit $g$ und konstruiere den Berührungspunkt durch Anwendung des Sekanten-Tangenten-Satzes!
+
+\aufgabe[309] Konstruiere den Punkt $D$ mittels Rückwärtseinschneidens zeichnerisch, wenn die Koordinaten der Punkte $A$, $B$ und $C$ bekannt sind und von $D$ aus die Winkel $ADB$ und $BDC$ gemessen wurden! (Bild~\ref{fig:bild168})
+
+\begin{tasks}(2)
+  \task $\begin{aligned}[t]
+      &A\,(1, 4)\\
+      &B\,(6, 1)\\
+      &C\,(11, 3)\\
+      &\sphericalangle ADB = 54^\circ\\
+      &\sphericalangle BDC = 50^\circ
+    \end{aligned}$
+  \task $\begin{aligned}[t]
+      &A\,(2, 4)\\
+      &B\,(6, 2)\\
+      &C\,(11, 7)\\
+      &\sphericalangle ADB = 26^\circ 30'\\
+      &\sphericalangle BDC = 45^\circ
+    \end{aligned}$
+\end{tasks}
+
+\aufgabe[310] Zeige an Hand des Bildes~\ref{fig:bild169}, daß der Höhensatz ein Sonderfall des Sehnensatzes ist!
+
+\medskip
+\noindent
+\begin{minipage}[b]{0.31\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild167}
+  \centering
+  \includegraphics[width=0.81\linewidth]{figures/scans/bild167.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild168}
+  \centering
+  \includegraphics[width=0.7\linewidth]{figures/scans/bild168.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+  \refstepcounter{buchbild}\label{fig:bild169}
+  \centering
+  \includegraphics[width=0.77\linewidth]{figures/scans/bild169.png}\par
+  \vspace{2pt}
+  {\noindent\scriptsize\textbf{Bild \thebuchbild}\par}
+\end{minipage}
+
+\aufgabe[311] Eine Strecke von $15\text{ cm}$ ist stetig zu teilen. Nenne die gesuchten Teilstrecken $a$ und $b$.
+
+\aufgabe[312] Die internationale Postkarte hat das Format $148\text{ mm} \times 105\text{ mm}$. Untersuche, ob diese Abmessungen aus einer stetigen Teilung hervorgegangen sind.
+
+\aufgabe[313] Der Umfang eines Bilderrahmens soll $126\text{ cm}$ betragen. Wie groß sind seine Höhe $h$ und seine Breite $b$ zu machen, wenn der halbe Umfang stetig geteilt werden soll?
+
+\aufgabe[314] Konstruiere ein regelmäßiges Fünfeck
+\begin{tasks}(1)
+  \task aus der Seite $s = 6\text{ cm}$,
+  \task aus der Diagonale $d = 6\text{ cm}$.
+\end{tasks}
+
+\end{aufgabenblock}

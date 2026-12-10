@@ -1,0 +1,28 @@
+% Bild 45: Parabeln y = A*x^2 fuer A < 0 (Original S. 236)
+\begin{tikzpicture}[x=0.52cm, y=0.48cm, font=\footnotesize]
+  % Achsen
+  \draw[lehrgang axis] (-3.2,0) -- (3.4,0) node[right] {$x$};
+  \draw[lehrgang axis] (0,-8.2) -- (0,1.0) node[right] {$y$};
+
+  % Ticks auf x-Achse
+  \foreach \x in {-2,-1,1,2} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.18);
+  }
+  \node[above left=1pt] at (0,0) {$0$};
+
+  % Ticks auf y-Achse
+  \foreach \y in {-7,-6,-5,-4,-3,-2,-1} {
+    \draw[lehrgang tick] (0,\y) -- (0.18,\y);
+  }
+  \node[right=2pt] at (0.18,-5) {$-5$};
+
+  % Kurven
+  \draw[lehrgang thick, domain=-2.0:2.0, samples=80, smooth] plot (\x, {-2*\x*\x});
+  \draw[lehrgang thick, domain=-2.8:2.8, samples=80, smooth] plot (\x, {-\x*\x});
+  \draw[lehrgang thick, domain=-2.8:2.8, samples=80, smooth] plot (\x, {-0.5*\x*\x});
+
+  % Beschriftungen
+  \node[right=1pt] at (2.5,-3.2) {$y=-\frac{1}{2}x^2$};
+  \node[right=1pt] at (1.5,-6.4) {$y=-2x^2$};
+  \node[right=1pt] at (2.5,-7.8) {$y=-x^2$};
+\end{tikzpicture}

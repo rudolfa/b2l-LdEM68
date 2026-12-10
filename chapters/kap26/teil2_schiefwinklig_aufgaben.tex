@@ -1,0 +1,972 @@
+% =============================================================================
+% Kapitel 26.2: Trigonometrie des schiefwinkligen Dreiecks & Aufgaben 513-543
+% Seiten 327-340 (Original 1968)
+% =============================================================================
+
+\section{Trigonometrie des schiefwinkligen Dreiecks}
+\index{Dreieck!schiefwinkliges}\index{Trigonometrie!des schiefwinkligen Dreiecks}
+
+\subsection{Erweiterung des Definitionsbereiches der Winkelfunktionen}
+\index{Winkelfunktionen!Erweiterung des Definitionsbereiches}\index{Definitionsbereich!der Winkelfunktionen}
+
+Um die vier Winkelfunktionen zur Berechnung beliebiger, also auch schiefwinkliger Dreiecke verwenden zu können, macht es sich erforderlich, ihren Definitionsbereich auf Winkel von $90^\circ$ bis $180^\circ$ zu erweitern, da jeder Winkel, für den
+\[
+  0^\circ < \alpha < 180^\circ \quad \text{gilt,}
+\]
+in einem Dreieck vorkommen kann.
+
+Selbstverständlich müssen diese neuen Definitionen so getroffen werden, daß die früher festgelegten Beziehungen in den allgemeineren Definitionen enthalten sind\footnote{Dieses dialektische Prinzip des Aufhebens im doppelten Sinne, nämlich des gleichzeitigen Erübrigens und Bewahrens, ist eines der wichtigsten Arbeitsprinzipien der Mathematik. Man bezeichnet es als Permanenzprinzip.\index{Permanenzprinzip}}.
+
+\textit{Definitionen:}
+\begin{merksatz}
+Der Sinus eines Winkels ist gleich dem Sinus des Supplementwinkels\index{Supplementwinkel}\index{Sinus!des Supplementwinkels}
+\begin{equation}
+  \kastenformel{\sin(180^\circ - \alpha) = \sin\alpha}
+  \label{eq:104}
+\end{equation}
+Der Cosinus eines Winkels ist gleich dem negativen Cosinus des Supplementwinkels\index{Cosinus!des Supplementwinkels}
+\begin{equation}
+  \kastenformel{\cos(180^\circ - \alpha) = -\cos\alpha}
+  \label{eq:105}
+\end{equation}
+\end{merksatz}
+
+Die entsprechenden Erweiterungen für die Tangens- und Cotangensfunktion ergeben sich, wenn man entsprechend dem in der Fußnote genannten \textit{Permanenzprinzip} die Beziehungen (\ref{eq:trig-tan}) und (\ref{eq:trig-cot}) zugrunde legt:
+
+\textit{Satz:}
+\begin{merksatz}
+Der Tangens (Cotangens) eines Winkels ist gleich dem negativen Tangens (Cotangens) des Supplementwinkels.\index{Tangens!des Supplementwinkels}\index{Cotangens!des Supplementwinkels}
+\begin{equation}
+  \kastenformel{\tan(180^\circ - \alpha) = -\tan\alpha}
+  \label{eq:106}
+\end{equation}
+\begin{equation}
+  \kastenformel{\cot(180^\circ - \alpha) = -\cot\alpha}
+  \label{eq:107}
+\end{equation}
+\end{merksatz}
+
+\beweis
+\begin{align*}
+  \tan(180^\circ - \alpha) &= \frac{\sin(180^\circ - \alpha)}{\cos(180^\circ - \alpha)} = \frac{\sin\alpha}{-\cos\alpha} = -\tan\alpha \\[2pt]
+  \cot(180^\circ - \alpha) &= \frac{\cos(180^\circ - \alpha)}{\sin(180^\circ - \alpha)} = \frac{-\cos\alpha}{\sin\alpha} = -\cot\alpha.
+\end{align*}
+
+Es lassen sich also die Funktionswerte aller Winkel zwischen $90^\circ$ und $180^\circ$ auf solche zwischen $0^\circ$ und $90^\circ$ zurückführen, z.\,B.:
+\begin{align*}
+  \sin 138^\circ &= \sin(180^\circ - 42^\circ) = \sin 42^\circ = 0,6691 \qquad \text{oder} \\
+  \tan 109^\circ &= \tan(180^\circ - 71^\circ) = -\tan 71^\circ = -2,904.
+\end{align*}
+
+Für manche Zwecke, insbesondere zur bequemeren zeichnerischen Darstellung des weiteren Kurvenverlaufes, kann man die Erweiterungen des Definitionsbereiches der Winkelfunktionen auch folgendermaßen erklären:
+\begin{align*}
+  \sin(90^\circ + \beta) &= \phantom{-}\sin(90^\circ - \beta), \\
+  \cos(90^\circ + \beta) &= -\cos(90^\circ - \beta), \\
+  \tan(90^\circ + \beta) &= -\tan(90^\circ - \beta), \\
+  \cot(90^\circ + \beta) &= -\cot(90^\circ - \beta).
+\end{align*}
+
+\beweis Alle vier Beziehungen ergeben sich sofort, wenn man in (\ref{eq:104}) bis (\ref{eq:107}) an Stelle des Winkels $\alpha$ den Winkel $90^\circ - \beta$ einsetzt, gezeigt am Beispiel der Cosinusfunktion:
+\begin{align*}
+  \cos\bigl[180^\circ - (90^\circ - \beta)\bigr] &= -\cos(90^\circ - \beta) \\
+  \cos(90^\circ + \beta) &= -\cos(90^\circ - \beta) \qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+Diese letzten Beziehungen sagen folgendes aus:
+
+Die Sinuskurve verläuft im Bereich von $0^\circ \leqq \alpha \leqq 180^\circ$ symmetrisch zur Stelle $\alpha = 90^\circ$. Die Funktionswerte aller übrigen Kurven ändern an dieser Stelle ihr Vorzeichen\index{Vorzeichen!der Winkelfunktionen}, stimmen aber in ihren Beträgen an den Stellen $90^\circ + \beta$ und $90^\circ - \beta$ überein. Daraus ergeben sich folgende Kurvenbilder:
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild274}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild274.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild275}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild275.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+\noindent
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild276}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild276.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild277}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild277.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Im Falle der Sinusfunktion ergibt sich eine Besonderheit, wenn aus dem Funktionswert $\sin\alpha$ der zugehörige Winkel $\alpha$ bestimmt werden soll, da die Beziehung $y = \sin\alpha$ im Bereich von $0^\circ$ bis $180^\circ$ nicht umkehrbar eindeutig ist, mit Ausnahme des Wertes $\sin\alpha = 1$.
+
+Das bedeutet: Zu ein und demselben Wert von $\sin\alpha$, beispielsweise $0,5$, gehören zwei verschiedene Winkel, nämlich $\alpha_1 = 30^\circ$ und $\alpha_2 = 150^\circ$. Die Entscheidung, ob beide Winkel gültig sind oder welcher für ungültig zu erklären ist, muß von Fall zu Fall für jedes Problem untersucht werden. Dafür läßt sich keine allgemeingültige Richtlinie aufstellen.
+
+\subsection{Der Sinussatz}
+\index{Sinussatz}
+
+\textit{Satz:}
+\begin{merksatz}
+Die Seiten eines Dreiecks verhalten sich wie die Sinus der gegenüberliegenden Winkel.
+\begin{equation}
+  \kastenformel{a : b : c = \sin\alpha : \sin\beta : \sin\gamma}
+  \label{eq:108}
+\end{equation}
+\end{merksatz}
+
+Oder in anderer Formulierung:
+\begin{merksatz}
+Das Verhältnis einer Seite zum Sinus des gegenüberliegenden Winkels ist innerhalb ein und desselben Dreiecks konstant.
+\begin{equation}
+  \kastenformel{\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma}}
+  \label{eq:109}
+\end{equation}
+\end{merksatz}
+
+\beweis Die Gleichwertigkeit beider Formulierungen ergibt sich aus den Rechengesetzen für fortlaufende Proportionen. In einem spitzwinkligen Dreieck (Bild~\ref{fig:bild278}) gilt
+\begin{align*}
+  &\text{für das linke Teildreieck} & h_c &= b \cdot \sin\alpha \\
+  &\text{und für das rechte Teildreieck} & h_c &= a \cdot \sin\beta. \\
+  &\text{Die Elimination von } h_c \text{ liefert} & a \cdot \sin\beta &= b \cdot \sin\alpha \\
+  &\text{bzw.} & \frac{a}{\sin\alpha} &= \frac{b}{\sin\beta}.
+\end{align*}
+Benutzt man die Seite $a$ oder $b$ als Basis, läßt sich der Beweis auf dem gleichen Wege unter Verwendung der Höhen $h_a$ bzw.\ $h_b$ vollenden, was dem Leser überlassen bleiben möge.
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild278}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild278.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild279}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild279.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+In einem stumpfwinkligen Dreieck (Dreieck $ABC$ in Bild~\ref{fig:bild279}) gilt
+\begin{align*}
+  &\text{für das Dreieck } ACD & h_c &= b \cdot \sin\varphi \\
+  &\text{und für das Dreieck } DBC & h_c &= a \cdot \sin\beta.
+\end{align*}
+Da der Winkel $\varphi$ aber Supplementwinkel zum Winkel $\alpha$ ist, gilt $\sin\varphi = \sin\alpha$ und es ergibt sich die gleiche Beziehung wie oben. Damit ist der Sinussatz vollständig bewiesen.
+
+\begin{beispiele}
+\noindent\textbf{1.}\hspace{0.5em}\textit{Von den Endpunkten $A$ und $B$ einer Strecke $c = 183\text{ m}$ erscheint ein dritter Punkt $C$ unter den Winkeln $\alpha = 34^\circ 45'$ und $\beta = 76^\circ 22'$. Wie weit liegt der Punkt $C$ von $A$ und $B$ entfernt?}
+
+\loesung Der dritte Winkel ergibt sich aus der Winkelsumme mit $\gamma = 68^\circ 53'$. Mit den Bezeichnungen $\overline{AC} = b$ und $\overline{BC} = a$ (Bild~\ref{fig:bild280}) ergibt sich aus dem Sinussatz
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.29\linewidth}
+  \vspace{0pt}
+  \[
+    b = \sin\beta \frac{c}{\sin\gamma} \quad \text{und}
+  \]
+  \[
+    a = \sin\alpha \frac{c}{\sin\gamma}.
+  \]
+  Die Entfernungen betragen\\[3pt]
+  $\doppelunter{\overline{AC} = 190,6\text{ m}}$\\[3pt]
+  $\doppelunter{\overline{BC} = 111,8\text{ m}.}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+  \vspace{4pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild280}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild280.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+  \vspace{0pt}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l|lr|c|c@{}}
+    Num & \multicolumn{2}{l|}{Log} & & \\
+    \hline
+    $c \cdot \text{m}^{-1}$ & $2,26245$ & & $+$ & \\
+    $\sin\gamma$ & $9,96981$ & $-10$ & $-$ & \\
+    \hline
+    & $2,29264$ & & $+$ & $+$ \\
+    $\sin\beta$ & $9,98759$ & $-10$ & $+$ & \\
+    \cline{1-4}
+    $b \cdot \text{m}^{-1}$ & $2,28023$ & & \multicolumn{1}{c|}{} & \\
+    \cline{1-3}
+    $\sin\alpha$ & $9,75587$ & $-10$ & \multicolumn{1}{c}{} & $+$ \\
+    \cline{1-3}
+    $a \cdot \text{m}^{-1}$ & $2,04851$ & & \multicolumn{1}{c}{} & \\
+    \hline
+  \end{tabular}
+\end{minipage}
+\par\vspace{3pt}
+
+Dieses Problem bezeichnet man in der Vermessungstechnik als \textbf{Vorwärtseinschneiden}\index{Vorwärtseinschneiden}.
+
+\par\vspace{4pt}
+\noindent\textbf{2.}\hspace{0.5em}Wendet man den Sinussatz auf ein rechtwinkliges Dreieck an, indem man etwa $\gamma = 90^\circ$ setzt (dann gilt: $\sin\gamma = 1$), so vereinfacht sich der Sinussatz zu der in 26.1.1.\ definierten Sinusfunktion für rechtwinklige Dreiecke (Bild~\ref{fig:bild281}).
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[c]{0.66\linewidth}
+  \begin{align*}
+    \frac{a}{\sin\alpha} &= \frac{c}{1} & &\text{ergibt} & \sin\alpha &= \frac{a}{c} \qquad \text{und} \\[2pt]
+    \frac{b}{\sin\beta} &= \frac{c}{1} & &\text{ergibt} & \sin\beta &= \frac{b}{c}.
+  \end{align*}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild281}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild281.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\noindent\textbf{3.}\hspace{0.5em}\textit{Von einem Dreieck sind folgende Stücke bekannt: (Bild~\ref{fig:bild282})\\
+$a = 6\text{ cm}$, $c = 13\text{ cm}$, $\alpha = 23^\circ$. Man berechne die fehlenden Stücke!}
+
+\loesung Zunächst läßt sich nur der Winkel $\gamma$ berechnen.
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.56\linewidth}
+  \vspace{0pt}
+  \[
+    \sin\gamma = \frac{c \cdot \sin\alpha}{a}
+  \]
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l|lr|c@{}}
+    Num & \multicolumn{2}{l|}{Log} & \\
+    \hline
+    $\sin\alpha$ & $9,59188$ & $-10$ & $+$ \\
+    $c \cdot \text{cm}^{-1}$ & $1,11394$ & & $+$ \\
+    \hline
+    & $0,70582$ & & $+$ \\
+    $a \cdot \text{cm}^{-1}$ & $0,77815$ & & $-$ \\
+    \hline
+    $\sin\gamma$ & $9,92767$ & $-10$ & \\
+    \hline
+  \end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+  \vspace{0pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild282}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild282.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Zu diesem Wert von $\lg\sin\gamma$ sind entsprechend der Überlegung am Ende von 26.2.1.\ zwei Winkel möglich, nämlich
+\[
+  \gamma_1 = 57^\circ 50' \quad \text{und} \quad \gamma_2 = 180^\circ - \gamma_1 = 122^\circ 10'.
+\]
+Diese Doppeldeutigkeit war bereits in 19.2.\ Beispiel~4, Fall $c_1$, aufgetreten. Die dort angedeutete Unterscheidung der Fälle $c_1$ bis $c_3$ läßt sich nunmehr genauer formulieren: Für die rechte Seite der obigen Gleichung gibt es drei Möglichkeiten:
+\[
+  \frac{c \cdot \sin\alpha}{a}
+  \begin{cases}
+    < 1 & \text{zwei Lösungen mit zwei verschiedenen Winkeln } \gamma_1 \text{ und } \gamma_2. \\
+    = 1 & \text{Doppellösung, } \gamma = 90^\circ. \\
+    > 1 & \text{keine Lösung, da } \sin\gamma \text{ nicht größer als } 1 \text{ sein kann.}
+  \end{cases}
+\]
+Im hier vorliegenden Fall muß man mit beiden Winkeln weiterarbeiten und erhält zwei mögliche Dreiecke, nämlich $ABC_1$ und $ABC_2$.
+\begin{align*}
+  \gamma_1 &= 57^\circ 50' & \gamma_2 &= 122^\circ 10' \\
+  \beta_1 &= 99^\circ 10' & \beta_2 &= 34^\circ 50' \\
+  b_1 &= \frac{a \cdot \sin\beta_1}{\sin\alpha} & b_2 &= \frac{a \cdot \sin\beta_2}{\sin\alpha}
+\end{align*}
+Die logarithmische Berechnung soll hier nicht im einzelnen durchgeführt werden. Man erhält:
+\[
+  \doppelunter{b_1 = 15,2\text{ cm}} \qquad \text{und} \qquad \doppelunter{b_2 = 8,8\text{ cm}.}
+\]
+
+\par\vspace{4pt}
+\noindent\textbf{4.}\hspace{0.5em}\textit{Von einem Beobachtungspunkt $P$, der $h = 14,22\text{ m}$ über einer Wasserfläche liegt, erscheint eine Bergspitze $B$ unter dem Erhebungswinkel $\alpha = 12^\circ 34'$ und ihr Spiegelbild $S$ im Wasser unter dem Senkungswinkel $\beta = 14^\circ 58'$. Wie hoch liegt die Bergspitze über dem See?}
+
+\loesung (Bild~\ref{fig:bild283}) Zunächst ermittelt man den Winkel in $B$ für das Dreieck $SBP$, er beträgt $\beta - \alpha = 2^\circ 24'$. Der Leser überlege, auf Grund welcher geometrischer und physikalischer Gesetze der Winkel $\beta$ an den im Bild bezeichneten Stellen vorkommt!
+
+\begin{tabular}{@{}lll@{}}
+  Übertragung des Winkels & $\beta$ von $P$ nach $S$: & Wechselwinkel, \\
+  \multicolumn{1}{c}{„\qquad\qquad„\qquad\qquad„} & $\beta$ in $S$: & Reflexionsgesetz der Optik, \\
+  \multicolumn{1}{c}{„\qquad\qquad„\qquad\qquad„} & $\beta$ von $S$ nach $B$: & Stufenwinkel, \\
+  \multicolumn{1}{c}{„\qquad\qquad„\qquad\qquad„} & $\alpha$ von $P$ nach $B$: & Stufenwinkel.
+\end{tabular}
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.58\linewidth}
+  \vspace{0pt}
+  Infolge der Ähnlichkeit der beiden rechtwinkligen Dreiecke (Winkelvergleich!) ergibt sich:
+  \[
+    x : \overline{SB} = h : \overline{PS} \quad \text{und daraus} \quad x = h \frac{\overline{SB}}{\overline{PS}}.
+  \]
+  Das zuletzt vorkommende Streckenverhältnis läßt sich aber durch Anwendung des Sinussatzes auf das Dreieck $PSB$ folgendermaßen ausdrücken:
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+  \vspace{0pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild283}%
+  \includegraphics[width=0.95\linewidth]{figures/scans/bild283.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.60\linewidth}
+  \vspace{0pt}
+  \[
+    \frac{\overline{SB}}{\overline{PS}} = \frac{\sin(\beta + \alpha)}{\sin(\beta - \alpha)}.
+  \]
+  Somit ergibt sich für die gesuchte Höhe $x$:
+  \[
+    x = h \frac{\sin(\beta + \alpha)}{\sin(\beta - \alpha)}.
+  \]
+  \doppelunter{Die Bergspitze liegt $x = 156,98\text{ m}$ über dem See.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+  \vspace{0pt}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l|lr|c@{}}
+    Num & \multicolumn{2}{l|}{Log} & \\
+    \hline
+    $h \cdot \text{m}^{-1}$ & $1,15290$ & & $+$ \\
+    $\sin(\beta + \alpha)$ & $9,66489$ & $-10$ & $+$ \\
+    \hline
+    & $0,81779$ & & $+$ \\
+    $\sin(\beta - \alpha)$ & $8,62196$ & $-10$ & $-$ \\
+    \hline
+    $x \cdot \text{m}^{-1}$ & $2,19583$ & & \\
+    \hline
+  \end{tabular}
+\end{minipage}
+\end{beispiele}
+
+\subsection{Die Dreiecksfläche}
+\index{Dreiecksfläche!trigonometrische Berechnung}
+
+\textit{Satz:}
+\begin{merksatz}
+Die Fläche eines Dreiecks ist gleich dem halben Produkt zweier Seiten, multipliziert mit dem Sinus des von ihnen eingeschlossenen Winkels.
+\begin{equation}
+  \kastenformel{A = \frac{1}{2}\,a\,b\,\sin\gamma}
+  \label{eq:110}
+\end{equation}
+\end{merksatz}
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+  \vspace{0pt}
+  \textbf{Beweis:}\ Zunächst für ein spitzwinkliges Dreieck (Bild~\ref{fig:bild284}). Ersetzt man in der Flächenformel für das Dreieck
+  \[
+    A = \frac{1}{2}\,b\,h_b \quad \text{die Höhe durch} \quad h_b = a\,\sin\gamma,
+  \]
+  so erhält man die obige Formel.
+
+  Im stumpfwinkligen Dreieck (Bild~\ref{fig:bild285}) verläuft der Beweis ebenso mit
+  \[
+    h_b = a\,\sin\varphi = a\,\sin\gamma.
+  \]
+  In der hier bewiesenen Formel ist das Ergebnis von Beispiel~8\,b aus 26.1.4.\ als Sonderfall enthalten.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \vspace{0pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild284}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild284.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}\par
+  \vspace{4pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild285}%
+  \includegraphics[width=0.84\linewidth]{figures/scans/bild285.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\begin{beispiel}
+\aufgabentext{Zwei Straßen treffen unter einem Winkel von $\varphi = 55^\circ$ aufeinander. In diesem Winkel soll ein Gartengrundstück von $4800\text{ m}^2$ Fläche so abgegrenzt werden, daß eine Straßenfront $l = 80\text{ m}$ lang ist.\\
+Wie lang wird die andere Straßenfront $x$?}
+
+\noindent
+\begin{minipage}[t]{0.61\linewidth}
+  \vspace{0pt}
+  \textbf{Lösung:}\ $A = \dfrac{1}{2}\,l\,x\,\sin\varphi$
+  \begin{align*}
+    x = \frac{2A}{l\sin\varphi} &= \frac{9600\text{ m}^2}{80\text{ m}\sin 55^\circ} = \\
+    &= \frac{120\text{ m}}{\sin 55^\circ}
+  \end{align*}
+  \doppelunter{Die andere Straßenfront wird $x = 146,50\text{ m}$ lang.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}
+  \vspace{6pt}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l|lr|c@{}}
+    Num & \multicolumn{2}{l|}{Log} & \\
+    \hline
+    $120$ & $2,07918$ & & $+$ \\
+    $\sin 55^\circ$ & $9,91336$ & $-10$ & $-$ \\
+    \hline
+    $x \cdot \text{m}^{-1}$ & $2,16582$ & & \\
+    \hline
+  \end{tabular}
+\end{minipage}
+\end{beispiel}
+
+Die Formel für die Dreiecksfläche läßt sich leicht auf die zwei weiteren möglichen Fälle anwenden, wenn man beachtet, wie auch im Satz zum Ausdruck gebracht, daß man stets zwei Seiten und den von ihnen eingeschlossenen Winkel betrachtet:
+\[
+  A = \frac{1}{2}\,b\,c\,\sin\alpha, \qquad A = \frac{1}{2}\,c\,a\,\sin\beta.
+\]
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[c]{0.68\linewidth}
+  Zu diesen Ergebnissen gelangt man auch durch \textbf{zyklische Vertauschung}\index{zyklische Vertauschung}. Darunter versteht man, daß jedes Element (Seite oder Winkel) durch sein rechts oder links gelegenes benachbartes Element ersetzt wird. In Bild~\ref{fig:bild286} kennzeichnet der Pfeil, in welcher Richtung die Vertauschung im vorliegenden Falle vorgenommen wurde.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild286}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild286.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\subsection{Der Cosinussatz}
+\index{Cosinussatz}\index{Kosinussatz|see{Cosinussatz}}
+
+\textit{Satz:}
+\begin{merksatz}
+Das Quadrat einer Seite im Dreieck ist gleich der Summe der Quadrate der anderen Seiten, vermindert um deren doppeltes Produkt, das mit dem Cosinus des von ihnen eingeschlossenen Winkels zu multiplizieren ist.
+\begin{equation}
+  \kastenformel{a^2 = b^2 + c^2 - 2\,b\,c\,\cos\alpha}
+  \label{eq:111}
+\end{equation}
+\end{merksatz}
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.67\linewidth}
+  \vspace{0pt}
+  \textbf{Beweis:}\ Er wird zunächst für das spitzwinklige Dreieck geführt. In Bild~\ref{fig:bild287} gilt für die beiden rechtwinkligen Teildreiecke:
+  \[
+    h_c^2 = a^2 - (c - q)^2 \quad \text{und} \quad h_c^2 = b^2 - q^2.
+  \]
+  Elimination von $h_c$ liefert:
+  \[
+    a^2 = b^2 + c^2 - 2\,q\,c.
+  \]
+  Setzt man darin $q = b\,\cos\alpha$, so erhält man die zu beweisende Formel.
+
+  Für das stumpfwinklige Dreieck ergibt sich (Bild~\ref{fig:bild288}):
+  \begin{align*}
+    h_c^2 &= a^2 - (c + q)^2 \quad \text{und} \quad h_c^2 = b^2 - q^2 \\
+    \text{bzw.} \quad a^2 &= b^2 + c^2 + 2\,q\,c.
+  \end{align*}
+  In diesem Fall ergibt sich für $q$
+  \[
+    q = b\,\cos\varphi = -b\,\cos\alpha
+  \]
+  unter Anwendung von (\ref{eq:105}). Setzt man dies in die letzte Gleichung ein, ist der Cosinussatz vollständig bewiesen.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+  \vspace{0pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild287}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild287.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}\par
+  \vspace{4pt}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild288}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild288.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Durch zyklische Vertauschung erhält man die übrigen Formulierungen des Cosinussatzes, die selbstverständlich wieder auf die übliche Bezeichnungsweise im Dreieck zugeschnitten ist:
+\begin{align*}
+  b^2 &= c^2 + a^2 - 2\,c\,a\,\cos\beta \qquad \text{und} \\
+  c^2 &= a^2 + b^2 - 2\,a\,b\,\cos\gamma.
+\end{align*}
+
+Löst man (\ref{eq:111}) nach $\cos\alpha$ auf, so läßt sich der Winkel $\alpha$ daraus, im Gegensatz zum Sinussatz, eindeutig bestimmen, da die Cosinusfunktion im Intervall $0^\circ \leqq \alpha \leqq 180^\circ$ umkehrbar eindeutig ist. Das heißt: Zu jedem Wert von $\cos\alpha$ gehört nur ein Winkel $\alpha$ (vgl.\ Beispiel~2).
+
+\begin{beispiele}
+\noindent\textbf{1.}\hspace{0.5em}\textit{Von einem Dreieck sind bekannt: $a = 14,6\text{ cm}$, $b = 23,8\text{ cm}$ und $\gamma = 42^\circ 35'$. Wie lang ist die Seite $c$?}
+
+\loesung $c = \sqrt{a^2 + b^2 - 2ab\cos\gamma}$
+
+Die im Zusammenhang mit dem Cosinussatz vorkommenden Berechnungen führt man zweckmäßig unter Mitverwendung einer Quadrattafel durch. Das folgende Schema soll zeigen, wie man die Berechnung auf ausschließlich logarithmischem Wege noch einigermaßen rationell durchführen kann.
+
+\par\vspace{2pt}
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l|lr|cl|lc@{}}
+  Num & \multicolumn{2}{l|}{Log} & \multicolumn{2}{l|}{Log} & Num & \\
+  \hline
+  $a \cdot \text{cm}^{-1}$ & $1,16435$ & & $\cdot\,2$ & $2,32870 \longrightarrow$ & $213,16 = a^2 \cdot \text{cm}^{-2}$ & $+$ \\
+  $b \cdot \text{cm}^{-1}$ & $1,37658$ & & $\cdot\,2$ & $2,75316 \longrightarrow$ & $566,45 = b^2 \cdot \text{cm}^{-2}$ & $+$ \\
+  \cline{5-7}
+  $2$ & $0,30103$ & & & & $779,61 = (a^2 + b^2)\,\text{cm}^{-2}$ & \\
+  $\cos\gamma$ & $9,86705$ & $-10$ & & & & \\
+  \cline{1-3}
+  & $2,70901$ & & $\longrightarrow$ & $\hfill\longrightarrow$ & $511,69 = 2ab\cos\gamma \cdot \text{cm}^{-2}$ & $-$ \\
+  \hline
+  $c \cdot \text{cm}^{-1}$ & $1,21400$ & & $:2$ & $2,42800 \longleftarrow$ & $267,92 = \text{Zahlenwert des Radikanden}$ & \\
+\end{tabular}}
+\par\vspace{2pt}
+\hspace*{1.2cm}\doppelunter{Seite $c = 16,37\text{ cm}$}
+
+Sollten jetzt weitere Winkel gesucht sein, könnte man mit dem Sinussatz weiterrechnen.
+
+\par\vspace{4pt}
+\noindent\textbf{2.}\hspace{0.5em}\textit{Von einem Dreieck sind die drei Seiten $a = 5\text{ cm}$, $b = 6\text{ cm}$ und $c = 10\text{ cm}$ gegeben. Man berechne den Winkel $\gamma$!}
+
+\loesung $\displaystyle \cos\gamma = \frac{a^2 + b^2 - c^2}{2ab} = -\frac{39\text{ cm}^2}{60\text{ cm}^2} = -0,6500$
+
+Zu dem positiven Zahlenwert würde ein Winkel von $49^\circ 30'$ gehören. Wegen des negativen Vorzeichens bildet man entsprechend (\ref{eq:105}) den Supplementwinkel:
+
+\hspace*{1.2cm}\doppelunter{Winkel $\gamma = 130^\circ 30'$.}
+
+\par\vspace{4pt}
+\noindent\textbf{3.}\hspace{0.5em}\textit{Aus dem Cosinussatz lassen sich zwei Sonderfälle ableiten: Setzt man in (\ref{eq:111}) $\alpha = 90^\circ$, so ergibt sich der Satz des Pythagoras, da $\cos 90^\circ = 0$ den letzten Summanden zum Verschwinden bringt:}
+\[
+  a^2 = b^2 + c^2.
+\]
+Wendet man (\ref{eq:111}) auf ein rechtwinkliges Dreieck an und wählt $\alpha = 90^\circ$ (Bild~\ref{fig:bild289}), so erhält man die Cosinusfunktion für das rechtwinklige Dreieck, wie sie in 26.1.1.\ definiert wurde: Setzt man die pythagoreische Beziehung entsprechend Bild~\ref{fig:bild289}, nämlich
+\[
+  b^2 = c^2 + a^2
+\]
+in Gleichung (\ref{eq:111}) ein, vereinfacht sich diese zu
+\[
+  2c^2 = 2bc\cos\alpha.
+\]
+Daraus folgt: $\displaystyle \cos\alpha = \frac{c}{b} \qquad \text{w.\,z.\,b.\,w.}$
+
+\par\vspace{4pt}
+\noindent\textbf{4.}\hspace{0.5em}\textit{Die Kräfte $F_1 = 24\text{ kp}$ und $F_2 = 38\text{ kp}$ greifen an einem gemeinsamen Punkt an und schließen einen Winkel von $\varphi = 48^\circ$ ein.\\
+Wie groß ist die Resultierende $F_R$ und welchen Winkel bildet sie mit $F_2$?}
+
+\loesung (Bild~\ref{fig:bild290}):
+\begin{align*}
+  F_R^2 &= F_1^2 + F_2^2 - 2F_1 F_2 \cos\gamma = \\
+        &= F_1^2 + F_2^2 + 2F_1 F_2 \cos\varphi \qquad (\gamma \text{ und } \varphi \text{ sind Supplementwinkel!})
+\end{align*}
+\hspace*{1.2cm}\doppelunter{$F_R = 48,4\text{ kp}$}
+
+Der Winkel $\varepsilon$ ergibt sich durch Anwendung des Sinussatzes:
+\[
+  \sin\varepsilon = F_1 \frac{\sin\gamma}{F_R} = F_1 \frac{\sin\varphi}{F_R}, \qquad \doppelunter{\varepsilon = 21^\circ 40'}
+\]
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild289}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild289.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild290}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild290.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild291}%
+  \includegraphics[width=0.92\linewidth]{figures/scans/bild291.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\noindent\textbf{5.}\hspace{0.5em}\textit{Die Länge der unzugänglichen Strecke $l$ soll bestimmt werden. Von den Endpunkten $A$ und $B$ der Standlinie $a = 112,68\text{ m}$ wurden nach den Endpunkten $C$ und $D$ der Strecke $l$ folgende Winkel gemessen: (Bild~\ref{fig:bild291})}
+\begin{align*}
+  \alpha_1 &= 98^\circ 44' & \beta_1 &= 34^\circ 17' \\
+  \alpha_2 &= 43^\circ 06' & \beta_2 &= 82^\circ 55'
+\end{align*}
+
+\loesung Die Strecke $l$ wird aus dem Dreieck $ACD$ berechnet. (Das Dreieck $BCD$ wäre auch geeignet.) Dazu sind die Strecken $AD = x$ und $AC = y$ erforderlich, die ihrerseits aus den Dreiecken $ABD$ und $ABC$ berechnet werden.
+
+\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+  \vspace{0pt}
+  Aus der Winkelsumme der Teildreiecke ergibt sich:
+  \[
+    \delta = 46^\circ 59' \quad \text{und} \quad \gamma = 54^\circ 19';
+  \]
+  $x$ und $y$ nach dem Sinussatz:
+  \[
+    x = a \frac{\sin\beta_1}{\sin\delta}, \qquad y = a \frac{\sin\beta_2}{\sin\gamma}.
+  \]
+  $l$ nach dem Cosinussatz:
+  \[
+    l^2 = x^2 + y^2 - 2xy\cos(\alpha_1 - \alpha_2)
+  \]
+  Da nach den Strecken $x$ und $y$ nicht besonders gefragt ist, kann sofort mit den Logarithmen ihrer Maßzahlen weitergearbeitet werden.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+  \vspace{0pt}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}l|lr|c@{}}
+    Num & \multicolumn{2}{l|}{Log} & \\
+    \hline
+    $a \cdot \text{m}^{-1}$ & $2,05184$ & & $+$ \\
+    $\sin\beta_1$ & $9,75073$ & $-10$ & $+$ \\
+    \hline
+    & $1,80757$ & & $+$ \\
+    $\sin\delta$ & $9,86401$ & $-10$ & $-$ \\
+    \hline
+    $x \cdot \text{m}^{-1}$ & $1,93856$ & & \\
+    \hline\hline
+    $a \cdot \text{m}^{-1}$ & $2,05184$ & & $+$ \\
+    $\sin\beta_2$ & $9,99635$ & $-10$ & $+$ \\
+    \hline
+    & $2,04819$ & & $+$ \\
+    $\sin\gamma$ & $9,90969$ & $-10$ & $-$ \\
+    \hline
+    $y \cdot \text{m}^{-1}$ & $2,13850$ & & \\
+    \hline\hline
+  \end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l|lr|l|r@{}}
+  Num & \multicolumn{2}{l|}{Log} & Log & Num \\
+  \hline
+  $x \cdot \text{m}^{-1}$ & $1,93856$ & & $\cdot\,2 = 3,87712$ & $8535,7$ \\
+  $y \cdot \text{m}^{-1}$ & $2,13850$ & & $\cdot\,2 = 4,27700$ & $18923,5$ \\
+  $2$ & $0,30103$ & & & \\
+  $\cos(\alpha_1 - \alpha_2)$ & $9,75165$ & $-10$ & & $27459,2$ \\
+  \cline{1-3}
+  & $4,12974$ & & & $13481,5$ \\
+  \hline
+  $l \cdot \text{m}^{-1}$ & $2,07272$ & & \hfill$4,14544$ & $13977,7$ \\
+  \hline
+\end{tabular}}
+\par\vspace{3pt}
+\hspace*{1.2cm}\doppelunter{Strecke $l = 118,23\text{ m}$}
+\end{beispiele}
+
+% =============================================================================
+% AUFGABEN 513 bis 543
+% =============================================================================
+\begin{aufgabenblock}{513}{543}
+\setlength{\parskip}{1.0pt}%
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}%
+
+\aufgabe Rechne folgende Winkel in Gradmaß bzw.\ Bogenmaß um:
+\begin{tasks}(4)
+  \task $0,03624$
+  \task $0,27110$
+  \task $1,55003$
+  \task $2,94325$
+  \task $38^\circ 24' 30''$
+  \task $42^\circ 00' 45''$
+  \task $164^\circ 35' 18''$
+  \task $115^\circ 32' 06''$
+\end{tasks}
+
+\aufgabe Bestimme mittels Tabelle die fehlenden Stücke der folgenden, durch $2$ Stücke bestimmten Kreisabschnitte:\\
+(Längen in $\text{cm}$, Flächen in $\text{cm}^2$)
+
+\par\vspace{2pt}
+{\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+  \hline
+  & \multicolumn{1}{c}{Mittel-} & \multicolumn{1}{c}{Bogen-} & \multicolumn{1}{c}{Pfeil-} & \multicolumn{1}{c}{Sehnen-} & \multicolumn{1}{c}{Fläche} & \multicolumn{1}{c}{Radius} \\
+  & \multicolumn{1}{c}{punkts-} & \multicolumn{1}{c}{länge} & \multicolumn{1}{c}{höhe} & \multicolumn{1}{c}{länge} & & \\
+  & \multicolumn{1}{c}{winkel} & & & & & \\
+  \hline
+  a) & & & & $14,22$ & & $8,00$ \\
+  b) & & & $2,05$ & & & $12,00$ \\
+  c) & & $2,96$ & & & & $1,50$ \\
+  d) & & & & & $210,14$ & $35,00$ \\
+  e) & $42^\circ 30'$ & & & & & $2,50$ \\
+  f) & $20^\circ 00'$ & & & $6,95$ & & \\
+  g) & $14^\circ 80'$ & & $0,12$ & & & \\
+  h) & $70^\circ 00'$ & $13,44$ & & & & \\
+  i) & $45^\circ 00'$ & & & & $35,71$ & \\
+\end{tabular}}
+
+\aufgabe Bestimme die natürlichen Werte folgender Winkelfunktionen:
+\begin{tasks}(2)
+  \task $\sin 14^\circ 20'$
+  \task $\sin 83^\circ 12'$
+  \task $\cos 18^\circ 33'$
+  \task $\cos 62^\circ 28'$
+  \task $\tan 33^\circ 07'$
+  \task $\tan 50^\circ 40'$
+  \task $\cot 8^\circ 25'$
+  \task $\cot 77^\circ 43'$
+\end{tasks}
+
+\aufgabe Bestimme die Logarithmen folgender Winkelfunktionen:
+\begin{tasks}(2)
+  \task $\sin 14^\circ 20' 30''$
+  \task $\sin 83^\circ 12' 45''$
+  \task $\cos 18^\circ 33' 42''$
+  \task $\cos 62^\circ 28' 05''$
+  \task $\tan 33^\circ 07' 54''$
+  \task $\tan 50^\circ 40' 30''$
+  \task $\cot 8^\circ 25' 43''$
+  \task $\cot 77^\circ 43' 55''$
+\end{tasks}
+
+\aufgabe Bestimme die zu folgenden Funktionswerten gehörenden Winkel:
+\begin{tasks}(2)
+  \task $\sin\alpha = 0,11260$
+  \task $\sin\alpha = 0,88274$
+  \task $\cos\alpha = 0,90084$
+  \task $\cos\alpha = 0,42653$
+  \task $\tan\alpha = 0,64892$
+  \task $\tan\alpha = 1,55423$
+  \task $\cot\alpha = 2,60912$
+  \task $\cot\alpha = 0,87523$
+\end{tasks}
+
+\aufgabe Bestimme die zu den Logarithmen folgender Winkelfunktionen gehörenden Winkel:
+\begin{tasks}(2)
+  \task $\lg\sin\alpha = 9,03426$
+  \task $\lg\sin\alpha = 9,83526$
+  \task $\lg\cos\alpha = 9,77352$
+  \task $\lg\cos\alpha = 8,90731$
+  \task $\lg\tan\alpha = 9,90677$
+  \task $\lg\tan\alpha = 0,33796$
+  \task $\lg\cot\alpha = 0,65432$
+  \task $\lg\cot\alpha = 8,96112$
+\end{tasks}
+
+\aufgabe Bestimme aus dem gegebenen die übrigen Funktionswerte:
+\begin{tasks}(4)
+  \task $\sin\alpha = \dfrac{2}{5}$
+  \task $\cos\alpha = \dfrac{3}{5}$
+  \task $\tan\alpha = 2$
+  \task $\cot\alpha = \dfrac{5}{12}$
+\end{tasks}
+
+\aufgabe Berechne die fehlenden Stücke folgender rechtwinkliger Dreiecke! Alle Dreiecke sind so orientiert, daß $c$ die Hypotenuse und damit $\gamma = 90^\circ$ ist.
+\begin{tasks}(2)
+  \task $a = 3\text{ cm}, \quad b = 4,6\text{ cm}$
+  \task $a = 11\text{ cm}, \quad c = 61\text{ cm}$
+  \task $a = 10\text{ cm}, \quad \beta = 34^\circ 18'$
+  \task $c = 25,2\text{ cm}, \quad \alpha = 72^\circ 15' 36''$
+\end{tasks}
+
+\aufgabe Berechne Höhe, Fläche und Umfang eines gleichschenkligen Dreiecks mit der Basis $b$ und dem Basiswinkel $\beta$.\\
+$b = 18,2\text{ cm}, \qquad \beta = 34^\circ 24'$
+
+\aufgabe Berechne die Fläche eines Parallelogrammes aus seinen beiden Seiten $a$ und $b$ und dem von ihnen eingeschlossenen Winkel $\varphi$.\\
+$a = 14\text{ cm}, \qquad b = 36\text{ cm}, \qquad \varphi = 51^\circ 42'$
+
+\aufgabe Berechne die Länge der Diagonalen eines Rhombus, wenn seine Seite $a$ und einer seiner Winkel $\varphi$ gegeben sind.\\
+$a = 64,3\text{ cm}, \qquad \varphi = 48^\circ 06' 27''$
+
+\aufgabe Von einer regelmäßigen sechsseitigen Pyramide sind die Grundkante $a$ und die Höhe $h$ bekannt. Berechne den Neigungswinkel $\alpha$ der Seitenflächen, den Neigungswinkel $\beta$ der Seitenkanten gegenüber der Grundfläche sowie den Winkel $\gamma$ an der Spitze eines der Dreiecke, die die Mantelfläche bilden.\\
+$a = 14\text{ cm}, \qquad h = 24\text{ cm}$
+
+\aufgabe Berechne am regelmäßigen Tetraeder die Neigungswinkel der Seitenfläche und der Seitenkante gegenüber der Grundfläche.
+
+\aufgabe Ein Punkt $P$ hat vom Mittelpunkt eines Kreises den Abstand $d$. Der Kreis hat den Durchmesser $2r$. Welchen Winkel schließen die von $P$ an den Kreis gelegten Tangenten ein?\\
+$d = 264\text{ mm}, \qquad 2r = 367\text{ mm}$
+
+\aufgabe Zwei Riemenscheiben mit den Durchmessern $d_1$ und $d_2$ haben den Achsabstand $e$. Sie sind durch einen gekreuzten Riementrieb miteinander verbunden. Wie lang muß der Treibriemen sein?\\
+$d_1 = 425\text{ mm}, \qquad d_2 = 675\text{ mm}, \qquad e = 1200\text{ mm}$
+
+\aufgabe Ein gerader Kreiskegel hat die Höhe $h$ und den Grundkreisdurchmesser $d$. Berechne den Mittelpunktswinkel des Kreisausschnittes, der sich bei der Abwicklung des Kegelmantels ergibt.\\
+$d = 18\text{ cm}, \qquad h = 55\text{ cm}$
+
+\aufgabe Berechne das Verhältnis $\dfrac{\text{Grundkreisradius}}{\text{Höhe}}$ bei einem geraden Kreiskegel, dessen abgewickelter Mantel einen Halbkreis ergibt.
+
+\aufgabe Ein Turm erscheint aus der Entfernung $e$ unter dem Erhebungswinkel $\alpha$. Berechne seine Höhe unter Berücksichtigung der Instrumentenhöhe $h$. (Bild~\ref{fig:bild292})\\
+$e = 314,5\text{ m}, \qquad \alpha = 7^\circ 30', \qquad h = 1,45\text{ m}$
+
+\aufgabe Der Mittelpunkt des Zifferblattes einer Turmuhr befindet sich in $h = 60\text{ m}$ Höhe und erscheint von einem Punkt aus unter dem Erhebungswinkel $\alpha = 42^\circ 10'$, sein unterer Rand erscheint unter dem Erhebungswinkel $\beta = 41^\circ 10'$. Berechne den Durchmesser des Zifferblattes. (Bild~\ref{fig:bild293})\\
+Anleitung: Verwende als Zwischengröße die Entfernung $e$.
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild292}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild292.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild293}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild293.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Bestimme die natürlichen Werte folgender Winkelfunktionen:
+\begin{tasks}(2)
+  \task $\sin 138^\circ 30'$
+  \task $\tan 94^\circ 10'$
+  \task $\cos 166^\circ 43'$
+  \task $\cot 123^\circ 21'$
+\end{tasks}
+
+\aufgabe Bestimme die Logarithmen folgender Winkelfunktionen:
+\begin{tasks}(2)
+  \task $\lg\sin 124^\circ 33'$
+  \task $\lg\lvert\tan 133^\circ 07'\rvert$\footnote{Die Betragszeichen sind erforderlich, weil der Logarithmus für negative Zahlen nicht erklärt ist.}
+  \task $\lg\lvert\cos 98^\circ 16'\rvert$
+  \task $\lg\lvert\cot 175^\circ 53'\rvert$
+\end{tasks}
+
+\aufgabe Bestimme die zu folgenden Funktionswerten gehörenden Winkel:
+\begin{tasks}(2)
+  \task $\sin\beta = \phantom{-}0,48481$
+  \task $\tan\beta = -2,11233$
+  \task $\cos\beta = -0,08716$
+  \task $\cot\beta = -1,59002$
+\end{tasks}
+
+\aufgabe Bestimme die zu den Logarithmen folgender Funktionswerte gehörenden Winkel:
+\begin{tasks}(2)
+  \task $\lg\sin\beta = 9,81636$
+  \task $\lg\lvert\tan\beta\rvert = 10,97960$
+  \task $\lg\lvert\cos\beta\rvert = 8,98157$
+  \task $\lg\lvert\cot\beta\rvert = 9,66304$
+\end{tasks}
+
+\aufgabe Berechne aus den im folgenden Schema gegebenen Stücken allgemeiner Dreiecke die gesuchten Größen:
+
+\par\vspace{2pt}
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}c|c|c|c|c|c|c@{}}
+  \hline
+  $\dfrac{a}{\text{cm}}$ & $\dfrac{b}{\text{cm}}$ & $\dfrac{c}{\text{cm}}$ & $\dfrac{A}{\text{cm}^2}$ & $\alpha$ & $\beta$ & $\gamma$ \\[6pt]
+  \hline
+  $38,0$ & $44,5$ & & & & $38^\circ 15'$ & \\
+  \hline
+  & & $62,3$ & & $108^\circ$ & & $34^\circ$ \\
+  \hline
+  $10$ & & $18$ & $45$ & & & \\
+  \hline
+  $14,5$ & $30$ & & & & & $50^\circ 12'$ \\
+  \hline
+  $29,2$ & $45,4$ & $57,6$ & & & & \\
+  \hline
+  & & $6,50$ & $18,40$ & $72^\circ$ & & \\
+\end{tabular}}
+
+\aufgabe Drei Kreise mit den Durchmessern $d_1 = 10\text{ cm}$, $d_2 = 12\text{ cm}$ und $d_3 = 14\text{ cm}$ berühren einander. Welche Winkel bilden die drei Zentralen miteinander?
+
+\aufgabe Eine Kraft von $F = 400\text{ kp}$ soll in zwei Teilkräfte $F_1$ und $F_2$ zerlegt werden, die mit der Richtung von $F$ die Winkel $\alpha_1 = 45^\circ$ und $\alpha_2 = 60^\circ$ einschließen. Wie groß sind die Teilkräfte?
+
+\aufgabe Berechne die resultierende Kraft der drei Kräfte $F_1$, $F_2$ und $F_3$. Welchen Winkel bildet diese mit $F_1$? (Bild~\ref{fig:bild294})\\
+$F_1 = 20\text{ kp}$, $F_2 = 40\text{ kp}$, $F_3 = 50\text{ kp}$, $\delta = 30^\circ$, $\varepsilon = 60^\circ$.\\
+Anleitung: Man fasse erst zwei Kräfte zu einer Resultierenden und dann diese mit der dritten Kraft zusammen!
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild294}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild294.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild295}%
+  \includegraphics[width=0.82\linewidth]{figures/scans/bild295.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild296}%
+  \includegraphics[width=0.86\linewidth]{figures/scans/bild296.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Eine Lichtquelle $L$ befindet sich $l = 2,85\text{ m}$ vor einem Spiegel. Damit ein Lichtstrahl den Punkt $P$ trifft, der $p = 12,20\text{ m}$ vor dem Spiegel liegt, muß der Lichtstrahl unter einem Winkel von $\varphi = 34^\circ$ auf den Spiegel treffen. Wie groß ist die direkte Entfernung $LP$? (Bild~\ref{fig:bild295})
+
+\aufgabe Zwischen zwei gleich hoch liegenden Punkten, deren Entfernung $e = 25\text{ m}$ beträgt, wird ein Seil von $l = 30\text{ m}$ Länge gespannt. In $\frac{1}{3}$ der Seillänge hängt eine Last von $G = 20\text{ kp}$. Unter welchen Winkeln gegen die Horizontale stellen sich beide Seilstränge ein und welche Kraft wirkt in jedem von ihnen (Bild~\ref{fig:bild296})?
+
+\aufgabe Von einem Punkt $P$, der $512,20\text{ m}$ über dem Meeresspiegel liegt, werden zwei Bergspitzen $A$ und $B$ anvisiert. Deren Horizontalentfernung beträgt $\overline{A'B'} = 3068,30\text{ m}$. $A$ liegt $1020,34\text{ m}$ hoch. Ferner wurden folgende Winkel gemessen (Bild~\ref{fig:bild297}):\\
+Horizontalwinkel $\gamma = 58^\circ 45'$,\\
+Erhebungswinkel $\alpha = \phantom{0}8^\circ 51'$,\\
+Erhebungswinkel $\beta = 10^\circ 12'$.\\
+Wie hoch ist der Berg $B$?\\
+Anleitung: Man reduziere alle Höhen auf die Höhe des Punktes $P$. Mit Hilfe der Strecke $PA'$ berechne man die Winkel des Horizontaldreiecks und über die Strecke $PB'$ die Höhe $x$!
+
+\par\vspace{3pt}
+\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild297}%
+  \includegraphics[width=0.80\linewidth]{figures/scans/bild297.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild298}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild298.png}\par
+  \vspace{1pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\aufgabe Von den Endpunkten $A$ und $B$ einer waagerecht liegenden Standlinie $AB = l = 108,20\text{ m}$ wird gleichzeitig ein Ballon $P$ angepeilt. Wie groß ist seine Horizontalentfernung von $A$ bzw.\ von $B$ und wie hoch befindet er sich über der Bezugsebene (Bild~\ref{fig:bild298})?\\
+Folgende Winkel wurden gemessen:\\
+Horizontalwinkel $= 85^\circ 24'$ \qquad\qquad Erhebungswinkel $= 24^\circ 18'$\\
+\hspace*{1.4cm}„\hspace*{1.85cm}$= 71^\circ 37'$ \qquad\qquad\hspace*{1.4cm}„\hspace*{1.95cm}$= 23^\circ 17'$\\
+Anleitung: Die gesuchte Höhe $h = \overline{PC}$ ergibt sich, nachdem die Horizontalentfernungen $AC = x$ und $BC = y$ berechnet wurden, einmal aus dem Dreieck $ACP$ und zum anderen aus dem Dreieck $BCP$. Als Ergebnis gibt man den Mittelwert beider an.
+
+\end{aufgabenblock}

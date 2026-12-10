@@ -1,0 +1,691 @@
+% =============================================================================
+% Kapitel 12: Funktionen — Teil 2 (S. 236–246)
+% Abschnitte 12.5.6 bis 12.9.4, Aufgaben 263 bis 270
+% =============================================================================
+
+\subsection{Die allgemeine quadratische Funktion $y = Ax^2 + Bx + C$}
+\index{Funktion!quadratische, allgemeine}
+
+Steht bei dem quadratischen Glied einer quadratischen Funktion ein von Null und
+Eins verschiedener Faktor $A$, so tritt eine \textit{Formänderung} der Parabel
+auf. Dies soll an den Beispielen
+\begin{align*}
+  y &= x^2 & y &= 2x^2 & y &= \frac{1}{2}\,x^2 \\
+  y &= -x^2 & y &= -2x^2 & y &= -\frac{1}{2}\,x^2
+\end{align*}
+gezeigt werden (Bilder~\ref{fig:bild044} und~\ref{fig:bild045}).
+
+Die Parabeln $y = Ax^2$ sind im Vergleich zur Normalparabel $y = x^2$ gestreckt
+bzw.\ gestaucht, je nachdem ob $|A| > 1$ oder ob $0 < |A| < 1$ ist.
+
+Ist $A$ \textit{positiv}, so ist die zugehörige Parabel \textit{nach oben}
+geöffnet. Bei \textit{negativem} $A$ ist sie \textit{nach unten} offen. Die
+Symmetrieachse ist in jedem Falle die $y$-Achse.
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild044}%
+  \resizebox{0.70\linewidth}{!}{\input{figures/tikz/bild044_parabeln_pos.tex}}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild045}%
+  \resizebox{0.70\linewidth}{!}{\input{figures/tikz/bild045_parabeln_neg.tex}}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Die zur allgemeinen quadratischen Funktion
+\[
+  y = Ax^2 + Bx + C
+\]
+gehörende Kurve ist zur Parabel $y = Ax^2$ kongruent. Durch das lineare Glied
+$Bx$ und das Absolutglied $C$ tritt lediglich eine Verschiebung der Parabel
+ein.
+
+\begin{beispiel}
+  \aufgabentext{Die Funktion $y = -\frac{1}{2}\,x^2 + 2x + 3$ ist grafisch
+    darzustellen.}
+  \textbf{Lösung:}\ Wertetabelle:
+  \par\vspace{3pt}
+  {\centering\scriptsize
+  \setlength{\tabcolsep}{2.3pt}
+  \begin{tabular}{c|rrrrrrrrrrrrr}
+    $x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $+1$ & $+2$ & $+3$ & $+4$ & $+5$ & $+6$ & $+7$ & $+8$ \\
+    \hline
+    $y$ & $-13$ & $-7,5$ & $-3$ & $+0,5$ & $+3$ & $+4,5$ & $+5$ & $+4,5$ & $+3$ & $+0,5$ & $-3$ & $-7,5$ & $-13$
+  \end{tabular}\par}
+  \vspace{4pt}
+  \noindent
+  \begin{minipage}[t]{0.55\linewidth}
+    Es entsteht eine nach unten geöffnete, gestauchte Parabel, die der Parabel
+    $y = -\frac{1}{2}\,x^2$ kongruent ist (Bild~\ref{fig:bild046}).
+
+    Der Scheitel dieser Parabel läßt sich nach einer einfachen Umrechnung
+    unmittelbar aus der Funktionsgleichung ablesen:
+    \begin{align*}
+      y &= -\frac{1}{2}\,x^2 + 2x + 3 = \\
+        &= -\frac{1}{2}\,(x^2 - 4x + 4) + 5 \\
+        &\quad\text{(quadratische Ergänzung)} \\
+      y &= -\frac{1}{2}\,(x - 2)^2 + 5
+    \end{align*}
+    Hieraus liest man die Scheitelpunktskoordinaten $x_s = 2$, $y_s = 5$ ab.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.41\linewidth}
+    \vspace{0pt}\centering
+    \refstepcounter{buchbild}\label{fig:bild046}%
+    \includegraphics[width=\linewidth]{figures/scans/bild046.png}\par
+    \vspace{2pt}
+    \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+  \end{minipage}
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+\section{Die Potenzfunktionen $y = x^n$}
+\index{Potenzfunktion}
+
+\subsection{$y = x^n$ für ganzzahliges positives $n$}
+
+Die Kurven der Potenzfunktionen $y = x^n$ heißen \textbf{Parabeln $n$-ter Ordnung}\index{Parabel!$n$-ter Ordnung},
+wenn $n$ eine ganze positive Zahl ist.
+
+\bildumflossen[l]{0.36\textwidth}{figures/scans/bild047.png}{fig:bild047}%
+Jede Parabel für sich ist eine \textit{zusammenhängende Kurve}, d.\,h., sie
+besitzt keinerlei Unterbrechungen.
+
+Bei \textit{geradzahligem $n$} verlaufen die Kurven im ersten und zweiten
+Quadranten und liegen \textit{symmetrisch zur $y$-Achse}. Der Scheitel jeder
+Kurve liegt im Koordinatenursprung. Außerdem gehen alle diese Kurven durch die
+beiden Punkte $P_1(1;\,1)$ und $P_2(-1;\,1)$ und durch den Nullpunkt hindurch
+(Bild~\ref{fig:bild047}).
+
+Ist $n$ eine \textit{ungerade} ganze positive Zahl, so haben die Kurven einen
+anderen charakteristischen Verlauf. Sie liegen im ersten und im dritten
+Quadranten und sind \textit{zentralsymmetrisch zum Nullpunkt}. Jede Kurve geht
+durch die drei Punkte $P_1(1;\,1)$, $S(0;\,0)$ und $P_3(-1;\,-1)$ hindurch
+(Bild~\ref{fig:bild048}).
+
+Für $x > 1$ steigen die Parabeln \textit{um so schneller} an, \textit{je größer
+die Hochzahl} $n$ ist. Der Kurvenverlauf im Intervall $-1 < x < +1$ ist im
+Bild~\ref{fig:bild049} gesondert dargestellt.
+
+\par\vspace{5pt}\noindent
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild048}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild048.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild049}%
+  \includegraphics[width=0.74\linewidth]{figures/scans/bild049.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{5pt}
+
+\subsection{$y = x^n$ für ganzzahliges negatives $n$}
+
+Die Kurven der Potenzfunktionen $y = x^n$ heißen \textbf{Hyperbeln $n$-ter Ordnung}\index{Hyperbel!$n$-ter Ordnung},
+wenn $n$ eine negative ganze Zahl ist.
+
+Mit wachsenden Werten von $x$ werden die $y$-Werte immer kleiner, so daß sich
+die Kurven immer mehr der $x$-Achse nähern, ohne sie jedoch im Endlichen zu
+erreichen.
+
+\bildumflossen[r]{0.36\textwidth}{figures/scans/bild050.png}{fig:bild050}%
+Man nennt die $x$-Achse eine \textbf{Asymptote}\index{Asymptote} der Hyperbeln.
+
+Läßt man dagegen $x$ immer mehr an den Wert Null herangehen, so wachsen die
+$y$-Werte immer mehr an. Damit wird auch die $y$-Achse zu einer Asymptote der
+Hyperbeln. Die Hyperbeln sind \textit{keine zusammenhängenden Kurven}. Sie sind
+bei $x = 0$ \textit{unstetig}. Man nennt die Stelle $x = 0$ eine
+\textit{Unstetigkeitsstelle}\index{Unstetigkeitsstelle} (oder hier speziell einen Pol\index{Pol}) der Funktion.
+
+Bei \textit{geradzahliger Hochzahl $n$} bestehen die Kurven aus zwei kongruenten
+„Ästen“, die im ersten und zweiten Quadranten verlaufen und \textit{symmetrisch
+zur $y$-Achse} liegen. Alle diese Hyperbeln gehen durch die beiden Punkte
+$P_1(1;\,1)$ und $P_2(-1;\,1)$ hindurch (Bild~\ref{fig:bild050}).
+
+Bei \textit{ungerader Hochzahl $n$} bestehen die Hyperbeln ebenfalls aus zwei
+kongruenten Ästen, die jedoch im ersten und dritten Quadranten liegen und
+\textit{zentralsymmetrisch zum Nullpunkt} sind. Jede dieser Kurven geht durch
+die beiden Punkte $P_1(1;\,1)$ und $P_2(-1;\,-1)$ hindurch
+(Bild~\ref{fig:bild051}).
+
+Alle Hyperbeln verlaufen in der Nähe des Nullpunktes um so steiler und nähern
+sich für große Werte von $|x|$ um so schneller der $x$-Achse, je größer der
+Exponent $n$ ist.
+
+Die Funktion $y = x^0$ hat für jeden von Null verschiedenen Wert von $x$ den
+Wert $1$. Für $x = 0$ führt die Funktion auf die sinnlose Form $0^0$. Sie ist
+an dieser Stelle \textit{nicht erklärt}.
+
+Das Bild der Funktion $y = x^0$ ist demnach eine \textit{Parallele zur
+$x$-Achse} im Abstand $1$ (Bild~\ref{fig:bild052}) mit einer „Lücke“ bei
+$x = 0$.
+
+\par\vspace{5pt}\noindent
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild051}%
+  \includegraphics[width=0.75\linewidth]{figures/scans/bild051.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.58\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild052}%
+  \includegraphics[width=0.77\linewidth]{figures/scans/bild052.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{5pt}
+
+\subsection{$y = x^n$ für gebrochene Werte von $n$}
+
+Von den Funktionen $y = x^n$ für gebrochene Exponenten $n$ sollen hier nur
+diejenigen besprochen werden, bei denen $n$ ein positiver Stammbruch ist, also
+die Wurzelfunktionen\index{Wurzelfunktion}
+\[
+  y = x^{\frac{1}{n}} = \sqrt[n]{x} \qquad (n\text{ ganzzahlig, positiv}).
+\]
+Nach der im Abschnitt~6.1.\ verwendeten Definition des Wurzelbegriffes
+existieren diese Wurzelfunktionen nur für nichtnegative Werte von $x$. Ihr
+Definitionsbereich ist demnach
+\[
+  0 \leqq x < \infty.
+\]
+Für alle Funktionen $y = \sqrt[n]{x}$ erhält man monoton ansteigende Kurven,
+die für große $x$-Werte um so steiler ansteigen, je kleiner der Wurzelexponent
+$n$ ist.
+
+Im Bild~\ref{fig:bild053} wurden neben den beiden Funktionen $y = \sqrt{x}$ und
+$y = \sqrt[4]{x}$ auch die sich von diesen nur durch das Vorzeichen
+unterscheidenden Funktionen $y = -\sqrt{x}$ und $y = -\sqrt[4]{x}$ eingezeichnet.
+Die beiden Kurven $y = \sqrt{x}$ und $y = -\sqrt{x}$ gehen im Nullpunkt des
+Koordinatensystems ineinander über und bilden eine Parabel, die bei einer
+Drehung um $90^\circ$ in die quadratische Normalparabel übergehen würde. --
+Ähnliche Verhältnisse liegen auch bei $y = \sqrt[4]{x}$ und $y = -\sqrt[4]{x}$
+vor.
+
+\par\vspace{5pt}\noindent
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild053}%
+  \includegraphics[width=0.77\linewidth]{figures/scans/bild053.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.34\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild054}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild054.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{5pt}
+
+% -----------------------------------------------------------------------------
+\section{Die Exponentialfunktionen $y = a^x$ und $y = a^{-x}$}
+\index{Exponentialfunktion}
+
+Funktionen, bei denen die unabhängige Veränderliche als Hochzahl einer
+konstanten Grundzahl auftritt, werden \textbf{Exponentialfunktionen} genannt.
+So sind z.\,B.
+\[
+  y = 2^x,\qquad y = 10^x,\qquad y = a^x\qquad\text{und}\qquad y = 3^{-x}
+\]
+Exponentialfunktionen.
+
+Ist $a \geqq 1$, so ist die Exponentialfunktion $y = a^x$ für alle $x$-Werte
+erklärt. Ihr Definitionsbereich ist demnach $-\infty < x < +\infty$.
+
+Für sehr große negative Werte von $x$ wird, $a > 1$ vorausgesetzt, $y$ sehr
+klein. Die Kurve \textit{nähert} sich daher immer mehr \textit{an die negative
+$x$-Achse an}.
+
+Für $x = 0$ ist $y = a^0 = 1$, d.\,h., jede Exponentialfunktion $y = a^x$
+schneidet die $y$-Achse im Punkte $P(0;\,1)$.
+
+Mit wachsendem $x$ werden die $y$-Werte sehr schnell groß, so daß die Kurve für
+positive Werte von $x$ sehr steil ansteigt (Bild~\ref{fig:bild055}).
+
+Die Exponentialfunktionen $y = a^{-x}$ sind, wenn $a \geqq 1$, ebenfalls für
+alle $x$-Werte erklärt, so daß auch ihr Definitionsbereich
+$-\infty < x < +\infty$ ist.
+
+Mit wachsendem $x$ werden die $y$-Werte immer kleiner; die Kurve $y = a^{-x}$
+\textit{nähert sich} demnach immer mehr \textit{der positiven $x$-Achse}, ohne
+sie jedoch im Endlichen zu erreichen.
+
+\par\vspace{5pt}\noindent
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild055}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild055.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild056}%
+  \includegraphics[width=0.72\linewidth]{figures/scans/bild056.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{5pt}
+
+Für $x = 0$ wird $y = a^{-0} = 1$, d.\,h., jede Exponentialfunktion
+$y = a^{-x}$ schneidet die $y$-Achse im Punkte $P(0;\,1)$.
+
+Für große negative $x$-Werte werden die zugehörigen $y$-Werte sehr groß, so daß
+die Kurve sehr steil von oben herabkommt (Bild~\ref{fig:bild056}).
+
+Die beiden Kurven $y = a^x$ und $y = a^{-x}$ verlaufen symmetrisch zur
+$y$-Achse (Bild~\ref{fig:bild057}).
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[t]{0.34\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild057}%
+  \resizebox{\linewidth}{!}{\input{figures/tikz/bild057_exponential.tex}}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\linewidth}
+  Ist $a > 1$, so ist $y = a^x$ eine \textit{monoton steigende Funktion},
+  während $y = a^{-x}$ eine \textit{monoton fallende Funktion} ist. Beide
+  Funktionen besitzen \textit{keine negativen Funktionswerte}. Sie verlaufen
+  demnach vollkommen oberhalb der $x$-Achse.
+
+  \medskip
+  Ist $a = 1$, so erhält man als Bild der Funktion $y = 1^x$ die Parallele zur
+  $x$-Achse im Abstand $1$.
+
+  Ist $0 < a < 1$, so läßt sich die zugehörige Exponentialfunktion auf einen
+  der bereits behandelten Fälle zurückführen, wenn man beachtet, daß
+  \[
+    a^{-x} = \frac{1}{a^x} = \left(\frac{1}{a}\right)^x
+    \qquad\text{und}\qquad
+    a^x = \frac{1}{a^{-x}} = \left(\frac{1}{a}\right)^{-x}
+  \]
+  ist.
+
+  Für negative Grundzahlen $a$ hat die Exponentialfunktion $y = a^x$ bzw.\
+  $y = a^{-x}$ keinen Sinn.
+\end{minipage}
+\par\vspace{4pt}
+
+% -----------------------------------------------------------------------------
+\section{Die logarithmische Funktion}
+\index{Funktion!logarithmische}\index{Logarithmusfunktion}
+
+Die logarithmische Funktion
+\[
+  y = \log_a x
+\]
+ist nur für $a > 0$ und $\neq 1$ sowie \textit{nur für positive $x$-Werte}
+erklärt, da es keine Logarithmensysteme mit negativen Basen sowie keine
+Logarithmen von negativen Numeri gibt.
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild058}%
+  \resizebox{\linewidth}{!}{\input{figures/tikz/bild058_logarithmus.tex}}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  Der Definitionsbereich der Funktion $y = \log_a x$ ist demnach
+  $0 < x < \infty$ (Bild~\ref{fig:bild058}).
+
+  Die logarithmischen Funktionen $y = \log_a x$ verlaufen \textit{nur im ersten
+  und im vierten Quadranten}. Sie schneiden alle die $x$-Achse im Punkte
+  $P(1;\,0)$. Ist die Basis $a > 1$, so steigt die zugehörige logarithmische
+  Funktion monoton an. Ist dagegen $a < 1$, so fällt die zugehörige
+  logarithmische Funktion monoton.
+\end{minipage}
+\par\vspace{4pt}
+
+% -----------------------------------------------------------------------------
+\section{Zur Theorie des Rechenstabes}
+\index{Rechenstab!Theorie}
+
+\subsection{Funktionsleitern}
+\index{Funktionsleiter}\index{Funktionsskale}
+
+Trägt man auf einer Geraden Teilpunkte ab, die von einem Anfangspunkt $A$ die
+Entfernungen
+\begin{empheq}[box=\lehrgangfbox]{equation}
+  e_x = m \cdot f(x)
+\end{empheq}
+besitzen, und bezeichnet man die Teilpunkte mit dem jeweils zugehörigen
+Argumentwert $x$, so entsteht eine \textbf{Funktionsleiter (Funktionsskale%
+\footnote{scala (lat.) die Leiter.})} für die Funktion $f(x)$. Die Gesamtheit
+der Teilpunkte wird \textbf{Teilung} der Leiter genannt. Die Größe $m$ ist ein
+\textit{Maßstabsfaktor}.
+
+Speziell nennt man die durch $e_x = m \cdot x$ hervorgegangene Teilung einer
+Leiter die \textit{lineare Teilung}; $e_x = m \cdot x^2$ liefert die
+\textit{quadratische Teilung}; $e_x = m \cdot \frac{1}{x}$ die
+\textit{reziproke Teilung}, $e_x = m \cdot \log_a x$ die \textit{logarithmische
+Teilung} usw.
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[t]{0.34\linewidth}
+  Das Kennzeichen der linearen Teilung einer Leiter ist der
+  \textit{gleichmäßige Abstand} aller Teilpunkte. Bei allen übrigen Teilungen
+  sind die Abstände der Teilpunkte untereinander \textit{verschieden}.
+
+  \medskip
+  Im Bild~\ref{fig:bild059} sind verschiedene Leitern dargestellt. Der
+  Maßstabsfaktor $m$ beträgt in allen Fällen $m = 6,6\,\mathrm{cm}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild059}%
+  \includegraphics[width=\linewidth]{figures/scans/bild059.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\subsection{Die logarithmische Teilung}
+\index{Teilung!logarithmische}
+
+Neben der linearen Teilung einer Leiter (gleiche Abstände zwischen den
+Teilpunkten) ist die logarithmische Teilung für die Anwendungen besonders
+wichtig. Aus diesem Grunde wurde im Bild~\ref{fig:bild060} die Entstehung des
+Abschnittes $1 \leqq x \leqq 10$ einer logarithmischen Teilung noch einmal
+dargestellt.
+
+Da sich die Mantissen der dekadischen Logarithmen von Zehnerpotenz zu
+Zehnerpotenz wiederholen, ist die Teilung einer logarithmischen Leiter im
+Intervall $1 \leqq x \leqq 10$ die gleiche wie in den Intervallen
+$0,1 \leqq x \leqq 1$ oder $10 \leqq x \leqq 100$ usw.
+
+\par\vspace{5pt}\noindent
+\begin{minipage}[b]{0.38\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild060}%
+  \includegraphics[width=0.76\linewidth]{figures/scans/bild060.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.55\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild061}%
+  \includegraphics[width=0.76\linewidth]{figures/scans/bild061.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{5pt}
+
+Eine logarithmische Leiter, deren Bereich sich über mehrere Zehnerpotenzen
+erstreckt, besteht demnach aus mehreren kongruenten Teilstücken, die sich nur
+in der Bezeichnung der Teilpunkte voneinander unterscheiden. Man kann also die
+Teilung für das Intervall $1 \leqq x \leqq 10$ auch für jedes andere Intervall
+$10^n \leqq x \leqq 10^{n+1}$ verwenden (Bild~\ref{fig:bild061}).
+
+\subsection{Verschiebbare Leitern}
+
+Setzt man an eine Strecke der Länge $a$ eine zweite Strecke der Länge $b$ an,
+so erhält man eine Gesamtstrecke der Länge $c = a + b$.
+
+Liegen nun zwei mit dem gleichen Maßstab $m$ linear geteilte Leitern
+nebeneinander, so entspricht diesem Aneinanderreihen zweier Strecken $a$ und
+$b$ wegen $a = m \cdot x$, $b = m \cdot y$ und $c = m \cdot z$ die Aufgabe
+\begin{align*}
+  && m \cdot z &= m \cdot x + m \cdot y \\
+  \text{oder} && z &= x + y.
+\end{align*}
+Mit Hilfe zweier gegeneinander verschiebbarer, kongruenter, \textit{linear}
+geteilter Leitern läßt sich demnach jede \textit{Additionsaufgabe} (und damit
+auch jede Subtraktionsaufgabe) lösen. Im Bild~\ref{fig:bild062} wurde auf
+diese Weise die Aufgabe $4 + 5 = 9$ gelöst.
+
+Verwendet man nun an Stelle der linearen Teilung auf beiden Leitern eine
+\textit{logarithmische Teilung}, so daß
+\[
+  a = m \cdot \lg x \qquad b = m \cdot \lg y \qquad c = m \cdot \lg z
+\]
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.47\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild062}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild062.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.49\linewidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild063}%
+  \includegraphics[width=0.78\linewidth]{figures/scans/bild063.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+ist, so entspricht dem Aneinanderfügen der beiden Strecken $a$ und $b$ die
+Aufgabe
+\begin{align*}
+  && m \cdot \lg z &= m \cdot \lg x + m \cdot \lg y \\
+  && \lg z &= \lg x + \lg y, \\
+  \text{woraus} && z &= x \cdot y
+\end{align*}
+folgt.
+
+Mit Hilfe zweier gegeneinander verschiebbarer, kongruenter, logarithmisch
+geteilter Leitern läßt sich demnach jede \textit{Multiplikationsaufgabe} (und
+damit auch jede Divisionsaufgabe) lösen. (Im Bild~\ref{fig:bild063} ist die
+Lösung der Aufgabe $2 \cdot 5 = 10$ dargestellt.)
+
+Dabei besitzt die logarithmische Teilung einen großen Vorteil. Da die Teilung
+von $1$ bis $10$ genau dieselbe Gestalt besitzt wie die Teilung von $10$ bis
+$100$ usw., ist es hinsichtlich der Ziffernfolge gleichgültig, ob man
+$2 \cdot 5$ oder $20 \cdot 0,5$ oder $0,02 \cdot 0,005$ oder dergleichen zu
+rechnen hat. Die Ziffernfolge stimmt bei allen drei Ergebnissen überein; es
+braucht lediglich die Kommastellung durch eine Überschlagsrechnung festgestellt
+zu werden.
+
+\subsection{Der logarithmische Rechenstab}
+\index{Rechenstab!logarithmischer}
+
+Der logarithmische Rechenstab ist nichts anderes als eine Einrichtung, mit
+deren Hilfe logarithmische Leitern gegeneinander verschoben werden können. Auf
+dieser Verschiebbarkeit logarithmischer Leitern beruht seine Anwendung bei
+Multiplikations- und Divisionsaufgaben.
+
+Darüber hinaus sind auf jedem Rechenstab mehrere logarithmische Teilungen mit
+verschiedenen Maßstäben eingraviert. Die \textit{Leitergleichungen} für die
+einzelnen Skalen lauten beim handelsüblichen Rechenstab mit $25\,\mathrm{cm}$
+Skalenlänge
+\begin{align*}
+  e_x &= 25\,\mathrm{cm} \cdot \lg x       && \text{für die C- und D-Skale,} \\
+  e_x &= 12,5\,\mathrm{cm} \cdot \lg x     && \text{für die A- und B-Skale,} \\
+  e_x &= 8,\per{3}\,\mathrm{cm} \cdot \lg x && \text{für die K-Skale,} \\
+  e_x &= 25\,\mathrm{cm} \cdot (1 - \lg x) && \text{für die CI-Skale und} \\
+  e_x &= 25\,\mathrm{cm} \cdot x           && \text{für die L-Skale.}
+\end{align*}
+Aus den verschiedenen Maßstäben der einzelnen Skalen ist es zu erklären, daß
+genau senkrecht über einem Wert der D-Skale in der A-Skale das zugehörige
+Quadrat, in der K-Skale die zugehörige Kubikzahl usw.\ zu finden ist. Denn die
+Zahl $x$ besitzt auf der D-Skale die Entfernung
+
+\par\vspace{3pt}\noindent
+\begin{minipage}[t]{0.60\linewidth}
+  \[
+    e_x = 25\,\mathrm{cm} \cdot \lg x
+  \]
+  vom Anfangspunkt, während die Zahl $y$ auf der A-Skale die Entfernung
+  \[
+    e_y = 12,5\,\mathrm{cm} \cdot \lg y
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+  \vspace{0pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild064}%
+  \includegraphics[width=\linewidth]{figures/scans/bild064.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+vom Anfangspunkt besitzt. Wenn die beiden Zahlen $x$ und $y$ genau senkrecht
+übereinanderstehen (Bild~\ref{fig:bild064}), muß
+\[
+  e_y = e_x
+\]
+sein, d.\,h., es muß
+\begin{align*}
+  12,5\,\mathrm{cm} \cdot \lg y &= 25\,\mathrm{cm} \cdot \lg x \\
+  \lg y &= 2 \cdot \lg x = \lg(x^2)
+\end{align*}
+gelten, woraus
+\[
+  y = x^2
+\]
+folgt.
+
+In ähnlicher Weise lassen sich auch alle anderen bereits bekannten
+Zusammenhänge zwischen den einzelnen Skalen des Rechenstabes erklären.
+
+% -----------------------------------------------------------------------------
+% Aufgaben 263 bis 270 (S. 244–246)
+% -----------------------------------------------------------------------------
+\begin{aufgabenblock}{263}{270}
+
+\aufgabe Untersuche, welche von den gegebenen Punkten auf den Kurven liegen,
+die durch nachstehende Funktionsgleichungen bestimmt sind:
+\begin{tasks}(1)
+  \task $y = 3x + 2$ \\
+    $P_1(0;\,-2)$ \hfill $P_2(-1;\,-1)$ \hfill $P_3\left(-\dfrac{2}{3};\,0\right)$
+  \task $3x - 4y + 7 = 0$ \\
+    $P_1\left(\dfrac{1}{2};\,\dfrac{17}{8}\right)$ \hfill $P_2(-4;\,3)$ \hfill $P_3(-3,2;\,4,6)$
+  \task $y = -\dfrac{2}{3}\,x + \dfrac{5}{4}$ \\
+    $P_1\left(\dfrac{4}{7};\,5\right)$ \hfill $P_2(-6;\,5)$ \hfill $P_3\left(\dfrac{26}{5};\,-\dfrac{133}{60}\right)$
+  \task $y = \dfrac{7}{4}\,x^2 + x - 3$ \\
+    $P_1(4,71;\,-2,36)$ \hfill $P_2\left(\dfrac{2}{7};\,-\gemischt{2}{4}{7}\right)$ \hfill $P_3(-14;\,-95)$
+  \task $4x^2 - 3y^2 = 16$ \\
+    $P_1(-2;\,0)$ \hfill $P_2\left(\dfrac{5}{2};\,\sqrt{3}\right)$ \hfill $P_3\left(-\dfrac{1}{2}\sqrt{19};\,1\right)$
+\end{tasks}
+
+\aufgabe Berechne für die gegebenen Ordinaten die Abszissen der Punkte, die die
+folgenden Funktionsgleichungen erfüllen:
+\begin{tasks}(1)
+  \task $y = \dfrac{4}{5}\,x - \dfrac{2}{3}$ \hfill für \hfill $y_1 = 4$ \hfill $y_2 = -1$ \hfill $y_3 = \dfrac{2}{15}$
+  \task $y = -6x + 2$ \hfill für \hfill $y_1 = 2$ \hfill $y_2 = 0$ \hfill $y_3 = -4$
+  \task $7x - 9y - 3 = 0$ \hfill für \hfill $y_1 = -\dfrac{2}{3}$ \hfill $y_2 = \gemischt{5}{3}{4}$ \hfill $y_3 = \gemischt{1}{2}{9}$
+  \task $y = 4x^2 - 9$ \hfill für \hfill $y_1 = -1$ \hfill $y_2 = 8,64$ \hfill $y_3 = 27$
+  \task $y = 15x^2 + x - 6$ \hfill für \hfill $y_1 = 0$ \hfill $y_2 = \gemischt{73}{1}{3}$ \hfill $y_3 = -4$
+\end{tasks}
+
+\aufgabe In welchen Punkten schneiden die Kurven, die durch folgende Funktionen
+gegeben sind, die Koordinatenachsen?
+\begin{tasks}(2)
+  \task $y = x - 2$
+  \task $y = 3x + 5$
+  \task $y = -\dfrac{2}{3}\,x - \dfrac{4}{7}$
+  \task $5x - 6y - 10 = 0$
+  \task $14x - 9y + 21 = 0$
+  \task $y = x^2 - 3x$
+  \task $y = -4x^2 - 6x + 4$
+  \task $6y = -36x^2 - 252x - 491$
+  \task $x^2 + y^2 = 6,76$
+  \task $4x^2 + 9y^2 = 100$
+\end{tasks}
+
+\aufgabe Berechne die Schnittpunkte der folgenden Kurven:
+\begin{tasks}(1)
+  \task $y = 4x + 3$ \qquad und \qquad $y = \dfrac{3}{2}\,x - 2$
+  \task $y = 0,8x - 2,3$ \qquad und \qquad $2x + 30y - 35 = 0$
+  \task $y = 5x - 8$ \qquad und \qquad $y = -\dfrac{4}{3}\,x + 11$
+  \task $y = \dfrac{3}{2}\,x - 3$ \qquad und \qquad $y = -6x - 18$
+  \task $x + y - 2 = 0$ \qquad und \qquad $-\dfrac{2}{5}\,x + \dfrac{1}{5}\,y = 1$
+  \task $y = -3x - 1$ \qquad und \qquad $y = -7$
+  \task $y = -3x^2 + 5$ \qquad und \qquad $y = x^2 + 1$
+  \task $y = \dfrac{10}{7}\,x^2 + 4$ \qquad und \qquad $y = 2x^2 - 3$
+  \task $y = -5x^2 - 20x - 23$ \qquad und \qquad $y = \dfrac{3}{4}\,x^2 + 3x$
+  \task $y = -\dfrac{7}{2}\,x^2 - 14x - 9$ \qquad und \qquad $y = 3 + 2x + \dfrac{1}{2}\,x^2$
+\end{tasks}
+
+\aufgabe Löse grafisch:
+\begin{tasks}(2)
+  \task $\dfrac{4}{3}\,x + 2 = 0$
+  \task $-0,5x + 3,2 = 0$
+  \task $\begin{aligned}[t] 3x - 2y + 1 &= 0 \\ x + 3y - 18 &= 0 \end{aligned}$
+  \task $\begin{aligned}[t] 4x + 2y &= 1 \\ 3x - 6y &= 7 \end{aligned}$
+  \task $\begin{aligned}[t] 3x - y - 4 &= 0 \\ x + 3y + 2 &= 0 \end{aligned}$
+  \task $\begin{aligned}[t] 3x - 2y &= 11 \\ 2x + 3y &= 16 \end{aligned}$
+  \task $\begin{aligned}[t] 3x + 2y &= 12 \\ 5x - 2y &= 4 \end{aligned}$
+  \task $\begin{aligned}[t] x + 2y &= 3 \\ -x + 6y &= 3 \end{aligned}$
+  \task $\begin{aligned}[t] 3x - 2y - 2 &= 0 \\ x + 2y - 4 &= 0 \end{aligned}$
+  \task $\begin{aligned}[t] x + 2y &= 4 \\ 2x + 4y + 5 &= 0 \end{aligned}$
+  \task $\begin{aligned}[t] x + y + 1 &= 0 \\ -2x + y &= 6 \end{aligned}$
+  \task $\begin{aligned}[t] y &= 3x + 5 \\ 6x - 2y + 10 &= 0 \end{aligned}$
+  \task $\begin{aligned}[t] 3x + 2y &= 2 \\ 3x - 4y &= -1 \end{aligned}$
+  \task $\begin{aligned}[t] 3x + y &= 4 \\ y + 3x - 2 &= 0 \end{aligned}$
+\end{tasks}
+
+\aufgabe Bestimme Öffnungsrichtung, Öffnungsstärke und Lage des Scheitels der
+folgenden Parabeln und gib an, wo die $y$-Achse und wie oft die $x$-Achse
+geschnitten werden!
+\begin{tasks}(2)
+  \task $y = -2x^2 - 4x$
+  \task $y = -\dfrac{3}{2}\,x^2 + 6x - 7$
+  \task $y = 0,3x^2 - 2,7$
+  \task $y = -3x^2 + 6x - 1$
+  \task $7y = 8x^2 + 16x - 6$
+  \task $y = -x^2 + 2x - 3$
+  \task $y = \dfrac{1}{3}\,x^2 - 2x$
+  \task $y = 4x^2 + 2x - 6$
+  \task $y = -x^2 - 1,6x + 2,12$
+  \task $-4y = x^2 - 6x + 8$
+\end{tasks}
+
+\aufgabe Löse grafisch (auf Millimeterpapier):
+\begin{tasks}(2)
+  \task $x^2 + 0,3x - 1,3 = 0$
+  \task $x^2 - 1,5x - 4,5 = 0$
+  \task $x^2 - 4x + 13 = 0$
+  \task $x^2 - 3,4x = 0$
+  \task $x^2 + 0,3x - 7 = 0$
+  \task $y^2 - 1,4y + 0,49 = 0$
+  \task $x^2 + 2,8x + 2 = 0$
+  \task $4z^2 + 4z - 3 = 0$
+  \task $5x^2 + 18x + 16,2 = 0$
+  \task $5y^2 + 10y - 2,2 = 0$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Welche Kurvenform ergibt sich, wenn das \person{Ohm}sche Gesetz
+    $U = R \cdot I$ grafisch dargestellt wird:
+    \begin{enumerate}[label=\alph*.,leftmargin=2em,itemsep=1pt,topsep=2pt]
+      \item[$\alpha$)] $U$ als Funktion von $I$ bei konstantem $R$
+      \item[$\beta$)] $U$ als Funktion von $R$ bei konstantem $I$
+      \item[$\gamma$)] $I$ als Funktion von $R$ bei konstantem $U$
+      \item[$\delta$)] $I$ als Funktion von $U$ bei konstantem $R$
+      \item[$\varepsilon$)] $R$ als Funktion von $I$ bei konstantem $U$
+      \item[$\zeta$)] $R$ als Funktion von $U$ bei konstantem $I$
+    \end{enumerate}
+  \task In Abhängigkeit vom Radius $r$ sind darzustellen:
+    \begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=2pt]
+      \item[$\alpha$)] der Umfang eines Kreises,
+      \item[$\beta$)] die Fläche eines Kreises,
+      \item[$\gamma$)] die Oberfläche einer Kugel,
+      \item[$\delta$)] das Volumen einer Kugel.
+    \end{enumerate}
+    Welche Kurven ergeben sich?
+\end{tasks}
+
+\end{aufgabenblock}

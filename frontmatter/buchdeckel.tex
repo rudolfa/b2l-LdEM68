@@ -1,0 +1,94 @@
+% =============================================================================
+% Buchdeckel (S. 1) — TikZ-Reproduktion des 1968er Ganzleinen-Einbands
+% VEB Fachbuchverlag Leipzig (dunkelgrünes Leinen mit Goldprägung)
+% =============================================================================
+\thispagestyle{empty}
+\pdfbookmark[-1]{Buchdeckel}{buchdeckel}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Farben: klassisches DDR-Ganzleinen (tiefes Tannengrün) & Goldprägung
+  \definecolor{leinengruen}{HTML}{12382B}
+  \definecolor{leinendunkel}{HTML}{0B241B}
+  \definecolor{leinenhell}{HTML}{1F4E3E}
+  \definecolor{goldhell}{HTML}{D4B24C}
+  \definecolor{goldmitte}{HTML}{B99330}
+  \definecolor{golddunkel}{HTML}{7A5E19}
+
+  % 1. Vollflächiger Leinen-Hintergrund
+  \fill[leinengruen] (current page.south west) rectangle (current page.north east);
+
+  % 2. Dezente Leinen-Gewebetextur (feines Kreuzgitter)
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \foreach \x in {0, 0.8, ..., 146} {
+      \draw[leinenhell, line width=0.14pt, opacity=0.22]
+        ([xshift=\x mm]current page.south west) -- ([xshift=\x mm]current page.north west);
+    }
+    \foreach \y in {0, 0.8, ..., 209} {
+      \draw[leinendunkel, line width=0.14pt, opacity=0.26]
+        ([yshift=\y mm]current page.south west) -- ([yshift=\y mm]current page.south east);
+    }
+  \end{scope}
+
+  % 3. Subtiler Buchrücken-Falz links (Gelenkrille des Ganzleinen-Einbands)
+  \shade[left color=leinendunkel, right color=leinengruen, opacity=0.70]
+    (current page.south west) rectangle ([xshift=3.8mm]current page.north west);
+  \draw[leinendunkel, line width=0.7pt, opacity=0.80]
+    ([xshift=4.0mm]current page.south west) -- ([xshift=4.0mm]current page.north west);
+  \draw[leinenhell, line width=0.45pt, opacity=0.40]
+    ([xshift=4.5mm]current page.south west) -- ([xshift=4.5mm]current page.north west);
+
+  % 4. Goldgeprägter Titel — größer und mit Einstanz-/Vertiefungseffekt (debossed)
+  % Zeile 1: LEHRGANG (rechtsbündig, wie Original)
+  % Oberer/linker Innenschatten (Vertiefung im Leinen)
+  \node[anchor=north east, text=black, opacity=0.72, inner sep=0pt]
+    at ([xshift=-8.35mm, yshift=-14.65mm]current page.north east)
+    {\fontsize{17.5pt}{20pt}\selectfont\bfseries\addfontfeatures{LetterSpace=14}LEHRGANG};
+  % Untere/rechte Lichtkante der Prägevertiefung
+  \node[anchor=north east, text=leinenhell, opacity=0.45, inner sep=0pt]
+    at ([xshift=-7.70mm, yshift=-15.35mm]current page.north east)
+    {\fontsize{17.5pt}{20pt}\selectfont\bfseries\addfontfeatures{LetterSpace=14}LEHRGANG};
+  % Goldprägung in der Vertiefung
+  \node[anchor=north east, text=goldmitte, inner sep=0pt]
+    at ([xshift=-8.0mm, yshift=-15.0mm]current page.north east)
+    {\fontsize{17.5pt}{20pt}\selectfont\bfseries\addfontfeatures{LetterSpace=14}LEHRGANG};
+  \node[anchor=north east, text=goldhell, opacity=0.55, inner sep=0pt]
+    at ([xshift=-7.92mm, yshift=-15.08mm]current page.north east)
+    {\fontsize{17.5pt}{20pt}\selectfont\bfseries\addfontfeatures{LetterSpace=14}LEHRGANG};
+
+  % Zeile 2: DER ELEMENTARMATHEMATIK (über fast die gesamte Deckelbreite bis zum Falz)
+  \node[anchor=north east, text=black, opacity=0.72, inner sep=0pt]
+    at ([xshift=-8.35mm, yshift=-32.65mm]current page.north east)
+    {\resizebox{130.5mm}{!}{\fontsize{16.5pt}{19pt}\selectfont\bfseries\addfontfeatures{LetterSpace=9}DER ELEMENTARMATHEMATIK}};
+  \node[anchor=north east, text=leinenhell, opacity=0.45, inner sep=0pt]
+    at ([xshift=-7.70mm, yshift=-33.35mm]current page.north east)
+    {\resizebox{130.5mm}{!}{\fontsize{16.5pt}{19pt}\selectfont\bfseries\addfontfeatures{LetterSpace=9}DER ELEMENTARMATHEMATIK}};
+  \node[anchor=north east, text=goldmitte, inner sep=0pt]
+    at ([xshift=-8.0mm, yshift=-33.0mm]current page.north east)
+    {\resizebox{130.5mm}{!}{\fontsize{16.5pt}{19pt}\selectfont\bfseries\addfontfeatures{LetterSpace=9}DER ELEMENTARMATHEMATIK}};
+  \node[anchor=north east, text=goldhell, opacity=0.55, inner sep=0pt]
+    at ([xshift=-7.92mm, yshift=-33.08mm]current page.north east)
+    {\resizebox{130.5mm}{!}{\fontsize{16.5pt}{19pt}\selectfont\bfseries\addfontfeatures{LetterSpace=9}DER ELEMENTARMATHEMATIK}};
+
+  % 5. Verlagszeichen VEB Fachbuchverlag Leipzig (unten rechts, Goldprägung)
+  \begin{scope}[shift={([xshift=-19.5mm, yshift=30.0mm]current page.south east)}]
+    % Geprägter Schatten
+    \fill[leinendunkel, opacity=0.65] (0.3mm, -0.3mm) rectangle (9.8mm, 15.2mm);
+    % Goldene Plakette mit leichtem metallischem Verlauf
+    \shade[top color=goldhell, bottom color=goldmitte, draw=golddunkel, line width=0.3pt]
+      (0mm, 0mm) rectangle (9.5mm, 15.5mm);
+    % Ausgespartes langes "f" (dunkelgrün)
+    \draw[leinengruen, line width=1.15pt, line cap=round]
+      (3.9mm, 2.2mm) -- (3.9mm, 11.8mm)
+      .. controls (3.9mm, 13.7mm) and (6.2mm, 13.7mm) .. (6.2mm, 12.2mm);
+    \fill[leinengruen] (6.15mm, 12.15mm) circle (0.52mm);
+    % Querstrich des "f" über die Plakette
+    \draw[leinengruen, line width=0.95pt] (0.4mm, 5.9mm) -- (9.1mm, 5.9mm);
+    % Kleines "v" rechts unten neben dem Schaft des "f"
+    \node[anchor=south west, text=leinengruen, inner sep=0pt]
+      at (5.0mm, 2.4mm) {\fontsize{8.5pt}{8.5pt}\selectfont\bfseries v};
+  \end{scope}
+\end{tikzpicture}
+
+\null
+\clearpage

@@ -1,0 +1,7234 @@
+{
+  "source_pdf": "Lehrgang_der_Elementarmathematik_1968.pdf",
+  "dpi": 300,
+  "figures": [
+    {
+      "id": "verlag_fv",
+      "page": 3,
+      "box": [
+        0.22,
+        0.695,
+        0.288,
+        0.758
+      ],
+      "output": "figures/scans/verlag_fv.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Verlagszeichen VEB Fachbuchverlag Leipzig (S. 3)"
+    },
+    {
+      "id": "impressum_signet",
+      "page": 4,
+      "box": [
+        0.22,
+        0.628,
+        0.302,
+        0.69
+      ],
+      "output": "figures/scans/impressum_signet.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Signet im Impressum (S. 4)"
+    },
+    {
+      "id": "bild002",
+      "page": 37,
+      "box": [
+        0.155,
+        0.172,
+        0.84,
+        0.256
+      ],
+      "output": "figures/scans/bild002.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 2: Aufbau des Rechenstabes (Stabkoerper, Zunge, Laeufer)"
+    },
+    {
+      "id": "bild003",
+      "page": 37,
+      "box": [
+        0.09,
+        0.48,
+        0.912,
+        0.71
+      ],
+      "output": "figures/scans/bild003.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 3: Skalen K, A, B, CI, C, D, L auf dem Rechenstab"
+    },
+    {
+      "id": "bild004",
+      "page": 39,
+      "box": [
+        0.092,
+        0.055,
+        0.912,
+        0.336
+      ],
+      "output": "figures/scans/bild004.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 4: Quadrate und Kuben (2,4^2 und 2,4^3)"
+    },
+    {
+      "id": "bild005",
+      "page": 39,
+      "box": [
+        0.09,
+        0.562,
+        0.892,
+        0.826
+      ],
+      "output": "figures/scans/bild005.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 5: Quadratwurzel sqrt(4,5)"
+    },
+    {
+      "id": "bild006",
+      "page": 40,
+      "box": [
+        0.104,
+        0.222,
+        0.894,
+        0.505
+      ],
+      "output": "figures/scans/bild006.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 6: Quadratwurzel sqrt(0,45)"
+    },
+    {
+      "id": "bild007",
+      "page": 41,
+      "box": [
+        0.092,
+        0.056,
+        0.904,
+        0.324
+      ],
+      "output": "figures/scans/bild007.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 7: Kubikwurzel cbrt(4,5)"
+    },
+    {
+      "id": "bild008",
+      "page": 41,
+      "box": [
+        0.09,
+        0.414,
+        0.908,
+        0.722
+      ],
+      "output": "figures/scans/bild008.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 8: Kubikwurzel cbrt(45)"
+    },
+    {
+      "id": "bild009",
+      "page": 42,
+      "box": [
+        0.1,
+        0.12,
+        0.894,
+        0.402
+      ],
+      "output": "figures/scans/bild009.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 9: Kubikwurzel cbrt(450)"
+    },
+    {
+      "id": "bild010",
+      "page": 43,
+      "box": [
+        0.094,
+        0.056,
+        0.894,
+        0.341
+      ],
+      "output": "figures/scans/bild010.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 10: Kehrwert 1/252"
+    },
+    {
+      "id": "bild011",
+      "page": 43,
+      "box": [
+        0.088,
+        0.596,
+        0.902,
+        0.808
+      ],
+      "output": "figures/scans/bild011.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 11: Multiplikation 2,42 * 0,324"
+    },
+    {
+      "id": "bild012",
+      "page": 44,
+      "box": [
+        0.088,
+        0.285,
+        0.896,
+        0.576
+      ],
+      "output": "figures/scans/bild012.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 12: Multiplikation mit Durchschieben 4,25 * 0,00525"
+    },
+    {
+      "id": "bild013",
+      "page": 45,
+      "box": [
+        0.086,
+        0.116,
+        0.914,
+        0.32
+      ],
+      "output": "figures/scans/bild013.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 13: Division 6,73 : 0,425"
+    },
+    {
+      "id": "bild014",
+      "page": 45,
+      "box": [
+        0.084,
+        0.558,
+        0.888,
+        0.827
+      ],
+      "output": "figures/scans/bild014.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 14: Division 3,06 : 523"
+    },
+    {
+      "id": "bild015",
+      "page": 46,
+      "box": [
+        0.088,
+        0.43,
+        0.898,
+        0.695
+      ],
+      "output": "figures/scans/bild015.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 15: Zusammengesetzte Rechnung (740 * 0,36) / 82"
+    },
+    {
+      "id": "bild016",
+      "page": 47,
+      "box": [
+        0.088,
+        0.104,
+        0.884,
+        0.373
+      ],
+      "output": "figures/scans/bild016.png",
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 16: Multiplikation mit Reziprokskala 3,62 * 4,82"
+    },
+    {
+      "id": "bild025",
+      "page": 224,
+      "box": [
+        0.385,
+        0.1,
+        0.915,
+        0.37
+      ],
+      "output": "figures/scans/bild025.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 25: Dampfverbrauch S in Abhaengigkeit von der Nutzleistung N (S. 224)"
+    },
+    {
+      "id": "bild026",
+      "page": 224,
+      "box": [
+        0.395,
+        0.398,
+        0.915,
+        0.65
+      ],
+      "output": "figures/scans/bild026.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 26: Siedepunkt t des Wassers in Abhaengigkeit vom Luftdruck p (S. 224)"
+    },
+    {
+      "id": "bild027",
+      "page": 225,
+      "box": [
+        0.145,
+        0.51,
+        0.405,
+        0.822
+      ],
+      "output": "figures/scans/bild027.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 27: Graph der linearen Funktion y = 2x + 3 (S. 225)"
+    },
+    {
+      "id": "bild028",
+      "page": 225,
+      "box": [
+        0.59,
+        0.508,
+        0.835,
+        0.81
+      ],
+      "output": "figures/scans/bild028.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 28: Graph der Parabel y = x^2 - 5x + 4 (S. 225)"
+    },
+    {
+      "id": "bild029",
+      "page": 227,
+      "box": [
+        0.69,
+        0.37,
+        0.915,
+        0.678
+      ],
+      "output": "figures/scans/bild029.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 29: Schnittpunkt zweier Geraden y = 2x + 3 und y = -0,5x + 0,5 (S. 227)"
+    },
+    {
+      "id": "bild030",
+      "page": 228,
+      "box": [
+        0.495,
+        0.5,
+        0.905,
+        0.83
+      ],
+      "output": "figures/scans/bild030.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 30: Geradenbueschel y = m*x (S. 228)"
+    },
+    {
+      "id": "bild031",
+      "page": 229,
+      "box": [
+        0.375,
+        0.472,
+        0.625,
+        0.644
+      ],
+      "output": "figures/scans/bild031.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 31: Anstieg m = tan(alpha) einer Geraden y = m*x (S. 229)"
+    },
+    {
+      "id": "bild032",
+      "page": 229,
+      "box": [
+        0.64,
+        0.392,
+        0.905,
+        0.644
+      ],
+      "output": "figures/scans/bild032.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 32: Parallele Geraden y = (2/3)x + b (S. 229)"
+    },
+    {
+      "id": "bild033",
+      "page": 230,
+      "box": [
+        0.205,
+        0.428,
+        0.475,
+        0.56
+      ],
+      "output": "figures/scans/bild033.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 33: Grafische Konstruktion von y = m*x + b (S. 230)"
+    },
+    {
+      "id": "bild034",
+      "page": 230,
+      "box": [
+        0.598,
+        0.255,
+        0.905,
+        0.556
+      ],
+      "output": "figures/scans/bild034.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 34: Beispielkonstruktion y = 2x + 3 und y = -0,75x - 1,25 (S. 230)"
+    },
+    {
+      "id": "bild035",
+      "page": 231,
+      "box": [
+        0.202,
+        0.25,
+        0.508,
+        0.444
+      ],
+      "output": "figures/scans/bild035.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 35: Grafische Loesung von 2x + 3 = 0 (S. 231)"
+    },
+    {
+      "id": "bild036",
+      "page": 231,
+      "box": [
+        0.632,
+        0.163,
+        0.905,
+        0.444
+      ],
+      "output": "figures/scans/bild036.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 36: Grafische Loesung des Gleichungssystems 3x + 2y = 12, 2x - 3y = -5 (S. 231)"
+    },
+    {
+      "id": "bild038",
+      "page": 232,
+      "box": [
+        0.572,
+        0.468,
+        0.81,
+        0.781
+      ],
+      "output": "figures/scans/bild038.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 38: Schrittweises Zeichnen der Normalparabel (1, 3, 5) (S. 232)"
+    },
+    {
+      "id": "bild039",
+      "page": 233,
+      "box": [
+        0.648,
+        0.205,
+        0.91,
+        0.486
+      ],
+      "output": "figures/scans/bild039.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 39: Verschobene Parabeln y = x^2, y = x^2 + 3, y = x^2 - 2 (S. 233)"
+    },
+    {
+      "id": "bild040",
+      "page": 233,
+      "box": [
+        0.21,
+        0.56,
+        0.8,
+        0.832
+      ],
+      "output": "figures/scans/bild040.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 40: Kongruente Normalparabeln y = x^2, y = (x-2)^2, y = (x-2)^2 + 4 (S. 233)"
+    },
+    {
+      "id": "bild041",
+      "page": 234,
+      "box": [
+        0.505,
+        0.46,
+        0.908,
+        0.838
+      ],
+      "output": "figures/scans/bild041.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 41: Parabeln y = x^2 - 4x + 5 und y = x^2 + 5x - 1 (S. 234)"
+    },
+    {
+      "id": "bild042",
+      "page": 235,
+      "box": [
+        0.185,
+        0.472,
+        0.472,
+        0.715
+      ],
+      "output": "figures/scans/bild042.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 42: Grafische Loesung von x^2 + x - 2 = 0 (1. Verfahren) (S. 235)"
+    },
+    {
+      "id": "bild043",
+      "page": 235,
+      "box": [
+        0.585,
+        0.35,
+        0.905,
+        0.715
+      ],
+      "output": "figures/scans/bild043.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 43: Grafische Loesung von x^2 + x - 2 = 0 (2. Verfahren) (S. 235)"
+    },
+    {
+      "id": "bild046",
+      "page": 237,
+      "box": [
+        0.57,
+        0.223,
+        0.905,
+        0.474
+      ],
+      "output": "figures/scans/bild046.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 46: Parabel y = -(1/2)x^2 + 2x + 3 (S. 237)"
+    },
+    {
+      "id": "bild047",
+      "page": 237,
+      "box": [
+        0.092,
+        0.583,
+        0.378,
+        0.833
+      ],
+      "output": "figures/scans/bild047.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 47: Potenzfunktionen y = x^2, x^4, x^6 (S. 237)"
+    },
+    {
+      "id": "bild048",
+      "page": 238,
+      "box": [
+        0.118,
+        0.096,
+        0.382,
+        0.385
+      ],
+      "output": "figures/scans/bild048.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 48: Potenzfunktionen y = x, x^3, x^5 (S. 238)"
+    },
+    {
+      "id": "bild049",
+      "page": 238,
+      "box": [
+        0.462,
+        0.11,
+        0.872,
+        0.385
+      ],
+      "output": "figures/scans/bild049.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 49: Potenzfunktionen y = x^n im Intervall -1 < x < +1 (S. 238)"
+    },
+    {
+      "id": "bild050",
+      "page": 238,
+      "box": [
+        0.615,
+        0.504,
+        0.9,
+        0.746
+      ],
+      "output": "figures/scans/bild050.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 50: Hyperbeln y = x^(-2), x^(-4), x^(-6) (S. 238)"
+    },
+    {
+      "id": "bild051",
+      "page": 239,
+      "box": [
+        0.095,
+        0.086,
+        0.352,
+        0.327
+      ],
+      "output": "figures/scans/bild051.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 51: Hyperbeln y = x^(-1), x^(-3), x^(-5) (S. 239)"
+    },
+    {
+      "id": "bild052",
+      "page": 239,
+      "box": [
+        0.402,
+        0.178,
+        0.895,
+        0.316
+      ],
+      "output": "figures/scans/bild052.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 52: Funktion y = x^0 mit Luecke bei x = 0 (S. 239)"
+    },
+    {
+      "id": "bild053",
+      "page": 239,
+      "box": [
+        0.198,
+        0.672,
+        0.562,
+        0.848
+      ],
+      "output": "figures/scans/bild053.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 53: Wurzelfunktionen y = +-sqrt(x) und y = +-x^(1/4) (S. 239)"
+    },
+    {
+      "id": "bild054",
+      "page": 239,
+      "box": [
+        0.652,
+        0.722,
+        0.908,
+        0.832
+      ],
+      "output": "figures/scans/bild054.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 54: Wurzelfunktionen y = x^(1/3) und y = x^(1/5) (S. 239)"
+    },
+    {
+      "id": "bild055",
+      "page": 240,
+      "box": [
+        0.125,
+        0.45,
+        0.438,
+        0.743
+      ],
+      "output": "figures/scans/bild055.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 55: Exponentialfunktionen y = 2^x und y = 10^x (S. 240)"
+    },
+    {
+      "id": "bild056",
+      "page": 240,
+      "box": [
+        0.555,
+        0.46,
+        0.87,
+        0.744
+      ],
+      "output": "figures/scans/bild056.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 56: Exponentialfunktionen y = 2^(-x) und y = 10^(-x) (S. 240)"
+    },
+    {
+      "id": "bild059",
+      "page": 242,
+      "box": [
+        0.38,
+        0.153,
+        0.912,
+        0.328
+      ],
+      "output": "figures/scans/bild059.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 59: Verschiedene Funktionsleitern (m = 6,6 cm) (S. 242)"
+    },
+    {
+      "id": "bild060",
+      "page": 242,
+      "box": [
+        0.122,
+        0.508,
+        0.412,
+        0.576
+      ],
+      "output": "figures/scans/bild060.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 60: Entstehung der logarithmischen Teilung 1 <= x <= 10 (S. 242)"
+    },
+    {
+      "id": "bild061",
+      "page": 242,
+      "box": [
+        0.458,
+        0.542,
+        0.888,
+        0.576
+      ],
+      "output": "figures/scans/bild061.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 61: Logarithmische Leiter ueber mehrere Zehnerpotenzen (S. 242)"
+    },
+    {
+      "id": "bild062",
+      "page": 243,
+      "box": [
+        0.092,
+        0.176,
+        0.472,
+        0.278
+      ],
+      "output": "figures/scans/bild062.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 62: Addition 4 + 5 = 9 mit verschiebbaren linearen Leitern (S. 243)"
+    },
+    {
+      "id": "bild063",
+      "page": 243,
+      "box": [
+        0.505,
+        0.176,
+        0.91,
+        0.278
+      ],
+      "output": "figures/scans/bild063.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 63: Multiplikation 2 * 5 = 10 mit verschiebbaren logarithmischen Leitern (S. 243)"
+    },
+    {
+      "id": "bild064",
+      "page": 244,
+      "box": [
+        0.648,
+        0.09,
+        0.908,
+        0.174
+      ],
+      "output": "figures/scans/bild064.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 64: Zusammenhang zwischen A- und D-Skala des Rechenstabes (S. 244)"
+    },
+    {
+      "id": "bild065",
+      "page": 247,
+      "box": [
+        0.71,
+        0.575,
+        0.905,
+        0.608
+      ],
+      "output": "figures/scans/bild065.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 65: Strecke MP = r (S. 247)"
+    },
+    {
+      "id": "bild066",
+      "page": 248,
+      "box": [
+        0.725,
+        0.522,
+        0.908,
+        0.598
+      ],
+      "output": "figures/scans/bild066.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 66: Winkel ASB = gamma (S. 248)"
+    },
+    {
+      "id": "bild067",
+      "page": 249,
+      "box": [
+        0.642,
+        0.456,
+        0.902,
+        0.55
+      ],
+      "output": "figures/scans/bild067.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 67: Parallele Geraden, Schnittpunkt im Unendlichen (S. 249)"
+    },
+    {
+      "id": "bild068",
+      "page": 250,
+      "box": [
+        0.712,
+        0.282,
+        0.898,
+        0.337
+      ],
+      "output": "figures/scans/bild068.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 68: Scheitelwinkel (S. 250)"
+    },
+    {
+      "id": "bild069",
+      "page": 250,
+      "box": [
+        0.722,
+        0.566,
+        0.898,
+        0.66
+      ],
+      "output": "figures/scans/bild069.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 69: Winkel an Parallelen (S. 250)"
+    },
+    {
+      "id": "bild070",
+      "page": 251,
+      "box": [
+        0.712,
+        0.686,
+        0.898,
+        0.784
+      ],
+      "output": "figures/scans/bild070.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 70: Axiale Symmetrie (S. 251)"
+    },
+    {
+      "id": "bild071",
+      "page": 252,
+      "box": [
+        0.73,
+        0.126,
+        0.905,
+        0.319
+      ],
+      "output": "figures/scans/bild071.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 71: Zentrale Symmetrie (S. 252)"
+    },
+    {
+      "id": "bild072a",
+      "page": 252,
+      "box": [
+        0.125,
+        0.566,
+        0.305,
+        0.695
+      ],
+      "output": "figures/scans/bild072a.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 72a: Strecke AB halbieren, erster Loesungsweg (S. 252)"
+    },
+    {
+      "id": "bild072b",
+      "page": 252,
+      "box": [
+        0.32,
+        0.52,
+        0.525,
+        0.66
+      ],
+      "output": "figures/scans/bild072b.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 72b: Strecke AB halbieren, zweiter Loesungsweg (S. 252)"
+    },
+    {
+      "id": "bild073",
+      "page": 252,
+      "box": [
+        0.635,
+        0.515,
+        0.888,
+        0.66
+      ],
+      "output": "figures/scans/bild073.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 73: Senkrechte im Punkt P einer Geraden errichten (S. 252)"
+    },
+    {
+      "id": "bild074",
+      "page": 253,
+      "box": [
+        0.418,
+        0.12,
+        0.675,
+        0.27
+      ],
+      "output": "figures/scans/bild074.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 74: Lot von P auf Gerade g faellen (S. 253)"
+    },
+    {
+      "id": "bild075",
+      "page": 253,
+      "box": [
+        0.695,
+        0.2,
+        0.91,
+        0.27
+      ],
+      "output": "figures/scans/bild075.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 75: Winkel halbieren (S. 253)"
+    },
+    {
+      "id": "bild076",
+      "page": 253,
+      "box": [
+        0.488,
+        0.51,
+        0.895,
+        0.605
+      ],
+      "output": "figures/scans/bild076.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 76: Gegebenen Winkel alpha antragen (S. 253)"
+    },
+    {
+      "id": "bild077",
+      "page": 254,
+      "box": [
+        0.095,
+        0.128,
+        0.28,
+        0.252
+      ],
+      "output": "figures/scans/bild077.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 77: Kreis als geometrischer Ort (S. 254)"
+    },
+    {
+      "id": "bild078",
+      "page": 254,
+      "box": [
+        0.298,
+        0.155,
+        0.482,
+        0.235
+      ],
+      "output": "figures/scans/bild078.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 78: Zwei Parallelen im Abstand d (S. 254)"
+    },
+    {
+      "id": "bild079",
+      "page": 254,
+      "box": [
+        0.098,
+        0.275,
+        0.288,
+        0.388
+      ],
+      "output": "figures/scans/bild079.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 79: Mittelsenkrechte als geometrischer Ort (S. 254)"
+    },
+    {
+      "id": "bild080",
+      "page": 254,
+      "box": [
+        0.298,
+        0.29,
+        0.482,
+        0.37
+      ],
+      "output": "figures/scans/bild080.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 80: Mittelparallele zu g und h (S. 254)"
+    },
+    {
+      "id": "bild081",
+      "page": 254,
+      "box": [
+        0.302,
+        0.408,
+        0.485,
+        0.488
+      ],
+      "output": "figures/scans/bild081.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 81: Winkelhalbierende schneidender Geraden g und h (S. 254)"
+    },
+    {
+      "id": "bild082",
+      "page": 254,
+      "box": [
+        0.515,
+        0.145,
+        0.908,
+        0.466
+      ],
+      "output": "figures/scans/bild082.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 82: Geometrischer Ort der Mittelpunkte aller Kreise mit Radius r durch P (S. 254)"
+    },
+    {
+      "id": "bild083",
+      "page": 254,
+      "box": [
+        0.365,
+        0.605,
+        0.905,
+        0.834
+      ],
+      "output": "figures/scans/bild083.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 83: Parabel als geometrischer Ort (S. 254)"
+    },
+    {
+      "id": "bild084",
+      "page": 255,
+      "box": [
+        0.712,
+        0.37,
+        0.898,
+        0.46
+      ],
+      "output": "figures/scans/bild084.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 84: Bezeichnungen am allgemeinen Dreieck (S. 255)"
+    },
+    {
+      "id": "bild085",
+      "page": 255,
+      "box": [
+        0.715,
+        0.486,
+        0.905,
+        0.582
+      ],
+      "output": "figures/scans/bild085.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 85: Winkelsumme und Aussenwinkel am Dreieck (S. 255)"
+    },
+    {
+      "id": "bild086",
+      "page": 257,
+      "box": [
+        0.72,
+        0.108,
+        0.908,
+        0.226
+      ],
+      "output": "figures/scans/bild086.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 86: Gleichschenkliges Dreieck (S. 257)"
+    },
+    {
+      "id": "bild087",
+      "page": 258,
+      "box": [
+        0.432,
+        0.27,
+        0.615,
+        0.394
+      ],
+      "output": "figures/scans/bild087.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 87: Umkreis des Dreiecks (S. 258)"
+    },
+    {
+      "id": "bild088",
+      "page": 258,
+      "box": [
+        0.648,
+        0.27,
+        0.895,
+        0.396
+      ],
+      "output": "figures/scans/bild088.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 88: Hoehenschnittpunkt des Dreiecks (S. 258)"
+    },
+    {
+      "id": "bild089",
+      "page": 258,
+      "box": [
+        0.198,
+        0.658,
+        0.415,
+        0.76
+      ],
+      "output": "figures/scans/bild089.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 89: Schwerlinie des Dreiecks (S. 258)"
+    },
+    {
+      "id": "bild090",
+      "page": 258,
+      "box": [
+        0.565,
+        0.645,
+        0.815,
+        0.762
+      ],
+      "output": "figures/scans/bild090.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 90: Inkreis des Dreiecks (S. 258)"
+    },
+    {
+      "id": "bild091",
+      "page": 259,
+      "box": [
+        0.688,
+        0.678,
+        0.902,
+        0.778
+      ],
+      "output": "figures/scans/bild091.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 91: Winkelsumme im Viereck (S. 259)"
+    },
+    {
+      "id": "bild092",
+      "page": 260,
+      "box": [
+        0.142,
+        0.392,
+        0.32,
+        0.468
+      ],
+      "output": "figures/scans/bild092.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 92: Rechtwinkliges Trapez (S. 260)"
+    },
+    {
+      "id": "bild093",
+      "page": 260,
+      "box": [
+        0.4,
+        0.388,
+        0.58,
+        0.484
+      ],
+      "output": "figures/scans/bild093.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 93: Gleichschenkliges Trapez (S. 260)"
+    },
+    {
+      "id": "bild094",
+      "page": 260,
+      "box": [
+        0.672,
+        0.392,
+        0.855,
+        0.487
+      ],
+      "output": "figures/scans/bild094.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 94: Parallelogramm durch Drehung eines Dreiecks um 180 Grad (S. 260)"
+    },
+    {
+      "id": "bild095",
+      "page": 262,
+      "box": [
+        0.668,
+        0.346,
+        0.92,
+        0.462
+      ],
+      "output": "figures/scans/bild095.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 95: Rechteck mit Mittelparallelen und Diagonalen (S. 262)"
+    },
+    {
+      "id": "bild096",
+      "page": 262,
+      "box": [
+        0.71,
+        0.665,
+        0.922,
+        0.826
+      ],
+      "output": "figures/scans/bild096.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 96: Drachenviereck (S. 262)"
+    },
+    {
+      "id": "bild097",
+      "page": 263,
+      "box": [
+        0.638,
+        0.562,
+        0.898,
+        0.738
+      ],
+      "output": "figures/scans/bild097.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 97: Regelmaessiges n-Eck (n = 12) mit Bestimmungsdreieck (S. 263)"
+    },
+    {
+      "id": "bild098",
+      "page": 265,
+      "box": [
+        0.09,
+        0.298,
+        0.392,
+        0.493
+      ],
+      "output": "figures/scans/bild098.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 98: Dreieckskonstruktion aus drei Seiten a, b, c (S. 265)"
+    },
+    {
+      "id": "bild099",
+      "page": 265,
+      "box": [
+        0.398,
+        0.355,
+        0.655,
+        0.486
+      ],
+      "output": "figures/scans/bild099.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 99: Dreiecks-Ungleichung (S. 265)"
+    },
+    {
+      "id": "bild100",
+      "page": 265,
+      "box": [
+        0.67,
+        0.355,
+        0.878,
+        0.493
+      ],
+      "output": "figures/scans/bild100.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 100: Dreieckskonstruktion aus a, b und gamma (S. 265)"
+    },
+    {
+      "id": "bild101",
+      "page": 265,
+      "box": [
+        0.135,
+        0.684,
+        0.395,
+        0.826
+      ],
+      "output": "figures/scans/bild101.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 101: Dreieckskonstruktion aus c, alpha und beta (S. 265)"
+    },
+    {
+      "id": "bild102",
+      "page": 265,
+      "box": [
+        0.535,
+        0.69,
+        0.8,
+        0.828
+      ],
+      "output": "figures/scans/bild102.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 102: Dreieckskonstruktion aus c, beta und gamma (S. 265)"
+    },
+    {
+      "id": "bild103",
+      "page": 266,
+      "box": [
+        0.52,
+        0.28,
+        0.702,
+        0.42
+      ],
+      "output": "figures/scans/bild103.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 103: Dreieckskonstruktion aus a, c und alpha (S. 266)"
+    },
+    {
+      "id": "bild104",
+      "page": 266,
+      "box": [
+        0.722,
+        0.305,
+        0.9,
+        0.42
+      ],
+      "output": "figures/scans/bild104.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 104: Fallunterscheidung a > c, a = c, a < c (S. 266)"
+    },
+    {
+      "id": "bild105",
+      "page": 267,
+      "box": [
+        0.645,
+        0.758,
+        0.902,
+        0.846
+      ],
+      "output": "figures/scans/bild105.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 105: Turmhoehe aus Schattenlaenge (S. 267)"
+    },
+    {
+      "id": "bild106",
+      "page": 268,
+      "box": [
+        0.49,
+        0.352,
+        0.678,
+        0.491
+      ],
+      "output": "figures/scans/bild106.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 106: Luftbildaufnahme / Abbildungsmassstab (S. 268)"
+    },
+    {
+      "id": "bild107",
+      "page": 269,
+      "box": [
+        0.208,
+        0.262,
+        0.455,
+        0.396
+      ],
+      "output": "figures/scans/bild107.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 107: Strahlensaetze (S. 269)"
+    },
+    {
+      "id": "bild108",
+      "page": 269,
+      "box": [
+        0.54,
+        0.26,
+        0.795,
+        0.39
+      ],
+      "output": "figures/scans/bild108.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 108: Transversalmassstab (S. 269)"
+    },
+    {
+      "id": "bild109",
+      "page": 269,
+      "box": [
+        0.705,
+        0.622,
+        0.892,
+        0.716
+      ],
+      "output": "figures/scans/bild109.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 109: Strecke AB in n gleiche Teile teilen (S. 269)"
+    },
+    {
+      "id": "bild110",
+      "page": 270,
+      "box": [
+        0.212,
+        0.218,
+        0.488,
+        0.336
+      ],
+      "output": "figures/scans/bild110.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 110: Vierte Proportionale konstruieren (S. 270)"
+    },
+    {
+      "id": "bild111",
+      "page": 270,
+      "box": [
+        0.608,
+        0.232,
+        0.782,
+        0.332
+      ],
+      "output": "figures/scans/bild111.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 111: Seitenhalbierende im Dreieck teilen sich 1:2 (S. 270)"
+    },
+    {
+      "id": "bild112",
+      "page": 270,
+      "box": [
+        0.11,
+        0.66,
+        0.292,
+        0.83
+      ],
+      "output": "figures/scans/bild112.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 112: Aehnlichkeitslage und Aehnlichkeitspunkt (S. 270)"
+    },
+    {
+      "id": "bild113",
+      "page": 271,
+      "box": [
+        0.645,
+        0.125,
+        0.905,
+        0.263
+      ],
+      "output": "figures/scans/bild113.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 113: Schema eines Pantographen (Storchschnabel) (S. 271)"
+    },
+    {
+      "id": "bild114",
+      "page": 271,
+      "box": [
+        0.102,
+        0.598,
+        0.248,
+        0.828
+      ],
+      "output": "figures/scans/bild114.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 114: Taster zur Dickenmessung (S. 271)"
+    },
+    {
+      "id": "bild115",
+      "page": 271,
+      "box": [
+        0.285,
+        0.718,
+        0.625,
+        0.832
+      ],
+      "output": "figures/scans/bild115.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 115: Dachbinder (S. 271)"
+    },
+    {
+      "id": "bild116",
+      "page": 271,
+      "box": [
+        0.68,
+        0.716,
+        0.902,
+        0.83
+      ],
+      "output": "figures/scans/bild116.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 116: Durch einen Fluss nicht direkt messbare Strecke AC (S. 271)"
+    },
+    {
+      "id": "bild117",
+      "page": 272,
+      "box": [
+        0.1,
+        0.568,
+        0.312,
+        0.666
+      ],
+      "output": "figures/scans/bild117.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 117: Rechtwinkliges Dreieck mit Hoehe und Hypotenusenabschnitten (S. 272)"
+    },
+    {
+      "id": "bild118",
+      "page": 273,
+      "box": [
+        0.112,
+        0.598,
+        0.328,
+        0.712
+      ],
+      "output": "figures/scans/bild118.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 118: Diagonale eines Rechtecks (S. 273)"
+    },
+    {
+      "id": "bild119",
+      "page": 273,
+      "box": [
+        0.408,
+        0.576,
+        0.61,
+        0.72
+      ],
+      "output": "figures/scans/bild119.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 119: Hoehe eines gleichseitigen Dreiecks (S. 273)"
+    },
+    {
+      "id": "bild120",
+      "page": 273,
+      "box": [
+        0.688,
+        0.566,
+        0.902,
+        0.714
+      ],
+      "output": "figures/scans/bild120.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 120: Umfang eines Drachenvierecks (S. 273)"
+    },
+    {
+      "id": "bild121",
+      "page": 274,
+      "box": [
+        0.565,
+        0.288,
+        0.815,
+        0.408
+      ],
+      "output": "figures/scans/bild121.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 121: Leiter an senkrechter Wand (S. 274)"
+    },
+    {
+      "id": "bild122",
+      "page": 274,
+      "box": [
+        0.625,
+        0.5,
+        0.815,
+        0.645
+      ],
+      "output": "figures/scans/bild122.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 122: Gleichseitiges Dreieck einem Quadrat einbeschrieben (S. 274)"
+    },
+    {
+      "id": "bild123",
+      "page": 275,
+      "box": [
+        0.64,
+        0.11,
+        0.828,
+        0.25
+      ],
+      "output": "figures/scans/bild123.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 123: Gotischer Spitzbogen (S. 275)"
+    },
+    {
+      "id": "bild124",
+      "page": 275,
+      "box": [
+        0.608,
+        0.678,
+        0.728,
+        0.725
+      ],
+      "output": "figures/scans/bild124.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 124: Gleichseitiges Dreieck in gleichschenklig-rechtwinkligem Dreieck (S. 275)"
+    },
+    {
+      "id": "bild125",
+      "page": 275,
+      "box": [
+        0.78,
+        0.682,
+        0.895,
+        0.726
+      ],
+      "output": "figures/scans/bild125.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 125: Gleichseitiges Dreieck in gleichschenklig-rechtwinkligem Dreieck (S. 275)"
+    },
+    {
+      "id": "bild126",
+      "page": 276,
+      "box": [
+        0.098,
+        0.356,
+        0.296,
+        0.436
+      ],
+      "output": "figures/scans/bild126.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 126: Quadrat einem rechtwinkligen Dreieck einbeschrieben (S. 276)"
+    },
+    {
+      "id": "bild127",
+      "page": 276,
+      "box": [
+        0.328,
+        0.376,
+        0.478,
+        0.434
+      ],
+      "output": "figures/scans/bild127.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 127: Kreise im Halbkreis, r2 durch r1 (S. 276)"
+    },
+    {
+      "id": "bild128",
+      "page": 276,
+      "box": [
+        0.518,
+        0.33,
+        0.688,
+        0.435
+      ],
+      "output": "figures/scans/bild128.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 128: Spitzbogen mit Kreisen, h1, h2, r2 durch r1 (S. 276)"
+    },
+    {
+      "id": "bild129",
+      "page": 276,
+      "box": [
+        0.722,
+        0.365,
+        0.908,
+        0.436
+      ],
+      "output": "figures/scans/bild129.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 129: Kreise im Halbkreis, r2, r3, r4 durch r1 (S. 276)"
+    },
+    {
+      "id": "bild130",
+      "page": 276,
+      "box": [
+        0.165,
+        0.625,
+        0.315,
+        0.722
+      ],
+      "output": "figures/scans/bild130.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 130: Kreise im Kreis, r2 und r3 durch r1 (S. 276)"
+    },
+    {
+      "id": "bild131",
+      "page": 276,
+      "box": [
+        0.41,
+        0.616,
+        0.572,
+        0.738
+      ],
+      "output": "figures/scans/bild131.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 131: Gefaess mit Hoehe h (S. 276)"
+    },
+    {
+      "id": "bild132",
+      "page": 276,
+      "box": [
+        0.672,
+        0.608,
+        0.832,
+        0.74
+      ],
+      "output": "figures/scans/bild132.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 132: Leiter mit Hoehe h (S. 276)"
+    },
+    {
+      "id": "bild133",
+      "page": 277,
+      "box": [
+        0.12,
+        0.178,
+        0.372,
+        0.254
+      ],
+      "output": "figures/scans/bild133.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 133: Dachbinder (S. 277)"
+    },
+    {
+      "id": "bild134",
+      "page": 277,
+      "box": [
+        0.44,
+        0.18,
+        0.596,
+        0.256
+      ],
+      "output": "figures/scans/bild134.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 134: Lehre zum Schleifen eines Spiralbohrers (S. 277)"
+    },
+    {
+      "id": "bild135",
+      "page": 277,
+      "box": [
+        0.66,
+        0.122,
+        0.862,
+        0.258
+      ],
+      "output": "figures/scans/bild135.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 135: Kasten an gespreizter Kette (S. 277)"
+    },
+    {
+      "id": "bild136",
+      "page": 277,
+      "box": [
+        0.175,
+        0.484,
+        0.515,
+        0.59
+      ],
+      "output": "figures/scans/bild136.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 136: Drehkran (S. 277)"
+    },
+    {
+      "id": "bild137",
+      "page": 277,
+      "box": [
+        0.63,
+        0.378,
+        0.895,
+        0.586
+      ],
+      "output": "figures/scans/bild137.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 137: Kegelradpaar (S. 277)"
+    },
+    {
+      "id": "bild138",
+      "page": 277,
+      "box": [
+        0.47,
+        0.702,
+        0.652,
+        0.831
+      ],
+      "output": "figures/scans/bild138.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 138: Scheibenfraeser (S. 277)"
+    },
+    {
+      "id": "bild139",
+      "page": 277,
+      "box": [
+        0.688,
+        0.706,
+        0.885,
+        0.832
+      ],
+      "output": "figures/scans/bild139.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 139: Keilriemen auf Keilriemenscheibe (S. 277)"
+    },
+    {
+      "id": "bild140",
+      "page": 278,
+      "box": [
+        0.53,
+        0.105,
+        0.72,
+        0.215
+      ],
+      "output": "figures/scans/bild140.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 140: Kreis in Nut mit d, d1, h (S. 278)"
+    },
+    {
+      "id": "bild141",
+      "page": 278,
+      "box": [
+        0.748,
+        0.108,
+        0.908,
+        0.215
+      ],
+      "output": "figures/scans/bild141.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 141: Blech mit Abmessungen 1,9m, 3,1m, 3,4m (S. 278)"
+    },
+    {
+      "id": "bild142",
+      "page": 278,
+      "box": [
+        0.1,
+        0.388,
+        0.295,
+        0.483
+      ],
+      "output": "figures/scans/bild142.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 142: Kreis und Gerade, Fall a, b, c (S. 278)"
+    },
+    {
+      "id": "bild143",
+      "page": 278,
+      "box": [
+        0.79,
+        0.735,
+        0.905,
+        0.83
+      ],
+      "output": "figures/scans/bild143.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 143: Mittelpunkt auf Mittelsenkrechter einer Sehne AB (S. 278)"
+    },
+    {
+      "id": "bild144",
+      "page": 279,
+      "box": [
+        0.485,
+        0.282,
+        0.635,
+        0.375
+      ],
+      "output": "figures/scans/bild144.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 144: Tangente und Beruehrungsradius (S. 279)"
+    },
+    {
+      "id": "bild145",
+      "page": 279,
+      "box": [
+        0.66,
+        0.275,
+        0.905,
+        0.375
+      ],
+      "output": "figures/scans/bild145.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 145: Zwei Tangenten von Punkt S an den Kreis (S. 279)"
+    },
+    {
+      "id": "bild146",
+      "page": 279,
+      "box": [
+        0.51,
+        0.625,
+        0.7,
+        0.735
+      ],
+      "output": "figures/scans/bild146.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 146: Rekonstruktion des Kreismittelpunktes M (S. 279)"
+    },
+    {
+      "id": "bild147",
+      "page": 279,
+      "box": [
+        0.725,
+        0.618,
+        0.915,
+        0.74
+      ],
+      "output": "figures/scans/bild147.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 147: Zentriergeraet (S. 279)"
+    },
+    {
+      "id": "bild148",
+      "page": 280,
+      "box": [
+        0.128,
+        0.375,
+        0.32,
+        0.53
+      ],
+      "output": "figures/scans/bild148.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 148: Zentriwinkel und Peripheriewinkel (S. 280)"
+    },
+    {
+      "id": "bild149",
+      "page": 280,
+      "box": [
+        0.405,
+        0.415,
+        0.615,
+        0.525
+      ],
+      "output": "figures/scans/bild149.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 149: Ortskreis gleicher Peripheriewinkel P1..P5 (S. 280)"
+    },
+    {
+      "id": "bild150",
+      "page": 280,
+      "box": [
+        0.69,
+        0.4,
+        0.875,
+        0.538
+      ],
+      "output": "figures/scans/bild150.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 150: Konstruktion des Ortskreises geg. AB, phi (S. 280)"
+    },
+    {
+      "id": "bild151",
+      "page": 281,
+      "box": [
+        0.198,
+        0.2,
+        0.445,
+        0.34
+      ],
+      "output": "figures/scans/bild151.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 151: Rueckwaertseinschneiden (S. 281)"
+    },
+    {
+      "id": "bild152",
+      "page": 281,
+      "box": [
+        0.565,
+        0.155,
+        0.815,
+        0.34
+      ],
+      "output": "figures/scans/bild152.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 152: Gefaehrlicher Kreis (S. 281)"
+    },
+    {
+      "id": "bild153",
+      "page": 281,
+      "box": [
+        0.422,
+        0.638,
+        0.618,
+        0.728
+      ],
+      "output": "figures/scans/bild153.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 153: Satz des Thales (S. 281)"
+    },
+    {
+      "id": "bild154",
+      "page": 281,
+      "box": [
+        0.645,
+        0.61,
+        0.9,
+        0.728
+      ],
+      "output": "figures/scans/bild154.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 154: Tangentenkonstruktion mit Thaleskreis (S. 281)"
+    },
+    {
+      "id": "bild155",
+      "page": 282,
+      "box": [
+        0.102,
+        0.34,
+        0.35,
+        0.51
+      ],
+      "output": "figures/scans/bild155.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 155: Sehnensatz (S. 282)"
+    },
+    {
+      "id": "bild156",
+      "page": 282,
+      "box": [
+        0.38,
+        0.382,
+        0.635,
+        0.51
+      ],
+      "output": "figures/scans/bild156.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 156: Sekantensatz (S. 282)"
+    },
+    {
+      "id": "bild157",
+      "page": 282,
+      "box": [
+        0.65,
+        0.392,
+        0.905,
+        0.512
+      ],
+      "output": "figures/scans/bild157.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 157: Sekanten-Tangenten-Satz (S. 282)"
+    },
+    {
+      "id": "bild158",
+      "page": 282,
+      "box": [
+        0.72,
+        0.642,
+        0.91,
+        0.742
+      ],
+      "output": "figures/scans/bild158.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 158: Sichtweite x von Hoehe h ueber Erdoberflaeche (S. 282)"
+    },
+    {
+      "id": "bild159",
+      "page": 283,
+      "box": [
+        0.18,
+        0.435,
+        0.445,
+        0.572
+      ],
+      "output": "figures/scans/bild159.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 159: Mittlere Proportionale mit Sekanten-Tangenten-Satz (S. 283)"
+    },
+    {
+      "id": "bild160",
+      "page": 283,
+      "box": [
+        0.555,
+        0.43,
+        0.825,
+        0.56
+      ],
+      "output": "figures/scans/bild160.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 160: Zeichnerische Loesung von b^2 = a*x (S. 283)"
+    },
+    {
+      "id": "bild161",
+      "page": 284,
+      "box": [
+        0.185,
+        0.368,
+        0.44,
+        0.515
+      ],
+      "output": "figures/scans/bild161.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 161: Teilung einer Strecke nach dem Goldenen Schnitt (S. 284)"
+    },
+    {
+      "id": "bild162",
+      "page": 284,
+      "box": [
+        0.545,
+        0.368,
+        0.85,
+        0.51
+      ],
+      "output": "figures/scans/bild162.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 162: Stetige Teilung a), b), c) (S. 284)"
+    },
+    {
+      "id": "bild163",
+      "page": 285,
+      "box": [
+        0.11,
+        0.325,
+        0.285,
+        0.495
+      ],
+      "output": "figures/scans/bild163.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 163: Bestimmungsdreieck des regelmaessigen Zehnecks (S. 285)"
+    },
+    {
+      "id": "bild164",
+      "page": 285,
+      "box": [
+        0.335,
+        0.355,
+        0.585,
+        0.495
+      ],
+      "output": "figures/scans/bild164.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 164: Konstruktion des regelmaessigen Zehnecks aus Umkreisradius (S. 285)"
+    },
+    {
+      "id": "bild165",
+      "page": 285,
+      "box": [
+        0.638,
+        0.348,
+        0.865,
+        0.495
+      ],
+      "output": "figures/scans/bild165.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 165: Konstruktion des regelmaessigen Zehnecks aus Seite s (S. 285)"
+    },
+    {
+      "id": "bild166",
+      "page": 285,
+      "box": [
+        0.7,
+        0.702,
+        0.89,
+        0.832
+      ],
+      "output": "figures/scans/bild166.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 166: Regelmaessiges Fuenfeck mit Diagonale (S. 285)"
+    },
+    {
+      "id": "bild167",
+      "page": 286,
+      "box": [
+        0.15,
+        0.59,
+        0.345,
+        0.662
+      ],
+      "output": "figures/scans/bild167.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 167: Lagen des Punktes P fuer Peripheriewinkelsatz (S. 286)"
+    },
+    {
+      "id": "bild168",
+      "page": 286,
+      "box": [
+        0.412,
+        0.532,
+        0.585,
+        0.662
+      ],
+      "output": "figures/scans/bild168.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 168: Aufgabe 309 Rueckwaertseinschneiden D, A, B, C (S. 286)"
+    },
+    {
+      "id": "bild169",
+      "page": 286,
+      "box": [
+        0.65,
+        0.535,
+        0.842,
+        0.658
+      ],
+      "output": "figures/scans/bild169.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 169: Hoehensatz als Sonderfall des Sehnensatzes (S. 286)"
+    },
+    {
+      "id": "bild170",
+      "page": 287,
+      "box": [
+        0.715,
+        0.208,
+        0.908,
+        0.302
+      ],
+      "output": "figures/scans/bild170.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 170: Rechteckflaeche a=5cm, b=4cm (S. 287)"
+    },
+    {
+      "id": "bild171",
+      "page": 287,
+      "box": [
+        0.648,
+        0.718,
+        0.91,
+        0.825
+      ],
+      "output": "figures/scans/bild171.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 171: Flaeche des Parallelogramms ABCD (S. 287)"
+    },
+    {
+      "id": "bild172",
+      "page": 288,
+      "box": [
+        0.645,
+        0.272,
+        0.9,
+        0.38
+      ],
+      "output": "figures/scans/bild172.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 172: Flaeche des Trapezes ABCD (S. 288)"
+    },
+    {
+      "id": "bild173",
+      "page": 288,
+      "box": [
+        0.722,
+        0.435,
+        0.9,
+        0.585
+      ],
+      "output": "figures/scans/bild173.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 173: Flaeche des Drachenvierecks ABCD (S. 288)"
+    },
+    {
+      "id": "bild174",
+      "page": 289,
+      "box": [
+        0.39,
+        0.568,
+        0.65,
+        0.68
+      ],
+      "output": "figures/scans/bild174.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 174: Dreiecksflaeche aus Parallelogramm ABCD (S. 289)"
+    },
+    {
+      "id": "bild175",
+      "page": 289,
+      "box": [
+        0.685,
+        0.56,
+        0.905,
+        0.68
+      ],
+      "output": "figures/scans/bild175.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 175: Dreieck ABC zur Heronischen Formel (S. 289)"
+    },
+    {
+      "id": "bild176",
+      "page": 291,
+      "box": [
+        0.465,
+        0.135,
+        0.672,
+        0.245
+      ],
+      "output": "figures/scans/bild176.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 176: Zerlegung eines Vielecks in Dreiecke (S. 291)"
+    },
+    {
+      "id": "bild177",
+      "page": 291,
+      "box": [
+        0.688,
+        0.135,
+        0.91,
+        0.27
+      ],
+      "output": "figures/scans/bild177.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 177: Zerlegung eines Vielecks in Dreiecke und rechtwinklige Trapeze (S. 291; Achtung: Beschriftung Bild 177 liegt links auf gleicher Hoehe wie Ecke D)"
+    },
+    {
+      "id": "bild178",
+      "page": 291,
+      "box": [
+        0.712,
+        0.638,
+        0.895,
+        0.755
+      ],
+      "output": "figures/scans/bild178.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 178: Bestimmungsdreieck des regelmaessigen Sehnenvielecks (S. 291)"
+    },
+    {
+      "id": "bild179",
+      "page": 292,
+      "box": [
+        0.122,
+        0.302,
+        0.325,
+        0.418
+      ],
+      "output": "figures/scans/bild179.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 179: Bestimmungsdreieck des regelmaessigen Tangentenvielecks (S. 292)"
+    },
+    {
+      "id": "bild180",
+      "page": 292,
+      "box": [
+        0.408,
+        0.28,
+        0.6,
+        0.418
+      ],
+      "output": "figures/scans/bild180.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 180: Regelmaessiges Sehnenachteck (S. 292)"
+    },
+    {
+      "id": "bild181",
+      "page": 292,
+      "box": [
+        0.675,
+        0.28,
+        0.875,
+        0.418
+      ],
+      "output": "figures/scans/bild181.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 181: Regelmaessiges Tangentenachteck (S. 292)"
+    },
+    {
+      "id": "bild182",
+      "page": 293,
+      "box": [
+        0.67,
+        0.53,
+        0.885,
+        0.678
+      ],
+      "output": "figures/scans/bild182.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 182: Zerlegung des Kreises in Kreisausschnitte (S. 293)"
+    },
+    {
+      "id": "bild183",
+      "page": 295,
+      "box": [
+        0.502,
+        0.128,
+        0.69,
+        0.233
+      ],
+      "output": "figures/scans/bild183.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 183: Kreisabschnitt mit Sehne s, Pfeilhoehe h, Bogen b (S. 295)"
+    },
+    {
+      "id": "bild184",
+      "page": 295,
+      "box": [
+        0.705,
+        0.1,
+        0.895,
+        0.236
+      ],
+      "output": "figures/scans/bild184.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 184: Gleichseitiges Dreieck mit abgerundeten Ecken (S. 295)"
+    },
+    {
+      "id": "bild185",
+      "page": 296,
+      "box": [
+        0.702,
+        0.102,
+        0.892,
+        0.188
+      ],
+      "output": "figures/scans/bild185.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 185: Korbbogen aus drei Kreisboegen (S. 296)"
+    },
+    {
+      "id": "bild186",
+      "page": 297,
+      "box": [
+        0.665,
+        0.14,
+        0.865,
+        0.258
+      ],
+      "output": "figures/scans/bild186.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 186: Bogendreieck ABC mit schraffiertem Kreisabschnitt (S. 297)"
+    },
+    {
+      "id": "bild187",
+      "page": 298,
+      "box": [
+        0.095,
+        0.365,
+        0.375,
+        0.495
+      ],
+      "output": "figures/scans/bild187.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 187: Dachbinder mit Gurtlaengen b und c (S. 298)"
+    },
+    {
+      "id": "bild188",
+      "page": 298,
+      "box": [
+        0.435,
+        0.335,
+        0.635,
+        0.496
+      ],
+      "output": "figures/scans/bild188.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 188: Querschnitt einer Schiene (S. 298)"
+    },
+    {
+      "id": "bild189",
+      "page": 298,
+      "box": [
+        0.695,
+        0.365,
+        0.905,
+        0.498
+      ],
+      "output": "figures/scans/bild189.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 189: Ankreisradius r_a eines gleichseitigen Dreiecks (S. 298)"
+    },
+    {
+      "id": "bild190",
+      "page": 299,
+      "box": [
+        0.18,
+        0.205,
+        0.405,
+        0.375
+      ],
+      "output": "figures/scans/bild190.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 190: Quadratische Platte mit dreieckigen Einschnitten (S. 299)"
+    },
+    {
+      "id": "bild191",
+      "page": 299,
+      "box": [
+        0.535,
+        0.188,
+        0.87,
+        0.375
+      ],
+      "output": "figures/scans/bild191.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 191: Schubkurbelgetriebe ABCD (S. 299)"
+    },
+    {
+      "id": "bild192",
+      "page": 299,
+      "box": [
+        0.72,
+        0.695,
+        0.895,
+        0.822
+      ],
+      "output": "figures/scans/bild192.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 192: Einbeschriebenes Viereck im Kreis (S. 299)"
+    },
+    {
+      "id": "bild193",
+      "page": 300,
+      "box": [
+        0.11,
+        0.315,
+        0.295,
+        0.4
+      ],
+      "output": "figures/scans/bild193.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 193: Schraffiertes Quadrat im Rechteck (S. 300)"
+    },
+    {
+      "id": "bild194",
+      "page": 300,
+      "box": [
+        0.375,
+        0.285,
+        0.55,
+        0.4
+      ],
+      "output": "figures/scans/bild194.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 194: Einbeschriebenes Rechteck im Quadrat (S. 300)"
+    },
+    {
+      "id": "bild195",
+      "page": 300,
+      "box": [
+        0.63,
+        0.32,
+        0.875,
+        0.4
+      ],
+      "output": "figures/scans/bild195.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 195: Gelenkparallelogramm ABCD (S. 300)"
+    },
+    {
+      "id": "bild196",
+      "page": 300,
+      "box": [
+        0.67,
+        0.64,
+        0.905,
+        0.782
+      ],
+      "output": "figures/scans/bild196.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 196: Profilquerschnitt (S. 300)"
+    },
+    {
+      "id": "bild197",
+      "page": 301,
+      "box": [
+        0.18,
+        0.145,
+        0.45,
+        0.352
+      ],
+      "output": "figures/scans/bild197.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 197: Querschnitt eines Kastentraegers (S. 301)"
+    },
+    {
+      "id": "bild198",
+      "page": 301,
+      "box": [
+        0.525,
+        0.138,
+        0.835,
+        0.352
+      ],
+      "output": "figures/scans/bild198.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 198: Blechform zum Verchromen (S. 301)"
+    },
+    {
+      "id": "bild199",
+      "page": 301,
+      "box": [
+        0.175,
+        0.525,
+        0.36,
+        0.762
+      ],
+      "output": "figures/scans/bild199.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 199: Schnittflaeche einer Riemenscheibe (S. 301)"
+    },
+    {
+      "id": "bild200",
+      "page": 301,
+      "box": [
+        0.435,
+        0.525,
+        0.88,
+        0.765
+      ],
+      "output": "figures/scans/bild200.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 200: Stahlplatte mit 8 Bohrungen und Lehre (S. 301)"
+    },
+    {
+      "id": "bild201",
+      "page": 302,
+      "box": [
+        0.115,
+        0.45,
+        0.36,
+        0.625
+      ],
+      "output": "figures/scans/bild201.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 201: Messblenden eines Photometers (S. 302)"
+    },
+    {
+      "id": "bild202",
+      "page": 302,
+      "box": [
+        0.41,
+        0.51,
+        0.615,
+        0.625
+      ],
+      "output": "figures/scans/bild202.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 202: Gelenksystem (S. 302)"
+    },
+    {
+      "id": "bild203",
+      "page": 302,
+      "box": [
+        0.675,
+        0.438,
+        0.885,
+        0.633
+      ],
+      "output": "figures/scans/bild203.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 203: Rechteck mit Strecken a, b, c und d (S. 302)"
+    },
+    {
+      "id": "bild204",
+      "page": 303,
+      "box": [
+        0.15,
+        0.31,
+        0.345,
+        0.452
+      ],
+      "output": "figures/scans/bild204.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 204: Gleichschenkliges Trapez im gleichschenkligen Dreieck (S. 303)"
+    },
+    {
+      "id": "bild205",
+      "page": 303,
+      "box": [
+        0.44,
+        0.32,
+        0.615,
+        0.44
+      ],
+      "output": "figures/scans/bild205.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 205: Schraffiertes Trapez im gleichseitigen Dreieck mit Umkreis (S. 303)"
+    },
+    {
+      "id": "bild206",
+      "page": 303,
+      "box": [
+        0.695,
+        0.32,
+        0.835,
+        0.448
+      ],
+      "output": "figures/scans/bild206.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 206: Trapez abgetrennt von rechtwinkligem Dreieck (S. 303)"
+    },
+    {
+      "id": "bild207",
+      "page": 304,
+      "box": [
+        0.095,
+        0.175,
+        0.5,
+        0.325
+      ],
+      "output": "figures/scans/bild207.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 207: Schwalbenschwanzfuehrung (S. 304)"
+    },
+    {
+      "id": "bild208",
+      "page": 304,
+      "box": [
+        0.6,
+        0.12,
+        0.815,
+        0.325
+      ],
+      "output": "figures/scans/bild208.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 208: Blech mit Schwalbenschwanzausschnitt (S. 304)"
+    },
+    {
+      "id": "bild209",
+      "page": 304,
+      "box": [
+        0.09,
+        0.57,
+        0.365,
+        0.662
+      ],
+      "output": "figures/scans/bild209.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 209: Blechform (S. 304)"
+    },
+    {
+      "id": "bild210",
+      "page": 304,
+      "box": [
+        0.47,
+        0.51,
+        0.575,
+        0.66
+      ],
+      "output": "figures/scans/bild210.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 210: Blechform mit 120-Grad-Winkel (S. 304)"
+    },
+    {
+      "id": "bild211",
+      "page": 304,
+      "box": [
+        0.675,
+        0.415,
+        0.9,
+        0.658
+      ],
+      "output": "figures/scans/bild211.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 211: Schnittflaeche einer Keilriemenscheibe (S. 304)"
+    },
+    {
+      "id": "bild212",
+      "page": 305,
+      "box": [
+        0.195,
+        0.245,
+        0.46,
+        0.388
+      ],
+      "output": "figures/scans/bild212.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 212: Doppelkurbelgetriebe (S. 305)"
+    },
+    {
+      "id": "bild213",
+      "page": 305,
+      "box": [
+        0.56,
+        0.1,
+        0.92,
+        0.393
+      ],
+      "output": "figures/scans/bild213.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 213: Flurstueck mit Massangaben (S. 305)"
+    },
+    {
+      "id": "bild214",
+      "page": 305,
+      "box": [
+        0.085,
+        0.472,
+        0.28,
+        0.59
+      ],
+      "output": "figures/scans/bild214.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 214: Knotenblech (S. 305)"
+    },
+    {
+      "id": "bild215",
+      "page": 305,
+      "box": [
+        0.305,
+        0.49,
+        0.61,
+        0.59
+      ],
+      "output": "figures/scans/bild215.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 215: Seitenansicht eines Geradsichtprismas (S. 305)"
+    },
+    {
+      "id": "bild216",
+      "page": 305,
+      "box": [
+        0.645,
+        0.49,
+        0.9,
+        0.592
+      ],
+      "output": "figures/scans/bild216.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 216: Querschnitt einer gemauerten Rinne (S. 305)"
+    },
+    {
+      "id": "bild217",
+      "page": 305,
+      "box": [
+        0.13,
+        0.682,
+        0.35,
+        0.83
+      ],
+      "output": "figures/scans/bild217.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 217: Querschnitt eines Winkeleisens (S. 305)"
+    },
+    {
+      "id": "bild218",
+      "page": 305,
+      "box": [
+        0.41,
+        0.705,
+        0.6,
+        0.825
+      ],
+      "output": "figures/scans/bild218.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 218: Passstueck in einer Nut (S. 305)"
+    },
+    {
+      "id": "bild219",
+      "page": 305,
+      "box": [
+        0.655,
+        0.682,
+        0.855,
+        0.828
+      ],
+      "output": "figures/scans/bild219.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 219: Schwimmer mit Eintauchtiefe a (S. 305)"
+    },
+    {
+      "id": "bild220",
+      "page": 306,
+      "box": [
+        0.1,
+        0.36,
+        0.28,
+        0.48
+      ],
+      "output": "figures/scans/bild220.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 220: Pentagonstern (S. 306)"
+    },
+    {
+      "id": "bild221",
+      "page": 306,
+      "box": [
+        0.33,
+        0.355,
+        0.5,
+        0.48
+      ],
+      "output": "figures/scans/bild221.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 221: Quadrat im regelmaessigen Sechseck (S. 306)"
+    },
+    {
+      "id": "bild222",
+      "page": 306,
+      "box": [
+        0.55,
+        0.395,
+        0.68,
+        0.472
+      ],
+      "output": "figures/scans/bild222.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 222: Quadrat im gleichseitigen Dreieck (S. 306)"
+    },
+    {
+      "id": "bild223",
+      "page": 306,
+      "box": [
+        0.73,
+        0.365,
+        0.905,
+        0.482
+      ],
+      "output": "figures/scans/bild223.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 223: Gleichschenkliges Dreieck im regelmaessigen Achteck (S. 306)"
+    },
+    {
+      "id": "bild224",
+      "page": 307,
+      "box": [
+        0.77,
+        0.172,
+        0.915,
+        0.268
+      ],
+      "output": "figures/scans/bild224.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 224: Schraffiertes unregelmaessiges Sechseck im Quadrat (S. 307)"
+    },
+    {
+      "id": "bild225",
+      "page": 308,
+      "box": [
+        0.095,
+        0.478,
+        0.27,
+        0.595
+      ],
+      "output": "figures/scans/bild225.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 225: Sehnenviereck im Kreis (S. 308)"
+    },
+    {
+      "id": "bild226",
+      "page": 308,
+      "box": [
+        0.315,
+        0.485,
+        0.475,
+        0.595
+      ],
+      "output": "figures/scans/bild226.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 226: Vier Kreise um die Eckpunkte eines Quadrates (S. 308)"
+    },
+    {
+      "id": "bild227",
+      "page": 308,
+      "box": [
+        0.505,
+        0.515,
+        0.69,
+        0.595
+      ],
+      "output": "figures/scans/bild227.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 227: Einbeschriebener Kreis im Halbkreis (S. 308)"
+    },
+    {
+      "id": "bild228",
+      "page": 308,
+      "box": [
+        0.725,
+        0.49,
+        0.905,
+        0.595
+      ],
+      "output": "figures/scans/bild228.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 228: Stetig geteilte Strecke AB mit Kreisen (S. 308)"
+    },
+    {
+      "id": "bild229",
+      "page": 309,
+      "box": [
+        0.77,
+        0.568,
+        0.915,
+        0.703
+      ],
+      "output": "figures/scans/bild229.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 229: Werkstueck (S. 309)"
+    },
+    {
+      "id": "bild230",
+      "page": 310,
+      "box": [
+        0.685,
+        0.165,
+        0.905,
+        0.238
+      ],
+      "output": "figures/scans/bild230.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 230: Querschnitt durch Anodenzylinder einer Senderoehre (S. 310)"
+    },
+    {
+      "id": "bild231",
+      "page": 310,
+      "box": [
+        0.13,
+        0.64,
+        0.345,
+        0.825
+      ],
+      "output": "figures/scans/bild231.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 231: Blech mit halbkreisfoermigen Ausschnitten (S. 310)"
+    },
+    {
+      "id": "bild232",
+      "page": 310,
+      "box": [
+        0.405,
+        0.648,
+        0.545,
+        0.828
+      ],
+      "output": "figures/scans/bild232.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 232: Grundflaeche eines Brueckenpfeilers (S. 310)"
+    },
+    {
+      "id": "bild233",
+      "page": 310,
+      "box": [
+        0.605,
+        0.665,
+        0.87,
+        0.818
+      ],
+      "output": "figures/scans/bild233.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 233: Querschnitt eines Profilstahles (S. 310)"
+    },
+    {
+      "id": "bild234",
+      "page": 311,
+      "box": [
+        0.215,
+        0.66,
+        0.52,
+        0.768
+      ],
+      "output": "figures/scans/bild234.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 234: Querschnitt einer Schelle (S. 311)"
+    },
+    {
+      "id": "bild235",
+      "page": 311,
+      "box": [
+        0.65,
+        0.66,
+        0.785,
+        0.765
+      ],
+      "output": "figures/scans/bild235.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 235: Schraffiertes Flaechenstueck zwischen Kreisboegen (S. 311)"
+    },
+    {
+      "id": "bild236",
+      "page": 312,
+      "box": [
+        0.095,
+        0.235,
+        0.305,
+        0.368
+      ],
+      "output": "figures/scans/bild236.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 236: Schraffierte Flaeche zwischen drei Kreisen (S. 312)"
+    },
+    {
+      "id": "bild237",
+      "page": 312,
+      "box": [
+        0.355,
+        0.26,
+        0.57,
+        0.368
+      ],
+      "output": "figures/scans/bild237.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 237: Rechtwinkliges Dreieck ABC mit Halbkreisen (S. 312)"
+    },
+    {
+      "id": "bild238",
+      "page": 312,
+      "box": [
+        0.62,
+        0.268,
+        0.75,
+        0.368
+      ],
+      "output": "figures/scans/bild238.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 238: Schraffierte Flaeche im Quadrat (S. 312)"
+    },
+    {
+      "id": "bild239",
+      "page": 312,
+      "box": [
+        0.79,
+        0.305,
+        0.905,
+        0.368
+      ],
+      "output": "figures/scans/bild239.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 239: Schraffierte Flaeche im gleichseitigen Dreieck (S. 312)"
+    },
+    {
+      "id": "bild240",
+      "page": 312,
+      "box": [
+        0.095,
+        0.548,
+        0.415,
+        0.72
+      ],
+      "output": "figures/scans/bild240.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 240: Rohrbogenausgleicher (S. 312)"
+    },
+    {
+      "id": "bild241",
+      "page": 312,
+      "box": [
+        0.465,
+        0.542,
+        0.685,
+        0.72
+      ],
+      "output": "figures/scans/bild241.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 241: Blechform (S. 312)"
+    },
+    {
+      "id": "bild242",
+      "page": 312,
+      "box": [
+        0.715,
+        0.592,
+        0.9,
+        0.72
+      ],
+      "output": "figures/scans/bild242.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 242: Schraffierter Wellenquerschnitt im Kreis (S. 312)"
+    },
+    {
+      "id": "bild243",
+      "page": 313,
+      "box": [
+        0.09,
+        0.16,
+        0.38,
+        0.295
+      ],
+      "output": "figures/scans/bild243.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 243: Werkstueck (S. 313)"
+    },
+    {
+      "id": "bild244",
+      "page": 313,
+      "box": [
+        0.43,
+        0.145,
+        0.65,
+        0.295
+      ],
+      "output": "figures/scans/bild244.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 244: Durchflussquerschnitt eines Kanalisationsrohres (S. 313)"
+    },
+    {
+      "id": "bild245",
+      "page": 313,
+      "box": [
+        0.695,
+        0.13,
+        0.905,
+        0.295
+      ],
+      "output": "figures/scans/bild245.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 245: Querschnitt eines Doppel-T-Ankers (S. 313)"
+    },
+    {
+      "id": "bild246",
+      "page": 313,
+      "box": [
+        0.115,
+        0.405,
+        0.41,
+        0.55
+      ],
+      "output": "figures/scans/bild246.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 246: Kreisringsektor mit Bogenlaengen b_1 und b_2 (S. 313)"
+    },
+    {
+      "id": "bild247",
+      "page": 313,
+      "box": [
+        0.47,
+        0.455,
+        0.61,
+        0.55
+      ],
+      "output": "figures/scans/bild247.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 247: Schnitt einer plankonvexen Linse (S. 313)"
+    },
+    {
+      "id": "bild248",
+      "page": 313,
+      "box": [
+        0.675,
+        0.43,
+        0.865,
+        0.55
+      ],
+      "output": "figures/scans/bild248.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 248: Kondensatorplatte (S. 313)"
+    },
+    {
+      "id": "bild249",
+      "page": 313,
+      "box": [
+        0.125,
+        0.68,
+        0.35,
+        0.825
+      ],
+      "output": "figures/scans/bild249.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 249: Platte eines Schmetterlingskreises (S. 313)"
+    },
+    {
+      "id": "bild250",
+      "page": 313,
+      "box": [
+        0.395,
+        0.685,
+        0.6,
+        0.805
+      ],
+      "output": "figures/scans/bild250.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 250: Werkstueck (S. 313)"
+    },
+    {
+      "id": "bild251",
+      "page": 313,
+      "box": [
+        0.655,
+        0.695,
+        0.87,
+        0.818
+      ],
+      "output": "figures/scans/bild251.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 251: Vier Lamellen eines Stromwenders (S. 313)"
+    },
+    {
+      "id": "bild252",
+      "page": 314,
+      "box": [
+        0.455,
+        0.225,
+        0.72,
+        0.372
+      ],
+      "output": "figures/scans/bild252.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 252: Bremsklotz (S. 314)"
+    },
+    {
+      "id": "bild253",
+      "page": 314,
+      "box": [
+        0.725,
+        0.255,
+        0.905,
+        0.372
+      ],
+      "output": "figures/scans/bild253.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 253: Lehre aus kreisfoermiger Platte (S. 314)"
+    },
+    {
+      "id": "bild254",
+      "page": 315,
+      "box": [
+        0.645,
+        0.34,
+        0.915,
+        0.506
+      ],
+      "output": "figures/scans/bild254.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 254: Ähnliche Kreisausschnitte mit Mittelpunktswinkel α, Bogenlängen b1, b2, b3 und Radien r1, r2, r3 (Bogenmaß)"
+    },
+    {
+      "id": "bild255",
+      "page": 316,
+      "box": [
+        0.085,
+        0.46,
+        0.285,
+        0.55
+      ],
+      "output": "figures/scans/bild255.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 255: Rechtwinkliges Dreieck ABC mit Katheten a, b, Hypotenuse c und Winkeln α, β"
+    },
+    {
+      "id": "bild256",
+      "page": 317,
+      "box": [
+        0.66,
+        0.285,
+        0.915,
+        0.398
+      ],
+      "output": "figures/scans/bild256.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 256: Ähnliche rechtwinklige Dreiecke AB1C1, AB2C2, AB3C3 mit Winkel α"
+    },
+    {
+      "id": "bild257",
+      "page": 319,
+      "box": [
+        0.095,
+        0.505,
+        0.34,
+        0.634
+      ],
+      "output": "figures/scans/bild257.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 257: Darstellung der vier Winkelfunktionen am Einheitskreis (AC, AM, BD, EF)"
+    },
+    {
+      "id": "bild258",
+      "page": 319,
+      "box": [
+        0.38,
+        0.495,
+        0.91,
+        0.636
+      ],
+      "output": "figures/scans/bild258.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 258: Konstruktion der Sinuskurve sin α für 0° bis 90° am Einheitskreis"
+    },
+    {
+      "id": "bild259",
+      "page": 320,
+      "box": [
+        0.23,
+        0.052,
+        0.765,
+        0.2
+      ],
+      "output": "figures/scans/bild259.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 259: Konstruktion der Cosinuskurve cos α für 0° bis 90° am Einheitskreis"
+    },
+    {
+      "id": "bild260",
+      "page": 320,
+      "box": [
+        0.235,
+        0.23,
+        0.765,
+        0.525
+      ],
+      "output": "figures/scans/bild260.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 260: Konstruktion der Tangenskurve tan α für 0° bis 90° am Einheitskreis"
+    },
+    {
+      "id": "bild261",
+      "page": 320,
+      "box": [
+        0.095,
+        0.55,
+        0.64,
+        0.832
+      ],
+      "output": "figures/scans/bild261.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 261: Konstruktion der Cotangenskurve cot α für 0° bis 90° am Einheitskreis"
+    },
+    {
+      "id": "bild262",
+      "page": 320,
+      "box": [
+        0.655,
+        0.705,
+        0.915,
+        0.828
+      ],
+      "output": "figures/scans/bild262.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 262: Veranschaulichung der Komplementbeziehung sin α = cos(90° - α)"
+    },
+    {
+      "id": "bild263",
+      "page": 321,
+      "box": [
+        0.51,
+        0.218,
+        0.695,
+        0.34
+      ],
+      "output": "figures/scans/bild263.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 263: Halbes Quadrat mit Seitenlänge a, Diagonale a√2 und Winkel 45°"
+    },
+    {
+      "id": "bild264",
+      "page": 321,
+      "box": [
+        0.71,
+        0.22,
+        0.9,
+        0.357
+      ],
+      "output": "figures/scans/bild264.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 264: Halbes gleichseitiges Dreieck mit Seitenlänge a, Höhe (a/2)√3 und Winkeln 30°, 60°"
+    },
+    {
+      "id": "bild265",
+      "page": 322,
+      "box": [
+        0.69,
+        0.355,
+        0.89,
+        0.442
+      ],
+      "output": "figures/scans/bild265.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 265: Rechtwinkliges Dreieck ABC mit rechtem Winkel α = 90° bei A"
+    },
+    {
+      "id": "bild266",
+      "page": 323,
+      "box": [
+        0.72,
+        0.648,
+        0.905,
+        0.744
+      ],
+      "output": "figures/scans/bild266.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 266: Mast der Höhe h mit Schattenlänge l und Sonnenstandswinkel α"
+    },
+    {
+      "id": "bild267",
+      "page": 324,
+      "box": [
+        0.305,
+        0.088,
+        0.55,
+        0.188
+      ],
+      "output": "figures/scans/bild267.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 267: Lampe vom Gewicht G an einem Drahtseil zwischen zwei Gebäuden im Abstand d (Zugkraft F, Winkel γ)"
+    },
+    {
+      "id": "bild268",
+      "page": 324,
+      "box": [
+        0.382,
+        0.33,
+        0.565,
+        0.422
+      ],
+      "output": "figures/scans/bild268.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 268: Körper vom Gewicht G auf einer schiefen Ebene mit Neigungswinkel α (Hangabtriebskraft FH, Normalkraft FN)"
+    },
+    {
+      "id": "bild269",
+      "page": 324,
+      "box": [
+        0.392,
+        0.562,
+        0.58,
+        0.688
+      ],
+      "output": "figures/scans/bild269.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 269: Regelmäßige quadratische Pyramide mit Grundkante a, Höhe h, Seitenhöhe H und Neigungswinkeln α, β, γ"
+    },
+    {
+      "id": "bild270",
+      "page": 325,
+      "box": [
+        0.575,
+        0.088,
+        0.885,
+        0.23
+      ],
+      "output": "figures/scans/bild270.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 270: Zwei Riemenscheiben mit Radien R, r, Achsenabstand d, Tangentenlänge l und Winkel φ"
+    },
+    {
+      "id": "bild271",
+      "page": 325,
+      "box": [
+        0.65,
+        0.705,
+        0.905,
+        0.83
+      ],
+      "output": "figures/scans/bild271.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 271: Beobachtung eines Ballons (Radius r) unter den Winkeln α und β (Schrägentfernung e, Höhe h)"
+    },
+    {
+      "id": "bild272",
+      "page": 326,
+      "box": [
+        0.645,
+        0.252,
+        0.905,
+        0.352
+      ],
+      "output": "figures/scans/bild272.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 272: Turmhöhe h angepeilt von den Punkten A und B unter den Winkeln α und β"
+    },
+    {
+      "id": "bild273",
+      "page": 326,
+      "box": [
+        0.715,
+        0.556,
+        0.905,
+        0.728
+      ],
+      "output": "figures/scans/bild273.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 273: Gleichschenkliges Dreieck mit Basis g, Schenkel s, Höhen h, hs und Spitzenwinkel γ"
+    },
+    {
+      "id": "bild274",
+      "page": 329,
+      "box": [
+        0.095,
+        0.068,
+        0.498,
+        0.205
+      ],
+      "output": "figures/scans/bild274.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 274: Kurvenbild der Sinusfunktion sin α im Bereich 0° bis 180°"
+    },
+    {
+      "id": "bild275",
+      "page": 329,
+      "box": [
+        0.505,
+        0.055,
+        0.915,
+        0.216
+      ],
+      "output": "figures/scans/bild275.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 275: Kurvenbild der Cosinusfunktion cos α im Bereich 0° bis 180°"
+    },
+    {
+      "id": "bild276",
+      "page": 329,
+      "box": [
+        0.105,
+        0.255,
+        0.498,
+        0.539
+      ],
+      "output": "figures/scans/bild276.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 276: Kurvenbild der Tangensfunktion tan α im Bereich 0° bis 180°"
+    },
+    {
+      "id": "bild277",
+      "page": 329,
+      "box": [
+        0.5,
+        0.248,
+        0.9,
+        0.538
+      ],
+      "output": "figures/scans/bild277.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 277: Kurvenbild der Cotangensfunktion cot α im Bereich 0° bis 180°"
+    },
+    {
+      "id": "bild278",
+      "page": 330,
+      "box": [
+        0.21,
+        0.44,
+        0.415,
+        0.555
+      ],
+      "output": "figures/scans/bild278.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 278: Spitzwinkliges Dreieck ABC mit Höhe hc zum Beweis des Sinussatzes"
+    },
+    {
+      "id": "bild279",
+      "page": 330,
+      "box": [
+        0.538,
+        0.44,
+        0.79,
+        0.555
+      ],
+      "output": "figures/scans/bild279.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 279: Stumpfwinkliges Dreieck ABC mit äußerer Höhe hc und Nebenwinkel φ zum Beweis des Sinussatzes"
+    },
+    {
+      "id": "bild280",
+      "page": 331,
+      "box": [
+        0.385,
+        0.088,
+        0.565,
+        0.18
+      ],
+      "output": "figures/scans/bild280.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 280: Dreieck ABC zum Vorwärtseinschneiden"
+    },
+    {
+      "id": "bild281",
+      "page": 331,
+      "box": [
+        0.7,
+        0.336,
+        0.9,
+        0.432
+      ],
+      "output": "figures/scans/bild281.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 281: Rechtwinkliges Dreieck ABC mit γ = 90° als Sonderfall des Sinussatzes"
+    },
+    {
+      "id": "bild282",
+      "page": 331,
+      "box": [
+        0.65,
+        0.476,
+        0.9,
+        0.64
+      ],
+      "output": "figures/scans/bild282.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 282: Doppeldeutiger Fall beim Sinussatz mit zwei Lösungen C1 und C2"
+    },
+    {
+      "id": "bild283",
+      "page": 332,
+      "box": [
+        0.618,
+        0.39,
+        0.905,
+        0.494
+      ],
+      "output": "figures/scans/bild283.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 283: Bergspitze B und Spiegelbild S im Wasser, beobachtet vom Punkt P in Höhe h"
+    },
+    {
+      "id": "bild284",
+      "page": 333,
+      "box": [
+        0.688,
+        0.05,
+        0.895,
+        0.16
+      ],
+      "output": "figures/scans/bild284.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 284: Spitzwinkliges Dreieck ABC mit Höhe hb zur Herleitung der Dreiecksfläche"
+    },
+    {
+      "id": "bild285",
+      "page": 333,
+      "box": [
+        0.69,
+        0.182,
+        0.875,
+        0.27
+      ],
+      "output": "figures/scans/bild285.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 285: Stumpfwinkliges Dreieck ABC mit äußerer Höhe hb zur Herleitung der Dreiecksfläche"
+    },
+    {
+      "id": "bild286",
+      "page": 333,
+      "box": [
+        0.725,
+        0.575,
+        0.91,
+        0.705
+      ],
+      "output": "figures/scans/bild286.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 286: Schema der zyklischen Vertauschung von Seiten a, b, c und Winkeln α, β, γ"
+    },
+    {
+      "id": "bild287",
+      "page": 334,
+      "box": [
+        0.688,
+        0.068,
+        0.895,
+        0.193
+      ],
+      "output": "figures/scans/bild287.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 287: Spitzwinkliges Dreieck ABC mit Höhe hc und Abschnitt q zum Beweis des Cosinussatzes"
+    },
+    {
+      "id": "bild288",
+      "page": 334,
+      "box": [
+        0.688,
+        0.226,
+        0.88,
+        0.317
+      ],
+      "output": "figures/scans/bild288.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 288: Stumpfwinkliges Dreieck ABC mit äußerer Höhe hc und Abschnitt q zum Beweis des Cosinussatzes"
+    },
+    {
+      "id": "bild289",
+      "page": 335,
+      "box": [
+        0.12,
+        0.61,
+        0.32,
+        0.684
+      ],
+      "output": "figures/scans/bild289.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 289: Rechtwinkliges Dreieck ABC (rechter Winkel bei B) als Sonderfall des Cosinussatzes"
+    },
+    {
+      "id": "bild290",
+      "page": 335,
+      "box": [
+        0.382,
+        0.592,
+        0.585,
+        0.678
+      ],
+      "output": "figures/scans/bild290.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 290: Kräfteparallelogramm mit Kräften F1, F2, Resultierender FR und Winkeln φ, ε, γ"
+    },
+    {
+      "id": "bild291",
+      "page": 335,
+      "box": [
+        0.642,
+        0.562,
+        0.905,
+        0.685
+      ],
+      "output": "figures/scans/bild291.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 291: Bestimmung der unzugänglichen Strecke l von der Standlinie AB = a aus"
+    },
+    {
+      "id": "bild292",
+      "page": 338,
+      "box": [
+        0.105,
+        0.422,
+        0.355,
+        0.508
+      ],
+      "output": "figures/scans/bild292.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 292: Turmhöhe unter Berücksichtigung der Instrumentenhöhe h (Aufgabe 530)"
+    },
+    {
+      "id": "bild293",
+      "page": 338,
+      "box": [
+        0.412,
+        0.408,
+        0.605,
+        0.508
+      ],
+      "output": "figures/scans/bild293.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 293: Zifferblatt einer Turmuhr in Höhe h unter den Erhebungswinkeln α und β (Aufgabe 531)"
+    },
+    {
+      "id": "bild294",
+      "page": 339,
+      "box": [
+        0.135,
+        0.565,
+        0.315,
+        0.66
+      ],
+      "output": "figures/scans/bild294.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 294: Drei angreifende Kräfte F1, F2, F3 mit Winkeln δ und ε (Aufgabe 539)"
+    },
+    {
+      "id": "bild295",
+      "page": 339,
+      "box": [
+        0.4,
+        0.57,
+        0.575,
+        0.66
+      ],
+      "output": "figures/scans/bild295.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 295: Lichtquelle L und Punkt P vor einem Spiegel mit Einfallswinkel φ (Aufgabe 540)"
+    },
+    {
+      "id": "bild296",
+      "page": 339,
+      "box": [
+        0.66,
+        0.558,
+        0.848,
+        0.662
+      ],
+      "output": "figures/scans/bild296.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 296: Last G an einem Seil der Länge l bei 1/3 Seillänge mit Spannweite e (Aufgabe 541)"
+    },
+    {
+      "id": "bild297",
+      "page": 340,
+      "box": [
+        0.2,
+        0.24,
+        0.458,
+        0.368
+      ],
+      "output": "figures/scans/bild297.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 297: Zwei Bergspitzen A und B angepeilt vom Punkt P (Aufgabe 542)"
+    },
+    {
+      "id": "bild298",
+      "page": 340,
+      "box": [
+        0.538,
+        0.228,
+        0.785,
+        0.368
+      ],
+      "output": "figures/scans/bild298.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 298: Ballon P in Höhe h angepeilt von den Endpunkten A und B einer Standlinie l (Aufgabe 543)"
+    },
+    {
+      "id": "bild299",
+      "page": 341,
+      "box": [
+        0.37,
+        0.565,
+        0.915,
+        0.727
+      ],
+      "output": "figures/scans/bild299.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 299: Unregelmäßiges gerades Prisma, regelmäßiges schiefes Prisma, Würfel und Rechtkant"
+    },
+    {
+      "id": "bild300",
+      "page": 342,
+      "box": [
+        0.21,
+        0.22,
+        0.8,
+        0.411
+      ],
+      "output": "figures/scans/bild300.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 300: Regelmäßige gerade Pyramide, regelmäßige schiefe Pyramide und unregelmäßige Pyramide"
+    },
+    {
+      "id": "bild301",
+      "page": 342,
+      "box": [
+        0.18,
+        0.57,
+        0.37,
+        0.76
+      ],
+      "output": "figures/scans/bild301.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 301: Pyramidenstumpf mit Ergänzungspyramide"
+    },
+    {
+      "id": "bild302",
+      "page": 342,
+      "box": [
+        0.43,
+        0.61,
+        0.84,
+        0.763
+      ],
+      "output": "figures/scans/bild302.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 302: Allgemeine Prismatoide"
+    },
+    {
+      "id": "bild303",
+      "page": 343,
+      "box": [
+        0.11,
+        0.47,
+        0.41,
+        0.722
+      ],
+      "output": "figures/scans/bild303.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 303: Voller gerader Kreiszylinder mit Normalschnitt"
+    },
+    {
+      "id": "bild304",
+      "page": 343,
+      "box": [
+        0.51,
+        0.48,
+        0.85,
+        0.715
+      ],
+      "output": "figures/scans/bild304.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 304: Schiefer Zylinder mit Ellipse als Normalschnitt"
+    },
+    {
+      "id": "bild305",
+      "page": 344,
+      "box": [
+        0.185,
+        0.15,
+        0.41,
+        0.402
+      ],
+      "output": "figures/scans/bild305.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 305: Gerader Hohlzylinder"
+    },
+    {
+      "id": "bild306",
+      "page": 344,
+      "box": [
+        0.52,
+        0.16,
+        0.86,
+        0.4
+      ],
+      "output": "figures/scans/bild306.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 306: Schiefer Hohlzylinder"
+    },
+    {
+      "id": "bild307",
+      "page": 344,
+      "box": [
+        0.145,
+        0.535,
+        0.465,
+        0.761
+      ],
+      "output": "figures/scans/bild307.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 307: Schief geschnittener Zylinder"
+    },
+    {
+      "id": "bild308",
+      "page": 344,
+      "box": [
+        0.535,
+        0.575,
+        0.865,
+        0.762
+      ],
+      "output": "figures/scans/bild308.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 308: Zylinderhuf"
+    },
+    {
+      "id": "bild309",
+      "page": 345,
+      "box": [
+        0.1,
+        0.155,
+        0.325,
+        0.41
+      ],
+      "output": "figures/scans/bild309.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 309: Gerader Kreiskegel"
+    },
+    {
+      "id": "bild310",
+      "page": 345,
+      "box": [
+        0.365,
+        0.19,
+        0.615,
+        0.395
+      ],
+      "output": "figures/scans/bild310.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 310: Schiefer Kreiskegel"
+    },
+    {
+      "id": "bild311",
+      "page": 345,
+      "box": [
+        0.66,
+        0.155,
+        0.895,
+        0.413
+      ],
+      "output": "figures/scans/bild311.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 311: Gerader Kreiskegelstumpf"
+    },
+    {
+      "id": "bild312",
+      "page": 345,
+      "box": [
+        0.405,
+        0.69,
+        0.6,
+        0.846
+      ],
+      "output": "figures/scans/bild312.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 312: Kugel durch Rotation einer Halbkreisfläche"
+    },
+    {
+      "id": "bild313",
+      "page": 345,
+      "box": [
+        0.645,
+        0.705,
+        0.9,
+        0.846
+      ],
+      "output": "figures/scans/bild313.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 313: Kugelsegment"
+    },
+    {
+      "id": "bild314",
+      "page": 346,
+      "box": [
+        0.2,
+        0.125,
+        0.49,
+        0.273
+      ],
+      "output": "figures/scans/bild314.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 314: Kugelschicht und Kugelzone"
+    },
+    {
+      "id": "bild315",
+      "page": 346,
+      "box": [
+        0.585,
+        0.14,
+        0.78,
+        0.271
+      ],
+      "output": "figures/scans/bild315.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 315: Kugelsektor"
+    },
+    {
+      "id": "bild316",
+      "page": 346,
+      "box": [
+        0.08,
+        0.34,
+        0.92,
+        0.51
+      ],
+      "output": "figures/scans/bild316.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 316: Erzeugung von Segment, Halbkugel, Schicht und Sektor durch Rotation"
+    },
+    {
+      "id": "bild317",
+      "page": 347,
+      "box": [
+        0.095,
+        0.1,
+        0.355,
+        0.362
+      ],
+      "output": "figures/scans/bild317.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 317: Rechtkant in einer Raumecke (Dreitafelprojektion)"
+    },
+    {
+      "id": "bild318",
+      "page": 347,
+      "box": [
+        0.44,
+        0.145,
+        0.7,
+        0.36
+      ],
+      "output": "figures/scans/bild318.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 318: In die Ebene E1 geklappte Ansichten des Rechtkantes"
+    },
+    {
+      "id": "bild319",
+      "page": 347,
+      "box": [
+        0.79,
+        0.25,
+        0.915,
+        0.365
+      ],
+      "output": "figures/scans/bild319.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 319: Technische Zeichnung des Rechtkantes"
+    },
+    {
+      "id": "bild320",
+      "page": 347,
+      "box": [
+        0.09,
+        0.39,
+        0.49,
+        0.785
+      ],
+      "output": "figures/scans/bild320.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 320: Gedrehtes Rechtkant in einer Raumecke"
+    },
+    {
+      "id": "bild321",
+      "page": 347,
+      "box": [
+        0.515,
+        0.48,
+        0.915,
+        0.78
+      ],
+      "output": "figures/scans/bild321.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 321: Dreitafelprojektion des gedrehten Rechtkantes"
+    },
+    {
+      "id": "bild322",
+      "page": 348,
+      "box": [
+        0.7,
+        0.57,
+        0.91,
+        0.737
+      ],
+      "output": "figures/scans/bild322.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 322: Isometrische Projektion eines Würfels"
+    },
+    {
+      "id": "bild323",
+      "page": 349,
+      "box": [
+        0.7,
+        0.185,
+        0.915,
+        0.372
+      ],
+      "output": "figures/scans/bild323.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 323: Dimetrische Projektion eines Würfels"
+    },
+    {
+      "id": "bild324",
+      "page": 349,
+      "box": [
+        0.09,
+        0.455,
+        0.28,
+        0.593
+      ],
+      "output": "figures/scans/bild324.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 324: Vereinfachte dimetrische Projektion eines Würfels"
+    },
+    {
+      "id": "bild325",
+      "page": 350,
+      "box": [
+        0.65,
+        0.66,
+        0.91,
+        0.828
+      ],
+      "output": "figures/scans/bild325.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 325: Volumen des Rechtkantes aus Einheitswürfeln"
+    },
+    {
+      "id": "bild326",
+      "page": 351,
+      "box": [
+        0.12,
+        0.59,
+        0.32,
+        0.745
+      ],
+      "output": "figures/scans/bild326.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 326: Raumdiagonale des Rechtkantes"
+    },
+    {
+      "id": "bild327",
+      "page": 351,
+      "box": [
+        0.39,
+        0.6,
+        0.595,
+        0.745
+      ],
+      "output": "figures/scans/bild327.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 327: Raumdiagonale des Würfels"
+    },
+    {
+      "id": "bild328",
+      "page": 351,
+      "box": [
+        0.655,
+        0.58,
+        0.885,
+        0.75
+      ],
+      "output": "figures/scans/bild328.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 328: Würfel mit herausgearbeitetem Rechtkant"
+    },
+    {
+      "id": "bild329",
+      "page": 352,
+      "box": [
+        0.695,
+        0.26,
+        0.9,
+        0.375
+      ],
+      "output": "figures/scans/bild329.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 329: Rechtkant mit quadratischen Seitenflächen"
+    },
+    {
+      "id": "bild330",
+      "page": 352,
+      "box": [
+        0.465,
+        0.625,
+        0.665,
+        0.791
+      ],
+      "output": "figures/scans/bild330.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 330: Diagonalschnitt eines Rechtkantes (Aufgabe 549)"
+    },
+    {
+      "id": "bild331",
+      "page": 352,
+      "box": [
+        0.72,
+        0.635,
+        0.9,
+        0.791
+      ],
+      "output": "figures/scans/bild331.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 331: Schraffierter Diagonalschnitt eines Rechtkantes (Aufgabe 550)"
+    },
+    {
+      "id": "bild332",
+      "page": 353,
+      "box": [
+        0.665,
+        0.175,
+        0.91,
+        0.335
+      ],
+      "output": "figures/scans/bild332.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 332: Werkstück aus Grauguß (Aufgabe 553)"
+    },
+    {
+      "id": "bild333",
+      "page": 353,
+      "box": [
+        0.67,
+        0.525,
+        0.91,
+        0.65
+      ],
+      "output": "figures/scans/bild333.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 333: Mehrfach ausgespartes Werkstück (Aufgabe 559)"
+    },
+    {
+      "id": "bild334",
+      "page": 354,
+      "box": [
+        0.57,
+        0.615,
+        0.725,
+        0.753
+      ],
+      "output": "figures/scans/bild334.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 334: Gerades dreiseitiges Prisma zum Rechtkant ergänzt"
+    },
+    {
+      "id": "bild335",
+      "page": 354,
+      "box": [
+        0.75,
+        0.625,
+        0.905,
+        0.75
+      ],
+      "output": "figures/scans/bild335.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 335: Zerlegung eines geraden Prismas in zwei Teilprismen"
+    },
+    {
+      "id": "bild336",
+      "page": 355,
+      "box": [
+        0.705,
+        0.3,
+        0.915,
+        0.442
+      ],
+      "output": "figures/scans/bild336.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 336: Raumdiagonalen eines regelmäßigen sechsseitigen geraden Prismas"
+    },
+    {
+      "id": "bild337",
+      "page": 356,
+      "box": [
+        0.74,
+        0.14,
+        0.92,
+        0.292
+      ],
+      "output": "figures/scans/bild337.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 337: Diagonalschnitt eines regelmäßigen sechsseitigen geraden Prismas (Aufgabe 574)"
+    },
+    {
+      "id": "bild338",
+      "page": 356,
+      "box": [
+        0.095,
+        0.52,
+        0.21,
+        0.692
+      ],
+      "output": "figures/scans/bild338.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 338: Spachtel (Aufgabe 579)"
+    },
+    {
+      "id": "bild339",
+      "page": 356,
+      "box": [
+        0.275,
+        0.515,
+        0.495,
+        0.692
+      ],
+      "output": "figures/scans/bild339.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 339: Balken 1, 2 und 3 (Aufgabe 580)"
+    },
+    {
+      "id": "bild340",
+      "page": 356,
+      "box": [
+        0.545,
+        0.55,
+        0.7,
+        0.695
+      ],
+      "output": "figures/scans/bild340.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 340: Holzleiste Querschnitt (Aufgabe 581)"
+    },
+    {
+      "id": "bild341",
+      "page": 356,
+      "box": [
+        0.74,
+        0.495,
+        0.895,
+        0.698
+      ],
+      "output": "figures/scans/bild341.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 341: Giebel eines Anbaues (Aufgabe 582)"
+    },
+    {
+      "id": "bild342",
+      "page": 357,
+      "box": [
+        0.1,
+        0.225,
+        0.33,
+        0.369
+      ],
+      "output": "figures/scans/bild342.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 342: Geradsichtprisma aus Kron- und Flintglas (Aufgabe 584)"
+    },
+    {
+      "id": "bild343",
+      "page": 357,
+      "box": [
+        0.43,
+        0.245,
+        0.68,
+        0.368
+      ],
+      "output": "figures/scans/bild343.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 343: Vierkantstahl in zwei Teile zerlegt (Aufgabe 586)"
+    },
+    {
+      "id": "bild344",
+      "page": 357,
+      "box": [
+        0.763,
+        0.175,
+        0.91,
+        0.375
+      ],
+      "output": "figures/scans/bild344.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 344: Flüssigkeitsprisma (Aufgabe 589)"
+    },
+    {
+      "id": "bild345",
+      "page": 357,
+      "box": [
+        0.69,
+        0.61,
+        0.905,
+        0.725
+      ],
+      "output": "figures/scans/bild345.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 345: Profilstahl Querschnitt (Aufgabe 592)"
+    },
+    {
+      "id": "bild346",
+      "page": 358,
+      "box": [
+        0.1,
+        0.26,
+        0.52,
+        0.537
+      ],
+      "output": "figures/scans/bild346.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 346: Satz des Cavalieri für gerades und schiefes Prisma"
+    },
+    {
+      "id": "bild347",
+      "page": 359,
+      "box": [
+        0.125,
+        0.16,
+        0.31,
+        0.328
+      ],
+      "output": "figures/scans/bild347.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 347: Rutschschacht in einer Mauer (Aufgabe 595)"
+    },
+    {
+      "id": "bild348",
+      "page": 359,
+      "box": [
+        0.405,
+        0.17,
+        0.6,
+        0.332
+      ],
+      "output": "figures/scans/bild348.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 348: Schiefes Prisma mit quadratischer Grundfläche (Aufgabe 596)"
+    },
+    {
+      "id": "bild349",
+      "page": 359,
+      "box": [
+        0.66,
+        0.2,
+        0.88,
+        0.332
+      ],
+      "output": "figures/scans/bild349.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 349: Schiefes Prisma mit gleichseitigem Dreieck als Grundfläche (Aufgabe 597)"
+    },
+    {
+      "id": "bild350",
+      "page": 359,
+      "box": [
+        0.495,
+        0.575,
+        0.895,
+        0.845
+      ],
+      "output": "figures/scans/bild350.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 350: Zwei Pyramiden nach dem Satz des Cavalieri"
+    },
+    {
+      "id": "bild351",
+      "page": 360,
+      "box": [
+        0.085,
+        0.175,
+        0.535,
+        0.33
+      ],
+      "output": "figures/scans/bild351.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 351: Zerlegung eines dreiseitigen geraden Prismas in drei Pyramiden"
+    },
+    {
+      "id": "bild352",
+      "page": 360,
+      "box": [
+        0.755,
+        0.675,
+        0.92,
+        0.825
+      ],
+      "output": "figures/scans/bild352.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 352: Regelmäßige vierseitige Pyramide"
+    },
+    {
+      "id": "bild353",
+      "page": 361,
+      "box": [
+        0.725,
+        0.685,
+        0.905,
+        0.827
+      ],
+      "output": "figures/scans/bild353.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 353: Regelmäßige dreiseitige Pyramide"
+    },
+    {
+      "id": "bild354",
+      "page": 362,
+      "box": [
+        0.735,
+        0.68,
+        0.91,
+        0.827
+      ],
+      "output": "figures/scans/bild354.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 354: Aus einem Würfel herausgeschnittene Pyramide"
+    },
+    {
+      "id": "bild355",
+      "page": 363,
+      "box": [
+        0.725,
+        0.59,
+        0.9,
+        0.756
+      ],
+      "output": "figures/scans/bild355.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 355: Einer regelmäßigen vierseitigen Pyramide einbeschriebenes Prisma (Aufgabe 602)"
+    },
+    {
+      "id": "bild356",
+      "page": 364,
+      "box": [
+        0.685,
+        0.435,
+        0.895,
+        0.61
+      ],
+      "output": "figures/scans/bild356.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 356: An einer Stirnseite abgeflachter Vierkantstahl (Aufgabe 610)"
+    },
+    {
+      "id": "bild357",
+      "page": 365,
+      "box": [
+        0.69,
+        0.12,
+        0.9,
+        0.305
+      ],
+      "output": "figures/scans/bild357.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 357: Pyramidenstumpf mit Ergänzungspyramide"
+    },
+    {
+      "id": "bild358",
+      "page": 365,
+      "box": [
+        0.65,
+        0.67,
+        0.905,
+        0.848
+      ],
+      "output": "figures/scans/bild358.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 358: Gerader dreiseitiger Pyramidenstumpf"
+    },
+    {
+      "id": "bild359",
+      "page": 366,
+      "box": [
+        0.655,
+        0.435,
+        0.905,
+        0.668
+      ],
+      "output": "figures/scans/bild359.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 359: Raumdiagonale eines regelmäßigen vierseitigen Pyramidenstumpfes"
+    },
+    {
+      "id": "bild360",
+      "page": 369,
+      "box": [
+        0.5,
+        0.11,
+        0.69,
+        0.24
+      ],
+      "output": "figures/scans/bild360.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 360: Regelmäßiger vierseitiger Pyramidenstumpf mit Kanten a, b, Höhe h, Seitenkante k, Diagonalen d, f"
+    },
+    {
+      "id": "bild361",
+      "page": 369,
+      "box": [
+        0.71,
+        0.16,
+        0.9,
+        0.24
+      ],
+      "output": "figures/scans/bild361.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 361: Achsenschnitt eines Pyramidenstumpfes mit einbeschriebener Kugel (b = r)"
+    },
+    {
+      "id": "bild362",
+      "page": 369,
+      "box": [
+        0.1,
+        0.33,
+        0.25,
+        0.52
+      ],
+      "output": "figures/scans/bild362.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 362: Pyramidenstumpf mit Mittelschnitt A_m, Grundfläche A_1 und Deckfläche A_2"
+    },
+    {
+      "id": "bild363",
+      "page": 369,
+      "box": [
+        0.31,
+        0.33,
+        0.43,
+        0.52
+      ],
+      "output": "figures/scans/bild363.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 363: Einsatzamboss aus Stahl mit Maßangaben"
+    },
+    {
+      "id": "bild364",
+      "page": 369,
+      "box": [
+        0.5,
+        0.38,
+        0.63,
+        0.52
+      ],
+      "output": "figures/scans/bild364.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 364: Oben offener Kohlenbunker mit Maßangaben"
+    },
+    {
+      "id": "bild365",
+      "page": 369,
+      "box": [
+        0.71,
+        0.4,
+        0.9,
+        0.52
+      ],
+      "output": "figures/scans/bild365.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 365: Schnitt durch eine gußeiserne Platte mit Maßangaben"
+    },
+    {
+      "id": "bild366",
+      "page": 369,
+      "box": [
+        0.53,
+        0.63,
+        0.7,
+        0.83
+      ],
+      "output": "figures/scans/bild366.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 366: Abzuschleifendes Werkstück mit Maßangaben"
+    },
+    {
+      "id": "bild367",
+      "page": 369,
+      "box": [
+        0.73,
+        0.64,
+        0.91,
+        0.83
+      ],
+      "output": "figures/scans/bild367.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 367: Auffülltrichter mit Maßangaben"
+    },
+    {
+      "id": "bild368",
+      "page": 370,
+      "box": [
+        0.7,
+        0.11,
+        0.9,
+        0.28
+      ],
+      "output": "figures/scans/bild368.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 368: Regelmäßiger dreiseitiger Pyramidenstumpf mit Schnittfläche A und Teilvolumen V_1, V_2"
+    },
+    {
+      "id": "bild369",
+      "page": 370,
+      "box": [
+        0.64,
+        0.52,
+        0.91,
+        0.77
+      ],
+      "output": "figures/scans/bild369.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 369: Prismatoid mit Mittelschnitt A_m zur Herleitung der Volumenformel"
+    },
+    {
+      "id": "bild370",
+      "page": 371,
+      "box": [
+        0.21,
+        0.59,
+        0.47,
+        0.74
+      ],
+      "output": "figures/scans/bild370.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 370: Ponton (Prismatoid) mit Mittelschnitt A_m"
+    },
+    {
+      "id": "bild371",
+      "page": 371,
+      "box": [
+        0.57,
+        0.59,
+        0.79,
+        0.74
+      ],
+      "output": "figures/scans/bild371.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 371: Keil (Prismatoid) mit Mittelschnitt A_m"
+    },
+    {
+      "id": "bild372",
+      "page": 372,
+      "box": [
+        0.64,
+        0.3,
+        0.9,
+        0.53
+      ],
+      "output": "figures/scans/bild372.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 372: Prismatoid mit rhombischer Grundfläche und Schneide c"
+    },
+    {
+      "id": "bild373",
+      "page": 373,
+      "box": [
+        0.2,
+        0.12,
+        0.47,
+        0.38
+      ],
+      "output": "figures/scans/bild373.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 373: Prismatoid mit um 45° verdrehten kongruenten Quadraten"
+    },
+    {
+      "id": "bild374",
+      "page": 373,
+      "box": [
+        0.57,
+        0.13,
+        0.82,
+        0.37
+      ],
+      "output": "figures/scans/bild374.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 374: Prismatoid mit regelmäßigem Sechseck als Grundfläche und Schneide b"
+    },
+    {
+      "id": "bild375",
+      "page": 374,
+      "box": [
+        0.11,
+        0.35,
+        0.26,
+        0.5
+      ],
+      "output": "figures/scans/bild375.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 375: Prismatoid mit um 60° verdrehten kongruenten gleichseitigen Dreiecken"
+    },
+    {
+      "id": "bild376",
+      "page": 374,
+      "box": [
+        0.3,
+        0.35,
+        0.49,
+        0.5
+      ],
+      "output": "figures/scans/bild376.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 376: Prismatoid mit Seiten a, b und Höhe h"
+    },
+    {
+      "id": "bild377",
+      "page": 374,
+      "box": [
+        0.54,
+        0.35,
+        0.68,
+        0.5
+      ],
+      "output": "figures/scans/bild377.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 377: Prismatoid mit um 60° verdrehten gleichseitigen Dreiecken (Seiten a, b)"
+    },
+    {
+      "id": "bild378",
+      "page": 374,
+      "box": [
+        0.71,
+        0.35,
+        0.9,
+        0.5
+      ],
+      "output": "figures/scans/bild378.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 378: Prismatoid mit um 45° verdrehten Quadraten (Seiten a, b)"
+    },
+    {
+      "id": "bild379",
+      "page": 374,
+      "box": [
+        0.16,
+        0.68,
+        0.44,
+        0.83
+      ],
+      "output": "figures/scans/bild379.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 379: Prismatoid mit Draufsicht (Seiten a, b, c, d, Höhe h)"
+    },
+    {
+      "id": "bild380",
+      "page": 374,
+      "box": [
+        0.53,
+        0.67,
+        0.86,
+        0.83
+      ],
+      "output": "figures/scans/bild380.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 380: Prismatoid (Trog/Ponton) mit Kanten a, b, c, d und Höhe h"
+    },
+    {
+      "id": "bild381",
+      "page": 375,
+      "box": [
+        0.1,
+        0.22,
+        0.32,
+        0.31
+      ],
+      "output": "figures/scans/bild381.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 381: Draufsicht eines Prismatoides mit Seiten a, b"
+    },
+    {
+      "id": "bild382",
+      "page": 375,
+      "box": [
+        0.37,
+        0.16,
+        0.64,
+        0.31
+      ],
+      "output": "figures/scans/bild382.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 382: Walmdach mit Maßangaben (12 m, 5 m, 7 m, 4 m)"
+    },
+    {
+      "id": "bild383",
+      "page": 375,
+      "box": [
+        0.67,
+        0.16,
+        0.9,
+        0.31
+      ],
+      "output": "figures/scans/bild383.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 383: Keil mit Kanten a, b, c, d und Höhe h"
+    },
+    {
+      "id": "bild384",
+      "page": 375,
+      "box": [
+        0.12,
+        0.4,
+        0.27,
+        0.56
+      ],
+      "output": "figures/scans/bild384.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 384: Prismatoid mit Kanten a, a/2 und Höhe 2a"
+    },
+    {
+      "id": "bild385",
+      "page": 375,
+      "box": [
+        0.35,
+        0.4,
+        0.6,
+        0.57
+      ],
+      "output": "figures/scans/bild385.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 385: Keil mit quadratischer Grundfläche (Seite a), Schneide b und Höhe h"
+    },
+    {
+      "id": "bild386",
+      "page": 375,
+      "box": [
+        0.68,
+        0.4,
+        0.88,
+        0.56
+      ],
+      "output": "figures/scans/bild386.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 386: Prismatoid mit rechteckiger Grund- und quadratischer Deckfläche"
+    },
+    {
+      "id": "bild387",
+      "page": 375,
+      "box": [
+        0.1,
+        0.67,
+        0.29,
+        0.83
+      ],
+      "output": "figures/scans/bild387.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 387: Prismatoid mit gleichschenkligen Trapezen als Grund- und Deckfläche"
+    },
+    {
+      "id": "bild388",
+      "page": 375,
+      "box": [
+        0.33,
+        0.66,
+        0.48,
+        0.83
+      ],
+      "output": "figures/scans/bild388.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 388: Draufsicht eines Prismatoides mit Seiten a, b"
+    },
+    {
+      "id": "bild389",
+      "page": 375,
+      "box": [
+        0.57,
+        0.74,
+        0.84,
+        0.83
+      ],
+      "output": "figures/scans/bild389.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 389: Formstück mit Maßangaben"
+    },
+    {
+      "id": "bild390",
+      "page": 376,
+      "box": [
+        0.5,
+        0.59,
+        0.91,
+        0.72
+      ],
+      "output": "figures/scans/bild390.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 390: Gerader Vollzylinder und Abwicklung seines Mantels"
+    },
+    {
+      "id": "bild391",
+      "page": 377,
+      "box": [
+        0.44,
+        0.22,
+        0.59,
+        0.34
+      ],
+      "output": "figures/scans/bild391.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 391: Gerader Hohlzylinder mit Radien r_1, r_2 und Höhe h"
+    },
+    {
+      "id": "bild392",
+      "page": 377,
+      "box": [
+        0.6,
+        0.15,
+        0.9,
+        0.34
+      ],
+      "output": "figures/scans/bild392.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 392: Durch eine Ebene geschnittener gerader Kreiszylinder mit Grundflächenquerschnitt"
+    },
+    {
+      "id": "bild393",
+      "page": 379,
+      "box": [
+        0.14,
+        0.3,
+        0.31,
+        0.46
+      ],
+      "output": "figures/scans/bild393.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 393: Schnitt durch eine Lagerbüchse aus Messing mit Maßangaben"
+    },
+    {
+      "id": "bild394",
+      "page": 379,
+      "box": [
+        0.35,
+        0.36,
+        0.56,
+        0.47
+      ],
+      "output": "figures/scans/bild394.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 394: Schutzhaube mit Maßangaben"
+    },
+    {
+      "id": "bild395",
+      "page": 379,
+      "box": [
+        0.6,
+        0.27,
+        0.88,
+        0.47
+      ],
+      "output": "figures/scans/bild395.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 395: Gegossener Hebel aus Grauguß mit Maßangaben"
+    },
+    {
+      "id": "bild396",
+      "page": 379,
+      "box": [
+        0.68,
+        0.56,
+        0.9,
+        0.7
+      ],
+      "output": "figures/scans/bild396.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 396: Schnitt durch ein Kappengewölbe aus Beton mit Maßangaben"
+    },
+    {
+      "id": "bild397",
+      "page": 380,
+      "box": [
+        0.46,
+        0.48,
+        0.67,
+        0.61
+      ],
+      "output": "figures/scans/bild397.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 397: Querschnitt einer Abflußrinne aus Beton mit Maßangaben"
+    },
+    {
+      "id": "bild398",
+      "page": 380,
+      "box": [
+        0.72,
+        0.46,
+        0.89,
+        0.61
+      ],
+      "output": "figures/scans/bild398.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 398: Querschnitt einer 80 cm langen Achse mit Maßangaben"
+    },
+    {
+      "id": "bild399",
+      "page": 381,
+      "box": [
+        0.14,
+        0.33,
+        0.33,
+        0.47
+      ],
+      "output": "figures/scans/bild399.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 399: Stahldrahthaken mit Maßangaben"
+    },
+    {
+      "id": "bild400",
+      "page": 381,
+      "box": [
+        0.39,
+        0.29,
+        0.57,
+        0.47
+      ],
+      "output": "figures/scans/bild400.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 400: Nocken (Vorder- und Seitenansicht) mit Maßangaben"
+    },
+    {
+      "id": "bild401",
+      "page": 381,
+      "box": [
+        0.63,
+        0.29,
+        0.87,
+        0.47
+      ],
+      "output": "figures/scans/bild401.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 401: Gußeiserner Reiter mit Maßangaben"
+    },
+    {
+      "id": "bild402",
+      "page": 381,
+      "box": [
+        0.1,
+        0.62,
+        0.27,
+        0.72
+      ],
+      "output": "figures/scans/bild402.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 402: Querschnitt eines zylindrischen Führungsstücks aus Stahl"
+    },
+    {
+      "id": "bild403",
+      "page": 381,
+      "box": [
+        0.31,
+        0.58,
+        0.52,
+        0.72
+      ],
+      "output": "figures/scans/bild403.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 403: Kupplungsteil mit Maßangaben"
+    },
+    {
+      "id": "bild404",
+      "page": 381,
+      "box": [
+        0.53,
+        0.62,
+        0.67,
+        0.72
+      ],
+      "output": "figures/scans/bild404.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 404: Normalschnitt durch einen Rundstab mit Maßangaben"
+    },
+    {
+      "id": "bild405",
+      "page": 381,
+      "box": [
+        0.7,
+        0.6,
+        0.9,
+        0.72
+      ],
+      "output": "figures/scans/bild405.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 405: Querschnitt eines Kanalgewölbes mit Maßangaben"
+    },
+    {
+      "id": "bild406",
+      "page": 382,
+      "box": [
+        0.11,
+        0.49,
+        0.37,
+        0.74
+      ],
+      "output": "figures/scans/bild406.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 406: Schiefer Vollzylinder mit Schnittellipse E und Draufsicht"
+    },
+    {
+      "id": "bild407",
+      "page": 382,
+      "box": [
+        0.5,
+        0.62,
+        0.69,
+        0.73
+      ],
+      "output": "figures/scans/bild407.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 407: Schiefer Zylinder mit Achsenwinkel 60° und Mantellinie s = 2r"
+    },
+    {
+      "id": "bild408",
+      "page": 383,
+      "box": [
+        0.1,
+        0.16,
+        0.35,
+        0.43
+      ],
+      "output": "figures/scans/bild408.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 408: Schiefer Zylinder in Vorderansicht und Draufsicht"
+    },
+    {
+      "id": "bild409",
+      "page": 383,
+      "box": [
+        0.42,
+        0.26,
+        0.6,
+        0.43
+      ],
+      "output": "figures/scans/bild409.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 409: Schiefer Zylinder mit 45°-Normalschnitt in Vorderansicht und Draufsicht"
+    },
+    {
+      "id": "bild410",
+      "page": 383,
+      "box": [
+        0.7,
+        0.22,
+        0.9,
+        0.43
+      ],
+      "output": "figures/scans/bild410.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 410: Schief geschnittener gerader Zylinder mit Mantellinien h_1, h_2 und Ellipsenachsen 2a, 2b"
+    },
+    {
+      "id": "bild411",
+      "page": 384,
+      "box": [
+        0.79,
+        0.49,
+        0.9,
+        0.75
+      ],
+      "output": "figures/scans/bild411.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 411: Doppelseitig schief geschnittener gerader Kreiszylinder"
+    },
+    {
+      "id": "bild412",
+      "page": 385,
+      "box": [
+        0.71,
+        0.18,
+        0.9,
+        0.38
+      ],
+      "output": "figures/scans/bild412.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 412: Schief geschnittener gerader Kreiszylinder mit Höhen h, h_1, h_2"
+    },
+    {
+      "id": "bild413",
+      "page": 385,
+      "box": [
+        0.1,
+        0.58,
+        0.25,
+        0.69
+      ],
+      "output": "figures/scans/bild413.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 413: Kreuzstück eines Kardangelenkes mit Maßangaben"
+    },
+    {
+      "id": "bild414",
+      "page": 385,
+      "box": [
+        0.33,
+        0.61,
+        0.59,
+        0.69
+      ],
+      "output": "figures/scans/bild414.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 414: Gebogenes Rohr aus dünnem Blech mit Maßangaben"
+    },
+    {
+      "id": "bild415",
+      "page": 385,
+      "box": [
+        0.69,
+        0.56,
+        0.9,
+        0.69
+      ],
+      "output": "figures/scans/bild415.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 415: Zusammengelötete Bleirohre und Rohrkrümmer mit Maßangaben"
+    },
+    {
+      "id": "bild416",
+      "page": 386,
+      "box": [
+        0.68,
+        0.06,
+        0.89,
+        0.16
+      ],
+      "output": "figures/scans/bild416.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 416: Schräg aufgestellte zylindrische Tonne mit Wasser"
+    },
+    {
+      "id": "bild417",
+      "page": 386,
+      "box": [
+        0.5,
+        0.61,
+        0.67,
+        0.73
+      ],
+      "output": "figures/scans/bild417.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 417: Zylinderhuf mit Grundkante AB und Mittelschnitt"
+    },
+    {
+      "id": "bild418",
+      "page": 386,
+      "box": [
+        0.71,
+        0.6,
+        0.9,
+        0.73
+      ],
+      "output": "figures/scans/bild418.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 418: Zerlegung eines Zylinderhufes in Teilpyramiden"
+    },
+    {
+      "id": "bild419",
+      "page": 387,
+      "box": [
+        0.49,
+        0.15,
+        0.69,
+        0.3
+      ],
+      "output": "figures/scans/bild419.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 419: Zylinderhuf mit Neigungswinkel alpha der Schnittebene"
+    },
+    {
+      "id": "bild420",
+      "page": 387,
+      "box": [
+        0.75,
+        0.11,
+        0.9,
+        0.3
+      ],
+      "output": "figures/scans/bild420.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 420: Halbzylinder mit abgetrenntem Zylinderhuf (Höhen h_1, h_2)"
+    },
+    {
+      "id": "bild421",
+      "page": 387,
+      "box": [
+        0.76,
+        0.62,
+        0.91,
+        0.76
+      ],
+      "output": "figures/scans/bild421.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 421: Zylinderhuf mit rechtwinkligem Symmetrieschnitt (Hypotenusenabschnitte p, q)"
+    },
+    {
+      "id": "bild422",
+      "page": 388,
+      "box": [
+        0.12,
+        0.16,
+        0.32,
+        0.24
+      ],
+      "output": "figures/scans/bild422.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 422: Stahlbolzen mit 90°-Einschnitt und Maßangaben"
+    },
+    {
+      "id": "bild423",
+      "page": 388,
+      "box": [
+        0.4,
+        0.14,
+        0.53,
+        0.25
+      ],
+      "output": "figures/scans/bild423.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 423: Zylinderhuf-Körper mit Radius r und Abschnitt a"
+    },
+    {
+      "id": "bild424",
+      "page": 388,
+      "box": [
+        0.6,
+        0.18,
+        0.86,
+        0.25
+      ],
+      "output": "figures/scans/bild424.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 424: Hufförmiges Dachfenster (Vorder- und Seitenansicht)"
+    },
+    {
+      "id": "bild425",
+      "page": 388,
+      "box": [
+        0.62,
+        0.64,
+        0.85,
+        0.77
+      ],
+      "output": "figures/scans/bild425.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 425: Abwicklung des Kegelmantels als Kreisausschnitt (r_1 = s, b = 2*pi*r)"
+    },
+    {
+      "id": "bild426",
+      "page": 389,
+      "box": [
+        0.63,
+        0.21,
+        0.89,
+        0.39
+      ],
+      "output": "figures/scans/bild426.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 426: Gerader Kegel mit Höhe h, Radius r, Mantellinie s und Mantelöffnungswinkel alpha"
+    },
+    {
+      "id": "bild427",
+      "page": 390,
+      "box": [
+        0.48,
+        0.46,
+        0.61,
+        0.57
+      ],
+      "output": "figures/scans/bild427.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 427: Schiefer Kegel mit rechtwinklig-gleichschenkligem Symmetrieschnitt"
+    },
+    {
+      "id": "bild428",
+      "page": 390,
+      "box": [
+        0.65,
+        0.44,
+        0.9,
+        0.57
+      ],
+      "output": "figures/scans/bild428.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 428: Gerader Kegel mit einbeschriebenem Würfel und Achsenschnitt"
+    },
+    {
+      "id": "bild429",
+      "page": 391,
+      "box": [
+        0.13,
+        0.66,
+        0.5,
+        0.74
+      ],
+      "output": "figures/scans/bild429.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 429: Querschnitt einer kegelförmigen Betonabdeckung mit Maßangaben"
+    },
+    {
+      "id": "bild430",
+      "page": 391,
+      "box": [
+        0.57,
+        0.61,
+        0.86,
+        0.74
+      ],
+      "output": "figures/scans/bild430.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 430: Dach (Vorderansicht und Draufsicht) mit Maßangaben"
+    },
+    {
+      "id": "bild431",
+      "page": 392,
+      "box": [
+        0.25,
+        0.12,
+        0.4,
+        0.28
+      ],
+      "output": "figures/scans/bild431.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 431: Um eine Achse rotierender Stab (Doppelkegel)"
+    },
+    {
+      "id": "bild432",
+      "page": 392,
+      "box": [
+        0.54,
+        0.16,
+        0.76,
+        0.28
+      ],
+      "output": "figures/scans/bild432.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 432: Keilförmiger Körper mit kreisförmiger Basis"
+    },
+    {
+      "id": "bild433",
+      "page": 392,
+      "box": [
+        0.71,
+        0.64,
+        0.9,
+        0.78
+      ],
+      "output": "figures/scans/bild433.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 433: Gerader Kegelstumpf mit Grundfläche A_1, Deckfläche A_2, Radien r_1, r_2 und Höhe h"
+    },
+    {
+      "id": "bild434",
+      "page": 393,
+      "box": [
+        0.14,
+        0.2,
+        0.56,
+        0.34
+      ],
+      "output": "figures/scans/bild434.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 434: Abwicklung des Kegelstumpfmantels als Differenz zweier Kreisausschnitte"
+    },
+    {
+      "id": "bild435",
+      "page": 393,
+      "box": [
+        0.66,
+        0.15,
+        0.86,
+        0.34
+      ],
+      "output": "figures/scans/bild435.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 435: Durchdringung zweier Kegel mit Radien r_1, r_2 und gemeinsamer Höhe h"
+    },
+    {
+      "id": "bild436",
+      "page": 393,
+      "box": [
+        0.69,
+        0.7,
+        0.9,
+        0.83
+      ],
+      "output": "figures/scans/bild436.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 436: Ebener Achsenschnitt der Durchdringung zweier Kegel"
+    },
+    {
+      "id": "bild437",
+      "page": 394,
+      "box": [
+        0.68,
+        0.32,
+        0.9,
+        0.4
+      ],
+      "output": "figures/scans/bild437.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 437: Achsenschnitt eines geraden Kegelstumpfes mit einbeschriebenem Kegel"
+    },
+    {
+      "id": "bild438",
+      "page": 396,
+      "box": [
+        0.13,
+        0.34,
+        0.31,
+        0.53
+      ],
+      "output": "figures/scans/bild438.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 438: Gerader Kegel und Zylinder durchdringen einander"
+    },
+    {
+      "id": "bild439",
+      "page": 396,
+      "box": [
+        0.37,
+        0.44,
+        0.65,
+        0.53
+      ],
+      "output": "figures/scans/bild439.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 439: Aufnahmekegel für eine Drehmaschine"
+    },
+    {
+      "id": "bild440",
+      "page": 396,
+      "box": [
+        0.71,
+        0.33,
+        0.88,
+        0.53
+      ],
+      "output": "figures/scans/bild440.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 440: Krug aus Blech"
+    },
+    {
+      "id": "bild441",
+      "page": 396,
+      "box": [
+        0.22,
+        0.65,
+        0.39,
+        0.82
+      ],
+      "output": "figures/scans/bild441.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 441: Preßling aus Kunstharz"
+    },
+    {
+      "id": "bild442",
+      "page": 396,
+      "box": [
+        0.48,
+        0.69,
+        0.82,
+        0.82
+      ],
+      "output": "figures/scans/bild442.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 442: Aufgeschüttete Erhebung in einem Park"
+    },
+    {
+      "id": "bild443",
+      "page": 397,
+      "box": [
+        0.09,
+        0.27,
+        0.43,
+        0.425
+      ],
+      "output": "figures/scans/bild443.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 443: Konische Büchse"
+    },
+    {
+      "id": "bild444",
+      "page": 397,
+      "box": [
+        0.49,
+        0.345,
+        0.68,
+        0.425
+      ],
+      "output": "figures/scans/bild444.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 444: Aluminiumniete"
+    },
+    {
+      "id": "bild445",
+      "page": 397,
+      "box": [
+        0.72,
+        0.245,
+        0.91,
+        0.43
+      ],
+      "output": "figures/scans/bild445.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 445: Trichter aus Blech"
+    },
+    {
+      "id": "bild446",
+      "page": 397,
+      "box": [
+        0.09,
+        0.605,
+        0.26,
+        0.825
+      ],
+      "output": "figures/scans/bild446.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 446: Geschmiedetes Werkstück aus Rundstahl"
+    },
+    {
+      "id": "bild447",
+      "page": 397,
+      "box": [
+        0.33,
+        0.625,
+        0.55,
+        0.825
+      ],
+      "output": "figures/scans/bild447.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 447: An einem Schornstein befestigter Wasserbehälter"
+    },
+    {
+      "id": "bild448",
+      "page": 397,
+      "box": [
+        0.62,
+        0.69,
+        0.9,
+        0.82
+      ],
+      "output": "figures/scans/bild448.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 448: Kupplungsteil einer Reibungskupplung"
+    },
+    {
+      "id": "bild449",
+      "page": 398,
+      "box": [
+        0.09,
+        0.125,
+        0.31,
+        0.295
+      ],
+      "output": "figures/scans/bild449.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 449: Form zum Ausgießen mit Blei"
+    },
+    {
+      "id": "bild450",
+      "page": 398,
+      "box": [
+        0.39,
+        0.14,
+        0.59,
+        0.295
+      ],
+      "output": "figures/scans/bild450.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 450: Lagerbüchse"
+    },
+    {
+      "id": "bild451",
+      "page": 398,
+      "box": [
+        0.68,
+        0.165,
+        0.9,
+        0.3
+      ],
+      "output": "figures/scans/bild451.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 451: Gefäß mit halbrunden Enden"
+    },
+    {
+      "id": "bild452",
+      "page": 398,
+      "box": [
+        0.51,
+        0.67,
+        0.91,
+        0.795
+      ],
+      "output": "figures/scans/bild452.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 452: Volumen der Kugel nach dem Satz des Cavalieri (Restkörper und Halbkugel)"
+    },
+    {
+      "id": "bild453",
+      "page": 399,
+      "box": [
+        0.46,
+        0.44,
+        0.9,
+        0.53
+      ],
+      "output": "figures/scans/bild453.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 453: Achsenschnitte der Halbkugel und des Restkörpers für die Kugelschicht"
+    },
+    {
+      "id": "bild454",
+      "page": 400,
+      "box": [
+        0.69,
+        0.49,
+        0.91,
+        0.635
+      ],
+      "output": "figures/scans/bild454.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 454: Volumen des Kugelsegmentes"
+    },
+    {
+      "id": "bild455",
+      "page": 401,
+      "box": [
+        0.13,
+        0.185,
+        0.35,
+        0.335
+      ],
+      "output": "figures/scans/bild455.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 455: Volumen des Kugelsektors"
+    },
+    {
+      "id": "bild456",
+      "page": 401,
+      "box": [
+        0.43,
+        0.185,
+        0.58,
+        0.335
+      ],
+      "output": "figures/scans/bild456.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 456: Einem Zylinder einbeschriebene Kugel und Kegel (Satz des Archimedes)"
+    },
+    {
+      "id": "bild457",
+      "page": 401,
+      "box": [
+        0.66,
+        0.185,
+        0.88,
+        0.335
+      ],
+      "output": "figures/scans/bild457.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 457: Zwei sich innen berührende Kugeln"
+    },
+    {
+      "id": "bild458",
+      "page": 402,
+      "box": [
+        0.46,
+        0.565,
+        0.67,
+        0.715
+      ],
+      "output": "figures/scans/bild458.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 458: Zylinder und Kugelschicht"
+    },
+    {
+      "id": "bild459",
+      "page": 402,
+      "box": [
+        0.7,
+        0.605,
+        0.89,
+        0.715
+      ],
+      "output": "figures/scans/bild459.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 459: Kugel durch zwei parallele Schnitte in drei höhengleiche Körper zerlegt"
+    },
+    {
+      "id": "bild460",
+      "page": 403,
+      "box": [
+        0.68,
+        0.435,
+        0.89,
+        0.645
+      ],
+      "output": "figures/scans/bild460.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 460: Berührkegel an eine Kugel"
+    },
+    {
+      "id": "bild461",
+      "page": 404,
+      "box": [
+        0.13,
+        0.315,
+        0.31,
+        0.43
+      ],
+      "output": "figures/scans/bild461.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 461: Restkörper einer Kugel nach Herausnahme zweier symmetrischer Sektoren"
+    },
+    {
+      "id": "bild462",
+      "page": 404,
+      "box": [
+        0.385,
+        0.295,
+        0.87,
+        0.44
+      ],
+      "output": "figures/scans/bild462.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 462: Kugel in der quadratischen Öffnung eines Bleches"
+    },
+    {
+      "id": "bild463",
+      "page": 405,
+      "box": [
+        0.625,
+        0.625,
+        0.815,
+        0.755
+      ],
+      "output": "figures/scans/bild463.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 463: Kegel in den größtmöglichen Kugelsektor verwandelt"
+    },
+    {
+      "id": "bild464",
+      "page": 407,
+      "box": [
+        0.49,
+        0.39,
+        0.67,
+        0.515
+      ],
+      "output": "figures/scans/bild464.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 464: Kugelzone als Differenz zweier Kugelkappen"
+    },
+    {
+      "id": "bild465",
+      "page": 407,
+      "box": [
+        0.695,
+        0.35,
+        0.895,
+        0.525
+      ],
+      "output": "figures/scans/bild465.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 465: Zwei einem Kegel einbeschriebene Kugeln"
+    },
+    {
+      "id": "bild466",
+      "page": 408,
+      "box": [
+        0.7,
+        0.24,
+        0.9,
+        0.385
+      ],
+      "output": "figures/scans/bild466.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 466: Kugel von einem Zylinder zentrisch durchdrungen"
+    },
+    {
+      "id": "bild467",
+      "page": 409,
+      "box": [
+        0.71,
+        0.095,
+        0.915,
+        0.235
+      ],
+      "output": "figures/scans/bild467.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 467: Kugel durch zwei parallele Ebenen in zwei Segmente und eine Schicht zerlegt"
+    },
+    {
+      "id": "bild468",
+      "page": 410,
+      "box": [
+        0.73,
+        0.325,
+        0.905,
+        0.44
+      ],
+      "output": "figures/scans/bild468.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 468: Halbkugel von einem Kegel durchdrungen"
+    },
+    {
+      "id": "bild469",
+      "page": 413,
+      "box": [
+        0.71,
+        0.515,
+        0.905,
+        0.65
+      ],
+      "output": "figures/scans/bild469.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 469: Kugel durch Schnittfläche in zwei Kugelsegmente geteilt"
+    },
+    {
+      "id": "bild470",
+      "page": 414,
+      "box": [
+        0.15,
+        0.245,
+        0.26,
+        0.34
+      ],
+      "output": "figures/scans/bild470.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 470: Bikonvexlinse"
+    },
+    {
+      "id": "bild471",
+      "page": 414,
+      "box": [
+        0.335,
+        0.24,
+        0.59,
+        0.34
+      ],
+      "output": "figures/scans/bild471.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 471: Bikonkavlinse"
+    },
+    {
+      "id": "bild472",
+      "page": 414,
+      "box": [
+        0.66,
+        0.22,
+        0.85,
+        0.34
+      ],
+      "output": "figures/scans/bild472.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 472: Kugelpfanne in einer Stützplatte für ein Kugelgelenk"
+    },
+    {
+      "id": "bild473",
+      "page": 414,
+      "box": [
+        0.645,
+        0.69,
+        0.76,
+        0.83
+      ],
+      "output": "figures/scans/bild473.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 473: Kugelgelenkbolzen"
+    },
+    {
+      "id": "bild474",
+      "page": 414,
+      "box": [
+        0.785,
+        0.675,
+        0.905,
+        0.83
+      ],
+      "output": "figures/scans/bild474.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 474: Stahlbolzen"
+    },
+    {
+      "id": "bild475",
+      "page": 415,
+      "box": [
+        0.095,
+        0.17,
+        0.35,
+        0.405
+      ],
+      "output": "figures/scans/bild475.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 475: Kugelförmiger Tank mit Zylinder- und Kegelansatz"
+    },
+    {
+      "id": "bild476",
+      "page": 415,
+      "box": [
+        0.425,
+        0.235,
+        0.605,
+        0.405
+      ],
+      "output": "figures/scans/bild476.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 476: Kochflasche"
+    },
+    {
+      "id": "bild477",
+      "page": 415,
+      "box": [
+        0.685,
+        0.295,
+        0.9,
+        0.405
+      ],
+      "output": "figures/scans/bild477.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 477: Zierstein"
+    },
+    {
+      "id": "bild478",
+      "page": 415,
+      "box": [
+        0.165,
+        0.705,
+        0.365,
+        0.825
+      ],
+      "output": "figures/scans/bild478.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 478: Kugel mit zentrischer konischer Bohrung"
+    },
+    {
+      "id": "bild479",
+      "page": 415,
+      "box": [
+        0.46,
+        0.705,
+        0.615,
+        0.825
+      ],
+      "output": "figures/scans/bild479.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 479: Beiderseits konisch ausgedrehte Kugel"
+    },
+    {
+      "id": "bild480",
+      "page": 415,
+      "box": [
+        0.69,
+        0.735,
+        0.835,
+        0.825
+      ],
+      "output": "figures/scans/bild480.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 480: Aus Platin hergestellter Ring"
+    },
+    {
+      "id": "bild481",
+      "page": 416,
+      "box": [
+        0.13,
+        0.19,
+        0.33,
+        0.275
+      ],
+      "output": "figures/scans/bild481.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 481: Gußeiserner Deckel"
+    },
+    {
+      "id": "bild482",
+      "page": 416,
+      "box": [
+        0.41,
+        0.145,
+        0.6,
+        0.28
+      ],
+      "output": "figures/scans/bild482.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 482: Kugelkeil (Kugelzweieck)"
+    },
+    {
+      "id": "bild483",
+      "page": 416,
+      "box": [
+        0.69,
+        0.18,
+        0.885,
+        0.28
+      ],
+      "output": "figures/scans/bild483.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 483: 1. Guldinsche Regel (Volumen eines Rotationskörpers)"
+    },
+    {
+      "id": "bild484",
+      "page": 416,
+      "box": [
+        0.71,
+        0.67,
+        0.9,
+        0.83
+      ],
+      "output": "figures/scans/bild484.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 484: 2. Guldinsche Regel (Mantel eines Rotationskörpers)"
+    },
+    {
+      "id": "bild485",
+      "page": 417,
+      "box": [
+        0.125,
+        0.37,
+        0.3,
+        0.58
+      ],
+      "output": "figures/scans/bild485.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 485: Vollzylinder, Volumen nach 1. Guldinscher Regel"
+    },
+    {
+      "id": "bild486",
+      "page": 417,
+      "box": [
+        0.415,
+        0.375,
+        0.59,
+        0.58
+      ],
+      "output": "figures/scans/bild486.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 486: Vollzylinder, Mantel nach 2. Guldinscher Regel"
+    },
+    {
+      "id": "bild487",
+      "page": 417,
+      "box": [
+        0.705,
+        0.365,
+        0.905,
+        0.585
+      ],
+      "output": "figures/scans/bild487.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 487: Hohlzylinder, Volumen nach 1. Guldinscher Regel"
+    },
+    {
+      "id": "bild488",
+      "page": 418,
+      "box": [
+        0.125,
+        0.255,
+        0.33,
+        0.47
+      ],
+      "output": "figures/scans/bild488.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 488: Hohlzylinder, Mantel nach 2. Guldinscher Regel"
+    },
+    {
+      "id": "bild489",
+      "page": 418,
+      "box": [
+        0.42,
+        0.245,
+        0.61,
+        0.465
+      ],
+      "output": "figures/scans/bild489.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 489: Kegel, Volumen nach 1. Guldinscher Regel"
+    },
+    {
+      "id": "bild490",
+      "page": 418,
+      "box": [
+        0.71,
+        0.26,
+        0.9,
+        0.47
+      ],
+      "output": "figures/scans/bild490.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 490: Kegel, Mantel nach 2. Guldinscher Regel"
+    },
+    {
+      "id": "bild491",
+      "page": 419,
+      "box": [
+        0.235,
+        0.44,
+        0.425,
+        0.625
+      ],
+      "output": "figures/scans/bild491.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 491: Kegelstumpf, Volumen nach 1. Guldinscher Regel"
+    },
+    {
+      "id": "bild492",
+      "page": 419,
+      "box": [
+        0.565,
+        0.455,
+        0.765,
+        0.615
+      ],
+      "output": "figures/scans/bild492.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 492: Kegelstumpf, Mantel nach 2. Guldinscher Regel"
+    },
+    {
+      "id": "bild493",
+      "page": 420,
+      "box": [
+        0.71,
+        0.11,
+        0.905,
+        0.275
+      ],
+      "output": "figures/scans/bild493.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 493: Schwerpunkt der Halbkreisfläche (Kugelvolumen)"
+    },
+    {
+      "id": "bild494",
+      "page": 420,
+      "box": [
+        0.71,
+        0.315,
+        0.905,
+        0.48
+      ],
+      "output": "figures/scans/bild494.png",
+      "autocontrast": true,
+      "trim": true,
+      "pad": 4,
+      "description": "Bild 494: Schwerpunkt der Halbkreislinie (Kugeloberfläche)"
+    }
+  ]
+}

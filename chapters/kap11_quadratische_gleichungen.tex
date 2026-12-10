@@ -1,0 +1,814 @@
+\chapter{Quadratische Gleichungen mit einer Unbekannten}\label{chap:11}
+
+\section{Begriffserklärungen}
+
+Unter einer \textbf{quadratischen Gleichung}\index{quadratische Gleichung} versteht man eine Bestimmungsgleichung, in der die Unbekannte bis zur \emph{zweiten}, nicht aber in einer höheren Potenz auftritt. Daher werden die quadratischen Gleichungen auch \emph{algebraische Gleichungen zweiten Grades}\index{algebraische Gleichung zweiten Grades} genannt.
+
+Die \emph{allgemeine Form}\index{allgemeine Form der quadratischen Gleichung} einer quadratischen Gleichung ist
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:64}
+  A x^2 + B x + C = 0\,.
+\end{empheq}
+Dabei nennt man
+\begin{align*}
+  A x^2 &\quad\text{das \textbf{quadratische Glied},}\\
+  B x   &\quad\text{das \textbf{lineare Glied} und}\\
+  C     &\quad\text{das \textbf{Absolutglied} der Gleichung.}
+\end{align*}
+$A$, $B$ und $C$ können beliebige Zahlen sein, jedoch muß $A \neq 0$ sein (warum?).
+
+Da $A \neq 0$ vorausgesetzt wird, kann die Gleichung~\eqref{eq:64} durch $A$ dividiert werden:
+\[
+  x^2 + \frac{B}{A}\,x + \frac{C}{A} = 0
+\]
+Setzt man hierin zur Abkürzung $\dfrac{B}{A} = p$ und $\dfrac{C}{A} = q$, so erhält man die \textbf{Normalform der quadratischen Gleichung}\index{Normalform der quadratischen Gleichung}
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:65}
+  x^2 + p x + q = 0\,.
+\end{empheq}
+Ein Wert $x$, der die gegebene Gleichung erfüllt, heißt \textbf{Lösung} oder auch \textbf{Wurzel}\index{Wurzel einer Gleichung} der Gleichung.
+
+\section{Numerische Lösungsverfahren für quadratische Gleichungen}
+
+\subsection{Die reinquadratische Gleichung}
+
+Quadratische Gleichungen der Form
+\begin{equation}\label{eq:66}
+  \kastenformel{A x^2 + C = 0}\,, \qquad \text{mit } \frac{C}{A} \leqq 0
+\end{equation}
+bei denen das lineare Glied fehlt, heißen \emph{reinquadratische Gleichungen}\index{reinquadratische Gleichung}.
+
+Reinquadratische Gleichungen lassen sich durch einfaches Wurzelziehen lösen.
+
+\begin{beispiel}[1]
+$4 x^2 - 25 = 0$
+
+\loesung Ordnen: $4 x^2 = 25$
+\[
+  x^2 = \frac{25}{4}\,.
+\]
+Auf beiden Seiten dieser Gleichung stehen positive Zahlen. Es darf daher beiderseits die Quadratwurzel gezogen werden:
+\[
+  \sqrt{x^2} = \sqrt{\frac{25}{4}} = \frac{5}{2}\,.
+\]
+Unter Beachtung des Beispiels~3 aus Abschnitt~6.1. folgt hieraus
+\[
+  |x| = \frac{5}{2}\,,
+\]
+wobei $x$ sowohl positiv als auch negativ sein kann.
+
+Nach der Definition~(1) des Betrages einer Zahl folgt daraus
+\begin{align*}
+  \text{für } x > 0\colon &\quad +x = \frac{5}{2}\\
+  \text{und für } x < 0\colon &\quad -x = \frac{5}{2}\,,
+\end{align*}
+d.\,h., die Gleichung $4 x^2 - 25 = 0$ besitzt zwei Lösungen, die wir mit $x_1$ und $x_2$ bezeichnen wollen:
+\[
+  \doppelunter{x_1 = +\frac{5}{2}} \qquad\text{und}\qquad \doppelunter{x_2 = -\frac{5}{2}}\,.
+\]
+Probe:
+\[
+  \text{für } x_1\colon \quad
+  \begin{array}{r|l}
+    4 \cdot \left(\dfrac{5}{2}\right)^2 - 25 & 0 \\[8pt]
+    4 \cdot \dfrac{25}{4} - 25 & 0 \\[6pt]
+    25 - 25 &\hspace{-5pt}= 0
+  \end{array}
+  \qquad\qquad
+  \text{für } x_2\colon \quad
+  \begin{array}{r|l}
+    4 \cdot \left(-\dfrac{5}{2}\right)^2 - 25 & 0 \\[8pt]
+    4 \cdot \dfrac{25}{4} - 25 & 0 \\[6pt]
+    25 - 25 &\hspace{-5pt}= 0
+  \end{array}
+\]
+Beide Ergebnisse erfüllen die gegebene Gleichung, also ist sowohl $x_1 = +\dfrac{5}{2}$ als auch $x_2 = -\dfrac{5}{2}$ eine Lösung der Gleichung.
+\end{beispiel}
+
+Bei der Auflösung einer quadratischen Gleichung erhält man im allgemeinen \emph{zwei verschiedene Lösungen}. Beide Lösungen sind mathematisch vollkommen gleichberechtigt, da die Ausgangsgleichung durch beide Werte erfüllt wird. Bei Anwendungsaufgaben kann es jedoch vorkommen, daß einer der beiden Lösungen keine praktische Bedeutung zukommt.
+
+\begin{beispiel}[2]
+$x^2 + 16 = 0$
+
+\loesung $x^2 = -16$
+
+Im Bereich der bis jetzt behandelten Zahlen gibt es keine Zahl $x$, deren Quadrat einen negativen Wert besitzt. Die Aufgabe $x^2 + 16 = 0$ ist demnach in dem uns zur Verfügung stehenden Zahlenbereich \emph{nicht lösbar}.
+\end{beispiel}
+
+Allgemein gilt:
+\begin{merksatz}
+Die reinquadratische Gleichung der Form $A x^2 + C = 0$ mit $\dfrac{C}{A} \leqq 0$ besitzt zwei Lösungen:
+\[
+  x_1 = +\sqrt{-\frac{C}{A}} \qquad\text{und}\qquad x_2 = -\sqrt{-\frac{C}{A}}\,.
+\]
+Die beiden Lösungen unterscheiden sich nur durch das Vorzeichen voneinander.
+\end{merksatz}
+
+\begin{beispiel}[3]
+$(2 x - 3)^2 = 49$
+
+\loesung Die Gleichung ist \emph{nicht} reinquadratisch, da beim Ausmultiplizieren der linken Seite ein lineares Glied auftritt. Trotzdem läßt sie sich auf die gleiche Weise lösen wie eine reinquadratische Gleichung. (Es wäre sogar verfehlt, die linke Seite erst auszumultiplizieren!)
+
+Auf beiden Seiten der Gleichung stehen positive Zahlen. Folglich darf beiderseits radiziert werden. Man erhält (vgl.\ Beispiel~1!)
+\[
+  |2 x - 3| = 7\,,
+\]
+wobei die innerhalb der Absolutstriche stehende Zahl $2 x - 3$ sowohl positiv als auch negativ sein kann.
+
+Man erhält
+\begin{align*}
+  \text{für }\; 2 x - 3 &> 0 & \text{für }\; 2 x - 3 &< 0 \\
+  +(2 x - 3) &= 7 & -(2 x - 3) &= 7 \\
+  \text{woraus }\; \doppelunter{x_1 = 5} &\qquad\text{und} & \doppelunter{x_2 = -2} &
+\end{align*}
+folgt.
+
+Probe:
+\[
+  \text{für } x_1\colon \quad
+  \begin{array}{r|l}
+    (10 - 3)^2 & 49 \\
+    7^2 &\hspace{-5pt}= 49
+  \end{array}
+  \qquad\qquad
+  \text{für } x_2\colon \quad
+  \begin{array}{r|l}
+    (-4 - 3)^2 & 49 \\
+    (-7)^2 &\hspace{-5pt}= 49
+  \end{array}
+\]
+Beide Lösungen sind richtig.
+\end{beispiel}
+
+\subsection{Die gemischtquadratische Gleichung ohne Absolutglied}
+
+Quadratische Gleichungen, in denen neben dem quadratischen Glied auch ein lineares Glied auftritt, heißen \textbf{gemischtquadratische Gleichungen}\index{gemischtquadratische Gleichung}.
+
+Der Fall, daß eine gemischtquadratische Gleichung kein Absolutglied enthält, läßt sich besonders einfach lösen.
+
+\begin{beispiel}
+$A x^2 + B x = 0$
+
+\loesung Links kann $x$ ausgeklammert werden:
+\[
+  x (A x + B) = 0
+\]
+Da ein Produkt nur dann Null werden kann, wenn einer der beiden Faktoren Null ist (vgl.\ Abschnitt~4.1.4.), so ergeben sich daraus zwei Möglichkeiten:
+\[
+  x = 0 \qquad\text{oder}\qquad A x + B = 0\,,
+\]
+woraus die beiden Lösungen
+\[
+  \doppelunter{x_1 = 0} \qquad\text{und}\qquad \doppelunter{x_2 = -\frac{B}{A}}
+\]
+folgen. \qquad Probe!
+\end{beispiel}
+
+Es ist hier zu beachten, daß Gleichungen, die kein Absolutglied besitzen, nicht durch die Unbekannte dividiert werden dürfen (vgl.\ Abschnitt~4.1.5. und 8.2.), da durch diesen unzulässigen Schritt die eine Lösung $x_1 = 0$ verlorengehen würde.
+
+Somit gilt:
+\begin{merksatz}
+Jede gemischtquadratische Gleichung ohne Absolutglied besitzt stets zwei Lösungen, von denen eine Null ist.
+\end{merksatz}
+
+\subsection{Die Normalform $x^2 + p x + q = 0$ der quadratischen Gleichung}
+
+\subsubsection{Die quadratische Ergänzung}
+
+Ein dreigliedriger Ausdruck der Form
+\[
+  x^2 \pm 2 a x + a^2
+\]
+wird ein \emph{vollständiges Quadrat}\index{vollständiges Quadrat} genannt, da er nach den binomischen Formeln auch wie folgt geschrieben werden kann:
+\[
+  x^2 \pm 2 a x + a^2 = (x \pm a)^2\,.
+\]
+Jede zweigliedrige algebraische Summe der Form $x^2 \pm 2 a x$ läßt sich durch Hinzufügen eines geeigneten Gliedes, der \emph{quadratischen Ergänzung}\index{quadratische Ergänzung}, in ein vollständiges Quadrat überführen.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=3pt]
+  \item \emph{Die quadratische Ergänzung zu $x^2 - 12 x$ ist die Zahl $6^2$. Das vollständige Quadrat lautet dann $x^2 - 12 x + 6^2 = (x - 6)^2$.}
+  \item \emph{In der folgenden Aufstellung sind zu einigen Ausdrücken die zugehörigen quadratischen Ergänzungen und die vollständigen Quadrate angegeben:}
+  \begin{center}
+  \renewcommand{\arraystretch}{2.1}
+  \begin{tabular}{l|c|c}
+    Ausdruck & quadr.\ Erg. & vollständiges Quadrat \\
+    \hline
+    $u^2 - 7 u$ & $\left(\dfrac{7}{2}\right)^2$ & $u^2 - 7 u + \left(\dfrac{7}{2}\right)^2 = \left(u - \dfrac{7}{2}\right)^2$ \\
+    $m^2 - \dfrac{3}{2}\,m n$ & $\left(\dfrac{3}{4}\,n\right)^2$ & $m^2 - \dfrac{3}{2}\,m n + \left(\dfrac{3}{4}\,n\right)^2 = \left(m - \dfrac{3}{4}\,n\right)^2$ \\
+    $x^2 + p x$ & $\left(\dfrac{p}{2}\right)^2$ & $x^2 + p x + \left(\dfrac{p}{2}\right)^2 = \left(x + \dfrac{p}{2}\right)^2$
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{beispiele}
+
+\subsubsection{Die Lösungsformel für gemischtquadratische Gleichungen}
+
+Die Lösung einer gemischtquadratischen Gleichung soll an einem Beispiel vorgeführt werden.
+
+\begin{beispiel}[1]
+$x^2 - 5 x + 6 = 0$
+
+\loesung Man bringt das Absolutglied auf die rechte Seite
+\[
+  x^2 - 5 x = -6
+\]
+und fügt auf beiden Seiten die quadratische Ergänzung des links stehenden Ausdrucks hinzu:
+\begin{align*}
+  x^2 - 5 x + \left(\frac{5}{2}\right)^2 &= -6 + \left(\frac{5}{2}\right)^2 \\
+  \left(x - \frac{5}{2}\right)^2 &= \frac{1}{4}
+\end{align*}
+Zieht man beiderseits die Quadratwurzel (man beachte dabei wiederum Abschnitt~6.1., Beispiel~3!), so ergibt sich
+\[
+  \left|x - \frac{5}{2}\right| = \frac{1}{2}\,.
+\]
+Hieraus folgt für $x - \dfrac{5}{2} > 0$:
+\begin{align*}
+  +\left(x - \frac{5}{2}\right) &= \frac{1}{2} \\
+  x_1 &= \frac{1}{2} + \frac{5}{2} \\
+  \doppelunter{x_1 = 3} &
+\end{align*}
+und für $x - \dfrac{5}{2} < 0$:
+\begin{align*}
+  -\left(x - \frac{5}{2}\right) &= \frac{1}{2} \\
+  -x_2 &= \frac{1}{2} - \frac{5}{2} \\
+  \doppelunter{x_2 = 2}\,. &
+\end{align*}
+Probe:
+\[
+  \text{für } x_1\colon \quad
+  \begin{array}{r|l}
+    3^2 - 5 \cdot 3 + 6 & 0 \\
+    9 - 15 + 6 &\hspace{-5pt}= 0
+  \end{array}
+  \qquad\qquad
+  \text{für } x_2\colon \quad
+  \begin{array}{r|l}
+    2^2 - 5 \cdot 2 + 6 & 0 \\
+    4 - 10 + 6 &\hspace{-5pt}= 0
+  \end{array}
+\]
+Beide Ergebnisse stimmen.
+\end{beispiel}
+
+Der hier beschrittene Weg kann bei der Lösung \emph{jeder} gemischtquadratischen Gleichung eingeschlagen werden. Löst man beispielsweise in ähnlicher Weise die gemischtquadratische Gleichung
+\[
+  x^2 + p x + q = 0\,,
+\]
+so erhält man
+\begin{align*}
+  x^2 + p x &= -q \\
+  x^2 + p x + \left(\frac{p}{2}\right)^2 &= -q + \left(\frac{p}{2}\right)^2 \\
+  \left(x + \frac{p}{2}\right)^2 &= \left(\frac{p}{2}\right)^2 - q \\
+  \left|x + \frac{p}{2}\right| &= \sqrt{\left(\frac{p}{2}\right)^2 - q}
+\end{align*}
+\begin{align*}
+  x + \frac{p}{2} > 0\colon \quad +\left(x + \frac{p}{2}\right) &= \sqrt{\left(\frac{p}{2}\right)^2 - q} &
+  x + \frac{p}{2} < 0\colon \quad -\left(x + \frac{p}{2}\right) &= \sqrt{\left(\frac{p}{2}\right)^2 - q} \\
+  \doppelunter{x_1 = -\frac{p}{2} + \sqrt{\left(\frac{p}{2}\right)^2 - q}} & &
+  \doppelunter{x_2 = -\frac{p}{2} - \sqrt{\left(\frac{p}{2}\right)^2 - q}}\,. &
+\end{align*}
+
+Dieses Ergebnis kann als \emph{Lösungsformel}\index{Lösungsformel für quadratische Gleichungen} für jede quadratische Gleichung, die in der Normalform gegeben ist, verwendet werden.
+
+\begin{merksatz}
+Die Lösungen $x_1$ und $x_2$ der in der Normalform gegebenen quadratischen Gleichung $x^2 + p x + q = 0$ lauten
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:67}
+  x_1 = -\frac{p}{2} + \sqrt{\left(\frac{p}{2}\right)^2 - q}
+  \quad\text{und}\quad
+  x_2 = -\frac{p}{2} - \sqrt{\left(\frac{p}{2}\right)^2 - q}
+\end{empheq}
+\end{merksatz}
+
+Zuweilen schreibt man diese Lösungsformel auch in der Form
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:67a}
+  x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}
+  \tag{\theequation\,a}
+\end{empheq}
+
+\begin{beispiele}
+Es wird dem Leser empfohlen, die folgenden Beispiele, die mit Hilfe der Lösungsformel gelöst werden, zur Übung auch auf dem umständlicheren Weg über die quadratische Ergänzung zu lösen.
+
+\begin{enumerate}[label=\arabic*.,start=2,leftmargin=1.5em,itemsep=4pt]
+  \item $x^2 + 8 x + 12 = 0$
+
+  \loesung In diesem Beispiel ist $p = 8$ und $q = 12$. Die Anwendung der Lösungsformel ergibt:
+  \begin{align*}
+    x_{1,2} &= -4 \pm \sqrt{(-4)^2 - 12} = -4 \pm 2 \\
+    \doppelunter{x_1 = -6} &\qquad \doppelunter{x_2 = -2} \qquad\qquad \text{Probe!}
+  \end{align*}
+
+  \item $x^2 - 0,7 x - 4,5 = 0$
+
+  \loesung $p = -0,7 \qquad q = -4,5$
+  \begin{align*}
+    x_{1,2} &= +0,35 \pm \sqrt{0,35^2 + 4,5} = 0,35 \pm \sqrt{0,1225 + 4,5} \\
+            &= 0,35 \pm 2,15 \\
+    \doppelunter{x_1 = 2,5} &\qquad \doppelunter{x_2 = -1,8} \qquad\qquad \text{Probe!}
+  \end{align*}
+
+  \item $x^2 - 2 a x + a^2 - b^2 = 0 \qquad\text{\emph{mit} } b > 0$
+
+  \loesung
+  \begin{align*}
+    x_{1,2} &= +a \pm \sqrt{a^2 - (a^2 - b^2)} = a \pm \sqrt{b^2} \\
+    x_{1,2} &= a \pm b \\
+    \doppelunter{x_1 = a + b} &\qquad \doppelunter{x_2 = a - b} \qquad\qquad \text{Probe!}
+  \end{align*}
+
+  \item $x^2 - 14 x + 49 = 0$
+
+  \loesung
+  \begin{align*}
+    x_{1,2} &= 7 \pm \sqrt{7^2 - 49} = 7 \pm 0 \\
+    \doppelunter{x_1 = x_2 = 7} &\qquad\qquad\qquad \text{Probe!}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+Hier haben beide Lösungen der quadratischen Gleichung denselben Wert. Man spricht in einem solchen Falle von einer \emph{Doppellösung}\index{Doppellösung} bzw.\ einer \emph{Doppelwurzel}\index{Doppelwurzel} der Gleichung.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,start=6,leftmargin=1.5em,itemsep=4pt]
+  \item $x^2 - 6 x + 4 = 0$
+
+  \loesung $x_{1,2} = 3 \pm \sqrt{3^2 - 4} = 3 \pm \sqrt{5}$
+  \[
+    \doppelunter{x_1 = 3 + \sqrt{5} \approx 5,2361} \qquad \doppelunter{x_2 = 3 - \sqrt{5} \approx 0,7639}
+  \]
+  Probe: Es wäre verfehlt, die Probe für diese Gleichung mit den beiden Näherungswerten $5,2361$ bzw.\ $0,7639$ durchzuführen, da der dabei entstehende Arbeitsaufwand wesentlich größer ist als der, der beim Rechnen mit den genauen Werten entsteht.
+
+  Probe für $x_1$:
+  \[
+    \begin{array}{r|l}
+      (3 + \sqrt{5})^2 - 6 \cdot (3 + \sqrt{5}) + 4 & 0 \\
+      9 + 6 \cdot \sqrt{5} + 5 - 18 - 6 \cdot \sqrt{5} + 4 & 0 \\
+      0 &\hspace{-5pt}= 0
+    \end{array}
+  \]
+  Die Probe für $x_2$ sei dem Leser überlassen.
+
+  Beide Ergebnisse stimmen.
+
+  \item \emph{Für welche Werte von $x$ gilt $x^2 - 6 x - 40 < 0$?}
+
+  \loesung Man löst die Ungleichung am besten mit Hilfe der quadratischen Ergänzung, wobei die Regeln für das Rechnen mit Ungleichungen (Abschnitt~8.4.) zu beachten sind.
+  \begin{align*}
+    x^2 - 6 x - 40 &< 0 \\
+    x^2 - 6 x &< 40 \\
+    x^2 - 6 x + 3^2 &< 40 + 3^2 = 49 \\
+    (x - 3)^2 &< 49
+  \end{align*}
+  Diese Ungleichung ist erfüllt für
+  \[
+    |x - 3| < 7\,,
+  \]
+  d.\,h., es muß
+  \[
+    +(x - 3) < 7 \qquad\text{oder}\qquad -(x - 3) < 7
+  \]
+  sein. Daraus folgt, daß
+  \[
+    x < 10 \qquad\text{und}\qquad x > -4
+  \]
+  sein muß.
+
+  Die Ungleichung $x^2 - 6 x - 40 < 0$ ist demnach erfüllt für alle $x$-Werte mit $-4 < x < 10$.
+
+  Probe!
+\end{enumerate}
+\end{beispiele}
+
+\subsubsection{Die Lösung der allgemeinen Form der quadratischen Gleichung}
+
+Da in der allgemeinen Form $A x^2 + B x + C = 0$ der quadratischen Gleichung $A \neq 0$ vorausgesetzt werden muß, kann jede in der allgemeinen Form gegebene quadratische Gleichung durch $A$ dividiert und somit \emph{auf die Normalform zurückgeführt} werden.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=4pt]
+  \item $120 x^2 - 949 x + 1173 = 0$
+
+  \loesung Division durch $120$:
+  \[
+    x^2 - \frac{949}{120}\,x + \frac{1173}{120} = 0
+  \]
+  Anwendung der Lösungsformel:
+  \begin{align*}
+    x_{1,2} &= +\frac{949}{240} \pm \sqrt{\left(\frac{949}{240}\right)^2 - \frac{1173}{120}} = \\
+            &= \frac{949}{240} \pm \sqrt{\frac{900\ts 601 - 1173 \cdot 2 \cdot 240}{240^2}} = \\
+            &= \frac{949}{240} \pm \sqrt{\frac{337\ts 561}{240^2}} = \frac{949}{240} \pm \frac{581}{240} \\
+    x_1 &= \frac{1530}{240} \qquad\quad x_2 = \frac{368}{240} \\
+    \doppelunter{x_1 = \frac{51}{8}} &\qquad\qquad \doppelunter{x_2 = \frac{23}{15}} \qquad\qquad \text{Probe!}
+  \end{align*}
+
+  \item $\dfrac{a}{x} - b = \dfrac{a}{b} - x \qquad\text{\emph{mit} } 0 < b^2 < a$
+
+  \loesung Multiplikation der Gleichung mit dem Hauptnenner $b x$:
+  \[
+    a b - b^2 x = a x - b x^2
+  \]
+  Ordnen: $b x^2 - (a + b^2) x + a b = 0$
+
+  Division durch $b$:
+  \[
+    x^2 - \frac{a + b^2}{b} \cdot x + a = 0
+  \]
+  \begin{align*}
+    x_{1,2} &= \frac{a + b^2}{2 b} \pm \sqrt{\left(\frac{a + b^2}{2 b}\right)^2 - a} = \\
+            &= \frac{a + b^2}{2 b} \pm \sqrt{\frac{a^2 + 2 a b^2 + b^4 - 4 a b^2}{4 b^2}} = \\
+            &= \frac{a + b^2}{2 b} \pm \sqrt{\frac{a^2 - 2 a b^2 + b^4}{4 b^2}} = \\
+            &= \frac{a + b^2}{2 b} \pm \sqrt{\left(\frac{a - b^2}{2 b}\right)^2} = \frac{a + b^2}{2 b} \pm \frac{a - b^2}{2 b} \\
+    \doppelunter{x_1 = \frac{a}{b}} &\qquad\qquad \doppelunter{x_2 = b} \qquad\qquad \text{Probe!}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+\section{Beziehungen zwischen den Koeffizienten und den Lösungen einer quadratischen Gleichung}
+
+\subsection{Die Diskriminante}
+
+Die bisherigen Beispiele haben gezeigt, daß die quadratischen Gleichungen im allgemeinen \emph{zwei Lösungen} besitzen.
+
+Maßgebend für die Art der Lösungen der quadratischen Gleichung
+\[
+  x^2 + p x + q = 0
+\]
+ist der in der Lösungsformel~\eqref{eq:67} auftretende Radikand
+\[
+  \left(\frac{p}{2}\right)^2 - q\,,
+\]
+der \textbf{Diskriminante}\index{Diskriminante}\footnote{discriminare (lat.) unterscheiden.} der quadratischen Gleichung genannt wird.
+
+Es ist leicht einzusehen, daß folgende Fälle auftreten können:
+\begin{description}[leftmargin=4.2cm,style=nextline,itemsep=3pt]
+  \item[1.\ Fall:\quad $\left(\dfrac{p}{2}\right)^2 - q > 0$.] Die quadratische Gleichung besitzt \emph{zwei} voneinander verschiedene \emph{Lösungen}.
+  \item[2.\ Fall:\quad $\left(\dfrac{p}{2}\right)^2 - q = 0$.] Beide Lösungen besitzen denselben Wert. Man sagt, die Gleichung besitzt \emph{eine Doppelwurzel}.
+  \item[3.\ Fall:\quad $\left(\dfrac{p}{2}\right)^2 - q < 0$.] Da es in dem uns zur Verfügung stehenden Zahlenbereich nicht möglich ist, Quadratwurzeln aus negativen Zahlen zu ziehen, kann die quadratische Gleichung in diesem Falle zunächst nicht gelöst werden.
+\end{description}
+
+\subsection{Der Wurzelsatz von \person{Vieta}\protect\footnote{\person{Francois Vieta} (1540 bis 1603); franz.\ Mathematiker.}}
+
+Addiert man die beiden Lösungen
+\[
+  x_1 = -\frac{p}{2} + \sqrt{\left(\frac{p}{2}\right)^2 - q}
+  \qquad\text{und}\qquad
+  x_2 = -\frac{p}{2} - \sqrt{\left(\frac{p}{2}\right)^2 - q}
+\]
+der quadratischen Gleichung
+\[
+  x^2 + p x + q = 0\,,
+\]
+so erhält man
+\[
+  x_1 + x_2 = -p\,.
+\]
+Multipliziert man die beiden Wurzeln miteinander, so ergibt sich
+\begin{align*}
+  x_1 \cdot x_2 &= \left(-\frac{p}{2} + \sqrt{\left(\frac{p}{2}\right)^2 - q}\right) \cdot \left(-\frac{p}{2} - \sqrt{\left(\frac{p}{2}\right)^2 - q}\right) = \\
+                &= \left(\frac{p}{2}\right)^2 - \left[\left(\frac{p}{2}\right)^2 - q\right] \\
+  x_1 \cdot x_2 &= q\,.
+\end{align*}
+\ergebnis Sind $x_1$ und $x_2$ die Lösungen der quadratischen Gleichung $x^2 + p x + q = 0$, so gelten die Beziehungen
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:68}
+  x_1 + x_2 = -p \qquad\text{und}\qquad x_1 \cdot x_2 = q
+\end{empheq}
+
+In Worten:
+\begin{merksatz}
+Die Summe der Lösungen einer quadratischen Gleichung stimmt bis auf das Vorzeichen mit dem Koeffizienten des linearen Gliedes überein. Das Produkt der Lösungen ist gleich dem absoluten Gliede.
+\end{merksatz}
+
+Diese Eigenschaft der Lösungen einer quadratischen Gleichung wird \textbf{Wurzelsatz von \person{Vieta}}\index{Wurzelsatz von Vieta} genannt.
+
+Der Wurzelsatz von \person{Vieta} eignet sich besonders für die Probe bei quadratischen Gleichungen sowie für das Erraten der Lösungen einer quadratischen Gleichung mit ganzzahligen Koeffizienten.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=4pt]
+  \item \emph{Die Gleichung $x^2 - 11 x + 24 = 0$ besitzt die beiden Lösungen $x_1 = 3$ und $x_2 = 8$. Diese beiden Lösungen kann man leicht durch Raten finden, wenn man das Absolutglied $24$ so in zwei Faktoren aufspaltet, daß deren Summe den entgegengesetzten Wert des Koeffizienten $-11$ des Lineargliedes ergibt: $x_1 \cdot x_2 = 3 \cdot 8 = 24$, $x_1 + x_2 = 3 + 8 = +11$.}
+  \item \emph{Die Gleichung $x^2 - 8 x - 316 = 0$ besitzt die beiden Lösungen $x_1 = 4 + 2 \cdot \sqrt{83}$ und $x_2 = 4 - 2 \cdot \sqrt{83}$.}
+
+  \emph{Die Probe mit Hilfe des Wurzelsatzes von \person{Vieta} liefert: $x_1 + x_2 = (4 + 2 \cdot \sqrt{83}) + (4 - 2 \cdot \sqrt{83}) = +8$; Übereinstimmung mit dem entgegengesetzten Wert des Koeffizienten des Lineargliedes ist vorhanden.}
+
+  \emph{$x_1 \cdot x_2 = (4 + 2 \cdot \sqrt{83})(4 - 2 \cdot \sqrt{83}) = 16 - 4 \cdot 83 = 16 - 332 = -316$; Übereinstimmung mit dem Absolutglied.}
+
+  \emph{Die beiden Werte $x_1 = 4 + 2 \cdot \sqrt{83}$ und $x_2 = 4 - 2 \cdot \sqrt{83}$ sind demnach Lösungen der gegebenen Gleichung.}
+  \item \emph{Die Gleichung $x^2 - 8 x + 16 = 0$ besitzt die Doppellösung $x_1 = x_2 = 4$.}
+
+  \emph{Hier ist $x_1 + x_2 = +8$ (in der Gleichung steht $-8$), $x_1 \cdot x_2 = 16$ (Absolutglied).}
+
+  \emph{Damit ist die Richtigkeit des Ergebnisses $x_1 = x_2 = 4$ gesichert.}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Produktform quadratischer Ausdrücke}
+
+Sind $x_1$ und $x_2$ die beiden Lösungen der quadratischen Gleichung
+\[
+  x^2 + p x + q = 0\,,
+\]
+so gilt nach dem Wurzelsatz von \person{Vieta}
+\[
+  p = -(x_1 + x_2)
+\]
+und
+\[
+  q = x_1 \cdot x_2\,.
+\]
+Setzt man diese Werte für $p$ und $q$ in die quadratische Gleichung ein, so ergibt sich
+\begin{align*}
+  x^2 - (x_1 + x_2) x + x_1 x_2 &= 0 \\
+  x^2 - x_1 x - x_2 x + x_1 x_2 &= 0 \\
+  x(x - x_1) - x_2(x - x_1) &= 0 \\
+  (x - x_1) \cdot (x - x_2) &= 0\,.
+\end{align*}
+
+\ergebnis
+\begin{merksatz}
+Besitzt die quadratische Gleichung
+\[
+  x^2 + p x + q = 0
+\]
+die beiden Lösungen $x_1$ und $x_2$, so läßt sich deren linke Seite als Produkt der beiden Linearfaktoren\index{Linearfaktor} $x - x_1$ und $x - x_2$ darstellen:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:69}
+  x^2 + p x + q = (x - x_1)(x - x_2) = 0
+\end{empheq}
+\end{merksatz}
+
+\par\vspace{2pt}\textbf{Folgerung:}
+\begin{merksatz}
+Ist $x_1$ eine Lösung der quadratischen Gleichung
+\[
+  x^2 + p x + q = 0\,,
+\]
+so läßt sich der quadratische Ausdruck
+\[
+  x^2 + p x + q
+\]
+\emph{ohne Rest} durch $x - x_1$ dividieren:
+\[
+  (x^2 + p x + q) : (x - x_1) = x - x_2\,.
+\]
+\end{merksatz}
+
+Diese beiden Sätze werden vor allem bei der Faktorenzerlegung quadratischer Ausdrücke und in der Theorie der Gleichungen höheren Grades benötigt.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.5em,itemsep=4pt]
+  \item \aufgabentext{Der Ausdruck $x^2 - 5 x - 6$ ist in Linearfaktoren zu zerlegen.}
+  \loesung Die quadratische Gleichung $x^2 - 5 x - 6 = 0$ besitzt die beiden Lösungen $x_1 = -1$ und $x_2 = 6$. Folglich ist
+  \begin{align*}
+    x^2 - 5 x - 6 &= [x - (-1)] \cdot [x - 6] \\
+    \doppelunter{x^2 - 5 x - 6 = (x + 1)(x - 6)}\,. &\qquad\qquad \text{Nachprüfen.}
+  \end{align*}
+
+  \item \aufgabentext{Der Ausdruck $16 u^2 + 56 u + 49$ ist in Linearfaktoren zu zerlegen.}
+  \loesung $16 u^2 + 56 u + 49 = 16 \left(u^2 + \dfrac{7}{2}\,u + \dfrac{49}{16}\right)$
+
+  Die quadratische Gleichung
+  \[
+    u^2 + \frac{7}{2}\,u + \frac{49}{16} = 0
+  \]
+  besitzt die Doppellösung
+  \[
+    u_1 = u_2 = -\frac{7}{4}\,.
+  \]
+  Folglich ist
+  \begin{align*}
+    u^2 + \frac{7}{2}\,u + \frac{49}{16} &= \left[u - \left(-\frac{7}{4}\right)\right] \cdot \left[u - \left(-\frac{7}{4}\right)\right] = \left(u + \frac{7}{4}\right)^2 = \left(\frac{4 u + 7}{4}\right)^2 \\
+    u^2 + \frac{7}{2}\,u + \frac{49}{16} &= \frac{(4 u + 7)^2}{16}\,.
+  \end{align*}
+  Daraus folgt
+  \[
+    16 u^2 + 56 u + 49 = (4 u + 7)^2\,. \qquad\qquad \text{Nachprüfen!}
+  \]
+
+  \item \aufgabentext{Der Ausdruck $a b x^2 - (a^2 + b^2) x + a b$ soll in Linearfaktoren zerlegt werden.}
+  \loesung Es ist
+  \[
+    a b x^2 - (a^2 + b^2) x + a b = a b \cdot \left(x^2 - \frac{a^2 + b^2}{a b} \cdot x + 1\right)\,.
+  \]
+  Die quadratische Gleichung
+  \[
+    x^2 - \frac{a^2 + b^2}{a b} \cdot x + 1 = 0
+  \]
+  besitzt die Lösungen
+  \[
+    x_1 = \frac{a}{b} \qquad\text{und}\qquad x_2 = \frac{b}{a}\,,
+  \]
+  so daß
+  \[
+    x^2 - \frac{a^2 + b^2}{a b} \cdot x + 1 = \left(x - \frac{a}{b}\right)\left(x - \frac{b}{a}\right)
+  \]
+  ist. Daraus folgt
+  \begin{align*}
+    a b x^2 - (a^2 + b^2) x + a b &= a b \left(x - \frac{a}{b}\right)\left(x - \frac{b}{a}\right) = \\
+                                  &= b \cdot \left(x - \frac{a}{b}\right) \cdot a \left(x - \frac{b}{a}\right) \\
+    a b x^2 - (a^2 + b^2) x + a b &= (b x - a)(a x - b)\,. \qquad\qquad \text{Nachprüfen!}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+\begin{aufgabenblock}{248}{262}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $x^2 - 876,16 = 0$
+  \task $9 x^2 - 16 = 0$
+  \task $3 - 4 x^2 = 5 - 6 x^2$
+  \task $a x^2 + 5 x^2 = 2 x^2 - b x^2$
+  \task $49 x^2 + 16 = 0$
+  \task $(7 x - 2)(7 x + 2) = 60$
+  \task!(2) $9(x^2 + 7) = 7(x^2 + 9)$
+  \task!(2) $(2 x - 3)(3 x - 4) - (x - 13)(x - 4) = 40$
+  \task $2\sqrt{5 + x} + \sqrt{9 - 3 x} = \sqrt{41 - 3 x}$
+  \task $\sqrt{x + 15} - \sqrt{5 x - 77} = \dfrac{16}{\sqrt{x + 15}}$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $\dfrac{7 x + 5}{7 + 5 x} = \dfrac{9 x - 8}{9 - 8 x}$
+  \task $\dfrac{x^2 - 5 x + 11}{x^2 - 7 x + 83} = \dfrac{5}{7}$
+  \task!(2) $(4 + x)(3 - x)(2 - x) - (x + 2)(x + 3)(x - 4) = 30$
+  \task $\sqrt{x + 4} - \sqrt{x - 4} = \dfrac{x + 1}{\sqrt{x + 4}}$
+  \task $\sqrt{5 + x} - \sqrt{25 - 3 x} = 2\sqrt{5 - x}$
+  \task $\sqrt{a + x} + \sqrt{a - x} = 2\sqrt{a}$
+  \task $\sqrt{a + x} + \sqrt{a - x} = \sqrt{2 a}$
+  \task $\dfrac{x + 1}{x - 1} + \dfrac{x - 1}{x + 1} = \gemischt{3}{1}{3}$
+  \task $(x - 3)^2 = 16$
+  \task $(x - a)^2 = b^2$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $7 x^2 + 3 x = 0$
+  \task $u x^2 - v x = 0$
+  \task $13 x = 8 x^2$
+  \task $3(x + 2)^2 = 5 x^2 + 12$
+  \task $(a + x)(a - x) = a^2 - b x$
+  \task $7 x^2 - \dfrac{5}{3}\,x = 0$
+  \task $\dfrac{a}{b}\,x^2 + \dfrac{b}{a}\,x = 0$
+  \task $14 x^2 - \dfrac{7}{4}\,x = 0$
+  \task $x^2 + 2 p x = 0$
+  \task $\dfrac{4}{5}\,x^2 = -\dfrac{4}{5}\,x$
+\end{tasks}
+
+\aufgabe Bilde die quadratische Ergänzung und schreibe als vollständiges Quadrat:
+\begin{tasks}(4)
+  \task $x^2 - 4 x$
+  \task $x^2 + \dfrac{2}{7}\,x$
+  \task $a^2 - \dfrac{4}{3}\,a$
+  \task $m^2 - 0,6 m$
+  \task $x^2 + 15 x$
+  \task $b^2 - 5 b c$
+  \task $p^2 q^2 - 8 p q r$
+  \task $4 x^2 + 12 x$
+  \task $c^2 + 6,7 c d$
+  \task $9 a^2 - 24 a b$
+\end{tasks}
+
+\aufgabe Löse mit Hilfe der quadratischen Ergänzung:
+\begin{tasks}(2)
+  \task $x^2 + 6 x - 55 = 0$
+  \task $x^2 - 4 x - 21 = 0$
+  \task $x^2 + 22 x + 112 = 0$
+  \task $x^2 - 33 x + 272 = 0$
+  \task $x^2 - 3,6 x + 1,28 = 0$
+  \task $x^2 + 1,8 x + 0,81 = 0$
+  \task $\dfrac{3}{8}\,x^2 - \dfrac{9}{20}\,x + \dfrac{2}{15} = 0$
+  \task $14 = 9 x^2 - 15 x$
+  \task $30 x^2 - 41 x = -13$
+  \task $x^2 - \dfrac{1}{5}\,x = 2,55$
+\end{tasks}
+
+\aufgabe Löse mit Hilfe der Lösungsformel:
+\begin{tasks}(2)
+  \task $x^2 - 6 x + 5 = 0$
+  \task $x^2 + 5 x - 14 = 0$
+  \task $x^2 + 4 x - 5 = 0$
+  \task $x^2 - 1 = 0$
+  \task $x^2 - 4 x - 5 = 0$
+  \task $x^2 - x - 90 = 0$
+  \task $x^2 + 6 x + 5 = 0$
+  \task $x^2 - 28 x + 195 = 0$
+  \task $x^2 + 16 x - 161 = 0$
+  \task $x^2 + 20 x + 19 = 0$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $2 x^2 - 19 x + 9 = 0$
+  \task $16 x^2 + 120 x + 221 = 0$
+  \task $5 x^2 + 87 x - 506 = 0$
+  \task $24 x^2 + 11 x - 105 = 0$
+  \task $5 x^2 + 34 x + 55,35 = 0$
+  \task $16 x^2 - 97 x + 85 = 0$
+  \task $2 x^2 - 6 b x + 5 c x - 15 b c = 0$
+  \task $12 x^2 - x - 6 = 0$
+  \task $5 x^2 - 27 a x + 10 a^2 = 0$
+  \task $17 x^2 - 152 x + 336 = 0$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $0,3 x^2 - 3 x + 6 = 0$
+  \task $\dfrac{4}{3}\,x^2 - 8 x + 11 = 0$
+  \task $3 x^2 - 10 b x + 3 b^2 = 0$
+  \task $\dfrac{1}{2}\,x^2 - \dfrac{5}{2}\,x - 1 = 0$
+  \task $2,5 x^2 - 46 x + 192,5 = 0$
+  \task $\dfrac{1}{3}\,x^2 + 3 x + \dfrac{19}{3} = 0$
+  \task $\sqrt{15}\,x^2 - 5\sqrt{3}\,x + 3\sqrt{5}\,x - 15 = 0$
+  \task $\dfrac{4}{3}\sqrt{5}\,x^2 + \dfrac{4}{3}\sqrt{5}\,x = 5 x + 5$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task!(2) $(x - 4)^2 + (x - 7)^2 = 29$
+  \task!(2) $(x + 4)^2 - (x - 5)^2 - (x - 1)^2 = 14 x - 1$
+  \task!(2) $2(x - 3)^2 - 3(x - 5)^2 - 4(x - 7)^2 - (3 x - 5) = 0$
+  \task!(2) $x^2 - 2 b x - a^2 + b^2 = 0$
+  \task!(2) $x^2 - 4 a x - 4 b x + 3 a^2 + 10 a b + 3 b^2 = 0$
+  \task!(2) $\left(\dfrac{1}{2}\,x - 2\right)^2 + (x - 4)^2 - \left(\dfrac{3}{5}\,x + 1\right)^2 + 4\left(\dfrac{1}{5}\,x - 1\right)^2 = 0$
+  \task $\dfrac{1}{a}\,x^2 - \dfrac{\sqrt{a}}{a}\,x + x - \sqrt{a} = 0$
+  \task $(5 x - 2)(2 - 5 x) - (x - 4)(3 x + 2) = 4 + 5 x$
+  \task!(2) $(2 x + 1)^2 - (2 x - 1)^2 = (-2 x - 1)^2 - 9$
+  \task!(2) $\dfrac{2}{3}\left(x - \dfrac{1}{2}\right)^2 - \dfrac{3}{4}\left(2 x + \dfrac{3}{5}\right)^2 = 0,03$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $\dfrac{5 x - 1}{6 x - 9} - \dfrac{9 x - 4}{8 x + 12} - \dfrac{3 x + 8}{4 x^2 - 9} = \dfrac{1}{2}$
+  \task $\dfrac{2 x + 1}{x - 1} - \dfrac{3 x - 4}{x + 1} = \dfrac{3 x + 3}{x^2 - 1}$
+  \task $1 + \dfrac{8}{x - 4} - \dfrac{16}{x^2 - 16} = 0$
+  \task $\dfrac{5}{6 x} - \dfrac{2 x - 3}{6 x - 4} - \dfrac{3 x^2 - 1}{9 x^2 - 6 x} = \dfrac{1}{6}$
+  \task!(2) $\dfrac{2 x - 1}{x + 3} - \dfrac{1 - x}{x} - \dfrac{3(x - 2)}{x - 1} = 0$
+  \task!(2) $\dfrac{x - a}{x} + \dfrac{3 a^2}{x(a + x)} - \dfrac{x^2}{x^2 + a x} - \dfrac{3 a - x}{x + a} = 0$
+  \task!(2) $\dfrac{2 x - 1}{x + 3} - \dfrac{11}{8 x} - \dfrac{3 x - 12}{4 x + 12} = 1$
+  \task!(2) $\dfrac{x - 8 a}{8 x - 48 a} - \dfrac{2 a x + 5 a^2}{x^2 - 36 a^2} + \dfrac{72 a + 13 x}{24 x + 144 a} = \dfrac{5}{12}$
+  \task $\dfrac{x - 2 a}{2 x - 8 a} = \dfrac{x}{x - 6 a}$
+  \task $\dfrac{x - 3}{2 x + 7} - \dfrac{3 x + 1}{x - 5} = 0$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $1 - \dfrac{8}{x - 4} = \dfrac{5}{3 - x} - \dfrac{8 - x}{x + 2}$
+  \task $\dfrac{x + 1}{4 x} - \dfrac{5 x - 1}{2 x - 4} = \dfrac{8 - x}{3 x^2 - 6 x} - \dfrac{x - 5}{x - 2}$
+  \task!(2) $\dfrac{20 + x}{2 x - 2} - \dfrac{9 x^2 + x + 2}{6 x^2 - 6} = \dfrac{5 - 3 x}{x + 1} - \dfrac{10 - 4 x}{3 x + 3}$
+  \task $\dfrac{2}{x^2 - 4} - \dfrac{1}{x^2 - 2 x} + \dfrac{x - 4}{x^2 + 2 x} = 0$
+  \task $\dfrac{1}{x - 6} + \dfrac{1}{x - 4} = \dfrac{1}{x + 2} + \dfrac{1}{x - 7}$
+  \task!(2) $\dfrac{5}{x^2 - 4} - \dfrac{8}{x^2 - 1} = \dfrac{2}{x^2 - 3 x + 2} - \dfrac{20}{x^2 + 3 x + 2}$
+  \task $\dfrac{8 a^2}{x^2 - a^2} + \dfrac{2 a}{x + a} = -\dfrac{x}{a - x}$
+  \task $\dfrac{x}{a} - \dfrac{1}{b x - a x} + \dfrac{b}{a^2 x - a b x} = \dfrac{2}{a - b}$
+  \task!(2) $a^2 - \dfrac{a^2 - b^2}{2 x - x^2} = \dfrac{b^2(x + 2)}{x - 2}$
+  \task!(2) $\dfrac{1}{a - c} + \dfrac{1}{c x^2 - a x} = \dfrac{d - d x}{a^2 - a c x - a c + c^2 x}$
+\end{tasks}
+
+\aufgabe Löse mit Hilfe des \person{Vieta}schen Wurzelsatzes:
+\begin{tasks}(2)
+  \task $x^2 - 4 x - 21 = 0$
+  \task $x^2 - 7 x - 8 = 0$
+  \task $x^2 - 6 x + 9 = 0$
+  \task $x^2 + x - 72 = 0$
+  \task $x^2 + 9 x + 14 = 0$
+  \task $x^2 + 9 x - 112 = 0$
+  \task $3 x^2 + 6 x + 3 = 0$
+  \task $x^2 - 34 x + 288 = 0$
+  \task $4 x^2 + 40 x + 96 = 0$
+  \task $x^2 - (a - b) x - a b = 0$
+\end{tasks}
+
+\aufgabe Prüfe die Lösungen der folgenden quadratischen Gleichungen mit Hilfe des \person{Vieta}schen Wurzelsatzes auf ihre Richtigkeit:
+\begin{tasks}(1)
+  \task $\makebox[4.5cm][l]{$x^2 + 13 x - 30 = 0$}\makebox[2.8cm][l]{$x_1 = 2$}\;x_2 = -15$
+  \task $\makebox[4.5cm][l]{$x^2 - 29 x - 210 = 0$}\makebox[2.8cm][l]{$x_1 = -6$}\;x_2 = 35$
+  \task $\makebox[4.5cm][l]{$-x^2 + 10 x - 21 = 0$}\makebox[2.8cm][l]{$x_1 = -3$}\;x_2 = -7$
+  \task $\makebox[4.5cm][l]{$x^2 - 4 x + 1 = 0$}\makebox[2.8cm][l]{$x_1 = 2 + \sqrt{3}$}\;x_2 = 2 - \sqrt{3}$
+  \task $\makebox[4.5cm][l]{$5 x^2 - 25 x + 24 = 0$}\makebox[2.8cm][l]{$x_1 = 1$}\;x_2 = 24$
+  \task $\makebox[4.5cm][l]{$12 x^2 + 19 x - 18 = 0$}\makebox[2.8cm][l]{$x_1 = \dfrac{2}{3}$}\;x_2 = -\gemischt{2}{1}{4}$
+  \task $\makebox[4.5cm][l]{$x^2 - 6 x + 3 = 0$}\makebox[2.8cm][l]{$x_1 = 3 + \sqrt{7}$}\;x_2 = 3 - \sqrt{7}$
+  \task $\makebox[4.5cm][l]{$-0,5 x^2 - 3,45 x + 11,16 = 0$}\makebox[2.8cm][l]{$x_1 = 1,8$}\;x_2 = 6,2$
+\end{tasks}
+
+\aufgabe Gib die quadratischen Gleichungen an, die die folgenden Lösungen besitzen:
+\begin{tasks}(2)
+  \task $x_1 = 2$, \quad $x_2 = 5$
+  \task $x_1 = -3$, \quad $x_2 = 7$
+  \task $x_1 = -14$, \quad $x_2 = -11$
+  \task $x_1 = -129$, \quad $x_2 = 3$
+  \task $x_1 = \gemischt{4}{1}{3}$, \quad $x_2 = -\dfrac{5}{6}$
+  \task $x_1 = 7 + \sqrt{2}$, \quad $x_2 = 7 - \sqrt{2}$
+  \task $x_1 = -7,2$, \quad $x_2 = 0,8$
+  \task $x_1 = 2 a$, \quad $x_2 = -\dfrac{1}{3}\,a$
+\end{tasks}
+
+\aufgabe Zerlege die folgenden quadratischen Ausdrücke in Linearfaktoren:
+\begin{tasks}(2)
+  \task $x^2 - 11 x + 24$
+  \task $2 x^2 + 4 x - 70$
+  \task $x^2 + x - 12$
+  \task $6 x^2 + x - 40$
+  \task $\sqrt{2}\,x^2 - 4 x - 30\sqrt{2}$
+  \task $25 x^2 - 378 x + 45$
+  \task $b x^2 + (1 - a b) x - a$
+  \task $15 x^2 + 17 x y - 18 y^2$
+  \task!(2) $x^2 + a x + b x - 2 a^2 - 2 b^2 + 5 a b$
+  \task!(2) $120 x^2 - 100 u x + 6\sqrt{3}\,v x - 120 u^2 + 199\sqrt{3}\,u v - 216 v^2$
+\end{tasks}
+
+\end{aufgabenblock}

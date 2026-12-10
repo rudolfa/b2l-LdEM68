@@ -1,0 +1,260 @@
+% Original S. 259--262: 17. Das Viereck
+\chapter{Das Viereck}\label{chap:viereck}
+
+\section{Allgemeines Viereck}\label{sec:allgemeines_viereck}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein \textbf{Viereck}\index{Viereck} ist ein von vier Strecken, seinen \textbf{Seiten}, begrenztes Stück einer Ebene.
+\end{merksatz}
+
+Vierecke, bei denen sich zwei Seiten kreuzen, sogenannte \emph{verschränkte} Vierecke werden aus diesen Betrachtungen ausgeschlossen.
+
+\emph{Definition:}
+\begin{merksatz}
+Die Verbindungsstrecke zweier nicht benachbarter Eckpunkte heißt \textbf{Diagonale}\index{Diagonale}.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.68\textwidth}
+  \vspace{0pt}
+  \emph{Satz:}
+  \begin{merksatz}
+  Die Winkelsumme im Viereck\index{Winkelsumme!im Viereck} beträgt $360^\circ$.
+  \end{merksatz}
+
+  \textbf{Beweis:} Das Viereck läßt sich durch eine Diagonale in zwei Dreiecke zerlegen. Aus deren Winkelsumme ergibt sich die des Vierecks. In Bild~\ref{fig:bild091} ergibt sich
+  \[
+    \alpha + \beta_1 + \delta_1 = 180^\circ \quad \text{und} \quad \gamma + \beta_2 + \delta_2 = 180^\circ.
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild091}%
+  \includegraphics[width=\linewidth]{figures/scans/bild091.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+Durch Addition beider Gleichungen erhält man
+\[
+  \alpha + \beta + \gamma + \delta = 360^\circ \quad \text{mit} \quad \beta_1 + \beta_2 = \beta \quad \text{und} \quad \delta_1 + \delta_2 = \delta.
+\]
+
+\section{Spezielle Vierecke}\label{sec:spezielle_vierecke}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein Viereck mit \emph{einem} Paar paralleler Seiten heißt \textbf{Trapez}\index{Trapez}. Die Mittelparallele dieser Seiten heißt \emph{Mittellinie} und der Abstand der parallelen Seiten \emph{Höhe} des Trapezes.
+\end{merksatz}
+
+\emph{Satz 1:}
+\begin{merksatz}
+Ein rechtwinkliges Trapez enthält stets zwei rechte Winkel.
+\end{merksatz}
+
+\textbf{Beweis:} In Bild~\ref{fig:bild092} ist
+\begin{align*}
+  \sphericalangle B A D + \sphericalangle C D A &= 180^\circ \qquad \text{(gegenüberliegende Winkel an Parallelen)} \\
+  \text{Aus} \qquad \sphericalangle B A D &= 90^\circ \qquad \text{folgt:} \qquad \sphericalangle C D A = 90^\circ \qquad \text{w.\,z.\,b.\,w.}
+\end{align*}
+
+Durch Umklappung eines rechtwinkligen Trapezes um die Seite, der beide rechte Winkel anliegen, erhält man als Gesamtfigur ein \emph{gleichschenkliges} Trapez.
+
+\emph{Satz 2:}
+\begin{merksatz}
+Im gleichschenkligen Trapez sind beide Winkel an jeder der Parallelen gleich und beide Schenkel gleichlang.
+\end{merksatz}
+
+\noindent
+\begin{minipage}[b]{0.28\textwidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild092}%
+  \includegraphics[width=0.88\linewidth]{figures/scans/bild092.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild093}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild093.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}
+  \centering
+  \refstepcounter{buchbild}\label{fig:bild094}%
+  \includegraphics[width=0.90\linewidth]{figures/scans/bild094.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\textbf{Beweis:} Ergibt sich aus den Symmetrieeigenschaften der Figur in Bild~\ref{fig:bild093}.
+
+\label{sec:parallelogramm}%
+\emph{Definition:}
+\begin{merksatz}
+Ein Viereck mit \emph{zwei} Paaren paralleler Seiten heißt \textbf{Parallelogramm}\index{Parallelogramm}. Als \emph{Höhen} des Parallelogrammes bezeichnet man die Abstände der parallelen Seiten.
+\end{merksatz}
+
+\emph{Satz 3:}
+\begin{merksatz}
+Dreht man ein Dreieck um die Mitte einer Seite als Symmetriezentrum um $180^\circ$, so erhält man ein Parallelogramm.
+\end{merksatz}
+
+\textbf{Beweis:} In Bild~\ref{fig:bild094} ist
+\[
+  \overline{C Z} = \overline{Z B} \qquad \text{und} \qquad \sphericalangle C B A = \sphericalangle B C A'
+\]
+laut Voraussetzung.
+
+Faßt man beide Winkel als Wechselwinkel auf, folgt aus der Umkehrung des Satzes von den Wechselwinkeln:
+\[
+  \overline{C A'} \parallel \overline{A B}
+\]
+Analog beweist man die Parallelität von $\overline{C A}$ und $\overline{A' B}$.
+
+Aus der zentralen Symmetrie des Parallelogrammes $A B A' C$ bezüglich $Z$ in Bild~\ref{fig:bild094} ergeben sich unmittelbar folgende
+
+\emph{Sätze:}
+\begin{merksatz}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.4em,itemsep=1pt,topsep=0pt,start=4]
+  \item Gegenüberliegende Winkel im Parallelogramm sind gleich.
+  \item Gegenüberliegende Seiten im Parallelogramm sind gleich lang.
+  \item Die Diagonalen im Parallelogramm halbieren einander.
+\end{enumerate}
+\end{merksatz}
+
+Satz~5 ist zugleich die Umkehrung der Definition des Parallelogrammes. Auch von den Sätzen~4 und~6 sind die umgekehrten Formulierungen möglich:
+
+\emph{Sätze:}
+\begin{merksatz}
+\begin{enumerate}[label=\arabic*a),leftmargin=1.8em,itemsep=1pt,topsep=0pt]
+  \item[4a)] Ein Viereck, dessen gegenüberliegende Winkel gleich sind, ist ein Parallelogramm.
+  \item[6a)] Ein Viereck, dessen Diagonalen einander halbieren, ist ein Parallelogramm.
+\end{enumerate}
+\end{merksatz}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein Viereck mit \emph{vier gleichlangen Seiten} heißt \textbf{Rhombus}\index{Rhombus}.
+\end{merksatz}
+
+Auf Grund der Definition des Parallelogrammes ist jeder Rhombus also gleichzeitig ein Parallelogramm. Daher behalten die Sätze, die für letzteres gelten, beim Rhombus ihre Gültigkeit. Darüber hinaus gilt:
+
+\emph{Satz 7:}
+\begin{merksatz}
+Die Diagonalen des Rhombus stehen senkrecht aufeinander.
+\end{merksatz}
+
+\textbf{Beweis:} Entsprechend der Definition des Rhombus müßte in Bild~\ref{fig:bild094} gelten:
+\[
+  \overline{A B} = \overline{A C}.
+\]
+Damit wäre das Dreieck $B A C$ gleichschenklig mit $\overline{B C}$ als Basis und $\overline{A Z}$ als Symmetrieachse. Daraus folgt aber
+\[
+  \sphericalangle A Z B = 90^\circ, \qquad \text{w.\,z.\,b.\,w.}
+\]
+
+\emph{Satz 8:}
+\begin{merksatz}
+Beide Diagonalen des Rhombus sind Symmetrieachsen.
+\end{merksatz}
+
+\textbf{Beweis:} Klappt man ein gleichschenkliges Dreieck um seine Basis, so entsteht als Gesamtfigur ein Rhombus. Aus der Symmetrie des gleichschenkligen Dreiecks folgt die doppelte Symmetrie des Rhombus.
+
+Eine Umkehrung des Satzes~7 ist nicht möglich, da ein Viereck, dessen Diagonalen senkrecht aufeinanderstehen, auch ein Drachenviereck sein kann (siehe unten). Satz~8 hingegen läßt sich umkehren:
+
+\emph{Satz 8a:}
+\begin{merksatz}
+Jedes Viereck, dessen Diagonalen Symmetrieachsen sind, ist ein Rhombus.
+\end{merksatz}
+
+\textbf{Beweis:} Aus der doppelten Symmetrie folgt, daß die vier Seiten gleichlang sein müssen.
+
+\emph{Definition:}
+\begin{merksatz}
+Ein Viereck mit vier gleichen Winkeln heißt \textbf{Rechteck}\index{Rechteck}.
+\end{merksatz}
+
+Nach dieser Definition sind erst recht gegenüberliegende Winkel gleich, so daß infolge des Satzes~4a jedes Rechteck gleichzeitig ein Parallelogramm ist und die dort genannten Sätze ihre Gültigkeit behalten. Ferner gilt
+
+\emph{Satz 9:}
+\begin{merksatz}
+Jeder Winkel des Rechtecks beträgt $90^\circ$.
+\end{merksatz}
+
+\textbf{Beweis:} Er ergibt sich aus dem Satz von der Winkelsumme im Viereck und der Definition des Rechtecks.
+
+\emph{Satz 10:}
+\begin{merksatz}
+Die Mittelparallelen des Rechtecks sind Symmetrieachsen.
+\end{merksatz}
+
+\textbf{Beweis:} In Bild~\ref{fig:bild095} sind $A'$ und $D'$ symmetrische Bilder von $A$ und $D$ bezüglich $m$ entsprechend der Ortseigenschaft der Mittelparallelen. Entsprechendes gilt für die Mittelparallele $n$.
+
+\noindent
+\begin{minipage}[t]{0.64\textwidth}
+  \vspace{0pt}
+  \emph{Satz 11:}
+  \begin{merksatz}
+  Die Diagonalen des Rechtecks sind gleichlang.
+  \end{merksatz}
+
+  \textbf{Beweis:} In Bild~\ref{fig:bild095} ist $\overline{A' M}$ das symmetrische Bild von $\overline{A M}$, d.\,h.:
+  \[
+    \overline{A' M} = \overline{A M}
+  \]
+  Ebenso gilt $\overline{D M} = \overline{D' M}$.
+
+  Durch Addition beider Gleichungen erhält man:
+  \[
+    \overline{A' D} = \overline{A D'} \qquad \text{w.\,z.\,b.\,w.}
+  \]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild095}%
+  \includegraphics[width=\linewidth]{figures/scans/bild095.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}
+
+\emph{Definition:}
+\begin{merksatz}
+Ein Rechteck mit vier gleichen Seiten heißt \textbf{Quadrat}\index{Quadrat}.
+\end{merksatz}
+
+Folgende Definition des Quadrates würde das gleiche besagen:
+\begin{merksatz}
+Ein Rhombus mit vier gleichen Winkeln heißt Quadrat.
+\end{merksatz}
+
+Alle Sätze, die für Rhombus und Rechteck gelten, behalten Gültigkeit.
+
+\noindent
+\begin{minipage}[t]{0.68\textwidth}
+  \vspace{0pt}
+  \emph{Definition:}
+  \begin{merksatz}
+  Ein Viereck, in dem \emph{nur eine} Diagonale Symmetrieachse ist, heißt \textbf{Drachenviereck}\index{Drachenviereck}.
+  \end{merksatz}
+
+  \emph{Satz 12:}
+  \begin{merksatz}
+  Die Diagonale des Drachenvierecks, die nicht Symmetrieachse ist, wird durch letztere halbiert und steht auf ihr senkrecht. Das Drachenviereck wird durch zwei verschiedene Paare gleicher Seiten begrenzt (Bild~\ref{fig:bild096}).
+  \end{merksatz}
+
+  \textbf{Beweis:} Er ergibt sich unmittelbar aus der in der Definition genannten Symmetrie.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}
+  \vspace{4pt}\centering
+  \refstepcounter{buchbild}\label{fig:bild096}%
+  \includegraphics[width=\linewidth]{figures/scans/bild096.png}\par
+  \vspace{2pt}
+  \raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{3pt}

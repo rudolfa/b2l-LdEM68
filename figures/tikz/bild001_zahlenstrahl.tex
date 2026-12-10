@@ -1,0 +1,13 @@
+% Bild 1: Zahlenstrahl der natuerlichen Zahlen (Original S. 13)
+\begin{tikzpicture}[x=8.5mm, y=1cm]
+  % Strahl von A (x=0) nach rechts mit Pfeilspitze
+  \draw[lehrgang ray] (0,0) -- (12.2,0);
+  % Offener Anfangspunkt A
+  \node[lehrgang openpt] (A) at (0,0) {};
+  \node[lehrgang label, left=2.5pt of A] {$A$};
+  % Teilpunkte 1 bis 11
+  \foreach \n in {1,...,11} {
+    \draw[lehrgang tick] (\n, 0) -- (\n, -0.14);
+    \node[lehrgang label, below=3pt] at (\n, -0.06) {\n};
+  }
+\end{tikzpicture}

@@ -1,0 +1,876 @@
+% =============================================================================
+% Kapitel 9: Proportionen (S. 170–186)
+% =============================================================================
+\chapter{Proportionen}\label{kap:proportionen}
+
+\section{Begriffserklärungen}
+
+Um zwei Größen $a$ und $b$ miteinander vergleichen zu können, bildet man häufig deren Quotienten $a : b$ $\left(\text{oder in anderer Schreibweise: } \dfrac{a}{b}\right)$ und nennt diesen Quotienten das \textbf{Verhältnis von $\boldsymbol{a}$ zu $\boldsymbol{b}$}\index{Verhältnis}.
+
+Die beiden Größen $a$ und $b$ heißen die \textit{Glieder} des Verhältnisses.
+
+Sind $a$ und $b$ in gleichen Maßeinheiten angegeben, so ist das Verhältnis $a : b$ eine unbenannte Zahl.
+
+\begin{merksatz}
+Da jedes Verhältnis durch einen Bruch dargestellt wird, gelten für die Verhältnisse die gleichen Rechenregeln wie für die Brüche.
+\end{merksatz}
+
+So dürfen z.\,B. die Glieder eines Verhältnisses mit derselben Zahl multipliziert bzw. dividiert werden, ohne daß sich dadurch der Wert des Verhältnisses ändert. (Beispiel: $6 : 8 = 12 : 16 = 3 : 4$ usw.) Es ist jedoch üblich, Verhältnisse durch möglichst \textit{kleine ganze Zahlen} auszudrücken.
+
+\begin{beispiel}[1]
+\aufgabentext{Die Geschwindigkeit des Sputnik~II betrug etwa $8000\text{ m/s}$, während die TU~104 eine Geschwindigkeit von etwa $900\text{ km/h}$ erreicht. In welchem Verhältnis stehen die beiden Geschwindigkeiten zueinander?}
+\loesung Um die beiden Geschwindigkeiten miteinander vergleichen zu können, werden sie zunächst auf gleiche Maßeinheiten gebracht.
+\[
+\text{Es sind}\quad 900\text{ km/h} = \frac{900\,\dfrac{\text{km}}{\text{h}} \cdot 1000\,\dfrac{\text{m}}{\text{km}}}{3600\,\dfrac{\text{s}}{\text{h}}} = 250\,\frac{\text{m}}{\text{s}}\,.
+\]
+Das Verhältnis der beiden Geschwindigkeiten ist damit
+\[
+v_{\text{Sp}} : v_{\text{TU}} = 8000 : 250
+\]
+(gelesen: $v_{\text{Sp}}$ verhält sich zu $v_{\text{TU}}$ wie $8000$ zu $250$).
+
+Kürzt man dieses Verhältnis mit $250$, um auf möglichst kleine ganze Zahlen zu kommen, so ergibt sich
+\[
+v_{\text{Sp}} : v_{\text{TU}} = 32 : 1\,.
+\]
+Sputnik~II war demnach 32mal so schnell wie die TU~104.
+\end{beispiel}
+
+Werden zwei \textit{gleiche Verhältnisse} zu einer Gleichung zusammengefaßt, so entsteht eine \textbf{Verhältnisgleichung}\index{Verhältnisgleichung} oder \textbf{Proportion}\index{Proportion}\footnote{proportio (lat.) Gleichmaß, Ebenmaß.}. So läßt sich z.\,B. aus den beiden gleichen Verhältnissen $1 : 32$ und $250 : 8000$ aus Beispiel~1 die Proportion
+\[
+1 : 32 = 250 : 8000
+\]
+(gelesen: $1$ zu $32$ wie $250$ zu $8000$) aufstellen.
+
+In allgemeiner Form schreibt man eine Proportion
+\begin{equation}\label{eq:proportion}
+\kastenformel{a : b = c : d} \qquad \text{oder} \qquad \kastenformel{\frac{a}{b} = \frac{c}{d}}\,.
+\end{equation}
+
+Dabei werden die einzelnen Glieder nach ihrer Anordnung innerhalb der Proportion wie folgt benannt:
+\begin{center}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Proportion terms
+  \node (a) at (0,0) {$a$};
+  \node at (0.5,0) {$:$};
+  \node (b) at (1.0,0) {$b$};
+  \node at (1.6,0) {$=$};
+  \node (c) at (2.2,0) {$c$};
+  \node at (2.7,0) {$:$};
+  \node (d) at (3.2,0) {$d$};
+
+  % Außenglieder (top)
+  \node (aussen) at (1.6,1.35) {Außenglieder};
+  \draw[->] (aussen.west) -| (a.north);
+  \draw[->] (aussen.east) -| (d.north);
+
+  % Innenglieder (middle top)
+  \node (innen) at (1.6,0.75) {Innenglieder};
+  \draw[->] (1.0,0.52) -- (b.north);
+  \draw[->] (2.2,0.52) -- (c.north);
+
+  % Vorderglieder (bottom left)
+  \node (vorder) at (0.2,-1.05) {Vorderglieder};
+  \draw[->] (a.south) -- (0,-0.82);
+  \draw (c.south) -- (2.2,-0.55) -| (0.7,-0.82);
+
+  % Hinterglieder (bottom right)
+  \node (hinter) at (3.0,-1.05) {Hinterglieder};
+  \draw[->] (d.south) -- (3.2,-0.82);
+  \draw (b.south) -- (1.0,-0.38) -| (2.5,-0.82);
+\end{tikzpicture}
+\end{center}
+
+\section{Rechengesetze für Proportionen}
+
+Da jede Proportion eine Gleichung zwischen zwei Verhältnissen ist, lassen sich alle Proportionen nach den Gesetzen der Gleichungslehre umformen, ohne daß dabei die Gleichheit der beiden Seiten verlorengeht.
+
+Multipliziert man die Proportion $\dfrac{a}{b} = \dfrac{c}{d}$ mit dem Hauptnenner $b\,d$, so tritt an die Stelle der Proportion \eqref{eq:proportion} deren \textbf{Produktgleichung}\index{Produktgleichung}
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:produktgleichung}
+a \cdot d = b \cdot c
+\end{empheq}
+
+\begin{merksatz}
+In jeder Proportion ist das Produkt der Innenglieder gleich dem Produkt der Außenglieder.
+\end{merksatz}
+
+Proportion und zugehörige Produktgleichung sind einander vollkommen \textit{gleichwertig}. Mit Hilfe der Produktgleichung läßt sich die Richtigkeit einer Proportion nachprüfen.
+
+\begin{beispiel}[1]
+\aufgabentext{Zur Proportion $1 : 32 = 250 : 8000$ (vgl. Abschnitt~9.1.) gehört die Produktgleichung}
+\begin{align*}
+1 \cdot 8000 &= 250 \cdot 32 \\
+8000 &= 8000\,.
+\end{align*}
+\textit{Da die Produktgleichung stimmt, muß auch die Proportion richtig sein und umgekehrt.}
+\end{beispiel}
+
+Aus jeder Proportion lassen sich stets neue Proportionen herleiten, die untereinander völlig \textit{gleichwertig} sind. Es gilt nämlich der \textit{Satz}:
+
+\begin{merksatz}
+In jeder Proportion darf man
+\begin{enumerate}[label=\alph*), leftmargin=1.8em, itemsep=1pt, topsep=2pt]
+  \item die Seiten miteinander vertauschen,
+  \item die Innenglieder untereinander vertauschen,
+  \item die Außenglieder untereinander vertauschen,
+  \item die Innenglieder gegen die Außenglieder vertauschen.
+\end{enumerate}
+\end{merksatz}
+
+Aus der Proportion $a : b = c : d$ folgt also durch Vertauschung der Innenglieder: $a : c = b : d$; durch Vertauschung der Außenglieder: $d : b = c : a$ und durch Vertauschung der Innenglieder gegen die Außenglieder: $b : a = d : c$.
+
+Da alle diese Proportionen dieselbe Produktgleichung $ad = bc$ besitzen, sind sie einander gleichwertig.
+
+Daß die beiden Seiten einer Proportion miteinander vertauscht werden dürfen, bedarf keiner weiteren Erläuterung.
+
+Schließlich bestätigt man noch durch die Bildung der Produktgleichung, daß mit der Proportion
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:korrespondierende}
+\begin{gathered}
+a : b = c : d \\
+\text{auch} \\
+\frac{a + b}{b} = \frac{c + d}{d}\,; \qquad \frac{a - b}{b} = \frac{c - d}{d}\,; \qquad \frac{a + b}{a - b} = \frac{c + d}{c - d}
+\end{gathered}
+\end{empheq}
+gelten.
+
+Die hier angeführten Formeln \eqref{eq:korrespondierende} heißen die \textit{Gesetze der korrespondierenden\footnote{correspondere (lat.) entsprechen.} Addition und Subtraktion}\index{Korrespondierende Addition und Subtraktion}.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=2, leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Für die Papierformate gelten folgende Standards:}
+
+  \medskip
+  \begin{center}
+  \begin{tabular}{@{}lcccc@{}}
+    \textit{Klasse} & \textit{Reihe} A & \textit{Reihe} B & \textit{Reihe} C & \textit{Reihe} D \\
+    0 & $841 \cdot 1189$ & $1000 \cdot 1414$ & $917 \cdot 1297$ & $771 \cdot 1090$ \\
+    1 & $594 \cdot 841$  & $707 \cdot 1000$  & $648 \cdot 917$  & $545 \cdot 771$  \\
+    2 & $420 \cdot 594$  & $500 \cdot 707$   & $458 \cdot 648$  & $385 \cdot 545$  \\
+    3 & $297 \cdot 420$  & $353 \cdot 500$   & $324 \cdot 458$  & $272 \cdot 385$  \\
+    4 & $210 \cdot 297$  & $250 \cdot 353$   & $229 \cdot 324$  & $192 \cdot 272$  \\
+    5 & $148 \cdot 210$  & $176 \cdot 250$   & $162 \cdot 229$  & $136 \cdot 192$  \\
+    6 & $105 \cdot 248$  & $125 \cdot 176$   & $114 \cdot 162$  & $96 \cdot 136$   \\
+    7 & $74 \cdot 105$   & $88 \cdot 125$    & $81 \cdot 114$   & $68 \cdot 96$    \\
+    8 & $52 \cdot 74$    & $62 \cdot 88$     & $57 \cdot 81$    & $48 \cdot 68$    \\
+  \end{tabular}
+  \end{center}
+  \medskip
+
+  \textit{Für alle diese Papierformate gilt für die Breite $b$ und Höhe $h$ das Verhältnis $b : h \approx 1 : \sqrt{2}$.}
+
+  \item \textit{Aus der Produktgleichung $3 \cdot 8 = 4 \cdot 6$ lassen sich u.\,a. folgende Proportionen bilden:}
+  \begin{align*}
+    3 : 4 &= 6 : 8 & 3 : 6 &= 4 : 8 & \\
+    8 : 4 &= 6 : 3 & 8 : 6 &= 4 : 3 & \text{\textit{usw.}}
+  \end{align*}
+
+  \item \textit{Die Proportion $\dfrac{2u + 3v}{2u - 3v} = \dfrac{3m + 4n}{3m - 4n}$ läßt sich mit Hilfe des Gesetzes der korrespondierenden Addition und Subtraktion wie folgt vereinfachen:}
+  \begin{align*}
+    \frac{2u + 3v}{2u - 3v} &= \frac{3m + 4n}{3m - 4n} \\
+    \frac{(2u + 3v) + (2u - 3v)}{(2u + 3v) - (2u - 3v)} &= \frac{(3m + 4n) + (3m - 4n)}{(3m + 4n) - (3m - 4n)} \\
+    \frac{4u}{6v} &= \frac{6m}{8n} \\
+    \frac{2u}{3v} &= \frac{3m}{4n}\,.
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+\section{Fortlaufende Proportionen}
+
+Mehrere \textit{gleiche} Verhältnisse, z.\,B. $2 : 3$, $4 : 6$, $6 : 9$, $8 : 12$ usw., können in einer \textbf{fortlaufenden Proportion}\index{Fortlaufende Proportion} zusammengefaßt werden:
+\[
+2 : 3 = 4 : 6 = 6 : 9 = 8 : 12 \qquad \text{oder} \qquad \frac{2}{3} = \frac{4}{6} = \frac{6}{9} = \frac{8}{12}\,.
+\]
+
+Jede fortlaufende Proportion läßt sich in eine Anzahl einfacher Proportionen aufspalten, indem man jeweils zwei Verhältnisse aus der fortlaufenden Proportion herausgreift und diese einander gleichsetzt. So lassen sich aus der obigen fortlaufenden Proportion u.\,a. folgende einfache Proportionen bilden:
+\begin{align*}
+2 : 3 &= 4 : 6 & 2 : 3 &= 6 : 9 & 2 : 3 &= 8 : 12 & 4 : 6 &= 6 : 9 \\
+&& 4 : 6 &= 8 : 12 & 6 : 9 &= 8 : 12
+\end{align*}
+
+Für fortlaufende Proportionen hat sich noch eine andere Schreibweise eingebürgert, und zwar schreibt man die obige fortlaufende Proportion auch in der Form
+\[
+2 : 4 : 6 : 8 = 3 : 6 : 9 : 12\,.
+\]
+
+Dabei werden auf der einen Seite die Vorderglieder, auf der anderen Seite die Hinterglieder der Proportionen in der gleichen Reihenfolge niedergeschrieben. Es ist zu beachten, daß diese letzte Form \textit{eine auf einer Übereinkunft beruhende vereinfachende Schreibweise} der fortlaufenden Proportion ist, und daß diese Schreibweise nicht etwa bedeutet, $2$ durch $4$ zu dividieren, den Quotienten dann durch $6$ usw.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Die beiden Proportionen $a : b = 4 : 5$ und $b : c = 5 : 6$ kann man zu der fortlaufenden Proportion}
+  \[
+  a : b : c = 4 : 5 : 6
+  \]
+  \textit{zusammenfassen.}
+
+  \item \textit{Aus der fortlaufenden Proportion $x : y : z = 3 : 5 : 7$ lassen sich u.\,a. folgende einfache Proportionen bilden:}
+  \[
+  x : y = 3 : 5 \qquad\quad x : z = 3 : 7 \qquad\quad y : z = 5 : 7\,.
+  \]
+
+  \item \textit{Um die Proportionen $u : v = 2 : 3$, $v : w = 5 : 6$ und $w : x = 8 : 11$ als fortlaufende Proportion schreiben zu können, müssen die rechten Seiten der einzelnen Proportionen erst so erweitert werden, daß sie sich aneinander anschließen:}
+  \begin{align*}
+    u : v &= 10 : 15 & && u : v &= 40 : 60 \\
+    v : w &= 15 : 18 & v : w &= 60 : 72 & v : w &= 60 : 72 \\
+    && w : x &= 72 : 99 & w : x &= 72 : 99
+  \end{align*}
+  \[
+  u : v : w : x = 40 : 60 : 72 : 99\,.
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\section{Direkte Proportionalität}
+
+Fährt ein PKW mit der konstanten Geschwindigkeit von $100\text{ km/h}$ auf der Autobahn entlang, so besteht zwischen dem zurückgelegten Weg $s$ und der Zeit $t$ ein Zusammenhang, der in der folgenden Tafel zusammengestellt worden ist.
+
+\tafelkopf{}{tab:tafel2}
+{\footnotesize
+\begin{tabular}{@{}l|*{10}{r}@{}}
+$t$ in s & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+$s$ in m & 27,78 & 55,55 & 83,33 & 111,11 & 138,89 & 166,67 & 194,44 & 222,22 & 250,00 & 277,78 \\
+\end{tabular}}
+
+\medskip
+Zwei zusammengehörige Werte von $t$ und $s$ stehen hier immer \textit{im gleichen Verhältnis} zueinander:
+\[
+27,78\text{ m} : 1\text{ s} = 55,55\text{ m} : 2\text{ s} = 83,33\text{ m} : 3\text{ s} = \dots
+\]
+Allgemein gilt im vorliegenden Falle
+\[
+s : t = c = 27,78\,\frac{\text{m}}{\text{s}}\,.
+\]
+
+Man sagt: Bei konstanter Geschwindigkeit ist der zurückgelegte Weg $s$ \textbf{direkt proportional}\index{Direkte Proportionalität} zur Fahrzeit $t$.
+
+\begin{merksatz}
+Besteht zwischen zwei Größen ein sachlicher Zusammenhang, so spricht man dann von direkter Proportionalität, wenn sich das Verhältnis von jeweils zwei zueinandergehörenden Werten nicht ändert.
+\end{merksatz}
+
+Die direkte Proportionalität zweier Größen wird durch das Zeichen $\sim$ (lies: proportional) ausgedrückt.
+
+Im einführenden Beispiel ist $s \sim t$, da für zwei beliebige zusammengehörige Werte von $s$ und $t$ immer gilt
+\[
+s : t = c \qquad \text{oder} \qquad s = c \cdot t\,.
+\]
+
+Der Faktor $c$ heißt \textbf{Proportionalitätsfaktor}\index{Proportionalitätsfaktor}. (Im Beispiel ist der Proportionalitätsfaktor $c$ die Geschwindigkeit $v = 27,78\,\dfrac{\text{m}}{\text{s}}$.)
+
+Mit $s = c \cdot t$ gilt für zwei zusammengehörige Wertepaare $s_1\,; t_1$ und $s_2\,; t_2$ auch $s_1 = c \cdot t_1$ und $s_2 = c \cdot t_2$, woraus durch Division der beiden Gleichungen
+\[
+s_1 : s_2 = t_1 : t_2
+\]
+folgt. Die direkte Proportionalität der beiden Größen $s$ und $t$ läßt sich demnach auch in dieser Form ausdrücken.
+
+Das einfachste Kennzeichen der direkten Proportionalität ist, daß sich die eine Größe verdoppelt, verdreifacht, \dots, wenn man die andere Größe verdoppelt, verdreifacht, \dots
+
+\begin{beispiele}
+für direkte Proportionalität:
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=3pt]
+  \item \textit{Der Bruttoarbeitslohn $L$ ist direkt proportional der Anzahl $n$ der Arbeitsstunden. Der Proportionalitätsfaktor $c$ ist dabei der Stundenlohn in $\text{MDN/h}$: \quad $L = c \cdot n$}
+
+  \item \textit{Die Ausdehnung einer Feder $\Delta s$ ist der Belastungszunahme $\Delta p$ direkt proportional:}
+  \[
+  \Delta s = c \cdot \Delta p \qquad \text{(\textit{\person{Hooke}sches Gesetz})}
+  \]
+  \anmerkung Der Proportionalitätsfaktor $c$ ist hierbei in gewissen Grenzen abhängig vom Material und von den Abmessungen der Feder.
+
+  \item \textit{Die Saatgutmenge $M_s$ ist direkt proportional der Größe $F$ des zu bestellenden Feldes: $M_s = c \cdot F$.}
+
+  \textit{Proportionalitätsfaktor $c$: benötigte Saatgutmenge in $\dfrac{\text{kg}}{\text{ha}}$.}
+
+  \item \textit{Der Fahrpreis $K$ bei der Eisenbahn ist direkt proportional der Fahrstrecke: $K = c \cdot s$, wobei $c = 0,08\,\dfrac{\text{MDN}}{\text{km}}$ (bei Benutzung der zweiten Klasse Personenzug) ist.}
+
+  \item \textit{Die Masse $m$ eines homogenen Körpers ist direkt proportional seinem Volumen: $m = \varrho \cdot V$, wobei der Proportionalitätsfaktor $\varrho$ die Dichte in $\dfrac{\text{g}}{\text{cm}^3}$ ist.}
+\end{enumerate}
+\end{beispiele}
+
+\section{Umgekehrte Proportionalität}
+
+In der folgenden Tafel sind die Zeiten $t$ in s zusammengestellt, die man benötigt, um eine Strecke $s = 100\text{ m}$ bei bestimmten Geschwindigkeiten zu durchfahren.
+
+\tafelkopf{}{tab:tafel3}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}%
+\begin{tabular}{@{}l|*{12}{r}@{}}
+$v$ in km/h & 10 & 20 & 30 & 40 & 50 & 60 & 70 & 80 & 90 & 100 & 110 & 120 \\
+\hline
+$t$ in s & 36,0 & 18,0 & 12,0 & 9,0 & 7,2 & 6,0 & 5,1 & 4,5 & 4,0 & 3,6 & 3,3 & 3,0 \\
+\end{tabular}}
+
+\medskip
+Da hier die $t$-Werte mit wachsender Geschwindigkeit $v$ immer kleiner werden, kann keine direkte Proportionalität vorliegen.
+
+Dagegen ist in jedem Falle das \textit{Produkt} aus je zwei zusammengehörenden $v$- und $t$-Werten \textit{konstant}:
+\[
+10\,\frac{\text{km}}{\text{h}} \cdot 36,0\text{ s} = 20\,\frac{\text{km}}{\text{h}} \cdot 18,0\text{ s} = 30\,\frac{\text{km}}{\text{h}} \cdot 12,0\text{ s} = 40\,\frac{\text{km}}{\text{h}} \cdot 9,0\text{ s} = \dots
+\]
+Es gilt demnach allgemein
+\[
+v \cdot t = c\,.
+\]
+Man sagt: Die Fahrzeit $t$, die für eine bestimmte Strecke $s$ benötigt wird, ist \textbf{umgekehrt proportional}\index{Umgekehrte Proportionalität} der Geschwindigkeit $v$ und schreibt dafür
+\[
+t \sim \frac{1}{v}\,.
+\]
+
+\begin{merksatz}
+Besteht zwischen zwei Größen ein sachlicher Zusammenhang, so spricht man dann von umgekehrter (oder indirekter) Proportionalität, wenn das Produkt von jeweils zwei zueinander gehörenden Werten sich nicht ändert.
+\end{merksatz}
+
+Sind $t_1\,; v_1$ und $t_2\,; v_2$ zwei zueinander gehörende Wertepaare der obigen Bewegung, so gilt
+\[
+v_1 \cdot t_1 = c \qquad \text{und} \qquad v_2 \cdot t_2 = c\,,
+\]
+woraus durch Gleichsetzen
+\[
+v_1 \cdot t_1 = v_2 \cdot t_2
+\]
+folgt. Demnach läßt sich die umgekehrte Proportionalität im obigen Beispiel auch wie folgt schreiben:
+\[
+v_1 : v_2 = t_2 : t_1
+\]
+
+Das einfachste Kennzeichen der umgekehrten Proportionalität ist, daß sich die eine Größe verdoppelt, verdreifacht usw., wenn man von der anderen Größe die Hälfte, ein Drittel usw. nimmt.
+
+\begin{beispiele}
+für die umgekehrte Proportionalität:
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=3pt]
+  \item \textit{Die Zeit $T$, die für die Fertigstellung einer bestimmten Arbeit benötigt wird, ist (innerhalb bestimmter Grenzen) umgekehrt proportional der Anzahl $n$ der Arbeitskräfte: $T \sim \dfrac{1}{n}$ oder $T \cdot n = \text{const}$.}
+
+  \item \textit{Bei konstanter Spannung $U$ ist die Stromstärke $I$ dem Widerstand $R$ umgekehrt proportional: $I \cdot R = U = \text{const}$. (\person{Ohm}sches Gesetz)}
+
+  \item \textit{Bei konstanter Temperatur ist das Volumen $V$ eines eingeschlossenen Gases dem Druck $p$ umgekehrt proportional: $V \cdot p = \text{const}$.}
+\end{enumerate}
+\end{beispiele}
+
+\section{Proportionen als Bestimmungsgleichungen}
+
+Sind drei Glieder einer Proportion bekannt, so kann man die Proportion als Bestimmungsgleichung für das fehlende vierte Glied auffassen. Dabei kann die unbekannte Größe auch an mehreren Stellen der Proportion auftreten.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Bestimme $x$ aus $3 : x = 5 : 8$!}
+
+  \loesung Produktgleichung $5x = 24$
+  \[
+  \doppelunter{x = 4,8} \qquad\qquad \text{Probe!}
+  \]
+
+  \item \textit{Bestimme $u$ aus $(u + 5) : u = 3 : 2$.}
+
+  \loesung Auch hier führt der Weg über die Produktgleichung zum Ziel. Eleganter ist jedoch die Anwendung des Gesetzes der korrespondierenden Addition und Subtraktion:
+  \begin{align*}
+    \frac{u + 5}{u} &= \frac{3}{2} \\
+    \frac{u + 5 - u}{u} &= \frac{3 - 2}{2} \\
+    \frac{5}{u} &= \frac{1}{2} \\
+    \doppelunter{u = 10} &\qquad\qquad \text{Probe!}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+Proportionen, bei denen die Innenglieder gleich sind, heißen \textit{stetige Proportionen}\index{Stetige Proportion}. Das gemeinsame Innenglied wird \textit{mittlere Proportionale}\index{Mittlere Proportionale} genannt.
+
+\begin{beispiel}[3]
+\aufgabentext{Wie lautet die mittlere Proportionale $m$ der beiden Zahlen $a$ und $b$?}
+\loesung Die mittlere Proportionale $m$ ist definiert durch die Proportion
+\begin{align*}
+  a : m &= m : b\,, \\
+  \text{aus der}\qquad m^2 &= ab \\
+  m &= \pm\sqrt{ab}
+\end{align*}
+folgt.
+\end{beispiel}
+
+Die mittlere Proportionale zweier Zahlen $a$ und $b$ wird auch \textit{geometrisches Mittel}\index{Geometrisches Mittel} dieser beiden Zahlen genannt.
+
+Die Feststellung, daß zwischen verschiedenen Größen einer Aufgabe direkte bzw. umgekehrte Proportionalität herrscht, kann die Lösung der Aufgabe wesentlich erleichtern. Dies zeigt
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., start=4, leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Welche Masse besitzt $1\text{ km}$ eines Drahtes von $120\text{ mm}^2$ Querschnitt, wenn $300\text{ m}$ eines Drahtes aus dem gleichen Material, jedoch mit $50\text{ mm}^2$ Querschnitt die Masse $30,2\text{ kg}$ besitzen.}
+
+  \loesung Überschlag: Da der Draht, dessen Masse gesucht ist, ungefähr die dreifache Länge und den doppelten Querschnitt des Vergleichsdrahtes besitzt, muß etwa die sechsfache Masse herauskommen, also rund $200\text{ kg}$.
+
+  \smallskip
+  \begin{tabular}{@{}l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l@{}}
+    $300\text{ m}$ & Draht & von & $50\text{ mm}^2$ & Querschnitt & besitzen & $30,2\text{ kg}$ Masse. \\[3pt]
+    $1\text{ m}$   & ,,    & ,,  & $50\text{ mm}^2$ & ,,          & besitzt  & $\dfrac{30,2}{300}\text{ kg}$ ,,
+  \end{tabular}
+
+  \smallskip
+  (Direkte Proportionalität zwischen Länge und Masse bei gleichbleibendem Querschnitt.)
+
+  \smallskip
+  $1\text{ m}$ Draht von $1\text{ mm}^2$ Querschnitt besitzt $\dfrac{30,2}{300 \cdot 50}\text{ kg}$ Masse.
+
+  \smallskip
+  (Direkte Proportionalität zwischen Querschnitt und Masse bei gleichbleibender Länge.)
+
+  \smallskip
+  \begin{tabular}{@{}l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l@{\;}l@{}}
+    $1\text{ m}$  & Draht & von & $120\text{ mm}^2$ & Querschnitt & besitzt & $\dfrac{30,2 \cdot 120}{300 \cdot 50}\text{ kg}$ Masse. \\[8pt]
+    $1\text{ km}$ & ,,    & ,,  & $120\text{ mm}^2$ & ,,          & ,,      & $\dfrac{30,2 \cdot 120 \cdot 1000}{300 \cdot 50}\text{ kg}$ ,, \,:
+  \end{tabular}
+  \[
+  m = \frac{30,2 \cdot 120 \cdot 1000}{300 \cdot 50}\text{ kg} = 241,6\text{ kg}
+  \]
+  Die Masse von $1\text{ km}$ Draht mit dem Querschnitt $120\text{ mm}^2$ beträgt also $241,6\text{ kg}$.
+
+  Bei einiger Übung läßt sich der Lösungsansatz für derartige Aufgaben sofort in der endgültigen Form
+  \[
+  m = \frac{30,2\text{ kg} \cdot 120\text{ mm}^2 \cdot 1000\text{ m}}{300\text{ m} \cdot 50\text{ mm}^2}
+  \]
+  niederschreiben.
+
+  \item \textit{Ein Riementrieb besitzt zwei Riemenscheiben mit den Durchmessern $d_1$ und $d_2$, von denen die eine Scheibe die Umdrehungszahl $n_1$ besitzt. Wie groß ist die Umdrehungszahl $n_2$ der zweiten Scheibe? Welche Beziehung besteht zwischen den Umdrehungszahlen und den Durchmessern der Scheiben?\\
+  Zahlenbeispiel: $d_1 = 120\text{ cm}$, $d_2 = 50\text{ cm}$, $n_1 = 150\text{ min}^{-1}$}
+
+  \loesung Der Umfang des ersten Rades ist $u_1 = \pi \cdot d_1$. Da dieses Rad die Umdrehungszahl $n_1$ besitzt, hat es eine Umfangsgeschwindigkeit $v_1 = \pi \cdot d_1 \cdot n_1$. Entsprechend erhält man für die Umfangsgeschwindigkeit des zweiten Rades $v_2 = \pi \cdot d_2 \cdot n_2$.
+
+  Da beide Riemenscheiben durch den Treibriemen miteinander verbunden sind, müssen beide Umfangsgeschwindigkeiten gleich sein:
+  \begin{align*}
+    v_1 &= v_2 \\
+    \pi \cdot d_1 \cdot n_1 &= \pi \cdot d_2 \cdot n_2\,.
+  \end{align*}
+  Dieses Ergebnis läßt sich auch in Form einer Proportion schreiben:
+  \[
+  n_1 : n_2 = d_2 : d_1\,,
+  \]
+  d.\,h., \textit{die Umdrehungszahlen sind umgekehrt proportional zu den Durchmessern der Riemenscheiben}.
+
+  Aus dieser Proportion läßt sich die noch unbekannte Umdrehungszahl der zweiten Scheibe ermitteln:
+  \[
+  \doppelunter{n_2 = \frac{d_1}{d_2} \cdot n_1}\,.
+  \]
+  Mit den gegebenen Zahlenwerten ergibt sich eine Umdrehungszahl
+  \[
+  n_2 = \frac{120\text{ cm}}{50\text{ cm}} \cdot 150\text{ min}^{-1} = 360\text{ min}^{-1}\,.
+  \]
+
+  \item \textit{Bei einem Zahnradgetriebe greifen zwei Räder mit den Radien $r_1$ und $r_2$ ineinander, von denen das erste $z_1$, das zweite $z_2$ Zähne besitzt. Welche Beziehung läßt sich zwischen den vier Größen $r_1$, $r_2$, $z_1$ und $z_2$ aufstellen?}
+
+  \loesung Die Umfänge der beiden Zahnräder sind
+  \[
+  u_1 = 2\pi r_1 \qquad \text{und} \qquad u_2 = 2\pi r_2\,.
+  \]
+  Teilt man jeden Umfang durch die zugehörige Zähnezahl, so erhält man die Teilkreisteilungen $t_1$ und $t_2$ der beiden Zahnräder:
+  \[
+  t_1 = \frac{2\pi r_1}{z_1} \qquad \text{und} \qquad t_2 = \frac{2\pi r_2}{z_2}\,.
+  \]
+  Bei ineinandergreifenden Zahnrädern müssen die Teilungen gleich sein (warum?); folglich gilt
+  \[
+  \frac{2\pi r_1}{z_1} = \frac{2\pi r_2}{z_2}\,,
+  \]
+  woraus \quad $r_1 : r_2 = z_1 : z_2$ \quad folgt, d.\,h.:
+
+  \textit{bei ineinandergreifenden Zahnrädern verhalten sich die Zähnezahlen direkt proportional zu den Radien.}
+
+  Ähnlich wie im Beispiel~5 läßt sich nachweisen, daß zwischen den Radien (und damit auch den Zähnezahlen) und den Drehzahlen umgekehrte Proportionalität herrscht:
+  \[
+  r_1 : r_2 = n_2 : n_1 \qquad \text{und} \qquad z_1 : z_2 = n_2 : n_1\,.
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\section{Prozentrechnung\protect\footnote{pro centum (lat.) für (vom) Hundert.}}\index{Prozentrechnung}
+
+\subsection{Grundbegriffe}
+
+\textbf{Erklärung:}
+\begin{merksatz}
+Ein Prozent ($1\%$) einer Größe $G$ ist der hundertste Teil von $G$. $p$ Prozent ($p\%$) einer Größe $G$ sind $p$ Hundertstel von $G$.
+\end{merksatz}
+
+Die Größe $G$ wird dabei als \textbf{Grundwert}\index{Grundwert} bezeichnet. Der \textbf{Prozentwert}\index{Prozentwert} $P$ ist ein Teil des Grundwertes. Der \textbf{Prozentsatz}\index{Prozentsatz} $p$ gibt an, wieviel Hundertstel des Grundwertes dem Prozentwert entsprechen. Aus der Erklärung des Prozentsatzes folgt \textit{die für die gesamte Prozentrechnung grundlegende Proportion}
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:prozent}
+p : 100 = P : G
+\end{empheq}
+
+Mit Hilfe dieser Proportion lassen sich alle Prozentrechnungsaufgaben lösen.
+
+\subsection{Berechnung des Prozentsatzes}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Wieviel Prozent von $1250$ sind $148$?}
+
+  \loesung Überschlag mit gerundeten Größen:
+  \[
+  150 : 1200 \approx 0,12\,; \qquad \text{also muß } p \approx 12 \text{ sein.}
+  \]
+  Genauer Wert von $p$:
+  \begin{align*}
+    p : 100 &= P : G \\
+    p &= \frac{100 \cdot P}{G} = \frac{100 \cdot 148}{1250} \\
+    \doppelunter{p = 11,84} &\qquad \text{(Vgl. Überschlag!)}
+  \end{align*}
+  $148$ sind demnach $11,84\%$ von $1250$.
+
+  \item \textit{Während von $1200$ Werkstücken, die der Arbeiter~A anfertigte, $36$ als Ausschuß gewertet wurden, galten von $1400$ Werkstücken, die der Arbeiter~B anfertigte, $49$ als Ausschuß. Welche Leistung ist die bessere?}
+
+  \loesung Um die beiden Leistungen miteinander vergleichen zu können, berechnet man, wieviel Prozent Ausschuß jeder der beiden Arbeiter fabriziert hat:
+  \begin{align*}
+    p_A : 100 &= 36 : 1200 & p_B : 100 &= 49 : 1400 \\
+    p_A &= \frac{3600}{1200} = 3 & p_B &= \frac{4900}{1400} = 3,5
+  \end{align*}
+  Die Leistung des Arbeiters~A ist die bessere, denn er fertigt nur $3\%$ Ausschuß, während B $3,5\%$ Ausschuß fabriziert.
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Berechnung des Prozentwertes}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Wieviel sind $4\%$ von $7248\text{ MDN}$?}
+
+  \loesung $P : 7248 = 4 : 100$
+  \[
+  P = \frac{4 \cdot 7248}{100} = 289,92
+  \]
+  $4\%$ von $7248\text{ MDN}$ sind demnach $289,92\text{ MDN}$.
+
+  \item \textit{Rohbaumwolle wird in Ballen zu etwa $180\text{ kg}$ geliefert. Wieviel $\text{kg}$ Garn kann man aus einem solchen Ballen produzieren, wenn mit $6\%$ Abfall gerechnet werden muß?}
+
+  \loesung Da mit $6\%$ Abfall zu rechnen ist, verbleiben für das Garn noch $94\%$ von den $180\text{ kg}$ eines Ballens.
+  \begin{align*}
+    94 : 100 &= P : 180 \\
+    P &= \frac{94 \cdot 180}{100} = 169,2
+  \end{align*}
+  Aus dem Ballen können mithin $169,2\text{ kg}$ Garn gesponnen werden.
+\end{enumerate}
+\end{beispiele}
+
+Für bestimmte Prozentsätze lassen sich die zugehörigen Prozentwerte sofort angeben:
+
+\smallskip
+{\footnotesize
+\begin{tabular}{@{}r@{\;}l@{\qquad}r@{\;}l@{}}
+$100\%$ & $\entspricht$ Grundwert & $10\%$ & ist ein Zehntel des Grundwertes \\
+$50\%$  & $\entspricht$ Hälfte des Grundwertes & $5\%$ & ,,\quad ,,\quad Zwanzigstel \quad,,\quad ,, \\
+$25\%$  & ist ein Viertel des Grundwertes & $33,3\%$ & ,,\quad ,,\quad Drittel \quad,,\quad ,, \\
+$20\%$  & ,,\quad ,,\quad Fünftel \quad,,\quad ,, & $12,5\%$ & ,,\quad ,,\quad Achtel \quad,,\quad ,, \\
+\end{tabular}}
+\smallskip
+
+\subsection{Berechnung des Grundwertes}
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Im Jahre 1957 studierten an den Hochschulen und Universitäten der DDR $20\ts 550$ Studentinnen. Das sind $31\%$ aller Studierenden. Wie groß war die Anzahl der Studierenden in diesem Jahre?}
+
+  \loesung Überschlag durch gerundete Werte: $31\%$ entspricht rund einem Drittel; also müßten etwa $60\ts 000$ Studierende an den Hochschulen und Universitäten immatrikuliert gewesen sein.
+
+  \rechnung
+  \begin{align*}
+    31 : 100 &= 20\ts 550 : G \\
+    G &= \frac{20\ts 550 \cdot 100}{31} = 66\ts 300
+  \end{align*}
+  Im Jahre 1957 waren demnach $66\ts 300$ Studierende an den Hochschulen und Universitäten der DDR immatrikuliert.
+
+  \item \textit{In einer Produktionsplanung wird einem Industriezweig die Auflage erteilt, im Jahr $108\ts 000$ Stück einer Ware herzustellen. Dies bedeutet eine Steigerung um $181\%$ gegenüber der Jahresproduktion von 1958. Wieviel Stück wurden 1958 hergestellt?}
+
+  \loesung Überschlag mit gerundeten Werten: Da es sich um eine Erhöhung \textit{um} $181\%$ handelt, entspricht die mit $108\ts 000$ angegebene Stückzahl $281\%$ der Jahresproduktion von 1958, das ist rund das Dreifache. 1958 müssen demnach etwa $35\ts 000$ Stück hergestellt worden sein.
+
+  \rechnung
+  \begin{align*}
+    281 : 100 &= 108\ts 000 : G \\
+    G &= \frac{108\ts 000 \cdot 100}{281} \approx 38\ts 400
+  \end{align*}
+  Im Jahre 1958 wurden rund $38\ts 400$ Stück produziert.
+
+  \item \textit{Die Verpackung einer Warensendung wird mit $12\%$ des Bruttogewichtes veranschlagt. Wie groß ist das Bruttogewicht, wenn das Nettogewicht $66\text{ kp}$ beträgt?}
+
+  \loesung Der Überschlag sei dem Leser überlassen.
+
+  Da vom Gesamtgewicht $12\%$ für die Verpackung abgehen, verbleiben für das Nettogewicht noch $88\%$ des Grundwertes; folglich gilt
+  \begin{align*}
+    88 : 100 &= 66\text{ kp} : G \\
+    G &= 75\text{ kp}\,.
+  \end{align*}
+  Das Bruttogewicht beträgt demnach $75\text{ kp}$.
+\end{enumerate}
+\end{beispiele}
+
+\section{Promillerechnung}\index{Promillerechnung}
+
+\textbf{Erklärung:}
+\begin{merksatz}
+Ein Promille ($1\text{\textperthousand}$) einer Größe $G$ ist der tausendste Teil von $G$. $p^*$ Promille einer Größe $G$ sind $p^*$ Tausendstel von $G$.
+\end{merksatz}
+
+Auf Grund dieser Erklärung gilt für die Promillerechnung eine ganz ähnliche \textit{grundlegende Proportion} wie bei der Prozentrechnung, und zwar ist
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:promille}
+p^* : 1000 = P : G
+\end{empheq}
+
+Die Promillerechnung wird meist da angewandt, wo es sich um sehr kleine Prozentsätze handelt.
+
+Jeder Prozentsatz kann in Promille umgerechnet werden und umgekehrt:
+\[
+1\% = 10\text{\textperthousand} \qquad\qquad 1\text{\textperthousand} = 0,1\%
+\]
+
+\begin{beispiel}
+\aufgabentext{Bei einer zwei Stunden nach einem Verkehrsunfall durchgeführten Blutprobe wurden bei einem Kraftfahrer in $120\text{ g}$ Blut $95\text{ mg}$ Alkohol festgestellt. Welche Alkoholkonzentration lag zur Zeit des Unfalls vor, wenn der Körper je Stunde $0,12\text{\textperthousand}$ Alkohol ausscheidet?}
+\loesung $p^* : 1000 = 0,095\text{ g} : 120\text{ g}$
+\[
+p^* = 0,79
+\]
+Zur Zeit der Untersuchung betrug die Alkoholkonzentration demnach $0,79\text{\textperthousand}$. Hinzu kommen weitere $0,24\text{\textperthousand}$, die in der Zeit zwischen Unfall und Untersuchung bereits ausgeschieden worden sind, so daß der Fahrer zur Zeit des Unfalls mit $1,03\text{\textperthousand}$ unter erheblicher Alkoholeinwirkung stand.
+\end{beispiel}
+
+\section{Zinsrechnung}\index{Zinsrechnung}
+
+\textbf{Zinsen}\index{Zinsen} sind ein prozentualer Anteil, den die Sparkassen jedem Sparguthaben nach einer gewissen Zeit gutschreiben. Der Prozentsatz $p$, der bei der Berechnung der Zinsen $Z$ angewendet wird, heißt \textbf{Zinsfuß}\index{Zinsfuß}. Die Sparsumme, die verzinst wird, heißt \textbf{Grundbetrag} $G$.
+
+Da die Zinsrechnung im Prinzip eine Aufgabe der Prozentrechnung ist, werden die \textit{Jahreszinsen} wie in 9.7.1. aus der grundlegenden Proportion
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:jahreszinsen}
+p : 100 = Z : G
+\end{empheq}
+ermittelt.
+
+Zinsen für Bruchteile eines Jahres werden als entsprechende Bruchteile der Jahreszinsen berechnet, wobei unabhängig von der wirklichen Länge des Monats $1\text{ Monat} = 30\text{ Tage}$ und $1\text{ Jahr} = 360\text{ Tage}$ zu setzen sind.
+
+Die Zinsen für mehrere Jahre werden aus den Zinsen für ein Jahr durch Multiplikation mit der Anzahl $t$ der Jahre ermittelt, so daß die Zinsen $Z$ bei einem bestimmten Prozentsatz (Zinsfuß) $p$ proportional zum Grundbetrag $G$ und zur Anzahl $t$ der Jahre sind:
+\begin{empheq}[box=\lehrgangfbox]{equation}\label{eq:zinsformel}
+Z = \frac{G \cdot p \cdot t}{100}
+\end{empheq}
+
+Dabei ist nicht berücksichtigt, daß die nach Ablauf eines Jahres gutgeschriebenen Zinsen ebenfalls wieder verzinst werden. Die dadurch entstehenden tatsächlichen Zinsbeträge können hier nicht berechnet werden. Dies ist eine Aufgabe der Zinseszinsrechnung.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=4pt]
+  \item \textit{Wieviel betragen die jährlichen Zinsen für $1500\text{ MDN}$ bei $3\%$ Verzinsung?}
+
+  \loesung $p : 100 = Z : G$
+  \[
+  Z = \frac{p \cdot G}{100} = \frac{3 \cdot 1500\text{ MDN}}{100} = 45\text{ MDN}
+  \]
+  $1500\text{ MDN}$ bringen bei $3\%$ Verzinsung im Jahre $45\text{ MDN}$ Zinsen.
+
+  \item \textit{Ein Darlehen von $8000\text{ MDN}$ wurde nach $80$ Tagen zurückgezahlt. Wieviel Zinsen sind zu zahlen, wenn es mit $5\%$ verzinst wurde?}
+
+  \loesung Für die Jahreszinsen ergibt sich
+  \begin{align*}
+    5 : 100 &= Z : 8000\text{ MDN} \\
+    Z &= 400\text{ MDN}\,.
+  \end{align*}
+  Die Jahreszinsen betragen $400,\text{--}\text{ MDN}$. Da das Darlehen nur $80$ Tage in Anspruch genommen wurde, sind nur $\dfrac{80}{360}$ dieses Betrages zu zahlen; das sind $88,89\text{ MDN}$.
+
+  \item \textit{Zu welchem Zinsfuß wurde ein Darlehen von $3600\text{ MDN}$ verzinst, wenn nach $8$ Monaten $3720\text{ MDN}$ zurückzuzahlen waren?}
+
+  \loesung Da es sich bei den $120\text{ MDN}$ Zinsen nicht um Jahreszinsen handelt, empfiehlt es sich, von der Zinsformel \eqref{eq:zinsformel} auszugehen:
+  \begin{align*}
+    Z &= \frac{G \cdot p \cdot t}{100} \\
+    p &= \frac{100 \cdot Z}{G \cdot t} = \frac{100 \cdot 120}{3600 \cdot \dfrac{8}{12}} = 5\,.
+  \end{align*}
+  Das Darlehen wurde mit $5\%$ verzinst.
+
+  \item \textit{Wie lange wurde ein Darlehen von $7500\text{ MDN}$ mit $4\%$ verzinst, wenn $7625\text{ MDN}$ zu zahlen waren?}
+
+  \loesung Aus der Zinsformel \eqref{eq:zinsformel} folgt
+  \begin{align*}
+    t &= \frac{100 \cdot Z}{G \cdot p} = \frac{100 \cdot 125}{7500 \cdot 4} \qquad\qquad \text{(Bruch kürzen!)} \\
+    t &= \frac{5}{12}\,.
+  \end{align*}
+  Das Darlehen wurde $5$ Monate ausgeliehen.
+\end{enumerate}
+\end{beispiele}
+
+% =============================================================================
+% Aufgaben 225 bis 236 (S. 183–186)
+% =============================================================================
+\begin{aufgabenblock}{225}{236}
+\settasks{after-item-skip=1.2pt, before-skip=1pt, after-skip=1pt}
+\renewcommand{\aufgabe}[1][]{%
+  \par\needspace{2.5\baselineskip}\vspace{2.5pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+\aufgabe Gib folgende Verhältnisse in kleinsten ganzen unbenannten Zahlen an:
+\begin{tasks}(4)
+  \task $54 : 81$
+  \task $57 : 38$
+  \task $1196\text{ l} : 299\text{ l}$
+  \task $3,36\text{ m} : 1,4\text{ m}$
+  \task*(2) $10\text{ min } 38\text{ s} : 11\text{ min } 7\text{ s}$
+  \task $\dfrac{2}{3} : \dfrac{4}{5}$
+  \task $\gemischt{8}{1}{4} : \gemischt{5}{1}{2}$
+  \task*(2) $4,13\text{ ms}^{-1} : 4,72\text{ ms}^{-1}$
+  \task $3,87\text{ hl} : 473\text{ l}$
+  \task $2,64\text{ kg} : 2970\text{ g}$
+\end{tasks}
+
+\aufgabe Bilde aus jeder der folgenden Gleichungen 8 Proportionen:
+\begin{tasks}(3)
+  \task $2 \cdot 9 = 6 \cdot 3$
+  \task $3 \cdot 81 = 9 \cdot 27$
+  \task $3a = 5b$
+  \task $0,3x = 0,7y$
+  \task*(2) $12m \cdot 7n = 21m \cdot 4n$
+  \task $ab = xy$
+  \task $v_1 \sqrt{h_2} = v_2 \sqrt{h_1}$
+  \task*(2) $(a + b)(a - b) = a^2 - b^2$
+  \task $I_1 R_1 = I_2 R_2$
+  \task $s_1 t_2^2 = s_2 t_1^2$
+\end{tasks}
+
+\aufgabe Vereinfache folgende Proportionen durch Kürzen:
+\begin{tasks}(2)
+  \task $v_1 : v_2 = 32 : 48$
+  \task $l_1 : l_2 = 2,66\text{ km} : 1520\text{ m}$
+  \task $i_1 : i_2 = 102\text{ mA} : 0,255\text{ A}$
+  \task $r_1 : r_2 = 3806\text{ mm} : 311,4\text{ cm}$
+  \task $n_1 : n_2 = 693 : 847$
+  \task $t_1 : t_2 = 22,2\text{ s} : 59,2\text{ s}$
+  \task $R_1 : R_2 = 0,4\text{ M}\Omega : 76\text{ k}\Omega$
+  \task $A_1 : A_2 = 4032\text{ ha} : 52,92\text{ km}^2$
+  \task $m_1 : m_2 = 4,41\text{ dt} : 63\text{ kg}$
+  \task $U_1 : U_2 = 220\text{ V} : 220\text{ kV}$
+\end{tasks}
+
+\aufgabe Prüfe die Richtigkeit der folgenden Proportionen:
+\begin{tasks}(2)
+  \task $8 : 15 = 48 : 90$
+  \task $23 : 16 = 254 : 176$
+  \task $33,8 : 11,7 = 5,2 : 1,8$
+  \task $\dfrac{4}{7} : \dfrac{3}{8} = 32 : 21$
+  \task $15,8 : 4,9 = 0,79 : 0,24$
+  \task $555,6 : 231,5 = 93,73 : 36,05$
+  \task $\dfrac{208}{7} : 32 = 34 : \dfrac{221}{7}$
+  \task $\dfrac{25}{3} : 5 = 5 : 3$
+  \task $657,4 : 207,6 = 12,291 : 4,338$
+  \task $\dfrac{88}{7} : 8 = 8 : \dfrac{56}{11}$
+\end{tasks}
+
+\aufgabe Berechne die 4. Proportionale:
+\begin{tasks}(2)
+  \task $9 : 8 = 27 : x$
+  \task $36 : 5x = 9 : 35$
+  \task $0,8x : 4,9 = 7,2 : 3,5$
+  \task $92,4 : 13,2 = 0,75x : 4,5$
+  \task $\dfrac{5a^2b^2}{2c^2d^2} : \dfrac{10ab}{c} = \dfrac{4a}{7cd} : \dfrac{x}{14}$
+  \task $\dfrac{3}{4}a^2 : x = \dfrac{5b}{6a} : \dfrac{2b^2}{3}$
+  \task $\dfrac{12u^2}{7vw} : \dfrac{9uw}{14v^3} = \dfrac{2v}{3u^3w^2} : \dfrac{x}{u^2}$
+  \task $\dfrac{27m^2}{10n^2} : \dfrac{3x}{m} = \dfrac{18m^4}{5n^4} : \dfrac{2m^2}{n}$
+  \task $12,25 : x = x : 4$
+  \task $\dfrac{2,5a^2}{3b} : x = x : \dfrac{5b^5}{6a^4}$
+\end{tasks}
+
+\aufgabe Berechne $x$ unter Verwendung der korrespondierenden Addition und Subtraktion:
+\begin{tasks}(2)
+  \task $24 : x = 17 : (x - 5)$
+  \task $(15 + x) : 8 = x : 5$
+  \task $(x - 27) : 2 = x : 5$
+  \task $(13 + x) : (13 - x) = 5 : 3$
+  \task $(24 - x) : 48 = x : 24$
+  \task $12 : x = 18 : (x + 4)$
+  \task $(15 + x) : (15 - x) = 3 : 2$
+  \task $(26 - x) : 5 = (26 + x) : 8$
+  \task $(3x + 4) : (3x - 4) = 2 : 1$
+  \task $(2x - 7) : 13 = (2x + 7) : 26$
+\end{tasks}
+
+\aufgabe Wieviel Prozent von
+\begin{tasks}(2)
+  \task $120$ sind $30$?
+  \task $6400\text{ MDN}$ sind $704\text{ MDN}$?
+  \task $70\text{ t}$ sind $6,3\text{ t}$?
+  \task $37,5\text{ kg}$ sind $1500\text{ g}$?
+  \task $5\text{ k}\Omega$ sind $400\,\Omega$?
+  \task $3\text{ A}$ sind $72\text{ mA}$?
+  \task $220\text{ kV}$ sind $176\text{ V}$?
+  \task $580\text{ m}$ sind $6,50\text{ m}$?
+  \task $930\text{ hl}$ sind $6000\text{ l}$?
+  \task $495\,^\circ\text{C}$ sind $14,3\,^\circ\text{C}$?
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Von 29 Studierenden einer Ingenieurschulklasse stammen 19 von Arbeitern und Bauern, 6 von Angestellten und 4 von Selbständigen. Wie ist die prozentuale Verteilung?
+  \task Im Rahmen der Durchsetzung des „Grünen Planes“ wurden in Westdeutschland bisher $363\ts 960$ Bauernwirtschaften aufgegeben, und zwar
+
+  \smallskip
+  \begin{tabular}{@{}r@{\;\;}c@{\;\;}c@{\;\;}r@{\;\;}c@{\;\;}c@{\;\;}r@{\;\;}c@{\;\;}r@{\;}l@{}}
+    $137\ts 000$ & von & den & $604\ts 000$ & Betrieben & zwischen & $0,5$ & und & $2$ & ha, \\
+    $166\ts 200$ & ,,  & ,,  & $725\ts 000$ & ,,        & ,,       & $2$   & ,,  & $5$ & ha \quad und \\
+    $60\ts 750$  & ,,  & ,,  & $405\ts 000$ & ,,        & ,,       & $5$   & ,,  & $10$ & ha.
+  \end{tabular}
+  \smallskip
+
+  Bestimme den Prozentsatz der ruinierten Wirtschaften der einzelnen Gruppen!
+  \task Zwei Arbeiter erhalten je $688,\text{--}\text{ MDN}$ monatlichen Bruttolohn. Als Lohnsteuer werden dem älteren, der verheiratet ist und zwei Kinder hat, $67,40\text{ MDN}$, dem jüngeren, der ledig ist, $115,10\text{ MDN}$ abgezogen. Bestimme den Prozentsatz der Lohnsteuer für beide Arbeiter!
+  \task Wieviel Prozent Alkohol besitzt eine Mischung von $165\text{ cm}^3$ Alkohol und $782\text{ cm}^3$ Wasser?
+  \task Ein Arbeiter erhält einen monatlichen Nettolohn von $582,\text{--}\text{ MDN}$ und spart davon $64,\text{--}\text{ MDN}$; ein anderer Arbeiter spart von seinem $755,\text{--}\text{ MDN}$ betragenden Nettolohn monatlich $71,\text{--}\text{ MDN}$. Bestimme den Prozentsatz der beiden Sparbeträge!
+  \task Wieviel Prozent Kristallwasser enthält kristalline Pottasche, wenn $39,120\text{ g}$ einen Glührückstand von $31,044\text{ g}$ ergeben?
+  \task Die Gesamtzahl der Besucher und die Anzahl der Vorstellungen in den Theatern der DDR wuchs von $13\ts 957\ts 800$ in $25\ts 851$ Vorstellungen in der Spielzeit 1950/51 auf $16\ts 020\ts 908$ Besucher in $30\ts 621$ Vorstellungen in der Spielzeit 1959/60. Bestimme den Prozentsatz der Steigerung der Besucherzahl und den der Anzahl der Vorstellungen!
+  \task Eine Kohle enthält $9,75\%$ Feuchtigkeit. Wie groß ist der Aschegehalt der Kohle, bezogen auf die Trockensubstanz, wenn $53,4\text{ mg}$ feuchter Kohle einen Veraschungsrückstand von $2,95\text{ mg}$ ergeben?
+  \task Bestimme die prozentuale Zusammensetzung des Kohlendioxids $\text{CO}_2$ (Atomgewicht von C: $12,01$; von O: $16$)!
+  \task Welche Konzentration erhält man, wenn man $7\text{ kg}$ 60prozentige und $33\text{ kg}$ 10prozentige Salzsäure mischt?
+\end{tasks}
+
+\aufgabe Bestimmung des Prozentwertes. Berechne:
+\begin{tasks}(2)
+  \task $53\%$ von $678\text{ MDN}$
+  \task $122\%$ von $1456\text{ kg}$
+  \task $11,5\%$ von $34\ts 200\text{ t}$
+  \task $41,4\%$ von $6362\text{ ha}$
+  \task $26,4\%$ von $374\text{ m}$
+  \task $17,75\%$ von $484$ Stück
+  \task $8,7\%$ von $912\text{ MDN}$
+  \task $2,4\%$ von $57,2\text{ hl}$
+  \task $0,3\%$ von $156\text{ MW}$
+  \task $181\%$ von $873\ts 000$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Eine Prüfungsarbeit werde bei richtiger Lösung mit 60 Punkten bewertet. Die Noten werden nach folgender Skala festgelegt:
+
+  \smallskip
+  \begin{tabular}{@{}r@{\,\dots\,}r@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}r@{}}
+    0  & $39,9\%$ & der & Gesamtpunktzahl: & Note & 5 \\
+    40 & $54,9\%$ & ,,  & ,,               & ,,   & 4 \\
+    55 & $74,9\%$ & ,,  & ,,               & ,,   & 3 \\
+    75 & $93,9\%$ & ,,  & ,,               & ,,   & 2 \\
+    94 & $100\%$  & ,,  & ,,               & ,,   & 1
+  \end{tabular}
+  \smallskip
+
+  Berechne die zugehörige Punkteskala (gerundet)!
+  \task Drei Landwirtschaftliche Produktionsgenossenschaften haben sich zu einer LPG mit $4163\text{ ha}$ Gesamtfläche zusammengeschlossen; davon sind $47\%$ Ackerland, $28\%$ Wiesen und Weiden, $19\%$ Wald, der Rest Wege, Baugelände und Sumpf. Wie groß sind die einzelnen Anteile?
+  \task An den Fachschulen der DDR studierten 1958 $110\ts 073$ Studenten. 1960 ist ihre Zahl auf $155,64\%$ angewachsen. Wieviele studierten 1960?
+  \task Der Anteil der weiblichen Studierenden von den $66\ts 027$ im Jahre 1959 an den Hochschulen und Universitäten der DDR im Direktstudium immatrikulierten Studenten betrug $32,62\%$. Wieviel Frauen und Mädchen studierten 1959?
+  \task Vier Siemens-Martin-Öfen benötigen eine tägliche Erzmenge von $9200\text{ t}$, woraus $20\%$ Roheisen gewonnen wird. Wie groß wird die tägliche Produktionsleistung, wenn noch zwei weitere Öfen in Betrieb genommen werden?
+\end{tasks}
+
+\aufgabe Berechne den Grundwert:
+\begin{tasks}(2)
+  \task $885\text{ Stück} \entspricht 121\%$
+  \task $140,42\text{ MDN} \entspricht 17\%$
+  \task $690\text{ m} \entspricht 149\%$
+  \task $8117,5\text{ kg} \entspricht 324,7\%$
+  \task $294,528\text{ ha} \entspricht 38,4\%$
+  \task $169,6\text{ MDN} \entspricht 212\%$
+  \task $226,8\text{ MW} \entspricht 189\%$
+  \task $75,69\text{ g} \entspricht 87\%$
+  \task $183\ts 642\text{ Einwohner} \entspricht 254\%$
+  \task $58,11\text{ hl} \entspricht 103,4\%$
+\end{tasks}
+
+\aufgabe Berechne die Zinsen von:
+\begin{tasks}(1)
+  \task $763\ts 500\text{ MDN}$ zu $4,5\%$ in 1 Jahr
+  \task $8953,50\text{ MDN}$ ,, $12\%$ ,, 1 ,,
+  \task $56,80\text{ MDN}$ ,, $4,2\%$ ,, $\dfrac{3}{4}$ ,,
+  \task $7165,50\text{ MDN}$ ,, $\gemischt{7}{1}{3}\%$ ,, $\gemischt{2}{1}{5}$ ,,
+  \task $69\ts 547\text{ MDN}$ ,, $14\%$ ,, 4 Monaten
+  \task $80\text{ MDN}$ ,, $5\%$ ,, 6 ,,
+  \task $250\text{ MDN}$ ,, $4\%$ ,, 2 ,, 12 Tagen
+  \task $240\text{ MDN}$ ,, $2,5\%$ ,, 1 ,, 18 ,,
+  \task $16\ts 200\text{ MDN}$ ,, $3,5\%$ ,, 2 Jahren 3 Monaten 22 Tagen
+  \task $24\text{ MDN}$ ,, $5\%$ ,, 3 ,, 6 ,,
+\end{tasks}
+
+\end{aufgabenblock}

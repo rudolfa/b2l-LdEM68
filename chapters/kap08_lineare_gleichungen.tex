@@ -1,0 +1,1035 @@
+\chapter{Lineare Bestimmungsgleichungen mit einer Unbekannten}
+
+\section{Die verschiedenen Arten von Gleichungen}
+
+Unter einer \textbf{Gleichung}\index{Gleichung} versteht man in der Mathematik die Aussage, daß zwei Ausdrücke \textit{gleich sind}, bzw.\ die Forderung, daß diese Ausdrücke einander \textit{gleich sein sollen}. Das mathematische Zeichen für eine derartige Gleichheit ist das \textit{Gleichheitszeichen} $=$.\index{Gleichheitszeichen}
+
+Die Gleichungen werden eingeteilt in \textit{identische Gleichungen}, \textit{Funktionsgleichungen} und \textit{Bestimmungsgleichungen}.
+
+\textbf{Identische Gleichungen}\index{Gleichung!identische}\index{Identität} (auch \textbf{Identitäten} genannt) sagen \textit{allgemeine mathematische Wahrheiten} aus. So sind z.\,B.
+\begin{align*}
+  &5 + 3 = 3 + 5 \\
+  \text{oder}\qquad &(a + b)^2 = a^2 + 2ab + b^2
+\end{align*}
+identische Gleichungen.
+
+Treten in einer identischen Gleichung allgemeine Zahlensymbole auf, so gilt die Gleichung \textit{für jeden speziellen Wert} dieser Zahlensymbole.
+
+Zuweilen wird bei Identitäten an Stelle des Gleichheitszeichens $=$ das \textit{Identitätszeichen} $\equiv$\index{Identitätszeichen} verwendet. ($\equiv$ wird gelesen: „identisch“ oder „identisch gleich“.)
+
+\textbf{Funktionsgleichungen}\index{Funktionsgleichung}\index{Gleichung!Funktions-} stellen eine \textit{eindeutige Zuordnung von veränderlichen Größen} dar. So sind z.\,B.
+\begin{align*}
+  s &= \frac{1}{2}\,gt^2 && \text{(Fallgesetz)}, \\
+  n_1 : n_2 &= r_2 : r_1 && \text{(Übersetzungsverhältnis bei Zahnrädern)}, \\
+  u &= 2(a + b) && \text{(Umfang eines Rechtecks)}, \\
+  y &= mx + n && \text{(lineare Funktion)}
+\end{align*}
+Funktionsgleichungen.
+
+Treten in einer Funktionsgleichung $n$ Veränderliche auf, so darf man für $n - 1$ Veränderliche innerhalb gewisser, durch die Funktionsgleichung bestimmter Grenzen beliebige Zahlenwerte einsetzen. Die $n$-te Veränderliche kann dann nicht mehr willkürlich gewählt werden, ihr Wert ist durch die Werte der übrigen Veränderlichen und durch die Funktionsgleichung festgelegt.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item \textit{Wählt man im Fallgesetz $s = \dfrac{1}{2}\,gt^2$ für die veränderliche Größe $t$ den Wert $t = 4\,\mathrm{s}$, so ist damit der in $4\,\mathrm{s}$ zurückgelegte Weg durch}
+  \[
+    s = \frac{1}{2} \cdot 9,81\,\mathrm{m \cdot s^{-2}} \cdot (4\,\mathrm{s})^2 = 78,48\,\mathrm{m}
+  \]
+  \textit{eindeutig bestimmt.}
+  \item \textit{Für ein Rechteck mit den Seitenlängen $a = 23,8\,\mathrm{cm}$ und $b = 43,6\,\mathrm{cm}$ ist der Umfang durch}
+  \[
+    u = 2(a + b) = 2 \cdot (23,8 + 43,6)\,\mathrm{cm} = 134,8\,\mathrm{cm}
+  \]
+  \textit{eindeutig festgelegt.}
+\end{enumerate}
+\end{beispiele}
+
+\textbf{Bestimmungsgleichungen}\index{Bestimmungsgleichung}\index{Gleichung!Bestimmungs-} enthalten neben bekannten Größen auch eine oder mehrere \textit{Unbekannte}. So sind z.\,B.
+\[
+  x + 3 = 4 \qquad \text{oder} \qquad z^2 + 2z - 8 = 0
+\]
+Bestimmungsgleichungen.
+
+Eine Bestimmungsgleichung \textit{lösen} heißt, diejenigen Zahlen zu suchen, die für die Unbekannte eingesetzt werden können, so daß die Gleichung zu einer Identität wird. Ein spezieller Wert der Unbekannten, für den die Gleichung erfüllt ist, heißt \textbf{Lösung}\index{Lösung einer Gleichung} oder \textbf{Wurzel}\index{Wurzel!einer Gleichung} der Gleichung.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*., start=3]
+  \item \textit{$x + 3 = 4$ ist eine Bestimmungsgleichung für die Unbekannte $x$. Setzt man in diese Gleichung für $x$ einen willkürlichen Wert ein, so ergibt sich im allgemeinen ein Widerspruch. So erhält man z.\,B.\ für $x = 3$ die Ungleichung $3 + 3 \neq 4$. Dagegen ist für $x = 1$ die gegebene Gleichung erfüllt: $3 + 1 = 4$. $x = 1$ ist damit die Lösung der Gleichung.}
+  \item \textit{$z^2 + 2z - 8 = 0$ ist eine Bestimmungsgleichung für die Unbekannte $z$. Sie besitzt zwei Lösungen: $z_1 = -4$ und $z_2 = 2$; denn es ist}
+  \begin{align*}
+    &(-4)^2 + 2 \cdot (-4) - 8 = 0 \\
+    \textit{und auch}\qquad &2^2 + 2 \cdot 2 - 8 = 0.
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+Aus einer Bestimmungsgleichung wird eine identische Gleichung, wenn man für die Unbekannte die Lösung der Gleichung einsetzt. Davon wird bei der \textit{Probe}\index{Probe} Gebrauch gemacht.
+
+\section{Das Umformen von Gleichungen}
+
+Bezeichnet man die links bzw.\ rechts vom Gleichheitszeichen stehenden Ausdrücke als linke bzw.\ rechte Seite der Gleichung, so kann man die beiden für das Auflösen von Gleichungen nützlichen Sätze formulieren:
+
+\begin{merksatz}
+\begin{enumerate}[leftmargin=1.5em, label=\arabic*., itemsep=1pt, topsep=0pt]
+  \item Eine Gleichung bleibt bestehen, wenn man die beiden Seiten der Gleichung miteinander vertauscht.
+  \item Die Lösung einer Bestimmungsgleichung bleibt erhalten, wenn auf beiden Seiten der Gleichung die gleiche Rechenoperation durchgeführt wird.
+\end{enumerate}
+\end{merksatz}
+
+Satz~1 liefert die einleuchtende Feststellung, daß die Gleichung $a = b$ gleichbedeutend ist mit der Gleichung $b = a$.
+
+Die Gültigkeit des zweiten Satzes soll für die Rechenoperationen erster und zweiter Stufe an einem Beispiel nachgeprüft werden.
+
+Die Gleichung
+\begin{flalign*}
+  &\text{(a)} & 3x - 5 &= 7 &&
+\end{flalign*}
+besitzt die Lösung \qquad $x = 4$. \qquad (Probe!)
+
+Aus dieser Gleichung~(a) lassen sich u.\,a.\ folgende neue Gleichungen bilden:
+\begin{flalign*}
+  && &\text{durch beiderseitige Addition von $3$ die Gleichung} && \\
+  &\text{(b)} & &3x - 2 = 10, && \\
+  && &\text{durch beiderseitige Subtraktion von $3$ die Gleichung} && \\
+  &\text{(c)} & &3x - 8 = 4, && \\
+  && &\text{durch beiderseitige Multiplikation mit $3$ die Gleichung} && \\
+  &\text{(d)} & &9x - 15 = 21 && \\
+  && &\text{und durch beiderseitige Division durch $3$ die Gleichung} && \\
+  &\text{(e)} & &x - \frac{5}{3} = \frac{7}{3}. &&
+\end{flalign*}
+(An Stelle der Zahl $3$ hätte auch jede andere Zahl zur Addition, Subtraktion usw.\ verwendet werden können.)
+
+Alle diese aus der Gleichung~(a) durch \textit{Umformung}\index{Umformen von Gleichungen} hervorgegangenen Gleichungen~(b) bis~(e) besitzen dieselbe Lösung $x = 4$ wie die Ausgangsgleichung~(a).
+
+Inwieweit der zweite Satz auch auf die Rechenarten dritter Stufe angewendet werden darf, ist noch besonders zu untersuchen.
+
+Auch für die Division muß noch eine Einschränkung gemacht werden. Da die \textit{Division durch Null} nicht erlaubt ist (vgl.\ Abschnitt~4.1.5.), darf eine Bestimmungsgleichung nicht ohne weiteres durch die Unbekannte oder durch einen Ausdruck, der die Unbekannte enthält, dividiert werden, denn man weiß ja noch nicht, ob dieser Ausdruck für die vorliegende Gleichung vielleicht den Wert Null annimmt. Man darf erst dann durch einen Ausdruck dividieren, der die Unbekannte enthält, nachdem man sich durch die Probe oder durch andere Überlegungen davon überzeugt hat, daß dieser Ausdruck von Null verschieden ist.
+
+\section{Numerische Lösung von linearen Bestimmungsgleichungen mit einer Unbekannten}
+
+\subsection{Begriff der linearen Bestimmungsgleichung mit einer Unbekannten}
+
+Jede \textbf{lineare Bestimmungsgleichung}\index{Gleichung!lineare}\index{Bestimmungsgleichung!lineare} mit einer Unbekannten $x$ läßt sich auf die \textit{allgemeine Form}
+\[
+  Ax + B = 0 \qquad (A \neq 0)
+\]
+bringen. Sie enthält die Unbekannte $x$ \textit{nur in der ersten}, keinesfalls in einer höheren Potenz.
+
+Lineare Gleichungen werden auch als \textbf{Gleichungen ersten Grades}\index{Gleichung!ersten Grades} bezeichnet, da die Unbekannte in diesen Gleichungen nur in der ersten Potenz auftritt.
+
+Das Glied $Ax$, das die Unbekannte enthält, wird \textit{das lineare Glied} der Gleichung genannt, während das von $x$ freie Glied $B$ \textit{das Absolutglied}\index{Absolutglied} heißt.
+
+Da die linearen Gleichungen nur in den seltensten Fällen unmittelbar in der allgemeinen Form $Ax + B = 0$ gegeben sind, führt man die gegebene Gleichung mit Hilfe der beiden Sätze aus Abschnitt~8.2.\ auf immer einfachere Gleichungen mit derselben Lösung zurück, bis man schließlich auf die leicht zu lösende Form $Ax + B = 0$ kommt.
+
+\subsection{Gleichungen einfachster Form}
+
+Enthält eine lineare Gleichung mit einer Unbekannten auf beiden Seiten sowohl lineare als auch absolute Glieder, so wird die Gleichung zunächst \textit{geordnet}, indem man durch geeignete Additionen und Subtraktionen gleicher Zahlen dafür sorgt, daß die Glieder mit der Unbekannten allein auf der einen Seite, die absoluten Glieder allein auf der anderen Seite der Gleichung stehen. Schließlich wird der nach dem Zusammenfassen bei der Unbekannten verbleibende Zahlenfaktor durch Division beseitigt. Der Rechenvorgang, bei dem die Glieder, die die Unbekannte enthalten, auf eine Seite der Gleichung gebracht werden, wird auch \textit{Isolieren der Unbekannten}\index{Isolieren der Unbekannten} genannt.
+
+\begin{beispiel}[1]
+$8x + 2 = 24 - 3x$
+\loesung Ordnen der Gleichung durch beiderseitige Addition von $3x - 2$:
+\begin{align*}
+  & & 8x + 2 + 3x - 2 &= 24 - 3x + 3x - 2 \\
+  &\text{Zusammenfassen:} & 11x &= 22 \\
+  &\text{Division durch $11$:} & \doppelunter{x} &\doppelunter{\;= 2}
+\end{align*}
+\textbf{Probe:}
+\[
+\begin{array}{r|l}
+  8 \cdot 2 + 2 & 24 - 3 \cdot 2 \\
+  16 + 2 & 24 - 6 \\
+  \multicolumn{2}{c}{18 = 18}
+\end{array}
+\]
+Die Gleichung ist richtig gelöst.
+\end{beispiel}
+
+Die Rechnung sollte beim Lösen einer Gleichung stets so angeordnet werden, daß Gleichheitszeichen unter Gleichheitszeichen steht. Dadurch wird die Rechnung übersichtlicher.
+
+Beim Lösen einer Gleichung geht man von der \textit{Annahme} aus, \textit{daß die gegebene Gleichung eine Lösung besitzt} und führt an der Gleichung mehrere Umformungen durch, bis man schließlich zu einem Ergebnis kommt. Ob dieses Ergebnis auch tatsächlich eine Lösung der Gleichung ist, das zeigt die \textit{Probe}\index{Probe}, die bei keiner Gleichung unterlassen werden sollte.
+
+Dabei ist es unbedingt erforderlich, die \textit{Probe an der Ausgangsgleichung} durchzuführen und nicht an einem besonders einfachen Zwischenglied der Rechnung, da sonst Rechenfehler, die sich im Verlaufe des Rechenganges eingeschlichen haben, möglicherweise nicht entdeckt werden können. Außerdem ist es ratsam, \textit{jede Seite} der Gleichung bei der Probe \textit{für sich} zu vereinfachen, und zwar so lange, bis die Übereinstimmung beider Seiten zu erkennen ist.
+
+Da am Anfang der Probe die Übereinstimmung beider Seiten in den seltensten Fällen überblickt werden kann, wurde an Stelle des Gleichheitszeichens ein senkrechter Strich gezeichnet, der so lange fortgesetzt wird, bis beide Seiten der Proberechnung offensichtlich gleich oder verschieden voneinander sind.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*., start=2]
+  \item $ax + b = bx + a$
+  \loesung Ordnen (beiderseitige Subtraktion von $b$ und $bx$):
+  \begin{align*}
+    & & ax - bx &= a - b \\
+    &\text{$x$ ausklammern:} & x \cdot (a - b) &= a - b \\
+    &\text{Division durch $(a - b)$:} & x &= \frac{a - b}{a - b} \\
+    & & \doppelunter{x} &\doppelunter{\;= 1}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    a \cdot 1 + b & b \cdot 1 + a \\
+    \multicolumn{2}{c}{a + b = b + a}
+  \end{array}
+  \]
+  Die Gleichung ist richtig gelöst.
+
+  \item \aufgabentext{Die Gleichung $ax + b = bx + a$ ist nach $a$ aufzulösen.}
+  \loesung Ordnen (Glieder mit der Unbekannten $a$ auf die linke Seite):
+  \begin{align*}
+    & & ax - a &= bx - b \\
+    &\text{$a$ ausklammern:} & a \cdot (x - 1) &= b \cdot (x - 1) \\
+    &\text{Division durch $x - 1$:} & \doppelunter{a} &\doppelunter{\;= b}
+  \end{align*}
+  \textbf{Probe:} \qquad $bx + b = bx + b$ \qquad Probe stimmt.
+
+  \item \aufgabentext{Die Gleichung
+  \[
+    s - 6a - 7as + 1 = 7b - 7a - 8as + bs - 6b
+  \]
+  ist nach $s$ aufzulösen.}
+  \loesung Ordnen (Glieder mit der Unbekannten $s$ auf die linke Seite):
+  \begin{align*}
+    & & s - 7as + 8as - bs &= 7b - 7a - 6b + 6a - 1 \\
+    &\text{Zusammenfassen:} & s + as - bs &= b - a - 1 \\
+    &\text{$s$ ausklammern:} & s(1 + a - b) &= b - a - 1 \\
+    &\text{Division:} & s &= \frac{b - a - 1}{1 + a - b} = \frac{(-1) \cdot (1 + a - b)}{1 + a - b} \\
+    & & \doppelunter{s} &\doppelunter{\;= -1}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    -1 - 6a + 7a + 1 & 7b - 7a + 8a - b - 6b \\
+    \multicolumn{2}{c}{a = a \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Gleichungen mit Klammerausdrücken}
+
+Bevor geordnet werden kann, sind die Klammern aufzulösen.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item $x - (7x - 69) = 2x - (x - 8) - (6x + 50)$
+  \loesung
+  \begin{align*}
+    &\text{Klammern auflösen:} & x - 7x + 69 &= 2x - x + 8 - 6x - 50 \\
+    &\text{Ordnen:} & x - 7x - 2x + x + 6x &= 8 - 50 - 69 \\
+    &\text{Zusammenfassen:} & -x &= -111 \\
+    &\text{Division durch $-1$:} & \doppelunter{x} &\doppelunter{\;= 111}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    111 - (777 - 69) & 222 - (111 - 8) - (666 + 50) \\
+    111 - 708 & 222 - 103 - 716 \\
+    \multicolumn{2}{c}{-597 = -597}
+  \end{array}
+  \]
+
+  \item $2 \cdot (4 \cdot [6 \cdot (7x - 8) - 5] - 3) - 1 = 241$
+  \loesung Innere Klammer auflösen; beiderseits $1$ addieren:
+  \begin{align*}
+    & & 2 \cdot (4 \cdot [42x - 48 - 5] - 3) &= 242 \\
+    &\text{Innere Klammer zusammenfassen; Division durch $2$:} & & \\
+    & & 4 \cdot [42x - 53] - 3 &= 121 \\
+    &\text{Beiderseits $3$ addieren:} & 4 \cdot (42x - 53) &= 124 \\
+    &\text{Division durch $4$:} & 42x - 53 &= 31 \\
+    &\text{Beiderseits $53$ addieren:} & 42x &= 84 \\
+    &\text{Division durch $42$:} & \doppelunter{x} &\doppelunter{\;= 2}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    2 \cdot (4 \cdot [6 \cdot \underbrace{(7 \cdot 2 - 8)}_{} - 5] - 3) - 1 & 241 \\
+    2 \cdot (4 \cdot \underbrace{[6 \cdot 6 - 5]}_{} - 3) - 1 & 241 \\
+    2 \cdot \underbrace{(4 \cdot 31 - 3)}_{} - 1 & 241 \\
+    2 \cdot 121 - 1 & 241 \\
+    \multicolumn{2}{c}{241 = 241}
+  \end{array}
+  \]
+
+  \item $(a - x)(x - b) = (ab - x)(x - 1)$
+  \loesung Klammern ausmultiplizieren:
+  \begin{align*}
+    & & ax - \cancel{ab} - \cancel{x^2} + bx &= abx - \cancel{ab} - \cancel{x^2} + x \\
+    &\text{Ordnen:} & ax + bx - abx - x &= 0 \\
+    &\text{Ausklammern:} & x(a + b - ab - 1) &= 0 \\
+    & & \doppelunter{x} &\doppelunter{\;= 0}
+  \end{align*}
+  [Bei der Lösung wurde Formel~(6) angewendet.]
+
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    (a - 0)(0 - b) & (ab - 0)(0 - 1) \\
+    a \cdot (-b) & ab \cdot (-1) \\
+    \multicolumn{2}{c}{-ab = -ab \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Bruchgleichungen}
+
+Bei \textbf{Bruchgleichungen}\index{Bruchgleichung}\index{Gleichung!Bruch-} lassen sich die Brüche sofort beseitigen, wenn man beide Seiten der Gleichung mit dem Hauptnenner multipliziert.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item $\dfrac{2x + 9}{4} - \dfrac{12x - 3}{44} = \dfrac{4x + 4}{5} - \dfrac{5x - 4}{55}$
+  \loesung Hauptnenner: $220$. Multiplikation der Gleichung mit $220$ ergibt:
+  \begin{align*}
+    & & 55(2x + 9) - 5(12x - 3) &= 44(4x + 4) - 4(5x - 4) \\
+    &\text{Beseitigung der Klammern:} & & \\
+    & & 110x + 495 - 60x + 15 &= 176x + 176 - 20x + 16 \\
+    &\text{Ordnen:} & 110x - 60x - 176x + 20x &= 176 + 16 - 495 - 15 \\
+    &\text{Zusammenfassen:} & -106x &= -318 \\
+    &\text{Division durch $-106$:} & \doppelunter{x} &\doppelunter{\;= 3}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \dfrac{15}{4} - \dfrac{33}{44} & \dfrac{16}{5} - \dfrac{11}{55} \\[8pt]
+    \dfrac{15}{4} - \dfrac{3}{4} & \dfrac{16}{5} - \dfrac{1}{5} \\[8pt]
+    \multicolumn{2}{c}{3 = 3 \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+
+  \item $\dfrac{x + 4}{x - 4} = \dfrac{x - 1}{x + 1}$
+  \loesung Multiplikation mit dem Hauptnenner $(x - 4)(x + 1)$:
+  \begin{align*}
+    (x + 4)(x + 1) &= (x - 1)(x - 4) \\
+    \cancel{x^2} + 5x + \cancel{4} &= \cancel{x^2} - 5x + \cancel{4} \\
+    10x &= 0 \\
+    \doppelunter{x} &\doppelunter{\;= 0}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \dfrac{+4}{-4} & \dfrac{-1}{+1} \\[6pt]
+    \multicolumn{2}{c}{-1 = -1 \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+
+  \item $\dfrac{3}{1 - x} - \dfrac{2}{1 + x} = \dfrac{31}{1 - x^2}$
+  \loesung Multiplikation mit dem Hauptnenner $(1 + x)(1 - x)$:
+  \begin{align*}
+    3(1 + x) - 2(1 - x) &= 31 \\
+    3 + 3x - 2 + 2x &= 31 \\
+    5x &= 30 \\
+    \doppelunter{x} &\doppelunter{\;= 6}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \dfrac{3}{-5} - \dfrac{2}{7} & \dfrac{31}{-35} \\[8pt]
+    -\dfrac{21}{35} - \dfrac{10}{35} & -\dfrac{31}{35} \\[8pt]
+    \multicolumn{2}{c}{-\dfrac{31}{35} = -\dfrac{31}{35} \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+
+  \item $\dfrac{b + x}{a^2 + 2ab + b^2} + \dfrac{2x}{a} = \dfrac{x - b}{a^2 - b^2} + \dfrac{x + b}{a + b} + \dfrac{x - b}{a - b}$
+  \loesung Hauptnenner:
+  \[
+    (a + b)^2 \cdot (a - b) \cdot a
+  \]
+  Multiplikation mit dem Hauptnenner:
+  \[
+    (b + x) \cdot a \cdot (a - b) + 2x(a + b)^2(a - b) =
+    \left\{
+    \begin{aligned}
+      &(x - b) \cdot a \cdot (a + b) + (x + b) \cdot a \cdot \\
+      &\cdot (a - b) \cdot (a + b) + (x - b) \cdot (a + b)^2 \cdot a
+    \end{aligned}
+    \right.
+  \]
+  Ausmultiplizieren:
+  \[
+    \left.
+    \begin{aligned}
+      a^2 b + a^2 x - ab^2 - abx + 2a^3 x &+ \\
+      + 2a^2 bx - 2ab^2 x - 2b^3 x &
+    \end{aligned}
+    \right\}
+    =
+    \left\{
+    \begin{aligned}
+      &a^2 x + abx - a^2 b - ab^2 + a^3 x - ab^2 x + a^2 b - ab^3 + \\
+      &+ a^3 x + 2a^2 bx + ab^2 x - a^2 b - 2a^2 b^2 - ab^3
+    \end{aligned}
+    \right.
+  \]
+  Zusammenfassen und ordnen:
+  \begin{align*}
+    & & 2a^2 b + 2a^2 b^2 + 2ab^3 &= 2abx + 2ab^2 x + 2b^3 x \\
+    &\text{Ausklammern:} & 2ab(a + ab + b^2) &= 2bx(a + ab + b^2) \\
+    &\text{Division durch $2b(a + ab + b^2)$:} & \doppelunter{x} &\doppelunter{\;= a}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \dfrac{b + a}{(a + b)^2} + \dfrac{2a}{a} & \dfrac{a - b}{a^2 - b^2} + \dfrac{a + b}{a + b} + \dfrac{a - b}{a - b} \\[10pt]
+    \multicolumn{2}{c}{\dfrac{1}{a + b} + 2 = \dfrac{1}{a + b} + 1 + 1 \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Wurzelgleichungen}
+
+\textbf{Wurzelgleichungen}\index{Wurzelgleichung}\index{Gleichung!Wurzel-} sind dadurch gekennzeichnet, daß in ihnen die Unbekannte im Radikanden einer oder mehrerer Wurzeln auftritt.
+
+Um die Glieder, die die Unbekannte enthalten, zusammenfassen zu können, müssen die Wurzeln beseitigt werden. Dies geschieht dadurch, daß beide Seiten der Gleichung (eventuell mehrmals) mit der gleichen Hochzahl potenziert werden.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item $\sqrt{2x + 5} - 5 = 0$
+  \loesung Wenn man beide Seiten der Gleichung sofort quadriert, erhält man:
+  \begin{align*}
+    (\sqrt{2x + 5} - 5)^2 &= 0 \\
+    2x + 5 - 10 \cdot \sqrt{2x + 5} + 25 &= 0 \qquad \text{(Binomische Formel beachten!)}
+  \end{align*}
+  Durch das doppelte Produkt tritt die Wurzel, die beseitigt werden sollte, auch noch nach dem Quadrieren auf.
+
+  Man stellt daher vor dem Quadrieren die Gleichung so um, daß die Wurzel zunächst allein auf einer Seite der Gleichung bleibt:
+  \begin{align*}
+    & & \sqrt{2x + 5} &= 5 \\
+    &\text{Quadrieren:} & 2x + 5 &= 25 \\
+    &\text{Auflösen nach $x$:} & \doppelunter{x} &\doppelunter{\;= 10}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \sqrt{2 \cdot 10 + 5} - 5 & 0 \\
+    \sqrt{25} - 5 & 0 \\
+    \multicolumn{2}{c}{5 - 5 = 0 \qquad \text{Probe stimmt.}}
+  \end{array}
+  \]
+
+  \item $\sqrt{2x + 5} + 5 = 0$
+  \loesung
+  \begin{align*}
+    &\text{Isolieren der Wurzel:} & \sqrt{2x + 5} &= -5 \\
+    &\text{Quadrieren:} & 2x + 5 &= 25 \\
+    &\text{Auflösen nach $x$:} & \doppelunter{x} &\doppelunter{\;= 10}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \sqrt{25} + 5 & 0 \\
+    \multicolumn{2}{c}{5 + 5 \neq 0}
+  \end{array}
+  \]
+  Die Probe stimmt nicht; $x = 10$ ist demnach \textit{keine Lösung} der Gleichung.
+\end{enumerate}
+\end{beispiele}
+
+Trotz des anscheinend einwandfreien Rechenganges erfüllt das Ergebnis $x = 10$ des zweiten Beispieles nicht die gegebene Gleichung. Die Probe zeigt also in diesem Falle, daß die Ausgangsgleichung keine Lösung besitzt.
+
+Die beiden Gleichungen aus Beispiel~1 und~2 unterscheiden sich nur durch das Vorzeichen vor der Zahl~$5$. Durch das Quadrieren aber fällt dieser Vorzeichenunterschied weg, denn es ist ja $(-5)^2 = (+5)^2 = 25$. \textit{Man darf daher aus der Gleichheit zweier Quadrate nicht schließen, daß auch die zugehörigen Grundzahlen gleich sein müssen.} (Das gleiche gilt auch für alle anderen Potenzen mit geradzahligen Hochzahlen.)
+
+Es kann also durchaus wie im Beispiel~2 der Fall eintreten, daß die Gleichung, die durch das Quadrieren entstand, durch das gefundene Ergebnis erfüllt wird, die Ausgangsgleichung dagegen nicht.
+
+Aus diesem Grund gilt der \textit{Satz}:
+
+\begin{merksatz}
+Wird während des Auflösens einer Gleichung mit einer geraden Hochzahl potenziert, so \textit{muß stets} durch die Probe an der Ausgangsgleichung nachgeprüft werden, ob das gefundene Ergebnis auch die Ausgangsgleichung erfüllt, d.\,h.\ Lösung ist.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*., start=3]
+  \item $9 \cdot \sqrt{5x + 1} = 20 + 4 \cdot \sqrt{5x + 1}$
+  \loesung
+  \begin{align*}
+    &\text{Zusammenfassen der gleichen Wurzelglieder:} & 5 \cdot \sqrt{5x + 1} &= 20 \\
+    &\text{Division durch $5$:} & \sqrt{5x + 1} &= 4 \\
+    &\text{Quadrieren:} & 5x + 1 &= 16 \\
+    &\text{Auflösen nach $x$:} & \doppelunter{x} &\doppelunter{\;= 3}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    9 \cdot \sqrt{16} & 20 + 4 \cdot \sqrt{16} \\
+    9 \cdot 4 & 20 + 4 \cdot 4 \\
+    \multicolumn{2}{c}{36 = 20 + 16}
+  \end{array}
+  \]
+  Die Probe stimmt. $x = 3$ ist demnach eine Lösung der Ausgangsgleichung.
+
+  \item $9 \cdot \sqrt{x - 21} + 7 \cdot \sqrt{x + 11} = 0$
+  \loesung Man bringt auf jede Seite der Gleichung eine Wurzel und quadriert dann:
+  \begin{align*}
+    9 \cdot \sqrt{x - 21} &= -7 \cdot \sqrt{x + 11} \\
+    81 \cdot (x - 21) &= 49 \cdot (x + 11) \\
+    \doppelunter{[x} &\doppelunter{\;= 70]}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    9 \cdot \sqrt{49} + 7 \cdot \sqrt{81} & 0 \\
+    \multicolumn{2}{c}{9 \cdot 7 + 7 \cdot 9 \neq 0}
+  \end{array}
+  \]
+  $x = 70$ ist demnach keine Lösung der gegebenen Gleichung. (Aus diesem Grunde wurde das Ergebnis $x = 70$ in Klammern eingeschlossen.)
+
+  \item $\sqrt{9x - 17} - 3 \cdot \sqrt{x - 4} = 1$
+  \loesung Man verteilt die Wurzeln gleichmäßig auf beide Seiten der Gleichung (warum?):
+  \[
+    \sqrt{9x - 17} = 1 + 3 \cdot \sqrt{x - 4}
+  \]
+  und quadriert dann (Binomische Formel beachten!):
+  \[
+    9x - 17 = 1 + 6 \cdot \sqrt{x - 4} + 9(x - 4).
+  \]
+  Damit durch das erneute Quadrieren auch die letzte Wurzel wegfällt, muß sie vorher isoliert werden:
+  \begin{align*}
+    & & 18 &= 6 \cdot \sqrt{x - 4} \\
+    &\text{Kürzen:} & 3 &= \sqrt{x - 4} \\
+    &\text{Quadrieren:} & 9 &= x - 4 \\
+    & & \doppelunter{x} &\doppelunter{\;= 13}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \sqrt{117 - 17} - 3 \cdot \sqrt{13 - 4} & 1 \\
+    \sqrt{100} - 3 \cdot \sqrt{9} & 1 \\
+    \multicolumn{2}{c}{10 - 9 = 1}
+  \end{array}
+  \]
+  $x = 13$ ist Lösung der Gleichung.
+
+  \item $\sqrt{x - 2} + \sqrt{x + 5} - \sqrt{x - 7} - \sqrt{x + 14} = 0$
+  \loesung Gleichmäßige Verteilung der Wurzeln auf beide Seiten:
+  \begin{align*}
+    & & \sqrt{x - 2} + \sqrt{x + 5} &= \sqrt{x - 7} + \sqrt{x + 14}
+  \end{align*}
+  Quadrieren:
+  \[
+    x - 2 + 2 \cdot \sqrt{(x - 2)(x + 5)} + x + 5 = x - 7 + 2 \cdot \sqrt{(x - 7)(x + 14)} + x + 14
+  \]
+  \begin{align*}
+    &\text{Ordnen:} & 2 \cdot \sqrt{x^2 + 3x - 10} - 4 &= 2 \cdot \sqrt{x^2 + 7x - 98} \\
+    &\text{Kürzen:} & \sqrt{x^2 + 3x - 10} - 2 &= \sqrt{x^2 + 7x - 98}
+  \end{align*}
+  Quadrieren:
+  \[
+    x^2 + 3x - 10 - 4 \cdot \sqrt{x^2 + 3x - 10} + 4 = x^2 + 7x - 98
+  \]
+  \begin{align*}
+    &\text{Ordnen:} & 92 - 4x &= 4 \cdot \sqrt{x^2 + 3x - 10} \\
+    &\text{Kürzen:} & 23 - x &= \sqrt{x^2 + 3x - 10} \\
+    &\text{Quadrieren:} & 529 - 46x + x^2 &= x^2 + 3x - 10 \\
+    & & \doppelunter{x} &\doppelunter{\;= 11}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    \sqrt{9} + \sqrt{16} - \sqrt{4} - \sqrt{25} & 0 \\
+    \multicolumn{2}{c}{3 + 4 - 2 - 5 = 0 \qquad x = 11\text{ ist Lösung.}}
+  \end{array}
+  \]
+
+  \item $b \cdot \sqrt[5]{\dfrac{x}{a} - b} = a \cdot \sqrt[5]{a - \dfrac{x}{b}}$
+  \loesung Damit die Wurzeln wegfallen, wird die Gleichung beiderseits in die fünfte Potenz erhoben:
+  \begin{align*}
+    & & b^5 \cdot \left(\frac{x}{a} - b\right) &= a^5 \cdot \left(a - \frac{x}{b}\right) \\
+    & & \frac{b^5 x}{a} - b^6 &= a^6 - \frac{a^5 x}{b} \\
+    &\text{Multiplikation mit dem Hauptnenner $ab$:} & & \\
+    & & b^6 x - ab^7 &= a^7 b - a^6 x \\
+    &\text{Ordnen:} & a^6 x + b^6 x &= a^7 b + ab^7 \\
+    &\text{Ausklammern:} & x \cdot (a^6 + b^6) &= ab(a^6 + b^6) \\
+    & & \doppelunter{x} &\doppelunter{\;= ab}
+  \end{align*}
+  \textbf{Probe:}
+  \[
+  \begin{array}{r|l}
+    b \cdot \sqrt[5]{b - b} & a \cdot \sqrt[5]{a - a} \\
+    \multicolumn{2}{c}{0 = 0 \qquad x = ab\text{ ist Lösung.}}
+  \end{array}
+  \]
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Das Umstellen von Formeln}
+
+Kennt man von einem Stromkreis die Spannung $U$ und den Widerstand $R$, so kann mit Hilfe des \person{Ohm}schen Gesetzes
+\begin{flalign*}
+  &\text{(a)} & U &= R \cdot I &&
+\end{flalign*}
+die Stromstärke $I$ bestimmt werden. Dazu muß die Formel~(a) \textit{nach $I$ „umgestellt“} werden:
+\begin{flalign*}
+  &\text{(b)} & I &= \frac{U}{R} &&
+\end{flalign*}
+Entsprechend würde man bei bekanntem $U$ und $I$ den unbekannten Widerstand $R$ zu
+\begin{flalign*}
+  &\text{(c)} & R &= \frac{U}{I} &&
+\end{flalign*}
+ermitteln können.
+
+Das „\textit{Formelumstellen}“\index{Formelumstellen} ist mithin nichts anderes, als eine gegebene Gleichung (die Formel) nach einer unbekannten Größe aufzulösen.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item \aufgabentext{Die Formel $Vp = V_0 p_0 (1 + \alpha t)$ ist nach $\alpha$ umzustellen.}
+  \loesung
+  \begin{align*}
+    & & V_0 p_0 (1 + \alpha t) &= Vp \\
+    &\text{Ausmultiplizieren:} & V_0 p_0 + V_0 p_0 \alpha t &= Vp \\
+    &\text{Ordnen:} & V_0 p_0 \alpha t &= Vp - V_0 p_0 \\
+    &\text{Auflösen nach $\alpha$:} & \doppelunter{\alpha} &\doppelunter{\;= \frac{Vp - V_0 p_0}{V_0 p_0 t}}
+  \end{align*}
+
+  \item \aufgabentext{Die Formel $I = \dfrac{nU}{nR_i + R_a}$ ist nach $n$ umzustellen.}
+  \loesung
+  \begin{align*}
+    & & I &= \frac{nU}{nR_i + R_a} \\
+    &\text{Nenner beseitigen:} & I(nR_i + R_a) &= nU \\
+    &\text{Ausmultiplizieren:} & InR_i + IR_a &= nU \\
+    &\text{Ordnen:} & IR_a &= nU - nIR_i \\
+    &\text{$n$ ausklammern:} & IR_a &= n(U - IR_i) \\
+    &\text{Auflösen nach $n$:} & \doppelunter{n} &\doppelunter{\;= \frac{IR_a}{U - IR_i}}
+  \end{align*}
+
+  \item \aufgabentext{Die Formel $v = \sqrt{2g(h_1 - h_2)}$ ist nach $h_2$ aufzulösen.}
+  \loesung
+  \begin{align*}
+    & & v &= \sqrt{2g(h_1 - h_2)} \\
+    &\text{Quadrieren:} & v^2 &= 2gh_1 - 2gh_2 \\
+    &\text{Ordnen:} & 2gh_2 &= 2gh_1 - v^2 \\
+    &\text{Auflösen nach $h_2$:} & \doppelunter{h_2} &\doppelunter{\;= \frac{2gh_1 - v^2}{2g}}
+  \end{align*}
+\end{enumerate}
+\end{beispiele}
+
+\subsection{Anwendungen}
+
+Viele Anwendungsaufgaben lassen sich mit Hilfe von Bestimmungsgleichungen lösen. Zur Lösung einer Anwendungsaufgabe (Textgleichung)\index{Textgleichung} empfiehlt es sich, folgenden Weg einzuschlagen:
+\begin{enumerate}[leftmargin=1.6em, label=\alph*), itemsep=1pt, topsep=2pt]
+  \item Feststellung, welche Größe gesucht ist;
+  \item wenn möglich: Überschlag, in welcher Größenordnung das gesuchte Ergebnis sein muß;
+  \item Festlegung einer Benennung der gesuchten Größe;
+  \item Umformung der in der Aufgabenstellung gemachten Angaben über die Beziehungen zwischen den bekannten und den unbekannten Größen in eine mathematische Gleichung (Lösungsansatz);
+  \item Lösung der aufgestellten Bestimmungsgleichung; (dabei werden häufig die auftretenden Maßeinheiten, die vorher in Übereinstimmung zu bringen sind, weggelassen, d.\,h., es wird nur mit reinen Zahlenwerten gerechnet);
+  \item Zusammenfassen des gefundenen Ergebnisses in einem Antwortsatz und
+  \item Überprüfen der Lösung an Hand der Aufgabenstellung.
+\end{enumerate}
+
+Allgemeingültige Regeln für das Aufstellen des Lösungsansatzes lassen sich nicht angeben. Eine Sicherheit im Ansetzen der Gleichungen läßt sich nur durch gründliches Üben erreichen.
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*.]
+  \item \aufgabentext{Die Summe dreier Zahlen, von denen die folgende jeweils um $3$ größer ist als die vorhergehende, ist $63$. Wie heißen die drei Zahlen?}
+  \loesung Die erste der drei Zahlen sei $x$. Da die beiden anderen jeweils um $3$ größer sein sollen, muß die zweite $x + 3$ und die dritte $x + 6$ sein. -- Die Summe der drei Zahlen soll $63$ ergeben, folglich ergibt sich die Gleichung
+  \[
+    x + (x + 3) + (x + 6) = 63,
+  \]
+  woraus \qquad $x = 18$ \qquad folgt.
+
+  Die drei gesuchten Zahlen sind demnach $18$, $21$ und $24$.
+
+  \textbf{Probe:} Jede folgende Zahl ist um $3$ größer als die vorhergehende, die Summe der drei Zahlen ist $18 + 21 + 24 = 63$. Die in der Aufgabenstellung genannten Bedingungen sind demnach alle erfüllt.
+
+  \item \aufgabentext{Unter drei Personen A, B und C sollen $1000\,\text{MDN}$ so verteilt werden, daß A doppelt soviel wie B und B dreimal so viel wie C erhält. Wieviel erhält jede Person?}
+  \loesung C erhält $x\,\text{MDN}$. Dann erhält B $3x\,\text{MDN}$ (dreimal so viel wie C) und A $2 \cdot 3x = 6x\,\text{MDN}$ (doppelt so viel wie B).
+
+  Die drei Anteile müssen zusammen $1000\,\text{MDN}$ ergeben:
+  \begin{align*}
+    6x + 3x + x &= 1000 \\
+    x &= 100
+  \end{align*}
+  \ergebnis C erhält $100\,\text{MDN}$, B $300\,\text{MDN}$ und A $600\,\text{MDN}$.
+
+  Die Probe, ob das gefundene Ergebnis mit den Forderungen der Aufgabe übereinstimmt, sei dem Leser überlassen.
+
+  \item \aufgabentext{$10\,\mathrm{kg}$ einer Legierung aus Silber und Zinn besitzen eine Dichte $\varrho = 9\,\mathrm{kg/dm^3}$. Wieviel Silber und wieviel Zinn enthält die Legierung? ($\varrho_{\mathrm{Ag}} = 10,2\,\mathrm{kg/dm^3}$; $\varrho_{\mathrm{Sn}} = 7,3\,\mathrm{kg/dm^3}$)}
+  \loesung Die Legierung enthält $x\,\mathrm{kg}$ Silber, damit verbleiben dann für das Zinn $(10 - x)\,\mathrm{kg}$.
+  \begin{align*}
+    x\,\mathrm{kg}\text{ Silber besitzen das Volumen} \qquad V_{\mathrm{Ag}} &= \frac{x\,\mathrm{kg}}{\varrho_{\mathrm{Ag}}}, \\
+    (10 - x)\,\mathrm{kg}\text{ Zinn besitzen das Volumen} \qquad V_{\mathrm{Sn}} &= \frac{(10 - x)\,\mathrm{kg}}{\varrho_{\mathrm{Sn}}}, \\
+    10\,\mathrm{kg}\text{ der Legierung besitzen das Volumen} \qquad V &= \frac{10\,\mathrm{kg}}{\varrho}.
+  \end{align*}
+  Das Volumen des Silbers und das des Zinns ergeben zusammen das Volumen der Legierung. Also muß gelten
+  \[
+    \frac{x\,\mathrm{kg}}{\varrho_{\mathrm{Ag}}} + \frac{(10 - x)\,\mathrm{kg}}{\varrho_{\mathrm{Sn}}} = \frac{10\,\mathrm{kg}}{\varrho}.
+  \]
+  Mit den gegebenen Zahlenwerten erhält man
+  \[
+    \frac{x}{10,2} + \frac{10 - x}{7,3} = \frac{10}{9},
+  \]
+  woraus \qquad $x = 6,644$ \qquad folgt.
+  \ergebnis Die Legierung enthält $6,644\,\mathrm{kg}$ Silber und $3,356\,\mathrm{kg}$ Zinn. \qquad Probe!
+
+  \item \aufgabentext{Ein Wasserbehälter kann durch drei Röhren gefüllt werden, und zwar durch die erste allein in $3$, durch die zweite allein in $4$ und durch die dritte allein in $6$ Stunden. In welcher Zeit wird der Behälter gefüllt, wenn alle drei Röhren gleichzeitig laufen?}
+  \loesung Wenn alle drei Röhren gleichzeitig laufen, dauert die Füllung $x$ Stunden.
+
+  Die erste Röhre füllt in $1$ Stunde $\dfrac{1}{3}$ des Behälters,
+
+  die zweite Röhre füllt in $1$ Stunde $\dfrac{1}{4}$ des Behälters und
+
+  die dritte Röhre füllt in $1$ Stunde $\dfrac{1}{6}$ des Behälters.
+
+  Laufen alle drei Röhren gemeinsam, so füllen sie in $1$ Stunde $\dfrac{1}{x}$ des Behälters. Da die Summe der Teilfüllungen von $A$, $B$ und $C$ innerhalb einer Stunde mit der Gesamtfüllung während der gleichen Zeit übereinstimmen muß, ergibt sich die Gleichung
+  \[
+    \frac{1}{3} + \frac{1}{4} + \frac{1}{6} = \frac{1}{x},
+  \]
+  woraus \qquad $x = \dfrac{4}{3}$ \qquad folgt.
+  \ergebnis Wenn alle drei Röhren gemeinsam laufen, dann ist der Behälter in $\dfrac{4}{3}$ Stunden ($= 1$ Stunde, $20$ Minuten) gefüllt. \qquad Probe!
+
+  \item \aufgabentext{Um $7$ Uhr fährt ein LKW mit einer Durchschnittsgeschwindigkeit $v_1 = 40\,\mathrm{km/h}$ nach dem $e = 225\,\mathrm{km}$ entfernten Ort $B$ ab. Ihm fährt von $B$ aus um $8.30$ Uhr ein PKW mit einer Durchschnittsgeschwindigkeit $v_2 = 70\,\mathrm{km/h}$ entgegen. Wann und wo begegnen sich die beiden Fahrzeuge?}
+  \loesung Die Fahrzeuge begegnen sich nach einer gewissen Zeit $t$ nach Abfahrt des LKW. In dieser Zeit $t$ legt der LKW eine Strecke
+  \[
+    s_1 = v_1 \cdot t
+  \]
+  zurück. -- Der PKW fährt $\gemischt{1}{1}{2}$ Stunden später ab als der LKW, also ist er bis zur Begegnung nur $t - 1,5$ Stunden unterwegs. Während dieser Zeit legt er die Strecke
+  \[
+    s_2 = v_2 \cdot (t - 1,5\,\mathrm{h})
+  \]
+  zurück. Da die beiden Fahrzeuge einander entgegenfahren, muß die Summe der Teilstrecken $s_1 + s_2$ gleich der Entfernung $e$ der beiden Orte $A$ und $B$ sein, also
+  \begin{align*}
+    & & s_1 + s_2 &= e \\
+    \text{oder} & & v_1 \cdot t + v_2 \cdot (t - 1,5\,\mathrm{h}) &= e.
+  \end{align*}
+  Mit den gegebenen Zahlenwerten ergibt sich daraus
+  \[
+    40\,\frac{\mathrm{km}}{\mathrm{h}} \cdot t + 70\,\frac{\mathrm{km}}{\mathrm{h}} \cdot (t - 1,5\,\mathrm{h}) = 225\,\mathrm{km},
+  \]
+  woraus \qquad $t = 3\,\mathrm{h}$ \qquad folgt.
+  \ergebnis Die beiden Fahrzeuge treffen sich $3$ Stunden nach der Abfahrt des LKW, also um $10.00$ Uhr. Der Treffpunkt liegt $120\,\mathrm{km}$ von $A$ entfernt. \qquad Probe!
+
+  \item \aufgabentext{In einem Stromkreis mit $24\,\mathrm{V}$ Spannung besitzt ein Zweig $AB$ einen Widerstand $R_1 = 6\,\Omega$. Schaltet man zwischen $A$ und $B$ einen weiteren Widerstand $R_2 = 2\,\Omega$ parallel, so steigt die Stromstärke auf $4\,\mathrm{A}$ an. Wie groß ist der Widerstand des Stromkreises ohne den des Zweiges $AB$?}
+  \loesung Nach dem \person{Ohm}schen Gesetz ist
+  \[
+    U = R \cdot I.
+  \]
+  Dabei setzt sich der Widerstand $R$ zusammen aus dem Widerstand $R_p$ der Parallelschaltung von $R_1$ und $R_2$ sowie aus dem noch unbekannten Widerstand $R_3$ des restlichen Stromkreises.
+
+  Der Widerstand $R_p$ der Parallelschaltung ergibt sich aus
+  \[
+    \frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2} = \frac{1}{6\,\Omega} + \frac{1}{2\,\Omega} = \frac{2}{3} \cdot \frac{1}{\Omega}
+  \]
+  zu \qquad $R_p = \dfrac{3}{2}\,\Omega$.
+
+  Der Gesamtwiderstand des Stromkreises ist demnach
+  \[
+    R = R_p + R_3 = \frac{3}{2}\,\Omega + R_3.
+  \]
+  Setzt man diesen Widerstand für $R$ in das \person{Ohm}sche Gesetz ein, so ergibt sich mit $U = 24\,\mathrm{V}$ und $I = 4\,\mathrm{A}$ die Gleichung
+  \[
+    24\,\mathrm{V} = \left(\frac{3}{2}\,\Omega + R_3\right) \cdot 4\,\mathrm{A},
+  \]
+  aus der sich
+  \[
+    R_3 = \frac{9}{2}\,\Omega = 4,5\,\Omega
+  \]
+  ergibt.
+  \ergebnis Der gesuchte Widerstand beträgt $4,5\,\Omega$. \qquad Probe!
+\end{enumerate}
+\end{beispiele}
+
+\section{Das Rechnen mit Ungleichungen}
+
+Sind $a$ und $b$ zwei beliebige reelle Zahlen, so bedeutet das Zeichen\index{Ungleichung}
+\[
+  a < b,
+\]
+daß die Zahl $a$ kleiner ist als die Zahl $b$.
+
+Das Zeichen $a < b$ wird gelesen: „$a$ kleiner als $b$“. Entsprechend bedeuten:
+\begin{align*}
+  a &\leqq b \quad \text{„$a$ kleiner oder gleich $b$“,} \\
+  a &\geqq b \quad \text{„$a$ größer oder gleich $b$“,} \\
+  a &> b \quad \text{„$a$ größer als $b$“ und} \\
+  a &\neq b \quad \text{„$a$ verschieden von $b$“.}
+\end{align*}
+
+Wird die Zahlengerade in der üblichen Lage gezeichnet, so liegt die kleinere von zwei Zahlen stets links von der größeren. Es ist also beispielsweise
+\[
+  3 < 7, \qquad -10 < -2, \qquad -3 > -7, \qquad +10 > -12.
+\]
+
+Beim Rechnen mit Ungleichungen ist stets äußerste Vorsicht am Platze. Es gelten die folgenden \textit{Regeln}:
+
+\textit{Regel 1:}
+\begin{merksatz}
+Werden die beiden Seiten einer Ungleichung vertauscht, so ist das Ungleichheitszeichen umzukehren.
+\end{merksatz}
+
+Aus $a < b$ folgt demnach $b > a$ und umgekehrt.
+
+Die Regel ist ohne weiteres einzusehen.
+
+\begin{beispiel}[1]
+\textit{Es ist $-3 < +2$ und $+2 > -3$.}
+\end{beispiel}
+
+\textit{Regel 2:}
+\begin{merksatz}
+Eine Ungleichung bleibt bestehen, wenn man auf beiden Seiten die gleiche Zahl addiert bzw.\ subtrahiert.
+\end{merksatz}
+
+Mit $a < b$ ist demnach auch $a \pm c < b \pm c$.
+
+\begin{beispiel}[2]
+\textit{Es ist $-2 < +1$. Daraus folgen u.\,a.}
+\begin{align*}
+  -2 + 3 &< +1 + 3 & &\textit{oder} & -2 - 3 &< +1 - 3 \\
+  1 &< 4 & & & -5 &< -2
+\end{align*}
+\end{beispiel}
+
+\textit{Regel 3:}
+\begin{merksatz}
+Eine Ungleichung bleibt erhalten, wenn man beide Seiten mit der gleichen positiven Zahl multipliziert bzw.\ durch die gleiche positive Zahl dividiert. Multipliziert man (dividiert man) beide Seiten durch die gleiche negative Zahl, so ist das Ungleichheitszeichen umzukehren.
+\end{merksatz}
+
+Es ist also mit $a < b$ auch $ac < bc$, wenn $c > 0$, dagegen
+\[
+  ac > bc, \quad \text{wenn } c < 0.
+\]
+
+\begin{beispiel}[3]
+\textit{Es ist $-4 < +3$.}
+\begin{align*}
+  &\textit{Multiplikation mit } +2: & -8 &< +6; & &\textit{Ungleichheitszeichen bleibt.} \\
+  &\textit{Division durch } +2: & -2 &< +1,5; & &\textit{„ \qquad\qquad\qquad „} \\
+  &\textit{Multiplikation mit } -2: & +8 &> -6; & &\textit{Ungleichheitszeichen ändert sich.} \\
+  &\textit{Division durch } -2: & +2 &> -1,5; & &\textit{„ \qquad\qquad\qquad „ \quad „}
+\end{align*}
+\end{beispiel}
+
+\textit{Regel 4:}
+\begin{merksatz}
+Besitzen beide Seiten einer Ungleichung dasselbe Vorzeichen, so ist das Ungleichheitszeichen umzukehren, wenn man beiderseits den Kehrwert bildet.
+\end{merksatz}
+
+Mit $0 < a < b$ \quad bzw.\ \quad $a < b < 0$ \quad ist demnach $\dfrac{1}{a} > \dfrac{1}{b}$.
+
+\begin{beispiel}[4]
+\begin{enumerate}[leftmargin=1.6em, label=\alph*), itemsep=1pt, topsep=0pt]
+  \item \textit{Es ist $3 < 5$, \qquad aber \quad $\dfrac{1}{3} > \dfrac{1}{5}$.}
+  \item \textit{Es ist $-3 > -5$, \qquad aber \quad $-\dfrac{1}{3} < -\dfrac{1}{5}$.}
+\end{enumerate}
+\end{beispiel}
+
+Für den Fall, daß die beiden Seiten einer Ungleichung verschiedene Vorzeichen besitzen, bleibt das Ungleichheitszeichen bei der Kehrwertbildung erhalten.
+
+\textit{Regel 5:}
+\begin{merksatz}
+Zwei Ungleichungen mit gleichartigen Ungleichheitszeichen dürfen addiert, nicht aber subtrahiert werden.
+\end{merksatz}
+
+Aus $a < b$ und $c < d$ folgt demnach auch $a + c < b + d$, aber nicht unbedingt $a - c < b - d$.
+
+\begin{beispiel}[5]
+\textit{Es ist $-2 < +3$ und $-8 < -2$. Addiert man die beiden Seiten der Ungleichungen, so ergibt sich}
+\begin{align*}
+  (-2) + (-8) &< (+3) + (-2) \\
+  -10 &< +1;
+\end{align*}
+\textit{das Ungleichheitszeichen bleibt erhalten.}
+
+\textit{Subtrahiert man dagegen beide Seiten der Ungleichungen voneinander, so erhielte man links $+6$ und rechts $+5$. Es ist aber $+6 > +5$. Das Ungleichheitszeichen ist in diesem Falle also umzukehren.}
+\end{beispiel}
+
+\textit{Regel 6:}
+\begin{merksatz}
+Mit $a < b$ und $c < d$ ist auch $ac < bd$, wobei $a$ oder $c$ negativ sein kann, während die anderen Zahlen alle positiv sein müssen.
+\end{merksatz}
+
+\begin{beispiele}
+\begin{enumerate}[leftmargin=1.6em, label=\arabic*., start=6]
+  \item \textit{Es ist $-2 < +5$ und $+3 < +4$. Multipliziert man die beiden Seiten der Ungleichungen miteinander, so ergibt sich}
+  \[
+    -6 < +20.
+  \]
+  \textit{Das Ungleichheitszeichen bleibt erhalten.}
+
+  \item \aufgabentext{Für welche Werte von $x$ gilt die Ungleichung $5x - 2 < 2x + 10$?}
+  \loesung Man subtrahiert auf beiden Seiten der Ungleichung $2x - 2$ (Regel~2), damit die Glieder mit der Unbekannten $x$ allein auf einer Seite der Ungleichung stehen:
+  \begin{align*}
+    (5x - 2) - (2x - 2) &< (2x + 10) - (2x - 2) \\
+    3x &< 12
+  \end{align*}
+  Division durch $+3$ ergibt (Regel~3)
+  \[
+    x < 4.
+  \]
+  Wenn es also $x$-Werte gibt, für die die Ungleichung erfüllt ist, dann muß $x < 4$ sein. Die \textit{Probe} muß schließlich noch sichern, daß dies auch tatsächlich der Fall ist. (Der Leser führe die Probe selbst durch!)
+\end{enumerate}
+\end{beispiele}
+
+\begin{aufgabenblock}{213}{224}
+\settasks{after-item-skip=1.0pt, before-skip=1pt, after-skip=1pt}
+\renewcommand{\aufgabe}[1][]{%
+  \par\needspace{2.5\baselineskip}\vspace{2pt}%
+  \if\relax\detokenize{#1}\relax\stepcounter{buchaufgabe}\else\setcounter{buchaufgabe}{#1}\fi
+  \noindent\textbf{\thebuchaufgabe.}\hspace{0.5em}\nopagebreak
+}
+
+\aufgabe
+\begin{tasks}(3)
+  \task $x + 17 = 21$
+  \task $64 + x = 89$
+  \task $x + 35 = 17$
+  \task $14 + 2x = 11 - 7x$
+  \task $5 - x = 2$
+  \task $4x - 13 = 3x$
+  \task $\dfrac{2}{3}x + 5 = \dfrac{3}{4}x - 6$
+  \task $ax + b = c - dx$
+  \task $\dfrac{5}{7}x + \gemischt{4}{1}{9} = \dfrac{37}{9}$
+  \task $9ax - 5a = 6ax + 7a$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task $13 - (5x + 2) + (x - 7) = 8x - 20$
+  \task $5(2u - 3) + (4 - u)3 - 2(u + 7) = (2u - 4) + 2(6 - u)$
+  \task $2[18 - 3(7x - 5)] = 3[5x + 2(9 - 4x)]$
+  \task $51a - 2\{3x + 5[2a - 3(2x - 7a) + 4x] - 3[(5x - 2a) - 2(3x + a)]\} = 72a - 3x$
+  \task $0,3(4 - 5x) - 0,5(6 - 7x) + 0,7(8 - 9x) = 1,1 - 4x$
+  \task $3(5y - 7a) + 5(3b - 7y) = 7(5b - 3a)$
+  \task $a - (a + b)x = (b - a)x - (c + bx)$
+  \task $9[3x - 2(4x + 3) + 7] - 2[5(x + 9) - 6x + 1] = (5 - 8x)3 + 2x$
+  \task $17(2 - 3t) - 8(1 - 7t) = 5(t + 12)$
+  \task $7(2z - 1) - 6(11 - z) = 3(z + 4)$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task $(x - 5)(x - 7) = (x + 4)(x - 9) - 13$
+  \task $(3x - 2)(x + 7) - (4x - 1)(1 + x) = (x - 2)(5 - x)$
+  \task $(x + 4b)(x + 3a + 6b) - 3b(x + 10b) = (x + 6b)(3a + x - 5b) + 4b(a + x + 3b)$
+  \task $(x - a)^2 + (x - b)^2 - (x - a)(x - b) = x^2 + a^2 + b^2$
+  \task $(4t + 3)^2 + (7t - 3)^2 = (8t - 7)^2 + (t + 7)^2$
+  \task $(a + x)(b - x) = (a - x)(b + x)$
+  \task $5u(x + 2v) - 4v(2x - 3u) - 3u(2x - u) + 4v(3x - 10u - 10v) = -64v^2$
+  \task $(3y - 10)(10 + 3y) - (2y + 3)^2 = 5y^2 - 157$
+  \task $(1,2x + 0,56)(0,6x - 0,22) = (0,9x + 0,92)(0,8x - 0,46)$
+  \task $(3z - 5a)(8z - a) - (4z - 3a)(5z - 7a) - (2z - 5a)(2z + a) = 5a^2$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task $\dfrac{x + 1}{15} + \dfrac{2x - 10}{5} = 3 - \dfrac{3x - 16}{3}$
+  \task $1 - \dfrac{3}{5}(2x + 11) = \dfrac{4x - 3}{20} - \dfrac{1}{12}(4x - 5)$
+  \task $\dfrac{5x - 6}{10} - \dfrac{9 - 10x}{14} = \dfrac{3x - 4}{5} - \dfrac{3 - 4x}{7}$
+  \task $\dfrac{7x - 2}{3} - \dfrac{4}{5}(x + 3) + 6 = \dfrac{3(x + 2)}{2}$
+  \task $\dfrac{ax - b^2}{b} + \dfrac{bx - a^2}{a} = \dfrac{a - ab}{b} + \dfrac{b - ab}{a}$
+  \task $\dfrac{a}{x} + b = \dfrac{b}{x} + a$
+  \task $\dfrac{10 + x}{24x} - \dfrac{x + 4}{12x} = 1 - \dfrac{x + 3}{8x}$
+  \task $\dfrac{7}{2x} - \dfrac{8}{3x} + \dfrac{9}{4x} - \dfrac{1}{3} = \dfrac{31 - 7x}{6x}$
+  \task $\dfrac{3a - 5b}{15ab} + \dfrac{a + 7x}{12ax} + \dfrac{5b + 4x}{20bx} + \dfrac{3}{4a} + \dfrac{3}{5b} - \dfrac{4}{3x} = 0$
+  \task $\dfrac{1 + x}{1 - x} = \dfrac{a}{b}$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $\dfrac{x + 4}{7x + 1} = \dfrac{x + 6}{7x + 6}$
+  \task $\dfrac{a - bx}{ax + b} = \dfrac{a}{b}$
+  \task $\dfrac{5x - 1}{2x - 1} - \dfrac{5x + 2}{4x - 2} - \dfrac{4x + 1}{6x - 3} + \dfrac{7x - 2}{8x - 4} = 1$
+  \task $\dfrac{5x + 3}{7x - 9} - \dfrac{4x + 9}{9 - 7x} = 2$
+  \task*(2) $\dfrac{7x - 1}{x - 2} - \dfrac{6x - 3}{3x - 6} + \dfrac{8x - 5}{5x - 10} - \dfrac{9x - 7}{7x - 14} = 0$
+  \task*(2) $\dfrac{x + 3}{x + 1} - \dfrac{2x + 5}{x + 2} - \dfrac{x - 5}{3x + 3} + \dfrac{4x - 3}{3x + 6} = 0$
+  \task*(2) $\dfrac{ax}{a + b} + \dfrac{bx}{a - b} = a^2 + b^2$
+  \task*(2) $\dfrac{2x + 1}{x - 1} + \dfrac{2x + 4}{1 - x} + \dfrac{2x - 9}{x^2 - 1} = \dfrac{4 - 8x}{1 - x^2}$
+  \task*(2) $\dfrac{1}{8 - 4x} - \dfrac{1}{8} - \dfrac{x + 5}{16 - 4x^2} + \dfrac{x}{16 + 8x} = 0$
+  \task*(2) $\dfrac{3x - 5}{x + 2} + \dfrac{7x - 10}{x + 1} + \dfrac{x + 99}{x^2 + 3x + 2} = 10$
+\end{tasks}
+
+\aufgabe Stelle die Formeln um:
+\begin{tasks}(2)
+  \task $p(1 + q) = m$ \hfill nach $q$
+  \task $l_t = l_0(1 + \alpha t)$ \hfill nach $\alpha$
+  \task $Q = Gc(t_1 - t_2)$ \hfill nach $t_2$
+  \task $g = a + (n - 1)d$ \hfill nach $n$
+  \task $s = \dfrac{g}{2}(2t - 1)$ \hfill nach $t$
+  \task $\dfrac{1 + m}{1 - m} = \dfrac{a}{b}$ \hfill nach $m$
+  \task $\dfrac{r + f}{r_1 + a + f} = \dfrac{r}{r_1}$ \hfill nach $f$
+  \task $\dfrac{y - y_1}{y_2 - y_1} = \dfrac{x - x_1}{x_2 - x_1}$ \hfill nach $y$
+  \task $r^2 = s^2 + (r - p)^2$ \hfill nach $r$
+  \task $\dfrac{a - b(a - c)}{a + d} = 1$ \hfill nach $a$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $\sqrt{x} = 13$
+  \task $3\sqrt{4x} - 7 = 0$
+  \task $\dfrac{4}{5}\sqrt{2x + 1} + \dfrac{1}{5} = 1$
+  \task $4\sqrt[3]{6x - 1} + 5 = 0$
+  \task $\sqrt[3]{x - 2} = a + 2$
+  \task $\sqrt[4]{7x + 4} + 3 = 0$
+  \task $\sqrt{19 + \sqrt{3x + 15}} = 5$
+  \task $6\sqrt{4 - x} - 9 = 7 + 2\sqrt{4 - x}$
+  \task $\sqrt{85 - 4\sqrt{19x + 5}} = 3\sqrt{5}$
+  \task $5\sqrt{2x + 7} = \sqrt{50x + 175}$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(2)
+  \task $4\sqrt{x + 3} - 3\sqrt{x + 10} = 0$
+  \task $\sqrt{x - 1} + \sqrt{x + 8} = 9$
+  \task $\sqrt{x + 7} - \sqrt{x - 5} - 2 = 0$
+  \task $\sqrt{x - 3} - 1 = \sqrt{x - 10}$
+  \task $\sqrt{4x + 5} + 2\sqrt{x - 3} = 17$
+  \task $\sqrt{x + 5} + \sqrt{x} - \sqrt{4x + 9} = 0$
+  \task $3\sqrt{x + 2} - 2\sqrt{x - 13} = 5\sqrt{x - 10}$
+  \task $\sqrt{x + 2} - \sqrt{x - 9} = \sqrt{x - 18} - \sqrt{x - 25}$
+  \task*(2) $\sqrt{5x + 1 + 2\sqrt{6x - 5}} - \sqrt{6x - 5} - 1 = 0$
+  \task*(2) $\dfrac{1}{4}\sqrt{3x - 5} + \sqrt{5x + 2 - 3\sqrt{3x - 5}} = 6$
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Welche Zahl muß man zu $87,3$ addieren, damit man $102,4$ erhält?
+  \task Welche Zahl muß man von $\gemischt{53}{2}{3}$ subtrahieren, damit man $\gemischt{17}{1}{6}$ erhält?
+  \task Welche Zahl muß man um $\dfrac{7}{27}$ vermindern, damit man $\dfrac{5}{6}$ erhält?
+  \task Welche Zahl muß mit $9,7$ multipliziert werden, damit man $652,325$ erhält?
+  \task Mit welcher Zahl muß man $\gemischt{5}{1}{3}$ multiplizieren, damit man $\dfrac{1}{2}$ erhält?
+  \task Welche Zahl muß man durch $17,29$ teilen, damit man $1,3$ erhält?
+  \task Durch welche Zahl muß man $31,4$ dividieren, damit man $-\dfrac{5}{6}$ erhält?
+  \task Welche Zahl liegt in der Mitte zwischen $527,2$ und $\gemischt{916}{3}{4}$?
+  \task Addiert man zu $\gemischt{33}{5}{8}$ eine Zahl, so erhält man dasselbe wie bei der Subtraktion der gleichen Zahl von $\gemischt{55}{7}{8}$. Wie heißt diese Zahl?
+  \task Um welche Zahl muß man $427,96$ vermindern, damit man das Dreifache der gesuchten Zahl erhält?
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Die vierfache Summe des Doppelten und des Dreifachen einer Zahl ist gleich der Differenz des Siebenfachen dieser Zahl und $39$. Wie heißt die Zahl?
+  \task Welche Zahl ergibt versechsfacht $\gemischt{2}{3}{4}$ mehr, als wenn man sie halbiert?
+  \task Die Faktoren der Produkte $236,6 \cdot 72,38$ und $137,9 \cdot 111,86$ sollen alle so um den gleichen Betrag vermindert werden, daß die neuen Produkte gleich sind.
+  \task Hängt man an eine bestimmte Zahl eine $5$ an, subtrahiert dann $9$, hängt danach eine $3$ an, addiert dazu $37$ und dividiert die ganze bis jetzt erhaltene Zahl durch $52$, so erhält man $1$ weniger als das Doppelte der ursprünglichen Zahl. Wie heißt diese Zahl?
+  \task Multipliziert man eine Zahl mit $7$, addiert eine $9$ und hängt an diese Summe eine Null an, subtrahiert dann $17$, hängt an das Ergebnis noch eine Null an, subtrahiert davon $30$ und dividiert diese Differenz durch $7$, so erhält man $200$. Wie heißt die Zahl?
+  \task Die erste Ziffer einer vierstelligen Zahl ist eine $5$. Streicht man sie links weg und setzt sie rechts an, so verringert sich der Wert der Zahl um $4410$. Wie heißt die Zahl?
+  \task Die letzte Ziffer einer dreistelligen Zahl ist eine $7$. Streicht man sie rechts weg und setzt sie links an, so ergibt sich eine Zahl, die um $2$ größer ist als das Doppelte der gesuchten Zahl. Wie heißt diese Zahl?
+  \task Die Summe des $3.$ und $5.$ Teiles einer Zahl ist gleich der Differenz aus dem Doppelten der gesuchten Zahl und $11$. Wie heißt die Zahl?
+  \task Addiert man zum Zähler des Bruches $\dfrac{21}{40}$ eine Zahl und subtrahiert die Hälfte dieser gesuchten Zahl vom Nenner, so erhält man $\dfrac{33}{34}$. Wie heißt die Zahl?
+  \task Der Zähler eines Bruches ist um $12$ kleiner als der Nenner. Vergrößert man den Zähler um $54$, den Nenner um $6$, so erhält man den reziproken Wert des gesuchten Bruches. Wie heißt der Bruch?
+\end{tasks}
+
+\aufgabe
+\begin{tasks}(1)
+  \task Ein Kollektiv hat sich verpflichtet, in einem Jahr eine Anzahl Aufbaustunden im Nationalen Aufbauwerk zu leisten. Wenn jedes Kollektivmitglied $30$ Stunden arbeitet, so wird die Verpflichtung mit $70$ Stunden übererfüllt; hat jedes Mitglied aber nur $25$ Stunden geleistet, so fehlen noch $25$ Stunden zur Erfüllung der Verpflichtung. Wieviel Mitglieder hat das Kollektiv und zu wieviel Aufbaustunden hat es sich verpflichtet?
+  \task Aus einem Motorradtank, von dessen Inhalt $\dfrac{1}{5}$ verbraucht war, wurden noch $2,4\,\mathrm{l}$ Benzin abgelassen. Im Tank blieb ein Rest von $\dfrac{2}{3}$ des gesamten Inhaltes. Wieviel Liter Benzin enthielt der Tank?
+  \task In einem Stromkreis fließt bei einer Spannung von $120\,\mathrm{V}$ ein Strom von $6\,\mathrm{A}$. Welcher Widerstand muß zugeschaltet werden, damit der Strom auf $2,4\,\mathrm{A}$ sinkt?
+  \task Wieviel kg Kupfer ($\varrho_{\mathrm{Cu}} = 9\,\mathrm{kg \cdot dm^{-3}}$) und Zink ($\varrho_{\mathrm{Zn}} = 7\,\mathrm{kg \cdot dm^{-3}}$) benötigt man zu einer Messinglegierung von $2\,\mathrm{kg}$ mit einer Dichte $\varrho = 8,5\,\mathrm{kg \cdot dm^{-3}}$?
+  \task Ein Facharbeiter benötigt zur Endmontage einer Apparatur $\gemischt{5}{1}{2}$ Tage, ein anderer für die gleiche Arbeit $7$ Tage. Wieviel Tage brauchen beide zusammen, wenn der erste Arbeiter erst $2$ Tage später als der zweite mitarbeitet?
+  \task Welchen Strom verbraucht eine $75$-W-Glühbirne bei einer Spannung von $220\,\mathrm{V}$?
+  \task Zum Entleeren eines Beckens benötigt eine Pumpe $4\,\mathrm{h}\,30\,\mathrm{min}$, eine andere $6\,\mathrm{h}\,45\,\mathrm{min}$. In welcher Zeit ist das Becken leer, wenn beide Pumpen gleichzeitig arbeiten?
+  \task Der zwischen den einzelnen Eisenbahnschienen vorhandene Schienenstoß verursacht ein im fahrenden Zug wahrnehmbares taktmäßiges Aufschlagen der Räder. Wie groß ist die Geschwindigkeit eines Zuges in $\mathrm{km \cdot h^{-1}}$, wenn die Strecke $30$-m-Schienen hat und $35$ Stöße in $30\,\mathrm{s}$ gezählt wurden?
+  \task Ein Radrennfahrer habe eine durchschnittliche Geschwindigkeit von $42\,\mathrm{km \cdot h^{-1}}$. Sein Verfolger, der im Zeitfahren $1\,\mathrm{min}$ später gestartet ist, hat ihn nach $28\,\mathrm{min}$ eingeholt. Berechne die durchschnittliche Geschwindigkeit des Verfolgers!
+  \task Wieviel Liter $20$prozentigen und $78$prozentigen Alkohol braucht man zur Herstellung von $5\,\mathrm{l}$ $35$prozentigem Alkohol?
+\end{tasks}
+
+\aufgabe Für welche Werte von $x$ gelten die Ungleichungen:
+\begin{tasks}(2)
+  \task $4x < 3$
+  \task $3x - 5 > 4$
+  \task $\dfrac{2}{3} - \dfrac{1}{2}x < \dfrac{1}{3}x - \dfrac{1}{2}$
+  \task $4x + 1 > 5x + 3$
+  \task $6(5x - 7) > 18x - 42$
+  \task $\dfrac{4}{3}x - \gemischt{18}{13}{15} < \dfrac{2}{5}x + \gemischt{6}{1}{3}$
+  \task $\dfrac{2x - 1}{3} < \dfrac{x + 6}{2}$
+  \task $2 + \dfrac{3(x + 1)}{8} < 3 - \dfrac{x - 1}{4}$
+  \task $(x + 3)^2 < (x - 3)^2$
+  \task $\dfrac{3x - 1}{5} - \dfrac{13 - x}{2} > \dfrac{7x}{3} - \dfrac{11(x + 3)}{6}$
+\end{tasks}
+
+\end{aufgabenblock}

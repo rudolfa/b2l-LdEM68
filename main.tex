@@ -1,0 +1,117 @@
+% =============================================================================
+% Lehrgang der Elementarmathematik zur Vorbereitung auf die Fachschulreife
+% von H. Kreul, K. Kulke, H. Pester, R. Schroedter
+% 6. Auflage, VEB Fachbuchverlag Leipzig, 1968
+%
+% Modulares LaTeX-Buchprojekt (LuaLaTeX)
+% =============================================================================
+
+% Optional durch Makefile/CLI gesetzt:
+%   \pilotmode=1: Pilot (Kap. 1-3 + Loesungen 1-79)
+%   \pilotmode=2: Teil I ARITHMETIK komplett (Kap. 1-7 + Loesungen 1-212)
+%   \pilotmode=0: Gesamtbuch (alle 29 Kapitel + Anhang + Sachwortverzeichnis)
+\providecommand{\pilotmode}{0}
+
+\documentclass[
+  fontsize=9pt,
+  twoside,
+  open=any,
+  numbers=endperiod,
+  bibliography=totoc
+]{scrbook}
+
+\usepackage{style/lehrgang}
+\usepackage{style/lehrgang-tikz}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% BUCHDECKEL (S. 1)
+% -----------------------------------------------------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{frontmatter/buchdeckel}
+
+% -----------------------------------------------------------------------------
+% TITELEI & INHALTSVERZEICHNIS (S. 2-10)
+% -----------------------------------------------------------------------------
+\setcounter{page}{2}
+
+\input{frontmatter/schmutztitel}
+\input{frontmatter/haupttitel}
+\input{frontmatter/impressum}
+\input{frontmatter/geleitwort}
+\input{frontmatter/inhaltsverzeichnis}
+
+% -----------------------------------------------------------------------------
+% EINFUEHRUNG & ARITHMETIK (Kap. 1-7)
+% -----------------------------------------------------------------------------
+\input{chapters/kap01_vorbemerkungen}
+
+\buchteil{ARITHMETIK}
+\input{chapters/kap02_zahlbegriff}
+\input{chapters/kap03_bestimmte_zahlen}
+
+\ifnum\pilotmode=1\else
+\input{chapters/kap04_allgemeine_zahlensymbole}
+\input{chapters/kap05_potenzrechnung}
+\input{chapters/kap06_wurzelrechnung}
+\input{chapters/kap07_logarithmenrechnung}
+\fi
+
+\ifnum\pilotmode=0
+
+% -----------------------------------------------------------------------------
+% ALGEBRA (Kap. 8-12)
+% -----------------------------------------------------------------------------
+\buchteil{ALGEBRA}
+\input{chapters/kap08_lineare_gleichungen}
+\input{chapters/kap09_proportionen}
+\input{chapters/kap10_lineare_gleichungssysteme}
+\input{chapters/kap11_quadratische_gleichungen}
+\input{chapters/kap12_funktionen}
+
+% -----------------------------------------------------------------------------
+% PLANIMETRIE (Kap. 13-24)
+% -----------------------------------------------------------------------------
+\buchteil{PLANIMETRIE}
+\input{chapters/kap13_grundbegriffe_geometrie}
+\input{chapters/kap14_winkel}
+\input{chapters/kap15_parallelitaet}
+\input{chapters/kap16_dreieck}
+\input{chapters/kap17_viereck}
+\input{chapters/kap18_vieleck}
+\input{chapters/kap19_kongruenz}
+\input{chapters/kap20_aehnlichkeit}
+\input{chapters/kap21_strahlensatz}
+\input{chapters/kap22_rechtwinkliges_dreieck}
+\input{chapters/kap23_kreis}
+\input{chapters/kap24_flaechen_umfaenge}
+
+% -----------------------------------------------------------------------------
+% TRIGONOMETRIE (Kap. 25-26)
+% -----------------------------------------------------------------------------
+\buchteil{TRIGONOMETRIE}
+\input{chapters/kap25_bogenmass}
+\input{chapters/kap26_dreiecksberechnung}
+
+% -----------------------------------------------------------------------------
+% STEREOMETRIE (Kap. 27-29)
+% -----------------------------------------------------------------------------
+\buchteil{STEREOMETRIE}
+\input{chapters/kap27_einteilung_koerper}
+\input{chapters/kap28_darstellung_koerper}
+\input{chapters/kap29_koerperberechnung}
+\fi
+
+% -----------------------------------------------------------------------------
+% LOESUNGEN, ANHANG & SACHWORTVERZEICHNIS (S. 421-478)
+% -----------------------------------------------------------------------------
+\input{backmatter/loesungen}
+
+\ifnum\pilotmode=0
+\input{backmatter/anhang}
+\input{backmatter/sachwortverzeichnis}
+\fi
+
+\end{document}

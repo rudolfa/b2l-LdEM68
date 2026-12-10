@@ -1,0 +1,600 @@
+% Original S. 26-36: 3.4. Dezimalbrüche, 3.5. Potenzen und Wurzeln, 3.6. Tabellenrechnen
+
+% -----------------------------------------------------------------------------
+% Original S. 26
+% -----------------------------------------------------------------------------
+\section{Dezimalbrüche}\index{Dezimalbruch}
+
+\subsection{Begriffserklärungen}
+
+\begin{merksatz}
+Endliche Dezimalbrüche\index{Dezimalbruch!endlicher} sind Brüche, deren Nenner Potenzen von 10 sind.
+\end{merksatz}
+
+\begin{beispiel}[1]
+a)~$\dfrac{3}{10}$,\quad b)~$\dfrac{7}{100}$,\quad c)~$\dfrac{7043}{1000000}$\quad \textit{usw.\ sind endliche Dezimalbrüche.}
+\end{beispiel}
+
+Sie werden jedoch selten in der im Beispiel~1 angeführten Form geschrieben, sondern meistens in der \textit{Dezimalschreibweise} mit Hilfe eines \textit{Kommas}. Dabei besitzt nach 2.2.\ jede Stelle vor und hinter dem Komma einen ganz bestimmten \textit{Stellenwert}.
+
+\begin{beispiel}[2]
+a)~$\dfrac{3}{10} = 0,3$\qquad\qquad b)~$\dfrac{7}{100} = 0,07$\qquad\qquad c)~$\dfrac{7043}{1000000} = 0,007043$
+\end{beispiel}
+
+Daraus erkennt man folgende \textit{Regel für die Schreibweise von Dezimalbrüchen}:
+
+\begin{merksatz}
+Bei einem endlichen Dezimalbruch wird nur der Zähler hingeschrieben, während der Nenner durch die Kommastellung gekennzeichnet wird. Dabei werden vom Zähler so viele Stellen von rechts her durch das Komma abgetrennt, wie der Nenner Nullen besitzt.
+\end{merksatz}
+
+Der Wert eines Dezimalbruches ändert sich nicht, wenn Nullen als letzte Stellen hinter dem Komma hinzugefügt bzw.\ weggestrichen werden, da dies nur ein Erweitern bzw.\ Kürzen mit einer Potenz von 10 bedeutet.
+
+\begin{beispiel}[3]
+\noindent\begin{tabular}{@{}l@{\;}l@{\quad}l@{}}
+  a) & $0,67\phantom{0} = 0,67000$ & $\displaystyle\left(\text{\textit{erweitert mit }} 1000\colon\ \frac{67}{100} = \frac{67\ts 000}{100\ts 000}\right)$ \\[10pt]
+  b) & $0,050 = 0,05$              & $\displaystyle\left(\text{\textit{gekürzt mit }} 10\colon\ \phantom{00}\frac{50}{1000} = \frac{5}{100}\right)$
+\end{tabular}
+\end{beispiel}
+
+Neben den endlichen Dezimalbrüchen gibt es auch \textit{unendliche Dezimalbrüche}\index{Dezimalbruch!unendlicher}. Diese können \textit{reinperiodisch}\index{Dezimalbruch!reinperiodischer}, \textit{gemischtperiodisch}\index{Dezimalbruch!gemischtperiodischer} und \textit{nichtperiodisch}\index{Dezimalbruch!nichtperiodischer} sein.
+
+\begin{beispiel}[4]
+\noindent\begin{tabular}{@{}l@{\;}p{\dimexpr\linewidth-1.5em\relax}@{}}
+  a) & $\dfrac{1}{3} = 0,333\dots$ \textit{und} $\dfrac{1}{999} = 0,001\ts 001\ts 001\dots$ \textit{sind reinperiodische unendliche Dezimalbrüche.} \\[8pt]
+  b) & $\dfrac{7}{12} = 0,58333\dots$ \textit{ist ein gemischtperiodischer unendlicher Dezimalbruch.} \\[8pt]
+  c) & $\pi = 3,14159\dots$ \textit{ist ein nichtperiodischer unendlicher Dezimalbruch.}
+\end{tabular}
+\end{beispiel}
+
+\subsection{Addition und Subtraktion von Dezimalbrüchen}
+
+Dezimalbrüche können wie ganze Zahlen addiert bzw.\ subtrahiert werden, wenn man sie so untereinanderschreibt, daß Komma unter Komma steht.
+
+\begin{beispiel}[1]
+\noindent\begin{tabular}[t]{@{}l@{\;}l@{\;}r@{}}
+  a) & $35,0674 + 2,5732 =$ & $35,0674$ \\
+     & \multicolumn{1}{r}{$+$} & $2,5732$ \\ \cline{3-3}
+     &                      & $37,6406$ \\ \cline{3-3}\\[-10pt]\cline{3-3}
+\end{tabular}%
+\hfill
+\begin{tabular}[t]{@{}l@{\;}l@{\;}r@{}}
+  b) & $35,0674 - 2,5732 =$ & $35,0674$ \\
+     & \multicolumn{1}{r}{$-$} & $2,5732$ \\ \cline{3-3}
+     &                      & $32,4942$ \\ \cline{3-3}\\[-10pt]\cline{3-3}
+\end{tabular}
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+% Original S. 27
+% -----------------------------------------------------------------------------
+Besitzen die einzelnen Zahlen verschiedene Stellen hinter dem Komma, so können die am Ende fehlenden Stellen durch Nullen aufgefüllt werden.
+
+\begin{beispiel}[2]
+\hspace*{1.2em}$0,54 + 0,0873 + 13,06052 + 253,8703$
+\loesung Entweder\quad
+\begin{tabular}[t]{@{}r@{,}l@{}}
+    0 & 54000 \\
+    0 & 08730 \\
+   13 & 06052 \\
+  253 & 87030 \\ \hline
+  267 & 55812 \\ \hline\hline
+\end{tabular}%
+\qquad oder einfacher\quad
+\begin{tabular}[t]{@{}r@{,}l@{}}
+    0 & 54 \\
+    0 & 0873 \\
+   13 & 06052 \\
+  253 & 8703 \\ \hline
+  267 & 55812 \\ \hline\hline
+\end{tabular}
+\end{beispiel}
+
+\subsection{Multiplikation von Dezimalbrüchen}
+
+Dezimalbrüche werden zunächst ohne Rücksicht auf die Kommastellung multipliziert. Erst im Ergebnis teilt man dann von rechts her so viele Stellen durch das Komma ab, wie sämtliche Faktoren zusammen Stellen hinter den Kommata besitzen. Sollten dabei vorn Stellen fehlen, so sind diese durch Nullen aufzufüllen.
+
+\begin{beispiel}[1]
+\noindent\begin{tabular}[t]{@{}l@{\;}l@{\qquad}l@{}}
+  a) & $0,37 \cdot 563,62 = \text{?}$
+     & \textbf{Lösung:}\quad
+       \begin{tabular}[t]{@{}l@{}}
+         $\phantom{0}56362 \cdot 37$ \\ \hline
+         $169086$ \\
+         $\phantom{1}394534$ \\ \hline
+         $2085394$
+       \end{tabular} \\[2pt]
+     & \underline{\underline{$0,37 \cdot 563,62 = 208,5394$}} & \\[8pt]
+  b) & $0,027 \cdot 0,014 = \text{?}$
+     & \phantom{\textbf{Lösung:}\quad}$27 \cdot 14 = 378$ \\[2pt]
+     & \underline{\underline{$0,027 \cdot 0,014 = 0,000\ts 378$}} & \\[8pt]
+  c) & $0,02^3 = \text{?}$
+     & \phantom{\textbf{Lösung:}\quad}$2^3 = 8$ \\[2pt]
+     & \underline{\underline{$0,02^3 = 0,000\ts 008$}} &
+\end{tabular}
+\end{beispiel}
+
+Der Wert eines Produkts von Dezimalzahlen ändert sich nicht, wenn man in einem Faktor das Komma genau so viele Stellen nach rechts rückt, wie man es in einem anderen Faktor nach links verschiebt.
+
+\begin{beispiel}[2]
+\hspace*{1.2em}\textit{Es ist} $47,2 \cdot 0,08 = 4,72 \cdot 0,8 = 0,472 \cdot 8$ \quad \textit{usw.}
+\end{beispiel}
+
+\subsection{Division von Dezimalbrüchen}
+
+Die Division von Dezimalbrüchen durch eine ganze Zahl wird zunächst so durchgeführt wie die Division zweier ganzer Zahlen. Wird bei der Division im Dividenden das Komma überschritten, so ist im Quotienten ein Komma zu setzen.
+
+\begin{beispiel}[1]
+\noindent\begin{tabular}[t]{@{}l@{\;}l@{}}
+  a) & $1057,602 : 13 = 81,354$ \\
+     & $\phantom{10}17$ \\
+     & $\phantom{105}46$ \\
+     & $\phantom{1057,}70$ \\
+     & $\phantom{1057,6}52$ \\
+     & $\phantom{1057,60}\text{--}$
+\end{tabular}%
+\qquad\qquad
+\begin{tabular}[t]{@{}l@{\;}l@{}}
+  b) & $0,070812 : 84 = 0,000843$ \\
+     & $\phantom{0}00708$ \\
+     & $\phantom{0,07}361$ \\
+     & $\phantom{0,070}252$ \\
+     & $\phantom{0,07081}\text{--}$
+\end{tabular}
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+% Original S. 28
+% -----------------------------------------------------------------------------
+Ist durch einen Dezimalbruch zu dividieren, so erweitert man Dividend und Divisor derart, daß der Divisor eine ganze Zahl wird.
+
+\begin{beispiel}[2]
+\noindent\begin{tabular}{@{}l@{\;}l@{}}
+  a) & $2,601 : 0,17 = 260,1 : 17 = 15,3$ \\[2pt]
+  b) & $0,0035112 : 0,042 = 3,5112 : 42 = 0,0836$
+\end{tabular}
+\end{beispiel}
+
+\subsection{Umwandlung gewöhnlicher Brüche in Dezimalbrüche und umgekehrt}
+
+Ein gewöhnlicher Bruch wird in einen Dezimalbruch umgewandelt, indem man die dem Bruch entsprechende Divisionsaufgabe löst.
+
+\begin{beispiel}[1]
+a)~$\dfrac{3}{4} = 3 : 4 = 0,75$\qquad\qquad b)~$\dfrac{5}{160} = 5 : 160 = 0,03125$
+\end{beispiel}
+
+Geht die Division nicht auf, so kehrt von einer gewissen Stelle an eine Ziffer bzw.\ eine Ziffernfolge immer wieder. Diese sich wiederholende Ziffer bzw.\ die kleinste immer wiederkehrende Ziffernfolge wird \textbf{Periode}\index{Periode} des Dezimalbruches genannt.
+
+Die Periode eines Dezimalbruches wird durch Überstreichen der sich wiederholenden Ziffer bzw.\ Zifferngruppe gekennzeichnet; der Bruch wird nach der ersten Periode abgebrochen.
+
+Beginnt die Periode unmittelbar hinter dem Komma, so heißt der Bruch \textit{reinperiodisch}.
+
+\begin{beispiel}[2]
+\noindent\begin{tabular}{@{}l@{\;}l@{}}
+  a) & $\dfrac{1}{3} = 1 : 3 = 0,333\dots = 0,\per{3}$ \\[8pt]
+  b) & $\dfrac{2}{999} = 2 : 999 = 0,002002\dots = 0,\per{002}$ \\[5pt]
+     & $0,\per{3}$ \textit{und} $0,\per{002}$ \textit{sind reinperiodische Dezimalbrüche.}
+\end{tabular}
+\end{beispiel}
+
+Gehen der Periode eines Dezimalbruches noch andere Ziffern voraus, so heißt der Dezimalbruch \textit{gemischtperiodisch}.
+
+\begin{beispiel}[3]
+\noindent\begin{tabular}{@{}l@{\;}l@{}}
+  a) & $\dfrac{7}{12} = 7 : 12 = 0,58333\dots = 0,58\per{3}$ \\[8pt]
+  b) & $\dfrac{3}{14} = 3 : 14 = 0,214\ts 285\ts 714\ts 285\ts 714\dots = 0,2\per{142857}$ \\[5pt]
+     & $0,58\per{3}$ \textit{und} $0,2\per{142857}$ \textit{sind gemischtperiodische Dezimalbrüche.}
+\end{tabular}
+\end{beispiel}
+
+Jeder nichtperiodische endliche Dezimalbruch läßt sich ohne weiteres in einen gewöhnlichen Bruch verwandeln.
+
+\begin{beispiel}[4]
+a)~$0,003 = \dfrac{3}{1000}$\qquad\qquad b)~$8,75 = \dfrac{875}{100} = \dfrac{35}{4}$\quad (Kürzen!)
+\end{beispiel}
+
+Ein reinperiodischer Dezimalbruch wird in einen gewöhnlichen Bruch verwandelt, indem man die Periode als Zähler und als Nenner so viele Neunen schreibt, wie die Periode Stellen besitzt.
+
+% -----------------------------------------------------------------------------
+% Original S. 29
+% -----------------------------------------------------------------------------
+\begin{beispiel}[5]
+\hspace*{1.2em}$0,\per{927} = \dfrac{927}{999} = \dfrac{103}{111}$
+
+\vspace{3pt}
+\noindent\hspace*{1.2em}\begin{tabular}{@{}l@{\;}l@{\;}r@{fache von }l@{ ist }r@{,}l@{}}
+  \textbf{Begründung:} & Das & 1000 & $0,\per{927}$ & 927 & $\per{927}$. \\
+                       & Das &    1 & $0,\per{927}$ &   0 & $\per{927}$. \\[2pt]
+  \multicolumn{6}{@{}l@{}}{Durch Subtraktion fallen alle Stellen der Periode fort.} \\[2pt]
+                       & Das &  999 & $0,\per{927}$ & \multicolumn{2}{@{}l@{}}{$927$.} \\[4pt]
+  \multicolumn{2}{@{}l@{}}{Folglich ist} & \multicolumn{4}{@{}l@{}}{$\qquad 0,\per{927} = \dfrac{927}{999} = \dfrac{103}{111}$,} \\[6pt]
+  \multicolumn{6}{@{}l@{}}{wie es behauptet worden war.}
+\end{tabular}
+\end{beispiel}
+
+Bei gemischtperiodischen Dezimalbrüchen geht man wie folgt vor:
+
+\begin{beispiel}[6]
+\hspace*{1.2em}\textit{$0,43\per{52}$ soll in einen gewöhnlichen Bruch verwandelt werden.}
+
+\vspace{3pt}
+\noindent\hspace*{1.2em}\begin{tabular}{@{}l@{\;}l@{\;}r@{fache von }l@{ ist }r@{,}l@{}}
+  \textbf{Lösung:} & Das & 10000 & $0,43\per{52}$ & 4352 & $\per{52}$. \\
+                   & Das &   100 & $0,43\per{52}$ &   43 & $\per{52}$. \\[2pt]
+  \multicolumn{6}{@{}l@{}}{Durch Subtraktion fallen alle Stellen der Periode fort:} \\[2pt]
+                   & Das &  9900 & $0,43\per{52}$ & \multicolumn{2}{@{}l@{}}{$4309$.} \\[4pt]
+  \multicolumn{2}{@{}l@{}}{Damit ist} & \multicolumn{4}{@{}l@{}}{$\qquad \underline{\underline{0,43\per{52} = \dfrac{4309}{9900}}}$.}
+\end{tabular}
+\end{beispiel}
+
+\subsection{Das Runden von Dezimalbrüchen}\index{Runden}
+
+Da die Zahlen in der Praxis meist nur bis zu einer bestimmten Stellenzahl benötigt werden, werden sie, falls sie mehr Stellen als erforderlich besitzen, den jeweiligen Genauigkeitsansprüchen entsprechend \textit{gerundet}. Dies geschieht nach der folgenden \textbf{Rundungsregel}\index{Rundungsregel}:
+
+\begin{addmargin}[1.5em]{0pt}
+Die letzten, nicht benötigten Stellen eines Dezimalbruches werden weggelassen, wenn die erste der weggestrichenen Ziffern eine 0, 1, 2, 3 oder 4 ist. (Der Bruch wird \textit{abgerundet}.)
+
+Ist die erste der weggestrichenen Ziffern eine 6, 7, 8 oder 9, so wird die letzte stehenbleibende Ziffer um 1 erhöht. (Der Bruch wird \textit{aufgerundet}.)
+
+Ist die erste der weggestrichenen Ziffern eine 5, so gelten folgende Anweisungen:
+\begin{enumerate}[label=\alph*),leftmargin=0pt,itemindent=0pt,labelsep=0.5em,align=left,topsep=3pt,itemsep=3pt]
+  \item Folgen auf die fragliche 5 noch weitere \textit{von Null verschiedene} Ziffern, so ist \textit{aufzurunden}.
+
+  \begin{beispiele}
+  $3,14159 \approx 3,142;\qquad 2,75003 \approx 2,8$
+  \end{beispiele}
+
+  \item Folgen auf die fragliche 5 \textit{keine weiteren Stellen} oder \textit{nur noch Nullen}, so ist für das Runden die Art dieser 5 entscheidend.
+
+  Ist bekannt, daß die 5 durch \textit{Aufrunden} entstanden ist, so wird \textit{abgerundet}. Ist bekannt, daß die 5 durch \textit{Abrunden} entstanden ist, so wird \textit{aufgerundet}.
+
+  Ist von der fraglichen 5 nicht bekannt, durch welche Art von Runden sie entstanden ist, oder ist sicher, daß sie eine „genaue“ 5 ist (d.\,h., daß sie überhaupt nicht durch Runden entstanden ist), dann wird so gerundet, daß die \textit{letzte stehenbleibende Ziffer eine gerade Zahl wird}.
+
+% -----------------------------------------------------------------------------
+% Original S. 30
+% -----------------------------------------------------------------------------
+  \begin{beispiele}
+  \textit{Entstand} $0,1265$ \textit{aus} $0,12648$, \textit{so ist} $0,1265 \approx 0,126$. \textit{Entstand} $0,1265$ \textit{dagegen durch Abrunden aus} $0,12654$, \textit{so wird} $0,1265 \approx 0,127$.
+
+  \textit{Ferner ist} $\dfrac{1}{8} = 0,125 \approx 0,12$, \textit{dagegen} $\dfrac{3}{4} = 0,75 \approx 0,8$, \textit{denn hier wurden „genaue“ Fünfen gerundet.}
+  \end{beispiele}
+\end{enumerate}
+\end{addmargin}
+
+Diese Rundungsregel wurde „für alle Zweige der Wissenschaft und Technik \dots, jedoch nicht für das Geldwesen \dots“ zum Standard erklärt.
+
+\begin{beispiel}[1]
+\hspace*{1.2em}$0,42575$ \textit{auf die erste Stelle hinter dem Komma gerundet gibt} $0,4$; \textit{auf die zweite Stelle gerundet erhält man} $0,43$; \textit{auf die dritte Stelle:} $0,426$ \textit{und auf die vierte Stelle:} $0,4258$.
+\end{beispiel}
+
+Die durch das Runden entstehende \textit{Ungenauigkeit} kann damit \textit{nie größer werden als 5 Einheiten des Stellenwertes der ersten weggelassenen Ziffer}.
+
+Aus diesem Grunde darf eine beim Runden als letzte Ziffer entstehende Null nie weggelassen werden, da durch ihr ausdrückliches Mitschreiben angedeutet wird, daß die Dezimalzahl bis zu dieser Stelle genau ist und daß die durch das Runden entstandene Ungenauigkeit 5 Stellen der nächsten Dezimalstelle nicht übersteigt.
+
+\begin{beispiel}[2]
+\hspace*{1.2em}\textit{Die Zahl} $0,143$ \textit{kann durch Runden aus den Zahlen von} $0,1426$ \textit{bis} $0,1434$ \textit{entstanden sein;} $0,1430$ \textit{dagegen aus den Zahlen von} $0,14295$ \textit{bis} $0,14305$.
+\end{beispiel}
+
+Umgekehrt dürfen bei Dezimalbrüchen, die gerundet worden sind, keine Nullen mehr angehängt werden, da diese eine nicht vorhandene Genauigkeit vortäuschen würden.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,start=3,leftmargin=1.4em,labelsep=0.4em,topsep=1pt,itemsep=4pt]
+  \item \begin{tabular}[t]{@{}l@{\;}l@{}}
+    $0,249903$ \textit{auf 5 Stellen hinter dem Komma gerundet:} & $0,24990$ \\
+    $0,249903$ \textit{auf 4 Stellen hinter dem Komma gerundet:} & $0,2499$ \\
+    $0,249903$ \textit{auf 3 Stellen hinter dem Komma gerundet:} & $0,250$ \\
+    $0,249903$ \textit{auf 2 Stellen hinter dem Komma gerundet:} & $0,25$ \\
+    $0,249903$ \textit{auf 1 Stelle\phantom{n} hinter dem Komma gerundet:} & $0,2$
+  \end{tabular}
+  \anmerkung Beim Runden auf eine bestimmte Stellenzahl ist stets von der gegebenen Zahl auszugehen, nicht etwa von einem bereits gerundeten Wert.
+
+  \item \textit{Die Zahl} $57465$ \textit{ergibt auf Zehner gerundet} $5,746 \cdot 10^4$, \textit{auf Hunderter genau} $5,75 \cdot 10^4$, \textit{auf Tausender genau} $5,7 \cdot 10^4$ \textit{und auf Zehntausender genau} $6 \cdot 10^4$.
+\end{enumerate}
+\end{beispiele}
+
+Zuweilen werden die Fehlergrenzen bei gerundeten Zahlen mit angegeben. So würde man bei den Zahlen aus Beispiel~2 wie folgt schreiben: $0,143 \pm 0,0005$ bzw.\ $0,1430 \pm 0,000\ts 05$.
+
+% -----------------------------------------------------------------------------
+% Original S. 30-31: 3.5. Potenzen und Wurzeln
+% -----------------------------------------------------------------------------
+\section{Potenzen und Wurzeln}
+
+\subsection{Quadrate und Kuben}
+
+Für das \textit{Produkt mehrerer gleicher Faktoren} schreibt man zur Abkürzung eine \textbf{Potenz}\index{Potenz}.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.4em,labelsep=0.4em,topsep=1pt,itemsep=2pt]
+  \item $26 \cdot 26 \cdot 26 = 26^3 \qquad (\textit{gelesen: } 26 \textit{ hoch } 3)$
+  \item $8,3 \cdot 8,3 \cdot 8,3 \cdot 8,3 \cdot 8,3 = 8,3^5 \qquad (\textit{gelesen: } 8,3 \textit{ hoch } 5)$
+\end{enumerate}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 31
+% -----------------------------------------------------------------------------
+Die Potenzen, die bei Zahlenrechnungen am häufigsten auftreten, sind die zweiten und die dritten Potenzen. Man nennt sie auch \textit{Quadrate} (oder \textit{Quadratzahlen}\index{Quadratzahl}) und \textit{Kuben} (oder \textit{Kubikzahlen}\index{Kubikzahl}).
+
+{\small
+Die Bezeichnung Quadratzahl bzw.\ Kubikzahl für $a^2$ bzw.\ $a^3$ kommt daher, weil die Zahl $a^2$ den Flächeninhalt eines Quadrates mit der Seitenlänge $a$ und die Zahl $a^3$ das Volumen eines Würfels (lat.\ cubus) mit der Kantenlänge $a$ angibt.\par
+}
+
+Die Zahl, deren Potenz berechnet werden soll, heißt \textit{Grundzahl}\index{Grundzahl}.
+
+Für die Potenzen von Dezimalzahlen gelten einfache \textbf{Kommaregeln}\index{Kommaregeln}.
+
+\medskip
+\noindent\begin{tabular}{@{}l@{\qquad}r@{\;=\;}l@{}}
+  Es ist & $121^2$    & $14\ts 641$ \\
+         & $12,1^2$   & $146,41$ \\
+         & $1,21^2$   & $1,4641$ \\
+         & $0,121^2$  & $0,014641$ \quad usw.
+\end{tabular}
+\medskip
+
+Es ist zu erkennen, daß sich bei gleichbleibender Ziffernfolge in der Grundzahl die Ziffernfolge des Quadrates nicht ändert, sondern daß nur das Komma jeweils an eine andere Stelle tritt. Man erkennt als \textit{Kommaregel für Quadratzahlen}:
+
+\begin{merksatz}
+Wird in der Grundzahl das Komma um $1, 2, 3, \dots$ Stellen nach links (rechts) gerückt, so ist das Komma im zugehörigen Quadrat um $2, 4, 6, \dots$ Stellen nach links (rechts) zu verschieben.
+\end{merksatz}
+
+Entsprechend erkennt man aus
+
+\medskip
+\noindent\hspace*{14mm}\begin{tabular}{@{}r@{\;=\;}l@{}}
+  $121^3$   & $1\ts 771\ts 561$ \\
+  $12,1^3$  & $1\ts 771,561$ \\
+  $1,21^3$  & $1,771\ts 561$ \\
+  $0,121^3$ & $0,001\ts 771\ts 561$ \quad usw.
+\end{tabular}
+\medskip
+
+die \textit{Kommaregel für Kubikzahlen}:
+
+\begin{merksatz}
+Wird in der Grundzahl das Komma um $1, 2, 3, \dots$ Stellen nach links (rechts) gerückt, so ist das Komma in der zugehörigen Kubikzahl um $3, 6, 9, \dots$ Stellen nach links (rechts) zu verschieben.
+\end{merksatz}
+
+\subsection[Quadrat- und Kubikwurzeln]{Quadrat- und Kubikwurzeln\footnote{Die hier gemachten Festsetzungen über die Quadrat- und die Kubikwurzeln gelten nur für solche Zahlen $a$, $b$ und $c$, die $\geqq 0$ sind. (Vgl.\ hierzu Abschnitt 6.1.1.!)}}
+
+Die \textit{Quadratwurzel}\index{Quadratwurzel} aus einer Zahl $a$ (geschrieben: $\sqrt{a}$) ist diejenige Zahl, die $a$ ergibt, wenn man sie quadriert.
+
+Es ist also
+\[
+  \sqrt{a} = b,\qquad \text{wenn}\quad b^2 = a.
+\]
+
+Die \textit{Kubikwurzel}\index{Kubikwurzel} aus einer Zahl $a$ (geschrieben: $\sqrt[3]{a}$; gelesen: Kubikwurzel aus $a$ bzw.\ dritte Wurzel aus $a$) ist diejenige Zahl, die $a$ ergibt, wenn man sie in die dritte Potenz erhebt:
+\[
+  \sqrt[3]{a} = c,\qquad \text{wenn}\quad c^3 = a.
+\]
+
+Die Zahl $a$, aus der die Wurzel zu ziehen ist, heißt \textit{Radikand}\index{Radikand}\footnote{radix (lat.) die Wurzel.}. Die Rechenoperation, einen \textit{Wurzelwert} zu bestimmen, wird \textit{Radizieren}\index{Radizieren} oder \textit{Wurzelziehen}\index{Wurzelziehen} genannt.
+
+% -----------------------------------------------------------------------------
+% Original S. 32
+% -----------------------------------------------------------------------------
+\begin{beispiel}[1]
+\noindent\begin{tabular}{@{}l@{\;}l@{}}
+  a) & \textit{Es ist} $\sqrt[2]{64} = 8$, \textit{weil} $8^2 = 64$. \\[3pt]
+  b) & \textit{Es ist} $\sqrt[3]{64} = 4$, \textit{weil} $4^3 = 64$.
+\end{tabular}
+\end{beispiel}
+
+Da Radizieren und Potenzieren eng miteinander verwandt sind, gelten für die Wurzeln ähnliche \textbf{Kommaregeln} wie für die Potenzen.
+
+\begin{merksatz}
+Wird im Radikanden einer Quadratwurzel das Komma um $2, 4, 6, \dots$ Stellen nach rechts (links) verschoben, so ist das Komma im zugehörigen Wurzelwert um $1, 2, 3, \dots$ Stellen nach rechts (links) zu rücken.
+\end{merksatz}
+
+\begin{beispiel}[2]
+\hspace*{1.2em}$\sqrt{0,0729} = 0,27 \qquad \sqrt{7,29} = 2,7 \qquad \sqrt{729} = 27 \qquad \sqrt{72900} = 270$
+\end{beispiel}
+
+Entsprechend gilt:
+
+\begin{merksatz}
+Wird im Radikanden einer Kubikwurzel das Komma um $3, 6, 9, \dots$ Stellen nach rechts (links) verschoben, so ist das Komma im zugehörigen Wurzelwert um $1, 2, 3, \dots$ Stellen nach rechts (links) zu rücken.
+\end{merksatz}
+
+\begin{beispiel}[3]
+\hspace*{1.2em}$\sqrt[3]{0,729} = 0,9 \qquad \sqrt[3]{729} = 9 \qquad \sqrt[3]{729\ts 000} = 90 \qquad \sqrt[3]{729\ts 000\ts 000} = 900$
+\end{beispiel}
+
+% -----------------------------------------------------------------------------
+% Original S. 32-36: 3.6. Tabellenrechnen
+% -----------------------------------------------------------------------------
+\section{Tabellenrechnen}\index{Tabellenrechnen}
+
+\subsection{Bedeutung der Zahlentabellen}\index{Zahlentabelle}
+
+Jedes Tabellenwerk (auch Tabelle oder Tafel genannt) ist ein \textit{Hilfsmittel zur Steigerung der Arbeitsproduktivität} eines Rechners. Dadurch, daß in den Tabellen die Ergebnisse häufig wiederkehrender Rechnungen zusammengefaßt sind, ersparen sie dem Rechner, der sicher mit ihnen umzugehen weiß, langwierige Rechenarbeit.
+
+\tafelkopf{Potenzen, Wurzeln, Kehrwerte, Kreisumfänge und -inhalte (455\dots 465)}{tab:tafel1}
+\begin{center}
+\vspace{-4pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}r|r|r|r|r|r|r|r@{}}
+\hline
+\multicolumn{1}{@{}c|}{$n$} &
+\multicolumn{1}{c|}{$n^2$} &
+\multicolumn{1}{c|}{$n^3$} &
+\multicolumn{1}{c|}{$\sqrt{n}$} &
+\multicolumn{1}{c|}{$\sqrt[3]{n}$} &
+\multicolumn{1}{c|}{$\dfrac{1000}{n}$\rule[-1.6ex]{0pt}{4.2ex}} &
+\multicolumn{1}{c|}{$\pi n$} &
+\multicolumn{1}{c@{}}{$\dfrac{\pi n^2}{4}$} \\
+\hline
+455 & 207025 &  94196375 & 21,3307 & 7,6914 & 2,19780 & 1429,4 & 162597 \\
+456 & 207936 &  94818816 & 21,3542 & 7,6970 & 2,19298 & 1432,6 & 163313 \\
+457 & 208849 &  95443993 & 21,3776 & 7,7026 & 2,18818 & 1435,7 & 164030 \\
+458 & 209764 &  96071912 & 21,4009 & 7,7082 & 2,18341 & 1438,8 & 164748 \\
+459 & 210681 &  96702579 & 21,4243 & 7,7138 & 2,17865 & 1442,0 & 165468 \\
+\hline
+460 & 211600 &  97336000 & 21,4476 & 7,7194 & 2,17391 & 1445,1 & 166190 \\
+461 & 212521 &  97972181 & 21,4709 & 7,7250 & 2,16920 & 1448,3 & 166914 \\
+462 & 213444 &  98611128 & 21,4942 & 7,7306 & 2,16450 & 1451,4 & 167639 \\
+463 & 214369 &  99252847 & 21,5174 & 7,7362 & 2,15983 & 1454,6 & 168365 \\
+464 & 215296 &  99897344 & 21,5407 & 7,7418 & 2,15517 & 1457,7 & 169093 \\
+\hline
+465 & 216225 & 100544625 & 21,5639 & 7,7473 & 2,15054 & 1460,8 & 169823 \\
+\end{tabular}
+\end{center}
+
+% -----------------------------------------------------------------------------
+% Original S. 32-33
+% -----------------------------------------------------------------------------
+Voraussetzung für ein erfolgreiches und zeitsparendes Arbeiten mit einer Zahlentabelle ist, daß man es versteht, \textit{alle} Vorteile der vorhandenen Tafeln auszunutzen. Es wird daher jedem, der eine neue Tabelle erwirbt, dringend empfohlen, \textit{vor deren Gebrauch} sorgfältig die Erläuterungen zu studieren, die den meisten Tafeln beigegeben sind. Aus diesen Erläuterungen ist zu erkennen, welche Zahlenwerte aus den einzelnen Tafeln entnommen werden können und in welcher Weise man dabei am vorteilhaftesten vorgeht.
+
+Alle Betrachtungen dieses Buches über das Rechnen mit Zahlentabellen beziehen sich auf das Tafelwerk „\textit{Fünfstellige Logarithmen und andere mathematische Tafeln}“, bearbeitet von \person{Dr.\ Fritz Müller}, das im VEB Fachbuchverlag erschienen ist. Da dieses Tafelwerk im Anhang eine sehr ausführliche Anleitung zum Gebrauch der einzelnen Tabellen besitzt, reicht es aus, wenn die Anwendungsmöglichkeiten hier nur noch an einigen Beispielen demonstriert werden.
+
+Tafel~\ref{tab:tafel1} zeigt einen Ausschnitt aus diesem Tabellenwerk.
+
+\subsection{Aufsuchen von Quadratzahlen}
+
+Unter Beachtung der Kommaregeln lassen sich Quadratzahlen aufsuchen, indem man von der Spalte $n$ zur Spalte $n^2$ übergeht, aber auch dadurch, daß man von der Spalte $\sqrt{n}$ zur Spalte $n$ übergeht.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}l@{\;}l@{\qquad}l@{}}
+  1. & $4,58^2 = 20,9764$      & (\textit{Übergang von $n$ zu $n^2$.}) \\[3pt]
+  2. & $213,3^2 \approx 45500$ & (\textit{Übergang von $\sqrt{n}$ zu $n$.})\footnotemark
+\end{tabular}
+\end{beispiele}
+\footnotetext{Das Zeichen $\approx$ wird gelesen: „annähernd gleich“ oder „ungefähr gleich“.}
+
+\subsection{Aufsuchen von Quadratwurzeln}
+
+Zur Bestimmung der Quadratwurzeln kann man von der Spalte $n$ zur Spalte $\sqrt{n}$, aber auch von der Spalte $n^2$ zur Spalte $n$ übergehen.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}l@{\;}l@{\qquad}l@{}}
+  1. & $\sqrt{4,56} \approx 2,13542$ & (\textit{Übergang von $n$ zu $\sqrt{n}$.}) \\[3pt]
+  2. & $\sqrt{2106,81} = 45,9$       & (\textit{Übergang von $n^2$ zu $n$.})
+\end{tabular}
+\end{beispiele}
+
+\subsection{Aufsuchen von Kubikzahlen}
+
+Die Kuben findet man durch Übergang von $n$ zu $n^3$ bzw.\ von $\sqrt[3]{n}$ zu $n$.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}l@{\;}l@{\qquad}l@{}}
+  1. & $45,8^3 = 96\ts 071,912$ & (\textit{Übergang von $n$ zu $n^3$.}) \\[3pt]
+  2. & $0,7703^3 \approx 0,457$ & (\textit{Übergang von $\sqrt[3]{n}$ zu $n$.})
+\end{tabular}
+\end{beispiele}
+
+\subsection{Aufsuchen von Kubikwurzeln}
+
+Die Kubikwurzeln bestimmt man, indem man entweder von $n$ zu $\sqrt[3]{n}$ oder von $n^3$ zu $n$ übergeht.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}l@{\;}l@{\qquad}l@{}}
+  1. & $\sqrt[3]{459000} \approx 77,138$ & (\textit{Übergang von $n$ zu $\sqrt[3]{n}$.}) \\[3pt]
+  2. & $\sqrt[3]{94,2} \approx 4,55$     & (\textit{Übergang von $n^3$ zu $n$.})
+\end{tabular}
+\end{beispiele}
+
+% -----------------------------------------------------------------------------
+% Original S. 34
+% -----------------------------------------------------------------------------
+\subsection{Aufsuchen der Kehrwerte}\index{Kehrwert}
+
+Der Kehrwert von $n$ ist $\dfrac{1}{n}$. Da dies aber für sehr große Werte von $n$ eine sehr kleine Zahl ist, wurden in der Tabelle die Werte $\dfrac{1000}{n}$ angegeben.
+
+\begin{beispiele}
+\noindent\begin{tabular}{@{}l@{\;}l@{\qquad}l@{}}
+  1. & $\dfrac{1000}{457} \approx 2,18818$
+     & $\displaystyle\left(\text{\textit{Übergang von }} n \text{\textit{ zu }} \frac{1000}{n}.\right)$ \\[10pt]
+     & \textit{aber:} $\dfrac{1}{457} \approx 0,002\ts 188\ts 18$
+     & (\textit{Kommaverschiebung beachten!}) \\[10pt]
+  2. & $\dfrac{1}{2,1978} \approx 0,455$
+     & $\displaystyle\left(\text{\textit{Übergang von }} \frac{1000}{n} \text{\textit{ zu }} n.\right)$
+\end{tabular}
+\end{beispiele}
+
+\subsection{Weitere Anwendungsmöglichkeiten der Tabelle}
+
+Aus der Vielzahl der Anwendungsmöglichkeiten seien noch einige Beispiele herausgegriffen.
+
+Geht man von einer Zahl $x$ aus der Spalte für $\sqrt{n}$ zur Spalte $\sqrt[3]{n}$ über, so erhält man $\sqrt[3]{x^2}$.
+
+\begin{beispiel}[1]
+\hspace*{1.2em}$\sqrt[3]{21,4^2} \approx 7,71$
+\loesung Geht man von der Zahl $21,4$ in der Spalte für $\sqrt{n}$ aus, so steht unter $n$ der Wert $21,4^2$ und unter $\sqrt[3]{n}$ dann der gesuchte Wert $\sqrt[3]{21,4^2} \approx 7,71$.
+\end{beispiel}
+
+Geht man von einer Zahl $x$ aus der Spalte für $\sqrt[3]{n}$ zur Spalte $\sqrt{n}$ über, so erhält man $\sqrt{x^3}$. (Begründung?)
+
+\begin{beispiel}[2]
+\hspace*{1.2em}$\sqrt{7,698^3} \approx 21,35$
+\end{beispiel}
+
+Beim Übergang von einer Zahl $x$ aus der Spalte $\pi n$ zur Spalte $n$ ergibt sich der Wert $\dfrac{x}{\pi}$. (Begründung?)
+
+\begin{beispiel}[3]
+\hspace*{1.2em}\textit{Es ist} $\dfrac{14,42}{\pi} \approx 4,59$. \textit{Daraus folgt durch Übergang zu anderen Spalten weiter:}
+\[
+  \left(\frac{14,42}{\pi}\right)^2 \approx 21,07 \quad
+  \left(\frac{14,42}{\pi}\right)^3 \approx 96,70 \quad
+  \sqrt{\frac{14,42}{\pi}} \approx 2,14 \quad
+  \sqrt[3]{\frac{1,442}{\pi}} \approx 0,77
+\]
+\end{beispiel}
+
+Beim Übergang von einer Spalte in die Spalten der Quadrat- oder der Kubikwurzeln ist Vorsicht geboten, da hier die Kommastellungen genauestens zu beachten sind.
+
+Man mache sich für das Tafelrechnen wie für jedes andere Rechnen den \textit{Grundsatz} zu eigen:
+
+\begin{merksatz}
+Bevor eine Aufgabe gelöst wird, ist der ungefähre Wert des Ergebnisses durch eine \textit{Überschlagsrechnung}\index{Überschlagsrechnung} festzustellen.
+\end{merksatz}
+
+Dadurch werden grobe Fehler auf alle Fälle vermieden.
+
+% -----------------------------------------------------------------------------
+% Original S. 35-36: 3.6.8. Interpolation
+% -----------------------------------------------------------------------------
+\subsection{Interpolation}
+
+Die vorliegende Tabelle gestattet es zunächst nur, die Quadrate, Kuben, Quadratwurzeln usw.\ von Zahlen mit drei geltenden Ziffern zu entnehmen. Durch das Verfahren der \textbf{linearen Interpolation}\index{Interpolation!lineare} ist es jedoch auch möglich, den Gültigkeitsbereich der Tabellen auf vierziffrige Zahlen zu erweitern. Das Verfahren der linearen Interpolation soll an einem Beispiel ausführlich dargestellt werden.
+
+\begin{beispiele}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.4em,labelsep=0.4em,topsep=1pt,itemsep=6pt]
+  \item \aufgabentext{Es soll $\sqrt[3]{456,3}$ ermittelt werden.}
+  \loesung Der Radikand liegt zwischen den beiden Zahlen 456 und 457. Daher muß auch $\sqrt[3]{456,3}$ zwischen $\sqrt[3]{456,0}$ und $\sqrt[3]{457,0}$, d.\,h.\ zwischen den beiden in der Tafel stehenden Werten 7,6970 und 7,7026 liegen.
+
+  Während der Radikand von 456,0 bis 457,0 um 10 Einheiten der letzten Stelle anwächst, wachsen die zugehörigen Wurzelwerte von 7,6970 bis 7,7026 an, d.\,h.\ um 56 Einheiten der letzten Stelle. Verteilt man diese 56 Einheiten bei den Wurzelwerten \textit{gleichmäßig} auf die 10 Einheiten bei den Radikanden (\textit{daher „lineare“ Interpolation}), so kommen auf 1 Einheit Zuwachs bei den Radikanden 5,6 Einheiten Zunahme bei den Wurzelwerten. Der gegebene Radikand 456,3 unterscheidet sich vom Radikanden 456,0 um 3 Einheiten in der letzten Stelle. Auf diese 3 Einheiten Zuwachs beim Radikanden kommen dann $3 \cdot 5,6 = 16,8 \approx 17$ Einheiten Zuwachs bei den Wurzelwerten. Es ergibt sich demnach $\sqrt[3]{456,3} \approx 7,6970 + 0,0017 = 7,6987$.
+
+  \item \aufgabentext{Durch lineare Interpolation soll $45,87^2$ aus der Tabelle ermittelt werden.}
+  \loesung Laut Tabelle ist
+  \[
+    45,80^2 = 2097,64 \qquad\text{und}\qquad 45,90^2 = 2106,81.
+  \]
+  Die Grundzahlen 45,80 und 45,90 unterscheiden sich um 10 Einheiten der letzten Stelle voneinander, die Potenzwerte 2097,64 und 2106,81 um 917 Einheiten der letzten Stelle.
+
+  Auf 10 Einheiten bei den Grundzahlen kommen 917 Einheiten bei den Potenzen; auf 1 Einheit bei den Grundzahlen demnach 91,7 Einheiten bei den Potenzen und auf 7 Einheiten bei den Grundzahlen $7 \cdot 91,7 = 641,9 \approx 642$ Einheiten bei den Potenzen. Es ist demnach
+
+  \vspace{3pt}
+  \noindent\hspace*{14mm}\begin{tabular}{@{}l@{\;}r@{}}
+    $45,87^2 =$ & $2097,64$ \\
+    \multicolumn{1}{r}{$+$} & $6,42$ \\ \hline
+    $45,87^2 \approx$ & $2104,06$ \\ \hline\hline
+  \end{tabular}
+\end{enumerate}
+\end{beispiele}
+
+Es sei darauf hingewiesen, daß das Verfahren der linearen Interpolation nicht sorglos angewendet werden darf. Es führt nur dort zu brauchbaren Näherungswerten, wo die in der Tabelle stehenden Quadrate, Kuben, Wurzeln usw.\ im Rahmen der Tabellengenauigkeit annähernd gleichmäßig zunehmen.
+
+\begin{beispiel}[3]
+\aufgabentext{Wie groß ist $n$, wenn $\sqrt[3]{n} = 7,7100$ ist?}
+\loesung In der Tabelle findet man als „Nachbarwerte“ zu 7,7100 die Zahlen 7,7082 und 7,7138. Die zugehörigen Radikanden sind 458,0 und 459,0. Zwischen diesen beiden Werten muß der gesuchte Radikand liegen.
+
+% -----------------------------------------------------------------------------
+% Original S. 36
+% -----------------------------------------------------------------------------
+7,7082 und 7,7138 unterscheiden sich um 56 Einheiten der letzten Stelle, die zugehörigen Radikanden um 10 Einheiten. Demnach kommen auf 56 Einheiten bei den Wurzeln 10 Einheiten bei den Radikanden, auf 1 Einheit bei den Wurzeln $\dfrac{10}{56}$ Einheiten bei den Radikanden. -- Schließlich kommen auf 18 Einheiten Unterschied bei den Wurzelwerten (das ist der Unterschied zwischen dem gegebenen Wurzelwert und dem nächst kleineren in der Tafel stehenden Wert) $18 \cdot \dfrac{10}{56} \approx 3$ Einheiten Unterschied bei den Radikanden. Folglich ist $n \approx 458,3$.
+\end{beispiel}
+
+Es gibt Beziehungen, nach denen man die Interpolation rein formelmäßig durchführen kann. Wenn man aber die der Interpolation zugrunde liegenden Gedankengänge verstanden hat, wird man durch eigenes Nachdenken genau so schnell und überdies sicherer zum Ziel gelangen als bei der gedankenlosen Anwendung irgendwelcher Rezepte.

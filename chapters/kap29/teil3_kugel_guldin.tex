@@ -1,0 +1,1273 @@
+% =============================================================================
+% Kapitel 29, Teil 3: Kugel und Kugelteile (29.3.5) bis Guldinsche Regeln (29.4)
+% Originalseiten 398-420
+% =============================================================================
+
+\subsection{Kugel und Kugelteile}\index{Kugel}\index{Kugelteile}
+\subsubsection{Volumenberechnung}\index{Kugel!Volumen}\index{Volumen!Kugel}
+
+\begin{formelmerksatz}[Volumen der Kugel:]
+\begin{equation}
+  \kastenformel{V = \frac{4}{3}\,\pi r^3}
+  \label{eq:kugel-volumen}
+\end{equation}
+$r$ ist der Radius der Kugel.
+\end{formelmerksatz}
+
+\beweis Wird aus einem Zylinder mit der Höhe $r$ und dem Grundflächenradius $r$ ein Kegel mit der Höhe $r$ und dem Grundflächenradius $r$ herausgeschnitten, so entsteht ein Restkörper, der einer Halbkugel
+
+\noindent
+\begin{minipage}[t]{0.47\linewidth}
+mit dem Radius $r$ volumengleich ist (Bild~\ref{fig:bild452}).
+
+Ein in beliebiger Höhe $x$ durch beide Körper parallel zu ihrer Grundfläche geführter Schnitt ergibt nämlich für die Halbkugel die Kreisfläche
+\begin{equation*}
+  A_{\mathrm{K}} = \pi r_2^2 \tag{I}
+\end{equation*}
+und für den Restkörper den Kreisring
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild452}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild452.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\begin{equation*}
+  A_{\mathrm{R}} = \pi(r^2 - r_1^2). \tag{II}
+\end{equation*}
+\begin{align*}
+  \text{Da} \qquad & r_2^2 = r^2 - x^2 && \text{(Dreieck $M_2 C D$ ist rechtwinklig)} \\
+  \text{und} \qquad & x = r_1, && \text{(Dreieck $M_1 A B$ ist gleichschenklig)} \\
+  \text{erhält man} \qquad & r_2^2 = r^2 - r_1^2
+\end{align*}
+und durch Einsetzen in (I)
+\[
+  A_{\mathrm{K}} = A_{\mathrm{R}}.
+\]
+Somit gilt nach dem Satz des \person{Cavalieri}\index{Cavalieri, Satz des}
+\begin{align*}
+  V_{\mathrm{Halbkugel}} &= V_{\mathrm{Zylinder}} - V_{\mathrm{Kegel}} = V_{\mathrm{Restkörper}} \\
+  \text{oder} \qquad V_{\mathrm{Halbkugel}} &= \pi r^3 - \frac{\pi}{3} r^3 = \frac{2}{3}\,\pi r^3 \\
+  \text{und} \qquad V_{\mathrm{Kugel}} &= \frac{4}{3}\,\pi r^3.
+\end{align*}
+
+\begin{formelmerksatz}[Volumen der Kugelschicht:]\index{Kugelschicht!Volumen}
+\begin{equation}
+  \kastenformel{V = \frac{\pi}{6} h \bigl(3 r_1^2 + 3 r_2^2 + h^2\bigr)}
+  \label{eq:kugelschicht-volumen}
+\end{equation}
+$r_1$ und $r_2$ sind die Radien der Grund- und Deckfläche, $h$ ist die Höhe der Schicht.
+\end{formelmerksatz}
+
+\beweis Aus den Achsenschnitten der Halbkugel und des Restkörpers (Bild~\ref{fig:bild453})
+
+\noindent
+\begin{minipage}[t]{0.42\linewidth}
+erkennt man den Querschnitt der Schicht mit dem Volumen $V$ und dem trapezförmigen Querschnitt des ihr entsprechenden Ringkörpers mit dem Volumen $V_{\mathrm{R}}$.
+
+Beide Körper sind nach dem Satz des \person{Cavalieri} volumengleich. Es gilt also
+\[
+  V = V_{\mathrm{R}},
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild453}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild453.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\noindent
+denn da die in der beliebigen Höhe $x$ geführten Schnitte flächengleich sind -- wie eben bei der Herleitung des Kugelvolumens bewiesen wurde -- müssen auch die in der beiden Körpern gemeinsamen Höhe $x + h$ geführten Schnitte (Bild~\ref{fig:bild453}) flächengleich sein. $V_{\mathrm{R}}$ ergibt sich als Differenz eines Zylinders $V_{\mathrm{Z}}$ und eines Kegelstumpfes $V_{\mathrm{S}}$ mit der gemeinsamen Höhe $h$, dem Grundflächenradius $r$ für den Zylinder und den Radien $r_3 = x + h$ und $r_4 = x$ für die Grund- und Deckfläche des Stumpfes. Es ist also
+\begin{align*}
+  V &= V_{\mathrm{Z}} - V_{\mathrm{S}} = V_{\mathrm{R}} \\
+  V &= \pi r^2 h - \frac{\pi}{3} h \bigl[(x + h)^2 + (x + h) x + x^2\bigr] \\
+  \text{oder} \qquad V &= \pi h \biggl(r^2 - x^2 - x h - \frac{1}{3} h^2\biggr). \tag{I}
+\end{align*}
+Aus den rechtwinkligen Dreiecken $M_2 A B$ und $M_2 C D$ des Halbkugelschnittes (Bild~\ref{fig:bild453}) erhält man zunächst
+\begin{align*}
+  r_1^2 &= r^2 - x^2 \\
+  \text{und} \qquad r_2^2 &= r^2 - (x + h)^2
+\end{align*}
+und daraus durch Addition und Umformung
+\begin{align*}
+  r_1^2 + r_2^2 &= r^2 - x^2 + r^2 - (x + h)^2 \\
+  \frac{r_1^2 + r_2^2 + h^2}{2} &= r^2 - x^2 - x h \\
+  \frac{3 r_1^2 + 3 r_2^2 + h^2}{6} &= r^2 - x^2 - x h - \frac{1}{3} h^2. \tag{II}
+\end{align*}
+(I) und (II) ergeben schließlich
+\[
+  V = \frac{\pi}{6} h \bigl(3 r_1^2 + 3 r_2^2 + h^2\bigr).
+\]
+
+\begin{formelmerksatz}[Volumen des Kugelsegmentes:]\index{Kugelsegment!Volumen}\index{Kugelabschnitt!Volumen}
+\begin{equation}
+  \kastenformel{V = \frac{\pi}{6} h \bigl(3 r_1^2 + h^2\bigr)}
+  \label{eq:kugelsegment-volumen1}
+\end{equation}
+\begin{equation}
+  \text{oder} \qquad \kastenformel{V = \frac{\pi}{3} h^2 (3 r - h)}
+  \label{eq:kugelsegment-volumen2}
+\end{equation}
+$h$ ist die Höhe, $r_1$ der Grundflächenradius des Segmentes und $r$ der Radius der dem Segment zugeordneten Kugel.
+\end{formelmerksatz}
+
+\beweis für (\ref{eq:kugelsegment-volumen1}): Für $r_2 = 0$ geht die Schicht in das Segment über, und damit folgt aus (\ref{eq:kugelschicht-volumen}) sofort
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\[
+  V = \frac{\pi}{6} h \bigl(3 r_1^2 + h^2\bigr).
+\]
+
+\textbf{Beweis} für (\ref{eq:kugelsegment-volumen2}): $\triangle A B C \sim \triangle C B D$ \quad (Bild~\ref{fig:bild454}).
+
+Deshalb ist $\dfrac{2r - h}{r_1} = \dfrac{r_1}{h}$
+
+oder \qquad $r_1^2 = h (2r - h)$
+
+und in (\ref{eq:kugelsegment-volumen1}) eingesetzt
+\[
+  V = \frac{\pi}{3} h^2 (3 r - h).
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild454}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild454.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{formelmerksatz}[Volumen des Kugelsektors:]\index{Kugelsektor!Volumen}\index{Kugelausschnitt!Volumen}
+\begin{equation}
+  \kastenformel{V = \frac{2}{3}\,\pi r^2 h}
+  \label{eq:kugelsektor-volumen}
+\end{equation}
+$h$ ist die Höhe des zum Sektor gehörenden Segmentes, $r$ der Radius der dem Sektor zugeordneten Kugel.
+\end{formelmerksatz}
+
+\beweis Der Sektor setzt sich aus einem Segment mit der Höhe $h$ und einem Kegel mit der Höhe $r - h$ zusammen, der mit dem Segment gleiche Grundfläche hat (Bild~\ref{fig:bild455}). Somit ist nach (137) und (\ref{eq:kugelsegment-volumen1})
+\[
+  V = \frac{\pi}{6} h \bigl(3 r_1^2 + h^2\bigr) + \frac{\pi}{3} r_1^2 (r - h)
+\]
+und wieder mit
+\begin{align*}
+  r_1^2 &= h (2r - h) \\
+  V &= \frac{\pi}{3} h^2 (3r - h) + \frac{\pi}{3} h (r - h)(2r - h) \\
+  \text{oder} \qquad V &= \frac{2}{3}\,\pi r^2 h.
+\end{align*}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild455}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild455.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild456}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild456.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild457}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild457.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\begin{beispiele}
+\textbf{1.} \textit{Einem Zylinder mit der Höhe $2r$ und dem Grundflächenradius $r$ sind eine Kugel und ein Kegel einbeschrieben (Bild~\ref{fig:bild456}). Ermittle das Verhältnis $V_{\mathrm{Zylinder}} : V_{\mathrm{Kugel}} : V_{\mathrm{Kegel}}$.}
+
+\loesung
+\begin{align*}
+  V_{\mathrm{Zylinder}} &= 2\pi r^3, \\
+  V_{\mathrm{Kugel}} &= \frac{4}{3}\,\pi r^3, \\
+  V_{\mathrm{Kegel}} &= \frac{2}{3}\,\pi r^3.
+\end{align*}
+\[
+  \doppelunter{V_{\mathrm{Zylinder}} : V_{\mathrm{Kugel}} : V_{\mathrm{Kegel}} = 3 : 2 : 1}\footnotemark
+\]
+\footnotetext{Diese Lösung wird Satz des \person{Archimedes} genannt.}
+
+\textbf{2.} \textit{Berechne die Radien $r_1$ und $r_2$ zweier Kugeln, von denen die kleinere die größere innen berührt (Bild~\ref{fig:bild457}). Ihr Mittelpunktsabstand sei $a$ und ihre Volumendifferenz $V$.}
+
+\loesung Aus $V = V_1 - V_2 = \dfrac{4}{3}\,\pi (r_1^3 - r_2^3)$
+\begin{align*}
+  \text{folgt} \qquad r_1^3 - r_2^3 &= (r_1 - r_2)(r_1^2 + r_1 r_2 + r_2^2) = \frac{3 V}{4\pi} \\
+  \text{und mit} \qquad r_1 - r_2 &= a \tag{I} \\
+  r_1^2 + r_1 r_2 + r_2^2 &= \frac{3 V}{4\pi a}. \tag{II}
+\end{align*}
+Aus (I) erhält man ferner durch Quadrieren
+\begin{equation*}
+  r_1^2 - 2 r_1 r_2 + r_2^2 = a^2 \tag{III}
+\end{equation*}
+und damit durch Subtraktion von (II) und (III)
+\begin{align*}
+  3 r_1 r_2 &= \frac{3 V}{4\pi a} - a^2 = \frac{3 V - 4\pi a^3}{4\pi a} \\
+  \text{oder} \qquad 4 r_1 r_2 &= \frac{3 V - 4\pi a^3}{3\pi a}. \tag{IV}
+\end{align*}
+Addiert man zu (III) beiderseits $4 r_1 r_2$, so folgt
+\begin{align*}
+  r_1^2 + 2 r_1 r_2 + r_2^2 &= a^2 + 4 r_1 r_2 \\
+  (r_1 + r_2)^2 &= a^2 + 4 r_1 r_2 \\
+  \text{und} \qquad r_1 + r_2 &= \sqrt{a^2 + 4 r_1 r_2}. \tag{V}
+\end{align*}
+Aus (I) und (V) und unter Berücksichtigung von (IV) ergibt sich schließlich
+\begin{align*}
+  r_1 &= \frac{1}{2}\Bigl(\sqrt{a^2 + 4 r_1 r_2} + a\Bigr) \\
+  \doppelunter{r_1} &\doppelunter{{} = \frac{1}{2}\Biggl(\sqrt{a^2 + \frac{3 V - 4\pi a^3}{3\pi a}} + a\Biggr)} \\
+  r_2 &= \frac{1}{2}\Bigl(\sqrt{a^2 + 4 r_1 r_2} - a\Bigr) \\
+  \doppelunter{r_2} &\doppelunter{{} = \frac{1}{2}\Biggl(\sqrt{a^2 + \frac{3 V - 4\pi a^3}{3\pi a}} - a\Biggr)}.
+\end{align*}
+
+\textbf{3.} \textit{Wie groß ist das Volumen $V$ (Bild~\ref{fig:bild458}), das einerseits von einem Zylinder mit der Höhe $r$ und dem Radius $r$ und andererseits von der der Zylinderhöhe entsprechenden Kugelschicht einer Kugel mit dem Radius $r$ eingeschlossen wird? Die Kugel berühre den Zylinder in der Höhe $r/2$.}
+
+\loesung Das gesuchte Volumen ergibt sich aus
+\[
+  V = V_{\mathrm{Zylinder}} - V_{\mathrm{Schicht}}.
+\]
+Für $V_{\mathrm{Z}}$ folgt mit $h = r$ aus
+\begin{align*}
+  V &= \pi r^2 h \\
+  \underline{V_{\mathrm{Z}}} &\underline{{} = \pi r^3.}
+\end{align*}
+Für $V_{\mathrm{S}}$ folgt mit $r_1 = r_2 = \dfrac{r}{2}\sqrt{3}$ und $h = r$ (Dreieck $M B A$ ist gleichseitig und $r_1$ seine Höhe) aus (\ref{eq:kugelschicht-volumen})
+
+\noindent
+\begin{minipage}[t]{0.42\linewidth}
+\[
+  \underline{V_{\mathrm{S}} = \frac{11}{12}\,\pi r^3.}
+\]
+Damit ergibt sich das Volumen zu
+\[
+  \doppelunter{V = \frac{\pi}{12}\,r^3.}
+\]
+
+\textbf{4.} \textit{Eine Kugel vom Radius $r$ wird durch zwei parallele Schnitte in drei höhengleiche Körper, und zwar zwei Segmente und eine Schicht, zerlegt. Berechne $V_{\mathrm{Segment}}$ und $V_{\mathrm{Schicht}}$ (Bild~\ref{fig:bild459}).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild458}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild458.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.27\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild459}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild459.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\loesung Aus $V_{\mathrm{Segment}} = \dfrac{\pi}{3} h^2 (3r - h)$ folgt mit $h = \dfrac{2}{3}\,r$
+\[
+  \doppelunter{V_{\mathrm{Segment}} = \frac{28}{81}\,\pi r^3.}
+\]
+Aus $V_{\mathrm{Schicht}} = \dfrac{\pi}{6} h \bigl(3 r_1^2 + 3 r_2^2 + h^2\bigr)$ folgt wegen
+\begin{align*}
+  r_1^2 &= r_2^2 = r^2 - \biggl(\frac{r}{3}\biggr)^2 && \text{(Dreieck $A B M$ ist rechtwinklig)} \\
+  r_1^2 &= \frac{8}{9}\,r^2
+\end{align*}
+und mit $h = \dfrac{2}{3}\,r$
+\begin{align*}
+  V_{\mathrm{Schicht}} &= \frac{\pi}{6} \cdot \frac{2}{3}\,r \biggl(6 \cdot \frac{8}{9}\,r^2 + \frac{4}{9}\,r^2\biggr) \\
+  \doppelunter{V_{\mathrm{Schicht}}} &\doppelunter{{} = \frac{52}{81}\,\pi r^3.}
+\end{align*}
+Aus
+\begin{align*}
+  V_{\mathrm{Kugel}} &= 2 V_{\mathrm{Segment}} + V_{\mathrm{Schicht}} \\
+  V_{\mathrm{Kugel}} &= 2 \cdot \frac{28}{81}\,\pi r^3 + \frac{52}{81}\,\pi r^3 = \frac{4}{3}\,\pi r^3
+\end{align*}
+ergibt sich die Richtigkeit der Rechnung.
+
+\textbf{5.} \textit{Ermittle den Radius $r_1$ des Berührkreises, das Volumen $V_{\mathrm{Sg}}$ des durch den Berührkreis bestimmten Segmentes mit der Höhe $h$ und das Volumen $V_{\mathrm{Sk}}$ des entsprechenden Sektors, wenn von einem außerhalb der Kugel gelegenen Punkt $P$ der Berührkegel an die Kugel gelegt wird (Bild~\ref{fig:bild460}). $P$ sei vom Kugelmittelpunkt um den Betrag $a$ entfernt. $a$ und der Kugelradius $r$ seien bekannt.}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\loesung $\triangle E M C \sim \triangle P M E$, folglich
+\[
+  r : \sqrt{r^2 - r_1^2} = a : r
+\]
+und hieraus
+\[
+  \doppelunter{r_1 = \frac{r}{a}\sqrt{a^2 - r^2}.}
+\]
+Aus der gleichen Ähnlichkeit folgt
+\[
+  r : (r - h) = a : r
+\]
+und hieraus
+\[
+  h = \frac{r(a - r)}{a}.
+\]
+Aus $V = \dfrac{\pi}{3} h^2 (3r - h)$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild460}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild460.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\noindent
+und mit dem für $h$ errechneten Wert ergibt sich für das Volumen des Segmentes
+\[
+  \doppelunter{V_{\mathrm{Sg}} = \frac{\pi r^3}{3 a^3}\bigl(2 a^3 - 3 a^2 r + r^3\bigr).}
+\]
+Aus $V = \dfrac{2}{3}\,\pi r^2 h$ folgt außerdem für das Volumen des Sektors
+\[
+  \doppelunter{V_{\mathrm{Sk}} = \frac{2\pi r^3}{3 a}(a - r).}
+\]
+
+\textbf{6.} \textit{Aus einer Kugel vom Radius $r$ werden zwei einander symmetrisch gegenüberliegende gleich große Sektoren herausgenommen, so daß ein Restkörper mit der Höhe $r$ entsteht (Bild~\ref{fig:bild461}). In welchem Verhältnis steht dessen Volumen $V$ zum Volumen $V_{\mathrm{Sch}}$ der ihm entsprechenden Schicht?}
+
+\loesung Mit dem Kugelvolumen $V_{\mathrm{K}}$ und dem Volumen $V_{\mathrm{Se}}$ eines Sektors folgt aus
+\[
+  V = V_{\mathrm{K}} - 2 V_{\mathrm{Se}} = \frac{4}{3}\,\pi r^3 - 2 \cdot \frac{2}{3}\,\pi r^2 h
+\]
+wegen $h = \dfrac{r}{2}$
+\begin{align*}
+  V &= \frac{4}{3}\,\pi r^3 - \frac{2}{3}\,\pi r^3 \\
+  \underline{V} &\underline{{} = \frac{2}{3}\,\pi r^3.}
+\end{align*}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild461}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild461.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.66\linewidth}
+\refstepcounter{buchbild}\label{fig:bild462}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild462.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Für die Schicht folgt aus
+\[
+  V_{\mathrm{Sch}} = \frac{\pi}{6} h \bigl(3 r_1^2 + 3 r_2^2 + h^2\bigr)
+\]
+mit $h = r$ und wegen
+\begin{align*}
+  r_1^2 &= r^2 - \biggl(\frac{r}{2}\biggr)^2 && \text{(Dreieck $A B M$ ist rechtwinklig)} \\
+  r_1^2 &= \frac{3}{4}\,r^2 \\
+  V_{\mathrm{Sch}} &= \frac{\pi}{6}\,r \biggl(\frac{9}{4}\,r^2 + \frac{9}{4}\,r^2 + r^2\biggr) \\
+  \underline{V_{\mathrm{Sch}}} &\underline{{} = \frac{11}{12}\,\pi r^3.}
+\end{align*}
+Das gesuchte Verhältnis wird demnach
+\[
+  \doppelunter{\frac{V}{V_{\mathrm{Sch}}} = \frac{8}{11}.}
+\]
+
+\textbf{7.} \textit{In die quadratische Öffnung eines Bleches wird eine Kugel mit dem Radius $r$ gelegt (Bild~\ref{fig:bild462}), so daß sie durch die Ebene des Bleches in zwei Segmente unterteilt wird. Drücke deren Volumen $V_1$ und $V_2$ durch die Seitenlänge $a$ der Öffnung und durch den Kugelradius $r$ aus.}
+
+\loesung Aus dem rechtwinkligen Dreieck $A M B$ folgt mit $\overline{M B} = r - h_1$
+\[
+  (r - h_1)^2 = r^2 - \biggl(\frac{a}{2}\biggr)^2
+\]
+und hieraus
+\[
+  h_1 = r - \frac{1}{2}\sqrt{4 r^2 - a^2}.
+\]
+Damit ergibt sich aus
+\begin{align*}
+  V &= \frac{\pi}{3} h^2 (3r - h) \\
+  \text{für} \qquad V_1 &= \frac{\pi}{3}\biggl(r - \frac{1}{2}\sqrt{4 r^2 - a^2}\biggr)^2 \biggl(3r - r + \frac{1}{2}\sqrt{4 r^2 - a^2}\biggr) \\
+  \text{oder} \qquad \doppelunter{V_1} &\doppelunter{{} = \frac{\pi}{24}\Bigl(16 r^3 - 8 r^2\sqrt{4 r^2 - a^2} - a^2\sqrt{4 r^2 - a^2}\Bigr).}
+\end{align*}
+Mit $h_2 = 2r - h_1$ oder $h_2 = r + \dfrac{1}{2}\sqrt{4 r^2 - a^2}$ erhält man aus $V = \dfrac{\pi}{3} h^2 (3r - h)$
+\begin{align*}
+  \text{für} \qquad V_2 &= \frac{\pi}{3}\biggl(r + \frac{1}{2}\sqrt{4 r^2 - a^2}\biggr)^2 \biggl(3r - r - \frac{1}{2}\sqrt{4 r^2 - a^2}\biggr) \\
+  \text{oder} \qquad \doppelunter{V_2} &\doppelunter{{} = \frac{\pi}{24}\Bigl(16 r^3 + 8 r^2\sqrt{4 r^2 - a^2} + a^2\sqrt{4 r^2 - a^2}\Bigr).}
+\end{align*}
+
+\textbf{8.} \textit{Ein Kegel mit der Höhe $2 r_1$ und dem Grundflächenradius $r_1$ wird durch Abdrehen seiner Grundfläche in den größtmöglichen Kugelsektor verwandelt. Drücke dessen Volumen $V$ durch $r_1$ aus.}
+
+\noindent
+\begin{minipage}[t]{0.64\linewidth}
+\loesung $\triangle A B C \sim \triangle D E C$ \quad (Bild~\ref{fig:bild463}),
+
+folglich \quad $r_1 : \overline{A C} = r_2 : 2 r_1$
+
+und hieraus wegen
+\begin{align*}
+  \overline{A C} &= \sqrt{r_1^2 + (2 r_1)^2} = r_1\sqrt{5} \\
+  r_2 &= \frac{2}{5}\,r_1\sqrt{5}.
+\end{align*}
+Für $h$ folgt \quad $h = 2 r_1 - \overline{E C}$
+
+und wegen \quad $\overline{E C} = \sqrt{(2 r_1)^2 - r_2^2}$
+\[
+  \overline{E C} = \frac{4}{5}\,r_1\sqrt{5}
+\]
+ergibt sich \quad $h = 2 r_1 - \dfrac{4}{5}\,r_1\sqrt{5}$
+
+oder \qquad $h = 2 r_1\,\dfrac{5 - 2\sqrt{5}}{5}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild463}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild463.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Damit und mit $r = 2 r_1$ erhält man aus $V = \dfrac{2}{3}\,\pi r^2 h$ das gesuchte Volumen zu
+\begin{align*}
+  V &= \frac{2}{3}\,\pi (2 r_1)^2 \cdot 2 r_1\,\frac{5 - 2\sqrt{5}}{5} \\
+  \text{oder} \qquad \doppelunter{V} &\doppelunter{{} = \frac{16}{15}\,\pi r_1^3 \bigl(5 - 2\sqrt{5}\bigr).}
+\end{align*}
+\end{beispiele}
+
+\subsubsection{Mantelberechnung}\index{Kugel!Oberfläche}\index{Oberfläche!Kugel}
+
+\begin{formelmerksatz}[Oberfläche der Kugel:]
+\begin{equation}
+  \kastenformel{O = 4\pi r^2}
+  \label{eq:kugel-oberflaeche}
+\end{equation}
+\end{formelmerksatz}
+
+\beweis Man zerlegt die Kugel in eine Anzahl kleiner Körper, die näherungsweise als Pyramiden mit den Spitzen im Kugelmittelpunkt angesehen werden können. Im Grenzfall, also bei sehr großer Anzahl solcher Pyramiden, nähern sich ihre Höhen dem Kugelradius $r$ und die Summe ihrer Grundflächen der Kugeloberfläche $O$ unbegrenzt. Somit ergibt sich nach den Formeln (\ref{eq:kugel-volumen}) und (121)
+\[
+  V = \frac{4}{3}\,\pi r^3 = \frac{1}{3}\,O r
+\]
+und hieraus sofort
+\[
+  O = 4\pi r^2.
+\]
+
+\begin{formelmerksatz}[Fläche der Kugelkappe, (Mantel des Segmentes):]\index{Kugelkappe}\index{Kugelsegment!Mantel}
+\begin{equation}
+  \kastenformel{M = 2\pi r h}
+  \label{eq:kugelkappe-flaeche}
+\end{equation}
+$h$ ist die Höhe der Kappe, $r$ der Radius der ihr zugeordneten Kugel.
+\end{formelmerksatz}
+
+\beweis Durch die Kappe wird ein Sektor bestimmt, den man sich wiederum in eine Anzahl kleiner Körper zerlegt denken kann, die näherungsweise Pyramiden mit der Spitzen im Kugelmittelpunkt ergeben. Auch hier werden im Grenzfall die Höhen dieser Pyramiden gleich dem Kugelradius $r$ und die Summe ihrer Grundflächen wird gleich der Kappenfläche $M$. Somit gilt nach Formel (\ref{eq:kugelsektor-volumen})
+\begin{align*}
+  V &= \frac{2}{3}\,\pi r^2 h = \frac{1}{3}\,M r \\
+  \text{oder} \qquad M &= 2\pi r h.
+\end{align*}
+
+\begin{formelmerksatz}[Fläche der Kugelzone, (Mantel der Kugelschicht):]\index{Kugelzone}\index{Kugelschicht!Mantel}
+\begin{equation}
+  \kastenformel{M = 2\pi r h}
+  \label{eq:kugelzone-flaeche}
+\end{equation}
+$h$ ist die Höhe der Zone, $r$ der Radius der ihr zugeordneten Kugel.
+\end{formelmerksatz}
+
+\beweis Die Zone ist die Differenz zweier Kappen mit den Höhen $h + x$ und $x$ (Bild~\ref{fig:bild464}). Aus (\ref{eq:kugelkappe-flaeche}) folgt deshalb
+\begin{align*}
+  M &= 2\pi r (h + x) - 2\pi r x \\
+  \text{oder} \qquad M &= 2\pi r h.
+\end{align*}
+
+\begin{formelmerksatz}[Mantel (Oberfläche) des Kugelsektors:]\index{Kugelsektor!Oberfläche}
+\begin{equation}
+  \kastenformel{M = \pi r (r_1 + 2 h)}
+  \label{eq:kugelsektor-mantel}
+\end{equation}
+$h$ ist die Höhe der den Sektor begrenzenden Kappe, $r_1$ der Radius ihres Grundkreises und $r$ der Radius der dem Sektor zugeordneten Kugel.
+\end{formelmerksatz}
+
+\noindent
+\begin{minipage}[t]{0.46\linewidth}
+\beweis $M_{\mathrm{Sektor}} = M_{\mathrm{Kegel}} + M_{\mathrm{Kappe}}$
+
+Nach (138) gilt
+\[
+  M_{\mathrm{Kegel}} = \pi r s
+\]
+und mit $r = r_1$ und $s = r$ auch
+\[
+  M_{\mathrm{Kegel}} = \pi r_1 r.
+\]
+Nach (\ref{eq:kugelkappe-flaeche}) gilt
+\[
+  M_{\mathrm{Kappe}} = 2\pi r h.
+\]
+Damit wird
+\begin{align*}
+  M_{\mathrm{Sektor}} &= \pi r_1 r + 2\pi r h \\
+  &= \pi r (r_1 + 2 h).
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild464}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild464.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild465}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild465.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{beispiele}
+\textbf{1.} \textit{Berechne den Radius $r$ einer Kugel, deren Oberfläche $O$ gleich der Oberfläche eines Zylinders mit dem Radius $r_1$ und der Höhe $h = 4 r_1$ ist.}
+
+\loesung Es soll
+\[
+  O_{\mathrm{Kugel}} = O_{\mathrm{Zylinder}}
+\]
+sein, folglich
+\[
+  4\pi r^2 = 2\pi r_1^2 + 2\pi r_1 \cdot 4 r_1 = 10\pi r_1^2
+\]
+und somit
+\[
+  \doppelunter{r = \frac{r_1}{2}\sqrt{10}.}
+\]
+
+\textbf{2.} \textit{Bestimme das Verhältnis $O_1 : O_2$ der Oberflächen zweier Kugeln, die einem Kegel mit der Mantellinie $s$ und dem Grundflächenradius $r$ einbeschrieben sind (Bild~\ref{fig:bild465}).}
+
+\loesung Mit $\overline{M_1 C} = h - r_1$ und $\overline{M_2 C} = h - (r_2 + 2 r_1)$ folgt aus der Ähnlichkeit der Dreiecke $A B C$, $M_1 F C$ und $M_2 D C$:
+\begin{align*}
+  r_1 : (h - r_1) &= r : s, && \text{also} & r_1 &= \frac{r h}{s + r}, \\
+  r_2 : (h - r_2 - 2 r_1) &= r : s, && \text{also} & r_2 &= \frac{r h (s - r)}{(s + r)^2}.
+\end{align*}
+Damit ergeben sich die Oberflächen aus (\ref{eq:kugel-oberflaeche}) zu
+\begin{align*}
+  O_1 &= \frac{4\pi r^2 h^2}{(s + r)^2} \\
+  \text{und} \qquad O_2 &= \frac{4\pi r^2 h^2 (s - r)^2}{(s + r)^4}. \\
+  \text{Folglich} \qquad \doppelunter{\frac{O_1}{O_2}} &\doppelunter{{} = \frac{(s + r)^2}{(s - r)^2}.}
+\end{align*}
+
+\textbf{3.} \textit{Ermittle das Volumen $V$ und die Oberfläche $O$ des Restkörpers, der entsteht, wenn eine Kugel mit dem Radius $r$ von einem Zylinder mit dem Radius $r_1$ derart durchdrungen wird, daß die Zylinderachse durch den Kugelmittelpunkt geht (Bild~\ref{fig:bild466}).}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\loesung Aus dem rechtwinkligen Dreieck $A M B$ folgen
+\begin{align*}
+  h_1 &= \sqrt{r^2 - r_1^2} \\
+  \text{und} \qquad h_2 &= r - h_1 = r - \sqrt{r^2 - r_1^2}.
+\end{align*}
+Zylindervolumen $V_{\mathrm{Z}}$:
+\begin{align*}
+  V_{\mathrm{Z}} &= \pi r_1^2 \cdot 2 h_1 \\
+  V_{\mathrm{Z}} &= 2\pi r_1^2\sqrt{r^2 - r_1^2}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild466}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild466.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Volumen $V_{\mathrm{S}}$ der beiden zugeordneten Segmente:
+\begin{align*}
+  2 V_{\mathrm{S}} &= \frac{2}{3}\,\pi h_2^2 (3r - h_2) \\
+  2 V_{\mathrm{S}} &= \frac{2}{3}\,\pi\Bigl(2 r^3 - 2 r^2\sqrt{r^2 - r_1^2} - r_1^2\sqrt{r^2 - r_1^2}\Bigr)
+\end{align*}
+Volumen $V_{\mathrm{D}}$ des zylindrischen Durchdringungskörpers:
+\begin{align*}
+  V_{\mathrm{D}} &= V_{\mathrm{Z}} + 2 V_{\mathrm{S}} \\
+  V_{\mathrm{D}} &= \frac{4}{3}\,\pi\Bigl(r^3 + r_1^2\sqrt{r^2 - r_1^2} - r^2\sqrt{r^2 - r_1^2}\Bigr)
+\end{align*}
+Volumen $V$ des gesuchten Körpers:
+\begin{align*}
+  V &= V_{\mathrm{Kugel}} - V_{\mathrm{D}} \\
+  \doppelunter{V} &\doppelunter{{} = \frac{4}{3}\,\pi\bigl(r^2 - r_1^2\bigr)\sqrt{r^2 - r_1^2}}
+\end{align*}
+Mit der Schreibweise
+\[
+  V = \frac{4}{3}\,\pi\sqrt{\bigl(r^2 - r_1^2\bigr)^3} = \frac{4}{3}\,\pi h_1^3
+\]
+ergibt sich die Deutung: Das Volumen des Restkörpers ist gleich dem Volumen einer Kugel mit dem Radius $h_1$.
+
+Aus $O = 2\pi r \cdot 2 h_1 + 2\pi r_1 \cdot 2 h_1$ ergibt sich die Oberfläche des gesuchten Körpers zu
+\[
+  \doppelunter{O = 4\pi (r + r_1)\sqrt{r^2 - r_1^2}.}
+\]
+
+
+\textbf{4.} \textit{Eine Kugel vom Radius $r$ soll durch zwei parallele und zu ihrem Mittelpunkt symmetrisch gelegene Ebenen derart in zwei Segmente und eine Schicht zerlegt werden, daß sich}
+\[
+  O_{\mathrm{Segment}} = O_{\mathrm{Zone}} = \frac{1}{3}\,O_{\mathrm{Kugel}}
+\]
+\textit{ergibt. Berechne $h_{\mathrm{S}}$ und $h_{\mathrm{Z}}$ von Segment und Zone für diesen Fall.}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+\loesung Für die Grundfläche $A$ beider Körper folgt wegen
+\begin{align*}
+  r_1^2 &= r^2 - (r - h)^2 && \text{(Bild~\ref{fig:bild467})} \\
+  \text{oder} \qquad r_1^2 &= 2 r h - h^2 \\
+  A &= \pi r_1^2 = \pi(2 r h - h^2).
+\end{align*}
+Damit ergibt sich für das Segment
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild467}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild467.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{align*}
+  O_{\mathrm{S}} &= M_{\mathrm{S}} + A = 2\pi r h_{\mathrm{S}} + \pi(2 r h_{\mathrm{S}} - h_{\mathrm{S}}^2) \\
+  O_{\mathrm{S}} &= 4\pi r h_{\mathrm{S}} - \pi h_{\mathrm{S}}^2
+\end{align*}
+und somit nach Aufgabe
+\begin{align*}
+  O_{\mathrm{S}} &= \frac{1}{3}\,O_{\mathrm{K}} \\
+  4\pi r h_{\mathrm{S}} - \pi h_{\mathrm{S}}^2 &= \frac{1}{3} \cdot 4\pi r^2 \\
+  h_{\mathrm{S}}^2 - 4 r h_{\mathrm{S}} + \frac{4}{3}\,r^2 &= 0 \\
+  h_{\mathrm{S}} &= 2 r \pm \frac{2}{3}\,r\sqrt{6}.
+\end{align*}
+Hiervon ist nur
+\[
+  \doppelunter{h_{\mathrm{S}} = 2 r - \frac{2}{3}\,r\sqrt{6}}
+\]
+sinnvoll und somit das Ergebnis.
+
+Für die Zone erhält man
+\begin{align*}
+  O_{\mathrm{Z}} &= M_{\mathrm{Z}} + 2 A = 2\pi r h_{\mathrm{Z}} + 2\pi(2 r h_{\mathrm{Z}} - h_{\mathrm{Z}}^2) \\
+  \text{oder} \qquad O_{\mathrm{Z}} &= 6\pi r h_{\mathrm{Z}} - 2\pi h_{\mathrm{Z}}^2
+\end{align*}
+und hiermit nach Aufgabe
+\begin{align*}
+  O_{\mathrm{Z}} &= \frac{1}{3}\,O_{\mathrm{K}} \\
+  6\pi r h_{\mathrm{Z}} - 2\pi h_{\mathrm{Z}}^2 &= \frac{1}{3} \cdot 4\pi r^2 \\
+  h_{\mathrm{Z}}^2 - 3 r h_{\mathrm{Z}} + \frac{2}{3}\,r^2 &= 0 \\
+  h_{\mathrm{Z}} &= \frac{3}{2}\,r \pm \frac{r}{6}\sqrt{57}.
+\end{align*}
+Hiervon ist nur
+\[
+  \doppelunter{h_{\mathrm{Z}} = \frac{3}{2}\,r - \frac{r}{6}\sqrt{57}}
+\]
+sinnvoll und mithin das Ergebnis.
+
+\textbf{5.} \textit{Ermittle das Volumen $V$ einer Kugelschicht, deren zugehörige Zone gleich der Summe der Flächen ihrer Begrenzungskreise $A_1$ und $A_2$ mit den Radien $r_1$ und $r_2$ ist.}
+
+\loesung Es soll sein
+\[
+  M = A_1 + A_2.
+\]
+Mit $M = 2\pi r h$, $A_1 = \pi r_1^2$ und $A_2 = \pi r_2^2$ folgt
+\[
+  2\pi r h = \pi r_1^2 + \pi r_2^2
+\]
+und hieraus
+\[
+  h = \frac{r_1^2 + r_2^2}{2 r}.
+\]
+Das Volumen der Schicht berechnet sich somit nach (\ref{eq:kugelschicht-volumen})
+\[
+  \doppelunter{V = \frac{\pi}{48}\,\frac{(r_1^2 + r_2^2)^2}{r^3}\bigl(12 r^2 + r_1^2 + r_2^2\bigr).}
+\]
+
+\textbf{6.} \textit{Wie groß ist die Fläche $M$ der Kugelzone, die entsteht, wenn eine Halbkugel mit dem Radius $r$ von einem Kegel mit der Höhe $h = 2 r$ durchdrungen wird (Bild~\ref{fig:bild468})? Grundfläche der Halbkugel und Grundfläche des Kegels fallen zusammen.}
+
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\loesung Im rechtwinkligen Dreieck $A F D$ ist nach dem Höhensatz
+\begin{equation*}
+  x^2 = (r - r_1)(r + r_1) = r^2 - r_1^2 \tag{I}
+\end{equation*}
+$\triangle A B D \sim \triangle A M C$, folglich
+\begin{align*}
+  x : (r - r_1) &= 2 r : r \\
+  x &= 2(r - r_1) \\
+  x^2 &= 4(r - r_1)^2. \tag{II}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild468}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild468.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+Durch Gleichsetzen von (I) und (II) ergibt sich
+\begin{align*}
+  (r - r_1)(r + r_1) &= 4(r - r_1)^2 \\
+  r_1 &= \frac{3}{5}\,r, \\
+  \text{damit aus (I)} \qquad x^2 &= r^2 - \biggl(\frac{3}{5}\,r\biggr)^2 = \frac{16}{25}\,r^2 \\
+  x &= \frac{4}{5}\,r \\
+  \text{und aus } M = 2\pi r h \qquad M &= 2\pi r x = 2\pi r \cdot \frac{4}{5}\,r \\
+  \doppelunter{M} &\doppelunter{{} = \frac{8}{5}\,\pi r^2.}
+\end{align*}
+
+\textbf{7.} \textit{Der Kegelmantel $M_{\mathrm{Ke}}$ eines Kugelsektors soll gleich der zugehörigen Kappenfläche $M_{\mathrm{Ka}}$ sein. Berechne die Höhe $h$ der Kappe für diesen Fall. Der Kugelradius sei $r$.}
+
+\loesung Nach Aufgabe soll sein
+\begin{align*}
+  M_{\mathrm{Ka}} &= M_{\mathrm{Ke}} \\
+  \text{oder mit} \qquad M_{\mathrm{Ka}} &= 2\pi r h \\
+  \text{und} \qquad M_{\mathrm{Ke}} &= \pi r s = \pi r_1 r \\
+  2\pi r h &= \pi r_1 r \\
+  2 h &= r_1.
+\end{align*}
+Aus dem rechtwinkligen Dreieck $A B M$ (Bild~\ref{fig:bild467}) folgt für
+\begin{align*}
+  r_1 &= \sqrt{r^2 - (r - h)^2} \\
+  r_1 &= \sqrt{2 r h - h^2} \\
+  \text{und somit} \qquad 2 h &= \sqrt{2 r h - h^2} \\
+  5 h^2 - 2 r h &= 0 \\
+  \doppelunter{h} &\doppelunter{{} = \frac{2}{5}\,r.}
+\end{align*}
+
+\textbf{8.} \textit{In welchem Verhältnis stehen die Kappenfläche $M_{\mathrm{Ka}}$ und die Kegel-Mantelfläche $M_{\mathrm{Ke}}$ eines Kugelsektors für $h = \dfrac{r}{2}$. Der Kugelradius sei $r$.}
+
+\loesung Für $M_{\mathrm{Ka}}$ gilt
+\begin{align*}
+  M_{\mathrm{Ka}} &= 2\pi r h \\
+  \text{oder} \qquad M_{\mathrm{Ka}} &= 2\pi r\,\frac{r}{2} = \pi r^2. \tag{I}
+\end{align*}
+Für $M_{\mathrm{Ke}}$ gilt
+\begin{align*}
+  M_{\mathrm{Ke}} &= \pi r s \\
+  \text{oder mit} \qquad r &= r_1 = \sqrt{2 r h - h^2} \qquad \text{(Vergleiche Beispiel 7!)} \\
+  r_1 &= \sqrt{2 r \cdot \frac{r}{2} - \biggl(\frac{r}{2}\biggr)^2} \\
+  r_1 &= \frac{r}{2}\sqrt{3} \\
+  \text{und} \qquad s &= r \\
+  M_{\mathrm{Ke}} &= \pi\,\frac{r}{2}\sqrt{3} \cdot r = \frac{\pi}{2}\,r^2\sqrt{3}. \tag{II}
+\end{align*}
+Aus (I) und (II) erhält man das gesuchte Verhältnis zu
+\[
+  \doppelunter{\frac{M_{\mathrm{Ka}}}{M_{\mathrm{Ke}}} = \frac{2}{\sqrt{3}}.}
+\]
+\end{beispiele}
+
+\begin{aufgabenblock}{737}{795}
+\setlength{\parskip}{0.8pt}
+\settasks{after-item-skip=0.5pt, before-skip=0.5pt, after-skip=0.5pt}
+
+\aufgabe Welchen Radius $r$ hat eine Kugel vom Volumen $V = 1\text{ m}^3$?
+
+\aufgabe Welchen Radius $r$ hat eine Kugel mit der Oberfläche $O = 1\text{ m}^2$?
+
+\aufgabe In welchem Verhältnis stehen die Volumen $V_1$ und $V_2$ und die Oberflächen $O_1$ und $O_2$ zweier Kugeln, deren Radien sich wie $r_1 : r_2 = m : n = 1 : 3$ verhalten?
+
+\aufgabe Die Radien zweier Kugeln stehen im Verhältnis $r_1 : r_2 = m : n = 1 : 2$. Welches Volumen $V$ und welche Oberfläche $O$ hat eine dritte Kugel, deren Radius $r$ das arithmetische Mittel der gegebenen Radien ist? Setze $r_2 = 4\text{ cm}$.
+
+\aufgabe In welchem Verhältnis stehen die Volumen dreier Kugeln, von denen die erste die Seitenflächen, die zweite die Seitenkanten eines Würfels mit der Seite $a = 3\text{ cm}$ berührt, während die dritte die Eckpunkte des Würfels in ihrer Oberfläche faßt?
+
+\aufgabe Eine Kugel mit dem Radius $r_1$ und ein Zylinder, dessen quadratischer Achsenschnitt die Seitenlänge $a = 2 r_2$ hat, haben die gleiche Oberfläche. In welchem Verhältnis stehen dann ihre Radien $r_1$ und $r_2$?
+
+\aufgabe Von einer Hohlkugel\index{Hohlkugel} sind das Volumen $V = 40\text{ cm}^3$ und die Wanddicke $s = r_1 - r_2 = 1\text{ cm}$ bekannt. Berechne die Radien $r_1$ und $r_2$.
+
+\aufgabe Die Radien einer Hohlkugel stehen im Verhältnis $r_1 : r_2 = m : n$.
+\begin{tasks}(1)
+\task In welchem Verhältnis stehen das Volumen $V_{\mathrm{H}}$ der Hohlkugel zum Volumen $V$ des inneren Hohlraumes?
+\task Bestimme $r_1 : r_2$ für $V_{\mathrm{H}} = V$.
+\end{tasks}
+
+\aufgabe Berechne die Massendifferenz $m$ von $1000$ Stück Stahlkugeln, deren Durchmesser $1\text{ mm}$ beträgt, und einem Stahlwürfel mit der Kantenlänge $1\text{ cm}$. ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe Wie groß ist die Masse $m$ einer Korkkugel von $1\text{ m}$ Durchmesser? ($\varrho = 0,24\text{ g/cm}^3$)
+
+\aufgabe Für kleinere Ventile werden $100$ Stück halbkugelförmige Dichtungskörper von $7\text{ mm}$ Radius benötigt, die auf der ebenen Fläche eine Aussenkung von $4\text{ mm}$ Durchmesser und $3\text{ mm}$ Tiefe haben. Berechne den Materialbedarf $V$.
+
+\aufgabe Welchen Durchmesser $d$ hat eine massive Messingkugel, deren Masse $1,6\text{ kg}$ beträgt? ($\varrho = 8,85\text{ g/cm}^3$)
+
+\aufgabe Ein massiver kugelförmiger Körper taucht zur Hälfte in Wasser ein. Berechne die Dichte $\varrho$ des Materials, aus dem der Körper gefertigt wurde.
+
+\aufgabe $10$ Stück Bleikugeln von $3\text{ cm}$ Durchmesser werden zu einer Kugel zusammengeschmolzen. Berechne deren Durchmesser $d$.
+
+\aufgabe Ein zylinderförmiger Schwimmer von $88\text{ cm}$ Länge und $16\text{ cm}$ Durchmesser ist an seinen beiden Enden durch halbkugelförmige Böden abgeschlossen. Wie groß ist die Oberfläche $O$ des Schwimmers, und welches Volumen $V$ schließt er ein? Die Blechdicke bleibt unberücksichtigt.
+
+\aufgabe $64$ Stück Stahlkugeln von je $5\text{ cm}$ Durchmesser sollen gleichmäßig mit einer Schicht Chrom von $0,2\text{ mm}$ Dicke überzogen werden. Berechne die dafür erforderliche Chrommenge $m$. ($\varrho = 6,8\text{ g/cm}^3$)
+
+\aufgabe Die Oberfläche einer Kugel, deren Radius $8,4\text{ cm}$ beträgt, soll durch gleichmäßiges Abschleifen um den dritten Teil verringert werden. Gib den Durchmesser $d$ der bearbeiteten Kugel an.
+
+\aufgabe Eine aus $3\text{ mm}$ dickem Material geformte Hohlkugel soll ein Fassungsvermögen von $1\text{ Liter}$ haben. Welchen äußeren Durchmesser $d$ muß sie erhalten?
+
+\aufgabe Der kugelförmige Knauf eines Turmes hat einen Durchmesser von $30\text{ cm}$ und soll mit $10\text{ g}$ einer Goldlegierung überzogen werden. Ermittle die Dicke $s$ des überall gleichmäßigen Überzuges. ($\varrho = 17\text{ g/cm}^3$)
+
+\aufgabe Zur Herstellung eines kugelförmigen Ballons werden $12,5\text{ m}^2$ Stoff verbraucht. Welchen Durchmesser $d$ hat dieser Ballon, wenn man annimmt, daß in der angegebenen Stoffmenge $10\%$ Abfall und Verluste für die Nahtstellen enthalten sind?
+
+\aufgabe Ein zylindrischer Bottich, dessen lichter Durchmesser $0,9\text{ m}$ und dessen innere Höhe $1,2\text{ m}$ betragen, soll durch ein halbkugelförmiges Gefäß gleichen Volumens ersetzt werden. Gib dessen lichten Durchmesser $d$ an.
+
+\aufgabe In einer kugelförmigen Gummiblase von $0,4\text{ mm}$ Wanddicke ist $1\text{ Liter}$ Gas eingeschlossen. Durch Erwärmung dehnt es sich auf $1,8\text{ Liter}$ aus. Gib die neue Wanddicke $s$ unter der Annahme an, daß sich die Blase überall gleichmäßig ausdehnt.
+
+\aufgabe Eine massive Halbkugel von $34\text{ cm}$ Durchmesser soll halbkugelförmig so weit ausgedreht werden, daß sich ihre Masse um die Hälfte verringert. Berechne den Durchmesser $s$ der Aussparung.
+
+\aufgabe Acht Kugeln vom Radius $r$ berühren sich gegenseitig und sind so angeordnet, daß ihre Mittelpunkte die Eckpunkte eines Würfels bilden.
+\begin{tasks}(1)
+\task Wie groß darf das Volumen $V_1$ jener sechs Kugeln sein, deren Mittelpunkte mit den Schnittpunkten der Flächendiagonalen des Würfels zusammenfallen?
+\task Welches Volumen $V_2$ hat die Kugel, deren Mittelpunkt zugleich Schnittpunkt der Raumdiagonalen ist und die die großen Kugeln berührt?
+
+Drücke $V_1$ und $V_2$ durch $r$ aus und setze dann $r = 5,3\text{ cm}$.
+\end{tasks}
+
+\aufgabe Die Volumen $V_1$ und $V_2$ zweier sich berührender Kugeln stehen im Verhältnis $V_1 : V_2 = 4 : 3$. Der Abstand ihrer Mittelpunkte beträgt $a = 12\text{ cm}$.
+\begin{tasks}(1)
+\task Welche Durchmesser $d_1$ und $d_2$ haben die Kugeln?
+\task Wie groß sind ihre Volumen $V_1$ und $V_2$?
+\end{tasks}
+
+\aufgabe Eine Kugel mit dem Volumen $V = 2,4\text{ dm}^3$ schrumpft gleichmäßig zusammen. Gib den neuen Durchmesser $d$ für $10\%$ Schrumpfung des Volumens an.
+
+\aufgabe Eine Halbkugel wird von einer zur Grundfläche parallelen Ebene geschnitten.
+\begin{tasks}(1)
+\task Wie groß muß der Abstand $x$ der Schnittfläche, von der Grundfläche aus gerechnet, sein, damit die Kugelkappe zur Kugelzone im Verhältnis $m : n$ steht. Drücke $x$ durch den Radius $r$ der Halbkugel aus.
+\task Wie groß muß $x$ sein, damit Kappe und Zone gleich groß sind?
+\end{tasks}
+
+\aufgabe Der senkrecht zu einer Schnittfläche stehende Durchmesser $A B = 2 r$ einer Kugel wird durch die Schnittfläche in die Stücke $x$ und $y$ geteilt (Bild~\ref{fig:bild469}). Wie groß sind die beiden durch die Schnittfläche bestimmten Kugelsegmente und ihre dazugehörenden Kappen, wenn $x : y = m : n$ gegeben ist?
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.68\linewidth}
+\aufgabe Wie groß ist ein Kugelsegment $V$, dessen dazugehörige Kappe $M = 40\text{ cm}^2$ die Höhe $h = 1\text{ cm}$ hat? Welchen Radius $r$ hat ferner die zum Segment gehörige Kugel?
+
+\aufgabe Von einer Kugelzone, deren großer Durchmesser gleich dem Durchmesser der dazugehörigen Kugel ist, sind die Höhe $h = 2\text{ cm}$ und die Fläche $M = 30\text{ cm}^2$ bekannt. Wie groß ist das Volumen $V$ der der Zone entsprechenden Schicht?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild469}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild469.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Von einem Kugelsektor sind das Volumen $V = 20\text{ cm}^3$ und die Fläche $M = 10\text{ cm}^2$ der dazugehörigen Kappe bekannt. Wie groß sind die Höhe $h$ der Kappe und der Radius $r$ der Kugel?
+
+\aufgabe Von einer Kugel sind die Kappe $M = 25\text{ cm}^2$ und deren Höhe $h = 2\text{ cm}$ bekannt. Berechne das Volumen $V$ der dazugehörigen Kugel.
+
+\aufgabe Ein Kugelsektor soll der $n$-te Teil der ihm zugehörigen Kugel mit dem Radius $r = 5\text{ cm}$ sein. Welche Höhe $h$ muß er für $n = 4$ haben?
+
+\aufgabe Wie groß muß die Höhe $h$ eines Kugelsektors sein, damit die dem Sektor zugehörige Kappe $M$ flächengleich ist dem zum Sektor gehörigen Kegelmantel $M_1$? Berechne $h$ aus dem Kugelradius $r = 15\text{ cm}$.
+
+\aufgabe Ermittle die Masse $m$ einer Bikonvexlinse (Bild~\ref{fig:bild470}). ($\varrho = 3,1\text{ g/cm}^3$)
+
+\aufgabe Wie groß ist die polierte (gekrümmte) Fläche $A$ einer Bikonkavlinse, wenn die Krümmung beiderseits gleich ist (Bild~\ref{fig:bild471}).
+
+\aufgabe Eine steinerne Zierkugel von $80\text{ cm}$ Durchmesser ist so abgeflacht, daß die Auflagefläche einen Durchmesser von $25\text{ cm}$ hat. Berechne ihr Volumen $V$.
+
+\aufgabe Das gußeiserne kugelförmige Schiebegewicht einer Dezimalwaage gleitet auf einer Stange von $8\text{ mm}$ Durchmesser. Es ist deshalb mit einer zentrischen Bohrung von gleichem Durchmesser versehen. Berechne seine Masse $m$ bei einem Durchmesser von $4\text{ cm}$. ($\varrho = 7,2\text{ g/cm}^3$)
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.22\linewidth}
+\refstepcounter{buchbild}\label{fig:bild470}%
+\centering
+\includegraphics[width=0.80\linewidth]{figures/scans/bild470.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\linewidth}
+\refstepcounter{buchbild}\label{fig:bild471}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild471.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\linewidth}
+\refstepcounter{buchbild}\label{fig:bild472}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild472.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\aufgabe Berechne die tragende Fläche $A$ der Kugelpfanne, die in die Stützplatte für ein Kugelgelenk eingearbeitet ist (Bild~\ref{fig:bild472}).
+
+\aufgabe Eine Stahlkugel wird durch einen Körper in eine Bleiplatte eingedrückt und hinterläßt darin einen $0,40\text{ cm}$ tiefen und $4,50\text{ cm}^2$ großen Eindruck. Berechne den Durchmesser $d$ der Kugel.
+
+\aufgabe Eine aus dünnem Blech gefertigte Halbkugel soll bei einem Radius von $22\text{ cm}$ aus einer Kappe und einer Zone zusammengesetzt werden. Welche Höhen $h_1$ und $h_2$ müssen Kappe und Zone haben, wenn für beide gleich viel Blech verbraucht werden soll?
+
+\aufgabe Eine aus Stein hergestellte Halbkugel von $70\text{ cm}$ Durchmesser soll aus einer Schicht und einem Segment zusammengesetzt werden, die beide gleiche Höhe haben. Berechne die Volumen $V_1$ und $V_2$ der Schicht und des Segmentes.
+
+\aufgabe Eine Holzkugel von $8\text{ cm}$ Durchmesser wird auf ein kegelförmig zugespitztes Rundholz geleimt. Deshalb muß es mit einer Aussparung versehen werden, die die Form eines Sektors mit dem Kegelöffnungswinkel $60^\circ$ hat. Gib den Materialabfall $V$ an.
+
+\aufgabe Ein Bleideckel hat die Form eines Kugelsegmentes mit dem Radius $r = 16\text{ cm}$ und der Höhe $h = 2\text{ cm}$. Er soll zu einem Segment mit der Höhe $h_1 = 4\text{ cm}$ umgegossen werden. Berechne den Radius $r_1$ der dazu anzufertigenden Form.
+
+\par\vspace{2pt}\noindent
+\begin{minipage}[t]{0.60\linewidth}
+\aufgabe Berechne die Masse $m$ eines Kugelgelenkbolzens (Bild~\ref{fig:bild473}). ($\varrho = 7,85\text{ g/cm}^3$)
+
+\aufgabe An einen zylinderförmigen Kessel von $3,80\text{ m}$ Länge und $1,50\text{ m}$ Außendurchmesser sind Böden angeschweißt, die die Form einer Kugelkappe haben und $25\text{ cm}$ hoch sind. Berechne die Oberfläche $O$ des Kessels.
+
+\aufgabe Berechne die Masse $m$ von $50$ Stück Stahlbolzen (Bild~\ref{fig:bild474}). ($\varrho = 7,85\text{ g/cm}^3$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild473}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild473.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.18\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild474}%
+\centering
+\includegraphics[width=0.86\linewidth]{figures/scans/bild474.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\aufgabe Der Innendurchmesser einer Kugelvase beträgt $16\text{ cm}$. Innerer Boden und obere Öffnung sind gleich groß und haben einen Durchmesser von $9\text{ cm}$. Gib das Fassungsvermögen $V$ der Vase an.
+
+\aufgabe Der halbkugelförmige Zelluloidfuß eines Stehaufmännchens hat einen Durchmesser von $25\text{ mm}$. Er soll mit einem Bleistück, das die Form eines entsprechenden und $8\text{ mm}$ hohen Kugelsegmentes hat, ausgelegt werden. Berechne den Materialbedarf $V$.
+
+\aufgabe Welchen Raum $V$ umschließt ein kugelförmiger Tank (Bild~\ref{fig:bild475})? Zylinder- und Kegelansatz sind mitzurechnen, während die Blechdicke unberücksichtigt bleibt. Welche Oberfläche $O$ hat außerdem der Tank?
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.34\linewidth}
+\refstepcounter{buchbild}\label{fig:bild475}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild475.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild476}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild476.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.30\linewidth}
+\refstepcounter{buchbild}\label{fig:bild477}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild477.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\aufgabe Ein Windkessel besteht aus einem $l = 2,4\text{ m}$ langen zylindrischen Rohr mit der lichten Weite $d = 80\text{ cm}$. Er ist beiderseits durch Kugelkappen abgeschlossen, deren gemeinsamer Mittelpunkt im Schwerpunkt des Rohres liegt. Gib das Fassungsvermögen $V$ und die Oberfläche $O$ des Kessels an.
+
+\aufgabe Eine Kochflasche (Bild~\ref{fig:bild476}) ist bis zur Höhe $h$ mit Wasser von $4\,^\circ\text{C}$ gefüllt. Wie groß ist ihre Füllung $V$?
+
+\aufgabe Gib das Volumen $V$ und die Oberfläche $O$ eines Ziersteines (Bild~\ref{fig:bild477}) an. Berechne außerdem die Fläche $A$ seines Achsenschnittes.
+
+\aufgabe Zwei Kugeln mit den Radien $r_1 = 27\text{ mm}$ und $r_2 = 15\text{ mm}$ werden an einer Stelle so weit plangeschliffen, daß sie eine gemeinsame Berührungsfläche vom Durchmesser $d = 23\text{ mm}$ erhalten. Berechne die Volumen $V_1$ und $V_2$ der abgeschliffenen Segmente.
+
+\aufgabe Drücke das Volumen $V$ des Restkörpers durch $r$ aus, wenn eine Kugel zentrisch mit einer konischen Bohrung versehen wird (Bild~\ref{fig:bild478}).
+
+\aufgabe Berechne das Volumen $V$ des Restkörpers, der aus einer beiderseits konisch ausgedrehten Kugel erhalten wird (Bild~\ref{fig:bild479}).
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild478}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild478.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild479}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild479.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild480}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild480.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\aufgabe Berechne die Masse $m$ eines aus Platin hergestellten Ringes (Bild~\ref{fig:bild480}). ($\varrho = 21,4\text{ g/cm}^3$)
+
+\aufgabe Berechne die Masse $m$ eines gußeisernen Deckels (Bild~\ref{fig:bild481}). Setze $a = 21,0\text{ cm}$, $b = 0,8\text{ cm}$ und $\varrho = 7,2\text{ g/cm}^3$.
+
+\aufgabe Gib eine Formel für das Volumen $V$ eines Kugelkeiles (Kugelzweieck) an (Bild~\ref{fig:bild482}). Drücke $V$ durch $r$ und $\alpha$ aus.
+\end{aufgabenblock}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild481}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild481.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild482}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild482.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild483}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild483.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\subsection[\person{Guldin}sche Regeln]{\person{Guldin}sche\protect\footnotemark\ Regeln}\index{Guldinsche Regeln}\index{Rotationskörper}\index{Schwerpunkt}
+\footnotetext{\person{Paul Guldin} (1577 bis 1643) belgischer Mathematiker.}
+
+Die Volumen und Mäntel beliebig geformter Rotationskörper lassen sich recht bequem nach den beiden \person{Guldin}schen Regeln berechnen. Insbesondere erhält man die Formeln für das Volumen und den Mantel vom geraden Voll- und Hohlzylinder, geraden Kegel, geraden Kegelstumpf und von der Kugel auf sehr einfache Weise, wie nachstehend gezeigt wird.
+
+\begin{merksatz}
+\textbf{1. \person{Guldin}sche Regel}
+
+Das Volumen $V$ eines Rotationskörpers ist gleich dem Produkt aus dem Inhalt $A$ der den Körper erzeugenden Fläche und dem Weg $w = 2\pi r_s$, den ihr Schwerpunkt $S$ bei einer Umdrehung um die Rotationsachse zurücklegt (Bild~\ref{fig:bild483}):
+\begin{equation}
+  \kastenformel{V = A w = A \cdot 2\pi r_s}
+  \label{eq:guldin-1}
+\end{equation}
+
+\textbf{2. \person{Guldin}sche Regel}
+
+Der Mantel $M$ eines Rotationskörpers ist gleich dem Produkt aus der Länge $l$ der den Körper erzeugenden Kurve und dem Weg $w = 2\pi r_s$, den ihr Schwerpunkt $S$ bei einer Umdrehung um die Rotationsachse zurücklegt (Bild~\ref{fig:bild484}):
+\begin{equation}
+  \kastenformel{M = l w = l \cdot 2\pi r_s}
+  \label{eq:guldin-2}
+\end{equation}
+\end{merksatz}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+Sowohl der Beweis für die Richtigkeit der beiden Regeln als auch die Bestimmung der Schwerpunktlagen von Flächen und Strecken sind Aufgabe der Integralrechnung und müssen deshalb hier übergangen werden. Für die folgenden Beispiele werden die Schwerpunktlagen als bekannt vorausgesetzt.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild484}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild484.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\begin{beispiele}
+\textbf{1.} \textit{Vollzylinder}
+
+Volumen (Bild~\ref{fig:bild485}):
+\begin{align*}
+  &\text{Erzeugende Fläche:} && A = r h \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = \frac{r}{2} \\
+  &\text{Schwerpunktweg:} && w = 2\pi\,\frac{r}{2} = \pi r \\
+  &\text{Folglich:} && V = A w = r h \cdot \pi r \\
+  &&& \doppelunter{V = \pi r^2 h}
+\end{align*}
+
+Mantel (Bild~\ref{fig:bild486}):
+\begin{align*}
+  &\text{Erzeugende Strecke:} && l = h \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = r \\
+  &\text{Schwerpunktweg:} && w = 2\pi r \\
+  &\text{Folglich:} && M = l w = h \cdot 2\pi r \\
+  &&& \doppelunter{M = 2\pi r h}
+\end{align*}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild485}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild485.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild486}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild486.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild487}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild487.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\textbf{2.} \textit{Hohlzylinder}
+
+Volumen (Bild~\ref{fig:bild487}):
+\begin{align*}
+  &\text{Erzeugende Fläche:} && A = (r_1 - r_2) h \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = \frac{r_1 + r_2}{2} \\
+  &\text{Schwerpunktweg:} && w = 2\pi\,\frac{r_1 + r_2}{2} = \pi (r_1 + r_2) \\
+  &\text{Folglich:} && V = A w \\
+  &&& V = (r_1 - r_2) h \cdot \pi (r_1 + r_2) \\
+  &&& \doppelunter{V = \pi h (r_1^2 - r_2^2)}
+\end{align*}
+
+Mantel (Bild~\ref{fig:bild488}):
+\begin{align*}
+  &\text{Erzeugende Strecken:} && l_1 = h \\
+  &&& l_2 = h \\
+  &\text{Schwerpunktabstände von der Achse:} && r_{s_1} = r_1 \\
+  &&& r_{s_2} = r_2 \\
+  &\text{Schwerpunktwege:} && w_1 = 2\pi r_1 \\
+  &&& w_2 = 2\pi r_2 \\
+  &\text{Folglich:} && M = l_1 w_1 + l_2 w_2 = h \cdot 2\pi r_1 + h \cdot 2\pi r_2 \\
+  &&& \doppelunter{M = 2\pi h (r_1 + r_2)}
+\end{align*}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild488}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild488.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild489}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild489.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}
+\refstepcounter{buchbild}\label{fig:bild490}%
+\centering
+\includegraphics[width=0.82\linewidth]{figures/scans/bild490.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+\textbf{3.} \textit{Kegel}
+
+Volumen (Bild~\ref{fig:bild489}):
+\begin{align*}
+  &\text{Erzeugende Fläche:} && A = \frac{r h}{2} \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = \frac{r}{3} \\
+  &\text{Schwerpunktweg:} && w = 2\pi\,\frac{r}{3} \\
+  &\text{Folglich:} && V = A w = \frac{r h}{2} \cdot 2\pi\,\frac{r}{3} \\
+  &&& \doppelunter{V = \frac{\pi}{3}\,r^2 h}
+\end{align*}
+
+Mantel (Bild~\ref{fig:bild490}):
+\begin{align*}
+  &\text{Erzeugende Strecke:} && l = s \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = \frac{r}{2} \\
+  &\text{Schwerpunktweg:} && w = 2\pi\,\frac{r}{2} = \pi r \\
+  &\text{Folglich:} && M = l w = s \cdot \pi r \\
+  &&& \doppelunter{M = \pi r s}
+\end{align*}
+
+\textbf{4.} \textit{Kegelstumpf}
+
+Volumen (Bild~\ref{fig:bild491}):
+\begin{align*}
+  &\text{Erzeugende Flächen:} && A_1 = r_2 h \\
+  &&& A_2 = \frac{r_1 - r_2}{2}\,h \\
+  &\text{Schwerpunktabstände von der Achse:} && r_{s_1} = \frac{r_2}{2} \\
+  &&& r_{s_2} = \frac{r_1 + 2 r_2}{3} \\
+  &\text{Schwerpunktwege:} && w_1 = 2\pi\,\frac{r_2}{2} = \pi r_2 \\
+  &&& w_2 = 2\pi\,\frac{r_1 + 2 r_2}{3} \\
+  &\text{Folglich:} && V = A_1 w_1 + A_2 w_2 \\
+  &&& V = r_2 h \cdot \pi r_2 + \frac{r_1 - r_2}{2}\,h \cdot 2\pi\,\frac{r_1 + 2 r_2}{3} \\
+  &&& \doppelunter{V = \frac{\pi}{3}\,h \bigl(r_1^2 + r_1 r_2 + r_2^2\bigr)}
+\end{align*}
+
+\par\vspace{4pt}\noindent
+\begin{minipage}[b]{0.46\linewidth}
+\refstepcounter{buchbild}\label{fig:bild491}%
+\centering
+\includegraphics[width=0.68\linewidth]{figures/scans/bild491.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+\refstepcounter{buchbild}\label{fig:bild492}%
+\centering
+\includegraphics[width=0.68\linewidth]{figures/scans/bild492.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\par\vspace{4pt}
+
+Mantel (Bild~\ref{fig:bild492}):
+\begin{align*}
+  &\text{Erzeugende Strecke:} && l = s \\
+  &\text{Schwerpunktabstand von der Achse:} && r_s = \frac{r_1 + r_2}{2} \\
+  &\text{Schwerpunktweg:} && w = 2\pi\,\frac{r_1 + r_2}{2} \\
+  &\text{Folglich:} && M = l w = s \cdot 2\pi\,\frac{r_1 + r_2}{2} \\
+  &&& \doppelunter{M = \pi s (r_1 + r_2)}
+\end{align*}
+
+\textbf{5.} \textit{Schwerpunkt der Halbkreisfläche}\index{Schwerpunkt!Halbkreisfläche}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+Durch Rotation einer Halbkreisfläche entsteht eine Kugel (Bild~\ref{fig:bild493}).
+\begin{align*}
+  &\text{Kugelvolumen:} && V = \frac{4}{3}\,\pi r^3 \\
+  &\text{Halbkreisfläche:} && A = \frac{\pi r^2}{2} \\
+  &&& V = A \cdot 2\pi \cdot r_s \\
+  &&& \frac{4}{3}\,\pi r^3 = \frac{\pi r^2}{2} \cdot 2\pi r_s \\
+  &&& \doppelunter{r_s = \frac{4 r}{3\pi}}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild493}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild493.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+
+\textbf{6.} \textit{Schwerpunkt der Halbkreislinie}\index{Schwerpunkt!Halbkreislinie}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+Durch Rotation einer Halbkreislinie entsteht die Oberfläche einer Kugel (Bild~\ref{fig:bild494}).
+\begin{align*}
+  &\text{Kugeloberfläche:} && M = 4\pi r^2 \\
+  &\text{Länge der Halbkreislinie:} && l = \pi r \\
+  &&& M = l \cdot 2\pi r_s \\
+  &&& 4\pi r^2 = \pi r \cdot 2\pi r_s \\
+  &&& \doppelunter{r_s = \frac{2 r}{\pi}}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}
+\refstepcounter{buchbild}\label{fig:bild494}%
+\centering
+\includegraphics[width=0.84\linewidth]{figures/scans/bild494.png}\par
+\vspace{2pt}
+\raggedright{\scriptsize\textbf{Bild \thebuchbild}}
+\end{minipage}
+\end{beispiele}

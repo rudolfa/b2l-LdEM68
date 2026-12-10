@@ -1,0 +1,28 @@
+% Bild 58: Logarithmische Funktionen y = log_2 x und y = lg x (Original S. 241)
+\begin{tikzpicture}[x=0.25cm, y=0.58cm, font=\footnotesize]
+  % Achsen
+  \draw[lehrgang axis] (-1.5,0) -- (20.5,0) node[right] {$x$};
+  \draw[lehrgang axis] (0,-3.6) -- (0,4.8) node[right] {$y$};
+
+  % Ticks auf x-Achse
+  \foreach \x in {1,2,...,19} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.14);
+  }
+  \foreach \x in {5,10,15} {
+    \draw[lehrgang tick] (\x,0) -- (\x,-0.22) node[below] {$\x$};
+  }
+  \node[below left=1pt] at (0,0) {$0$};
+
+  % Ticks auf y-Achse
+  \foreach \y in {1,2,3,4} {
+    \draw[lehrgang tick] (0,\y) -- (0.35,\y) node[right] {$\y$};
+  }
+
+  % Kurven: y = log_2(x) (durchgezogen) und y = lg(x) (gestrichelt)
+  \draw[lehrgang thick, domain=0.12:18.5, samples=120, smooth] plot (\x, {ln(\x)/ln(2)});
+  \draw[lehrgang thick, densely dashed, domain=0.05:18.5, samples=120, smooth] plot (\x, {ln(\x)/ln(10)});
+
+  % Beschriftungen
+  \node[right=1pt] at (18.2,4.15) {$y=\log_2 x$};
+  \node[above=2pt] at (18.0,1.35) {$y=\lg x$};
+\end{tikzpicture}
