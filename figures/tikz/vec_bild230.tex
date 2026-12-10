@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.095]
+  % Total width 38 (-19..19), central circle D=10 (R=5)
+  % Thin horizontal tabs of half-thickness 0.85 -> intersection with circle at x = sqrt(25 - 0.7225) = 4.927
+  % Angle = asin(0.85/5) = 9.79 deg
+  \def\R{5}
+  \def\th{0.85}
+  \def\ang{9.79}
+
+  % Main outline
+  \draw[lehrgang thick]
+    (-19, \th) -- (-\R*cos{\ang}, \th)
+    arc[start angle=180-\ang, end angle=\ang, radius=\R]
+    -- (19, \th) -- (19, -\th) -- (\R*cos{\ang}, -\th)
+    arc[start angle=-\ang, end angle=-180+\ang, radius=\R]
+    -- (-19, -\th) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-24, 0) -- (24, 0);
+  \draw[lehrgang dashdot] (0, -8) -- (0, 8);
+
+  % Diameter 10 inside circle along 45 deg
+  \draw[lehrgang dim] (225:\R) -- (45:\R)
+    node[pos=0.35, rotate=45, fill=white, inner sep=0.8pt, font=\scriptsize] {$10$};
+
+  % Total width 38 below
+  \draw[line width=0.45pt] (-19, -\th) -- (-19, -12.5);
+  \draw[line width=0.45pt] (19, -\th) -- (19, -12.5);
+  \draw[lehrgang dim] (-19, -10.5) -- (19, -10.5)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$38$};
+\end{tikzpicture}
+\end{document}

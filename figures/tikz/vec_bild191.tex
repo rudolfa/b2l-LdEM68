@@ -1,0 +1,61 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 100 = 0.60 cm -> 600 = 3.60, 450 = 2.70, 200 = 1.20
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.60, 0);
+  \coordinate (C) at (3.60, 2.70);
+  \coordinate (D) at (60:1.20);
+
+  % Circle at A of radius 200
+  \draw[lehrgang line] (A) circle (1.20);
+
+  % Radius arrow 200
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (A) -- (125:1.20)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$200$};
+
+  % Linkage bars
+  \draw[lehrgang thick] (A) -- (D) node[midway, left=1pt, font=\footnotesize] {$a$};
+  \draw[lehrgang thick] (D) -- (C);
+  \draw[lehrgang thick] (B) -- (C) node[midway, left=1pt, font=\footnotesize] {$c$};
+  \draw[lehrgang thick] (A) -- (B) node[midway, above=1pt, font=\footnotesize] {$d$};
+
+  % Right angle at B
+  \draw[lehrgang line] (B) ++(-0.30, 0) arc (180:90:0.30);
+  \fill ($(B)+(-0.12, 0.12)$) circle (0.6pt);
+
+  % Angle 60 deg at A
+  \draw[lehrgang dim] (0.58, 0) arc (0:60:0.58);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (30:0.62) {$60^\circ$};
+
+  % Joints
+  \node[lehrgang openpt, label={[font=\footnotesize]below left:$A$}] at (A) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]below right:$B$}] at (B) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]above right:$C$}] at (C) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]above left:$D$}] at (D) {};
+
+  % Dimension b along D--C
+  \draw[lehrgang line] (D) -- ($(D)!0.48cm!90:(C)$);
+  \draw[lehrgang line] (C) -- ($(C)!0.48cm!-90:(D)$);
+  \draw[lehrgang dim] ($(D)!0.36cm!90:(C)$) -- ($(C)!0.36cm!-90:(D)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$b$};
+
+  % Dimension 600 (bottom)
+  \draw[lehrgang line] (A) -- (0, -0.58);
+  \draw[lehrgang line] (B) -- (3.60, -0.58);
+  \draw[lehrgang dim] (0, -0.45) -- (3.60, -0.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$600$};
+
+  % Dimension 450 (right)
+  \draw[lehrgang line] (B) -- (4.25, 0);
+  \draw[lehrgang line] (C) -- (4.25, 2.70);
+  \draw[lehrgang dim] (4.10, 0) -- (4.10, 2.70)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$450$};
+\end{tikzpicture}
+\end{document}

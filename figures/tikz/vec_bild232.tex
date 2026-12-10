@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 m = 0.8 cm -> width = 1.6 cm, straight height = 3.2 cm, R_top = 1.6 cm
+  \def\r{0.8}
+  \def\h{3.2}
+  % Outline: bottom semicircle, vertical sides, gothic arch top
+  \draw[lehrgang thick]
+    (-\r, 0) arc (180:360:\r)
+    -- (\r, \h)
+    arc (0:60:2*\r)
+    arc (120:180:2*\r)
+    -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, -\r-0.25) -- (0, \h+1.65);
+  \draw[lehrgang dashdot] (-\r-0.3, 0) -- (\r+0.3, 0);
+  \draw[lehrgang dashdot] (-\r-0.3, \h) -- (\r+0.3, \h);
+
+  % Open points at spring line
+  \node[lehrgang openpt] at (-\r, \h) {};
+  \node[lehrgang openpt] at (\r, \h) {};
+
+  % Radius 2 m
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt]
+    (-\r, \h) -- ++(32:2*\r)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$2\,\mathrm{m}$};
+
+  % Dimension 4 m on the right
+  \draw[line width=0.4pt] (\r, 0) -- (\r+0.9, 0);
+  \draw[line width=0.4pt] (\r, \h) -- (\r+0.9, \h);
+  \draw[lehrgang dim] (\r+0.7, 0) -- (\r+0.7, \h)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$4\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

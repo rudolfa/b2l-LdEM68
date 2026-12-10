@@ -1,0 +1,64 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Regular 5-pointed star (pentagram) pointing down
+  % Outer radius R = 2.0, inner pentagon radius r = R * sin(18)/sin(54) = 0.7639
+  \def\R{2.0}
+  \def\r{0.7639}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (V0) at (-90:\R);
+  \coordinate (V1) at (-18:\R);
+  \coordinate (V2) at (54:\R);
+  \coordinate (V3) at (126:\R);
+  \coordinate (V4) at (198:\R);
+
+  % Inner pentagon vertices (angles -54, 18, 90, 162, 234)
+  \coordinate (I0) at (-54:\r);
+  \coordinate (I1) at (18:\r);
+  \coordinate (I2) at (90:\r);
+  \coordinate (I3) at (162:\r);
+  \coordinate (I4) at (234:\r);
+
+  % Pentagram lines
+  \draw[lehrgang thick] (V0) -- (V2) -- (V4) -- (V1) -- (V3) -- cycle;
+
+  % Vertical radius from center to bottom vertex
+  \draw[lehrgang line] (O) -- (V0);
+  \node[lehrgang openpt, inner sep=1.3pt] at (O) {};
+
+  % Dimension b (vertical, left of center line)
+  \draw[line width=0.45pt] (O) -- ++(-0.4, 0);
+  \draw[line width=0.45pt] (V0) -- ++(-0.4, 0);
+  \draw[lehrgang dim] (-0.28, 0) -- (-0.28, -\R)
+    node[midway, rotate=90, fill=white, inner sep=1pt, font=\small\itshape] {$b$};
+
+  % Dimension c along lower-right outer edge V0--I0
+  % Vector V0->I0 has angle 72 deg, outward normal = -18 deg
+  \draw[line width=0.45pt] (V0) -- ++(-18:0.42);
+  \draw[line width=0.45pt] (I0) -- ++(-18:0.42);
+  \draw[lehrgang dim] ($(V0)+(-18:0.32)$) -- ($(I0)+(-18:0.32)$)
+    node[midway, fill=white, inner sep=1pt, font=\small\itshape] {$c$};
+
+  % Dimension a along left inner pentagon edge I3--I4
+  % Vector I3->I4 has angle -72 deg, outward normal = 198 deg
+  \draw[line width=0.45pt] (I3) -- ++(198:0.42);
+  \draw[line width=0.45pt] (I4) -- ++(198:0.42);
+  \draw[lehrgang dim] ($(I3)+(198:0.32)$) -- ($(I4)+(198:0.32)$)
+    node[midway, fill=white, inner sep=1pt, font=\small\itshape] {$a$};
+
+  % Angle alpha at V2 (between V2->V4 at 216 deg and V2->V0 at 252 deg)
+  \draw[line width=0.5pt] (V2) ++(216:0.55) arc[start angle=216, end angle=252, radius=0.55];
+  \node[font=\footnotesize] at ($(V2)+(234:0.36)$) {$\alpha$};
+
+  % Angle beta at I1 (outside angle between I1->V2 at 72 deg and I1->V1 at -36 deg)
+  \draw[line width=0.5pt] (I1) ++(-36:0.48) arc[start angle=-36, end angle=72, radius=0.48];
+  \node[font=\footnotesize] at ($(I1)+(18:0.28)$) {$\beta$};
+\end{tikzpicture}
+\end{document}

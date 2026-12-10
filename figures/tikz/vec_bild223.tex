@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Circle of radius R = 1.75 with inscribed regular octagon
+  \def\R{1.75}
+  \coordinate (O) at (0, 0);
+  \foreach \k in {0,...,7} {
+    \coordinate (V\k) at ({90 - 45*\k}:\R);
+  }
+  % Base foot of altitude from V0 (90 deg) to V3--V5 (-45 deg to -135 deg)
+  \coordinate (F) at (0, {-\R*0.7071});
+
+  % Circumcircle
+  \draw[lehrgang line] (O) circle[radius=\R];
+
+  % Regular octagon
+  \draw[lehrgang thick] (V0) -- (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- (V6) -- (V7) -- cycle;
+
+  % Inscribed isosceles triangle V0--V3--V5
+  \draw[lehrgang thick] (V0) -- (V3) -- (V5) -- cycle;
+
+  % Vertical altitude
+  \draw[lehrgang line] (V0) -- (F);
+  \node[lehrgang openpt, inner sep=1.3pt] at (O) {};
+
+  % Right-angle mark at F (upper-right)
+  \draw[line width=0.45pt] (F) ++(0:0.32) arc[start angle=0, end angle=90, radius=0.32];
+  \fill (F) ++(45:0.15) circle[radius=0.03];
+
+  % Height dimension h (left of altitude)
+  \draw[line width=0.45pt] (V0) -- ++(-0.42, 0);
+  \draw[lehrgang dim] (-0.32, {-\R*0.7071}) -- (-0.32, \R)
+    node[midway, rotate=90, fill=white, inner sep=1.2pt, font=\small\itshape] {$h$};
+
+  % Labels a, s, b
+  \node[font=\small\itshape, above left=2pt] at ($ (V6)!0.5!(V7) $) {$a$};
+  \node[font=\small\itshape, left=2pt] at ($ (V0)!0.55!(V5) $) {$s$};
+  \node[font=\small\itshape, above=1pt] at (-0.15, {-\R*0.7071}) {$b$};
+\end{tikzpicture}
+\end{document}

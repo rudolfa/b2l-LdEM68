@@ -1,0 +1,88 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.021]
+  % Surveying plot: vertical baseline from 0 to 270 m
+  % Baseline stations
+  \coordinate (S0) at (0, 0);
+  \coordinate (S98) at (0, 98);
+  \coordinate (S124) at (0, 124);
+  \coordinate (S144) at (0, 144);
+  \coordinate (S168) at (0, 168);
+  \coordinate (S175) at (0, 175);
+  \coordinate (S204) at (0, 204);
+  \coordinate (S228) at (0, 228);
+  \coordinate (S270) at (0, 270);
+
+  % Offset boundary points
+  \coordinate (L98) at (-68, 98);
+  \coordinate (R124) at (54, 124);
+  \coordinate (L144) at (-147, 144);
+  \coordinate (R168) at (62, 168);
+  \coordinate (L175) at (-110, 175);
+  \coordinate (R204) at (42, 204);
+  \coordinate (L228) at (-85, 228);
+
+  % Baseline and perpendicular offsets (dash-dot)
+  \draw[lehrgang dashdot] (S0) -- (S270);
+  \draw[lehrgang dashdot] (S98) -- (L98);
+  \draw[lehrgang dashdot] (S124) -- (R124);
+  \draw[lehrgang dashdot] (S144) -- (L144);
+  \draw[lehrgang dashdot] (S168) -- (R168);
+  \draw[lehrgang dashdot] (S175) -- (L175);
+  \draw[lehrgang dashdot] (S204) -- (R204);
+  \draw[lehrgang dashdot] (S228) -- (L228);
+
+  % Right-angle marks along baseline
+  \foreach \y in {98, 144, 175, 228} {
+    \draw[line width=0.45pt] (0, \y-11) arc[start angle=-90, end angle=-180, radius=11];
+    \fill (-4.5, \y-4.5) circle[radius=1.3];
+  }
+  \foreach \y in {124, 168, 204} {
+    \draw[line width=0.45pt] (0, \y-11) arc[start angle=-90, end angle=0, radius=11];
+    \fill (4.5, \y-4.5) circle[radius=1.3];
+  }
+
+  % Main plot boundary (thick)
+  \draw[lehrgang thick] (S0) -- (L98) -- (L144);
+  \draw[lehrgang thick] (S0) -- (R124) -- (R168);
+
+  % Left road (double line)
+  \draw[lehrgang thick] (-178, 112) -- (L144) -- (L175) -- (L228) .. controls (-60, 250) .. (S270);
+  \draw[lehrgang thick] (-184, 118) -- (-153, 148) -- (-117, 179) -- (-92, 232) .. controls (-65, 256) .. (-4, 275);
+
+  % Right road (double line)
+  \draw[lehrgang thick] (-25, 315) -- (S270) -- (R204) -- (R168) -- (102, 108);
+  \draw[lehrgang thick] (-17, 320) -- (8, 274) -- (50, 208) -- (70, 172) -- (110, 113);
+
+  % Open circle markers at all vertices
+  \foreach \p in {S0, S98, S124, S144, S168, S175, S204, S228, S270, L98, R124, L144, R168, L175, R204, L228} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Station labels along baseline
+  \node[font=\scriptsize, right=2pt] at (S0) {$0$};
+  \node[font=\scriptsize, right=2pt] at (S98) {$98\,\text{m}$};
+  \node[font=\scriptsize, left=2pt] at (S124) {$124\,\text{m}$};
+  \node[font=\scriptsize, right=2pt] at (S144) {$144\,\text{m}$};
+  \node[font=\scriptsize, left=2pt, yshift=-3pt] at (S168) {$168\,\text{m}$};
+  \node[font=\scriptsize, right=2pt, yshift=1pt] at (S175) {$175\,\text{m}$};
+  \node[font=\scriptsize, left=2pt] at (S204) {$204\,\text{m}$};
+  \node[font=\scriptsize, right=2pt] at (S228) {$228\,\text{m}$};
+  \node[font=\scriptsize, right=3pt] at (S270) {$270\,\text{m}$};
+
+  % Offset labels (vertical)
+  \node[font=\scriptsize, rotate=90, anchor=west] at (-66, 102) {$68\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (-145, 138) {$147\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (-108, 169) {$110\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (-83, 222) {$85\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (58, 120) {$54\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (68, 164) {$62\,\text{m}$};
+  \node[font=\scriptsize, rotate=90, anchor=east] at (42, 198) {$42\,\text{m}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Equilateral triangle of side a = 3.2
+  % Inscribed diamond square: bottom at (0,0), left (-d,d), right (d,d), top (0,2d)
+  % d = a * (3 - sqrt(3)) / 4 = 1.0144
+  \def\a{3.2}
+  \def\h{2.7713}
+  \def\d{1.0144}
+
+  \draw[lehrgang thick] (-\a/2, 0) -- (\a/2, 0) -- (0, \h) -- cycle;
+  \draw[lehrgang thick] (0, 0) -- (\d, \d) -- (0, 2*\d) -- (-\d, \d) -- cycle;
+
+  % Labels a and b
+  \node[font=\small\itshape, above left=2pt] at (-\a/4, \h/2) {$a$};
+  \node[font=\small\itshape, above right=0pt] at (-\d/2, \d/2) {$b$};
+\end{tikzpicture}
+\end{document}

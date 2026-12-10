@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Right triangle: base a = 2.0, height b = 3.0, horizontal cut at h = 1.0
+  \coordinate (O) at (0, 0);
+  \coordinate (A) at (2.0, 0);
+  \coordinate (B) at (0, 3.0);
+  \coordinate (H1) at (0, 1.0);
+  \coordinate (H2) at (1.333, 1.0);
+
+  % Triangle and horizontal cut
+  \draw[lehrgang thick] (O) -- (A) -- (B) -- cycle;
+  \draw[lehrgang thick] (H1) -- (H2);
+
+  % Right angle at O
+  \draw[lehrgang line] (0, 0.34) arc (90:0:0.34);
+  \fill (0.14, 0.14) circle (0.65pt);
+
+  % Side labels a and b
+  \node[below=2pt, font=\footnotesize] at (1.0, 0) {$a$};
+  \node[left=2pt, font=\footnotesize] at (0, 1.5) {$b$};
+
+  % Right height dimension h
+  \draw[lehrgang line] (A) -- (2.55, 0);
+  \draw[lehrgang line] (H2) -- (2.55, 1.0);
+  \draw[lehrgang dim] (2.40, 0) -- (2.40, 1.0)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

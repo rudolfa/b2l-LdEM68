@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Outer circle radius R = 1.8, inner circles r2 = 1.1 (left), r1 = 0.7 (right)
+  \def\R{1.8}
+  \def\rtwo{1.1}
+  \def\rone{0.7}
+
+  \coordinate (A) at (-\R, 0);
+  \coordinate (B) at (\R, 0);
+  \coordinate (T) at (-\R+2*\rtwo, 0); % (0.4, 0)
+
+  % Circles
+  \draw[lehrgang thick] (0, 0) circle[radius=\R];
+  \draw[lehrgang thick] (-\R+\rtwo, 0) circle[radius=\rtwo];
+  \draw[lehrgang thick] (\R-\rone, 0) circle[radius=\rone];
+
+  % Diameter AB
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Open circles at A, T, B
+  \foreach \p in {A, T, B} {
+    \node[lehrgang openpt, inner sep=1.2pt] at (\p) {};
+  }
+
+  % Point labels
+  \node[font=\small\itshape, left=2pt] at (A) {$A$};
+  \node[font=\small\itshape, right=2pt] at (B) {$B$};
+  \node[font=\small\itshape, below left=1pt] at (T) {$T$};
+
+  % Area labels F1, F2, F3
+  \node[font=\small\itshape] at (\R-\rone, 0.32) {$F_1$};
+  \node[font=\small\itshape] at (-\R+\rtwo, 0.36) {$F_2$};
+  \node[font=\small\itshape] at (0.25, 1.28) {$F_3$};
+\end{tikzpicture}
+\end{document}

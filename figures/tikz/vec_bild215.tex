@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.068]
+  % Isosceles trapezoid: bottom 70 (-35..35), top 50 (-25..25), height 22
+  \coordinate (BL) at (-35, 0);
+  \coordinate (BR) at (35, 0);
+  \coordinate (M) at (0, 0);
+  \coordinate (TL) at (-25, 22);
+  \coordinate (TR) at (25, 22);
+
+  % Main truss / trapezoid
+  \draw[lehrgang thick] (BL) -- (BR) -- (TR) -- (TL) -- cycle;
+  \draw[lehrgang thick] (TL) -- (M) -- (TR);
+
+  % Top dimension 50
+  \draw[line width=0.45pt] (TL) -- ++(0, 9);
+  \draw[line width=0.45pt] (TR) -- ++(0, 9);
+  \draw[lehrgang dim] (-25, 29) -- (25, 29)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$50$};
+
+  % Bottom dimension 70
+  \draw[line width=0.45pt] (BL) -- ++(0, -9);
+  \draw[line width=0.45pt] (BR) -- ++(0, -9);
+  \draw[lehrgang dim] (-35, -7) -- (35, -7)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$70$};
+
+  % Right height dimension 22
+  \draw[line width=0.45pt] (TR) -- (45, 22);
+  \draw[line width=0.45pt] (BR) -- (45, 0);
+  \draw[lehrgang dim] (42, 0) -- (42, 22)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$22$};
+
+  % Left slanted side dimension a
+  % Vector BL->TL = (10, 22), angle = 65.56 deg, outward normal = 155.56 deg
+  \draw[line width=0.45pt] (BL) -- ++(155.56:8.5);
+  \draw[line width=0.45pt] (TL) -- ++(155.56:8.5);
+  \draw[lehrgang dim] ($(BL)+(155.56:6.5)$) -- ($(TL)+(155.56:6.5)$)
+    node[midway, fill=white, inner sep=1.2pt, font=\small\itshape] {$a$};
+
+  % Inner diagonal dimension b
+  % Vector TL->M = (25, -22), angle = -41.35 deg, upward normal = 48.65 deg
+  \draw[line width=0.45pt] (TL) -- ++(48.65:6.5);
+  \draw[line width=0.45pt] (M) -- ++(48.65:6.5);
+  \draw[lehrgang dim] ($(TL)+(48.65:4.8)$) -- ($(M)+(48.65:4.8)$)
+    node[midway, fill=white, inner sep=1.2pt, font=\small\itshape] {$b$};
+\end{tikzpicture}
+\end{document}

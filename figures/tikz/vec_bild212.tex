@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Scale: 100 -> 1.0 cm
+  % Top: (-1.8, 3.2) to (1.8, 3.2), Bottom: (-0.8, 0) to (0.8, 0)
+  \coordinate (TL) at (-1.8, 3.2);
+  \coordinate (TR) at (1.8, 3.2);
+  \coordinate (BL) at (-0.8, 0);
+  \coordinate (BR) at (0.8, 0);
+
+  % Circular arcs centered at BL and BR passing through TL and TR
+  % Distance BL to TL: sqrt(1^2 + 3.2^2) = 3.3526
+  \draw[lehrgang line] (BL) ++(122:3.3526) arc[start angle=122, end angle=35, radius=3.3526];
+  \draw[lehrgang line] (BR) ++(58:3.3526) arc[start angle=58, end angle=145, radius=3.3526];
+
+  % Linkage bars
+  \draw[line width=1.5pt] (BL) -- (TL) -- (TR) -- (BR) -- cycle;
+
+  % Pivot joints (double circles)
+  \foreach \p in {TL, TR, BL, BR} {
+    \filldraw[fill=white, draw=black, line width=0.9pt] (\p) circle[radius=0.11];
+    \filldraw[fill=white, draw=black, line width=0.6pt] (\p) circle[radius=0.05];
+  }
+
+  % Labels a, b, d
+  \node[font=\small\itshape, right=2pt] at ($ (BL)!0.5!(TL) $) {$a$};
+  \node[font=\small\itshape, left=2pt] at ($ (BR)!0.5!(TR) $) {$a$};
+  \node[font=\small\itshape, below=2pt] at (0, 3.2) {$b$};
+  \node[font=\small\itshape, above=2pt] at (0, 0) {$d$};
+
+  % Top dimension 360
+  \draw[line width=0.45pt] (TL) -- (-1.8, 3.95);
+  \draw[line width=0.45pt] (TR) -- (1.8, 3.95);
+  \draw[lehrgang dim] (-1.8, 3.8) -- (1.8, 3.8)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$360$};
+
+  % Bottom dimension 160
+  \draw[line width=0.45pt] (BL) -- (-0.8, -0.7);
+  \draw[line width=0.45pt] (BR) -- (0.8, -0.7);
+  \draw[lehrgang dim] (-0.8, -0.55) -- (0.8, -0.55)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$160$};
+
+  % Right height dimension 320
+  \draw[line width=0.45pt] (TR) -- (2.55, 3.2);
+  \draw[line width=0.45pt] (BR) -- (2.55, 0);
+  \draw[lehrgang dim] (2.4, 0) -- (2.4, 3.2)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$320$};
+\end{tikzpicture}
+\end{document}

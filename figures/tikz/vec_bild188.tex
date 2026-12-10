@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 mm = 0.045 cm -> width 52 = 2.34, height 76 = 3.42
+  % Top V slant 43 -> dy = sqrt(43^2 - 26^2)*0.045 = 1.54 -> y_top = 1.88
+  % Bot V slant 34 -> dy = sqrt(34^2 - 26^2)*0.045 = 0.99 -> y_bot = 0.99
+  \coordinate (BL) at (0, 0);
+  \coordinate (BR) at (2.34, 0);
+  \coordinate (TR) at (2.34, 3.42);
+  \coordinate (TL) at (0, 3.42);
+  \coordinate (VT) at (1.17, 1.88);
+  \coordinate (VB) at (1.17, 0.99);
+
+  % Extrusion offset
+  \coordinate (d) at (1.35, 0.72);
+  \coordinate (TL2) at ($(TL)+(d)$);
+  \coordinate (TR2) at ($(TR)+(d)$);
+  \coordinate (BR2) at ($(BR)+(d)$);
+
+  % Hatched front cross-section
+  \fill[lehrgang hatch] (BL) -- (VB) -- (BR) -- (TR) -- (VT) -- (TL) -- cycle;
+  \draw[lehrgang thick] (BL) -- (VB) -- (BR) -- (TR) -- (VT) -- (TL) -- cycle;
+
+  % 3D extrusion edges
+  \draw[lehrgang thick] (TL) -- (TL2);
+  \draw[lehrgang thick] (TR) -- (TR2);
+  \draw[lehrgang thick] (BR) -- (BR2);
+  % Visible inner bottom V-edge
+  \draw[lehrgang line] (BL) -- ($(BL)+(0.95, 0.50)$);
+  % Jagged break lines at back
+  \draw[lehrgang line] (TL2) -- ++(0.05,-0.25) -- ++(-0.08,-0.25) -- ++(0.06,-0.25) -- ++(-0.05,-0.22);
+  \draw[lehrgang line] (TR2) -- ++(-0.04,-0.35) -- ++(0.07,-0.45) -- ++(-0.06,-0.45)
+    -- ++(0.05,-0.45) -- ++(-0.07,-0.45) -- ++(0.06,-0.45) -- ++(-0.05,-0.45) -- (BR2);
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (1.17, 0.35) -- (1.17, 4.15);
+
+  % Dimension 76 (left)
+  \draw[lehrgang line] (TL) -- ++(-0.75, 0);
+  \draw[lehrgang line] (BL) -- ++(-0.75, 0);
+  \draw[lehrgang dim] (-0.58, 0) -- (-0.58, 3.42)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$76$};
+
+  % Dimension 52 (bottom)
+  \draw[lehrgang line] (BL) -- ++(0, -0.70);
+  \draw[lehrgang line] (BR) -- ++(0, -0.70);
+  \draw[lehrgang dim] (0, -0.55) -- (2.34, -0.55)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$52$};
+
+  % Dimension 43 (top-right V slant)
+  \draw[lehrgang line] (VT) -- ($(VT)!0.60cm!90:(TR)$);
+  \draw[lehrgang line] (TR) -- ($(TR)!0.60cm!-90:(VT)$);
+  \draw[lehrgang dim] ($(VT)!0.45cm!90:(TR)$) -- ($(TR)!0.45cm!-90:(VT)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$43$};
+
+  % Dimension 34 (bottom-right V slant)
+  \draw[lehrgang line] (VB) -- ($(VB)!0.55cm!-90:(BR)$);
+  \draw[lehrgang line] (BR) -- ($(BR)!0.55cm!90:(VB)$);
+  \draw[lehrgang dim] ($(VB)!0.42cm!-90:(BR)$) -- ($(BR)!0.42cm!90:(VB)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$34$};
+\end{tikzpicture}
+\end{document}

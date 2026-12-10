@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 unit = 0.05 cm -> r1 = 0.55 (d=22), r2 = 1.375 (d=55), r3 = 1.625 (d=65)
+  % Two opposite 75 deg sector cutouts: 52.5..127.5 and 232.5..307.5
+  \def\ra{0.55}
+  \def\rb{1.375}
+  \def\rc{1.625}
+
+  % Outer circle
+  \draw[lehrgang thick] (0, 0) circle (\rc);
+
+  % Inner cutout contour
+  \draw[lehrgang thick]
+    (52.5:\ra) -- (52.5:\rb) arc (52.5:127.5:\rb) -- (127.5:\ra)
+    arc (127.5:232.5:\ra)
+    -- (232.5:\rb) arc (232.5:307.5:\rb) -- (307.5:\ra)
+    arc (307.5:412.5:\ra) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\rc-0.25, 0) -- (\rc+0.25, 0);
+  \draw[lehrgang dashdot] (0, -\rc-0.25) -- (0, \rc+0.25);
+
+  % Angle 75 deg
+  \draw[lehrgang dim] (52.5:1.05) arc (52.5:127.5:1.05);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (90:1.05) {$75^\circ$};
+
+  % Diameter 22
+  \draw[lehrgang dim] (200:\ra) -- (20:\ra);
+  \node[font=\scriptsize, fill=white, inner sep=0.6pt] at (215:0.25) {$22$};
+
+  % Diameter 55 (with extended thin arcs)
+  \draw[line width=0.4pt] (127.5:\rb) arc (127.5:155:\rb);
+  \draw[line width=0.4pt] (307.5:\rb) arc (307.5:335:\rb);
+  \draw[lehrgang dim] (142:\rb) -- (-38:\rb)
+    node[pos=0.22, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$55$};
+
+  % Diameter 65
+  \draw[lehrgang dim] (220:\rc) -- (40:\rc)
+    node[pos=0.25, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$65$};
+\end{tikzpicture}
+\end{document}

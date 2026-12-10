@@ -1,0 +1,75 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.105]
+  % Tapered plug in hatched trapezoidal groove
+  % Groove bottom: y=0, width=12 (-6..6)
+  % Plug bottom: y=6.667, width=16 (-8..8)
+  % Surface: y=23.333, width=26 (-13..13)
+  % Plug top: y=26.667, width=28 (-14..14)
+  \def\ya{6.667}
+  \def\ys{23.333}
+  \def\yt{26.667}
+
+  % Hatched surrounding body
+  \path[lehrgang hatch]
+    (-20, \ys) -- (-13, \ys) -- (-6, 0) -- (6, 0) -- (13, \ys) -- (20, \ys)
+    -- (20, -4.5) -- (-20, -4.5) -- cycle;
+
+  % Surface and groove walls
+  \draw[lehrgang thick] (-20, \ys) -- (-13, \ys) -- (-6, 0) -- (6, 0) -- (13, \ys) -- (20, \ys);
+
+  % Plug outline
+  \draw[lehrgang thick] (-14, \yt) -- (14, \yt) -- (8, \ya) -- (-8, \ya) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -4) -- (0, 30);
+
+  % Label A in bottom space
+  \node[font=\small\itshape] at (2.8, 3.2) {$A$};
+
+  % Top width 28
+  \draw[line width=0.45pt] (-14, \yt) -- (-14, 38);
+  \draw[line width=0.45pt] (14, \yt) -- (14, 38);
+  \draw[lehrgang dim] (-14, 36) -- (14, 36)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$28$};
+
+  % Surface width 26
+  \draw[line width=0.45pt] (-13, \ys) -- (-13, 33);
+  \draw[line width=0.45pt] (13, \ys) -- (13, 33);
+  \draw[lehrgang dim] (-13, 31) -- (13, 31)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$26$};
+
+  % Plug bottom width 16
+  \draw[line width=0.45pt] (-8, \ya) -- (-8, 14.5);
+  \draw[line width=0.45pt] (8, \ya) -- (8, 14.5);
+  \draw[lehrgang dim] (-8, 12.5) -- (8, 12.5)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$16$};
+
+  % Groove bottom width 12
+  \draw[line width=0.45pt] (-6, 0) -- (-6, -9);
+  \draw[line width=0.45pt] (6, 0) -- (6, -9);
+  \draw[lehrgang dim] (-6, -7) -- (6, -7)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$12$};
+
+  % Left height 20
+  \draw[line width=0.45pt] (-14, \yt) -- (-25, \yt);
+  \draw[line width=0.45pt] (-8, \ya) -- (-25, \ya);
+  \draw[lehrgang dim] (-23, \ya) -- (-23, \yt)
+    node[midway, rotate=90, fill=white, inner sep=1.2pt, font=\scriptsize] {$20$};
+
+  % Right heights b and a
+  \draw[line width=0.45pt] (20, \ys) -- (26, \ys);
+  \draw[line width=0.45pt] (8, \ya) -- (26, \ya);
+  \draw[line width=0.45pt] (6, 0) -- (26, 0);
+  \draw[lehrgang dim] (24, \ya) -- (24, \ys)
+    node[midway, rotate=90, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (24, -6) -- (24, 0);
+  \node[font=\scriptsize, rotate=90] at (24, 3.3) {$a$};
+\end{tikzpicture}
+\end{document}

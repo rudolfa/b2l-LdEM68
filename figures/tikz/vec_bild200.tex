@@ -1,0 +1,119 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Left: hole-pattern plate (scale: 100 mm = 0.55 cm -> 740 = 4.07 cm, 322 = 1.77 cm, 110 = 0.605 cm)
+  \begin{scope}[x=0.0052cm, y=0.0052cm]
+    % Plate outline
+    \draw[lehrgang thick] (-230, 60) rectangle (230, -800);
+
+    % Vertical centerline
+    \draw[lehrgang dashdot] (0, 85) -- (0, -820);
+
+    % Hole centers
+    \coordinate (A) at (-161, 0);
+    \coordinate (B) at (161, 0);
+    \coordinate (C) at (-161, -322);
+    \coordinate (D) at (161, -322);
+    \coordinate (E) at (-55, -418);
+    \coordinate (F) at (55, -418);
+    \coordinate (G) at (-55, -740);
+    \coordinate (H) at (55, -740);
+
+    % Holes A, B, C, D (larger)
+    \foreach \p in {A,B,C,D}{
+      \draw[lehrgang line] (\p) circle (36);
+      \fill (\p) circle (6);
+    }
+    % Holes E, F, G, H (smaller)
+    \foreach \p in {E,F,G,H}{
+      \draw[lehrgang line] (\p) circle (18);
+      \fill (\p) circle (5);
+    }
+
+    % Hole labels
+    \node[below right=1pt, font=\scriptsize] at (A) {$A$};
+    \node[below left=1pt, font=\scriptsize] at (B) {$B$};
+    \node[below right=1pt, font=\scriptsize] at (C) {$C$};
+    \node[below left=1pt, font=\scriptsize] at (D) {$D$};
+    \node[below left=1pt, font=\scriptsize] at (E) {$E$};
+    \node[below right=1pt, font=\scriptsize] at (F) {$F$};
+    \node[above left=1pt, font=\scriptsize] at (G) {$G$};
+    \node[above right=1pt, font=\scriptsize] at (H) {$H$};
+
+    % Centerlines through holes
+    \draw[lehrgang dashdot] (-215, 0) -- (215, 0);
+    \draw[lehrgang dashdot] (-215, -322) -- (215, -322);
+    \draw[lehrgang dashdot] (-105, -418) -- (105, -418);
+    \draw[lehrgang dashdot] (-105, -740) -- (105, -740);
+    \draw[lehrgang dashdot] (-161, 48) -- (-161, -380);
+    \draw[lehrgang dashdot] (161, 48) -- (161, -380);
+    \draw[lehrgang dashdot] (-55, -385) -- (-55, -780);
+    \draw[lehrgang dashdot] (55, -385) -- (55, -780);
+
+    % Horizontal dimensions 322 and 110
+    \draw[lehrgang dim] (-161, -125) -- (161, -125)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$322$};
+    \draw[lehrgang dim] (-55, -520) -- (55, -520)
+      node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$110$};
+
+    % Right vertical dimensions 322, 418, 740
+    \draw[lehrgang line] (215, 0) -- (425, 0);
+    \draw[lehrgang line] (215, -322) -- (305, -322);
+    \draw[lehrgang line] (105, -418) -- (365, -418);
+    \draw[lehrgang line] (105, -740) -- (425, -740);
+
+    \draw[lehrgang dim] (285, 0) -- (285, -322)
+      node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$322$};
+    \draw[lehrgang dim] (345, 0) -- (345, -418)
+      node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$418$};
+    \draw[lehrgang dim] (405, 0) -- (405, -740)
+      node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$740$};
+  \end{scope}
+
+  % Right: isometric 2-pin gauge / link with distance s
+  \begin{scope}[shift={(3.55, -1.85)}, scale=0.85]
+    \coordinate (P1) at (0, 0);
+    \coordinate (P2) at (1.55, 0.85);
+
+    % Base rounded plate (top and bottom edge)
+    \draw[lehrgang thick]
+      (-0.32, 0.22) -- (1.23, 1.07)
+      arc (120:-60:0.42 and 0.24)
+      -- (0.32, -0.22)
+      arc (-60:-240:0.42 and 0.24);
+    % Thickness of base plate
+    \draw[lehrgang thick] (-0.42, 0.0) -- (-0.42, -0.18);
+    \draw[lehrgang thick] (1.97, 0.85) -- (1.97, 0.67);
+    \draw[lehrgang thick]
+      (-0.42, -0.18) arc (180:300:0.42 and 0.24) -- (1.87, 0.63)
+      arc (-60:0:0.42 and 0.24);
+
+    % Left cylinder pin
+    \fill[white] (-0.20, 0) rectangle (0.20, 0.52);
+    \draw[lehrgang thick] (-0.20, 0.02) -- (-0.20, 0.52);
+    \draw[lehrgang thick] (0.20, 0.02) -- (0.20, 0.52);
+    \draw[lehrgang thick] (-0.20, 0.02) arc (180:360:0.20 and 0.11);
+    \draw[lehrgang thick] (0, 0.52) ellipse (0.20 and 0.11);
+
+    % Right cylinder pin
+    \fill[white] (1.35, 0.85) rectangle (1.75, 1.37);
+    \draw[lehrgang thick] (1.35, 0.87) -- (1.35, 1.37);
+    \draw[lehrgang thick] (1.75, 0.87) -- (1.75, 1.37);
+    \draw[lehrgang thick] (1.35, 0.87) arc (180:360:0.20 and 0.11);
+    \draw[lehrgang thick] (1.55, 1.37) ellipse (0.20 and 0.11);
+
+    % Centerline and dimension s
+    \draw[lehrgang dashdot] (0, 0.52) -- (1.55, 1.37);
+    \draw[lehrgang line] (0, 0.52) -- ++(-0.55, 0.30);
+    \draw[lehrgang line] (1.55, 1.37) -- ++(-0.55, 0.30);
+    \draw[lehrgang dim] (-0.42, 0.75) -- (1.13, 1.60)
+      node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$s$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

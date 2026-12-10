@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Top sector 200 deg (-10 to 190) of radius 28 -> R = 1.65
+  % Bottom sector 160 deg (190 to 350) of radius 16 -> r = 0.94
+  \def\R{1.65}
+  \def\r{0.94}
+
+  % Main outline
+  \draw[lehrgang thick]
+    (-10:\R) arc (-10:190:\R)
+    -- (190:\r) arc (190:350:\r)
+    -- cycle;
+
+  % Thin radial lines to center
+  \draw[line width=0.45pt] (0, 0) -- (190:\r);
+  \draw[line width=0.45pt] (0, 0) -- (-10:\r);
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\R-0.25, 0) -- (\R+0.25, 0);
+  \draw[lehrgang dashdot] (0, -\r-0.3) -- (0, \R+0.25);
+
+  % Angle 200 deg
+  \draw[lehrgang dim] (-10:0.55) arc (-10:190:0.55);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (90:0.55) {$200^\circ$};
+
+  % Radius 16
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (0, 0) -- (-52:\r)
+    node[pos=0.52, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$16$};
+
+  % Radius 28 (with extended thin arc on bottom-left)
+  \draw[line width=0.4pt] (190:\R) arc (190:232:\R);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (0, 0) -- (222:\R)
+    node[pos=0.78, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$28$};
+\end{tikzpicture}
+\end{document}

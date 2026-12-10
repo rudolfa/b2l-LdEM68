@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Equilateral triangle of side a = 2.6, with 3 inward quarter-circle arcs
+  % R = a / sqrt(2) = 1.8385
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (2.6, 0);
+  \coordinate (C) at (1.3, 2.2517);
+
+  % Centers of the 3 quarter-circles (outside the 3 sides)
+  % Left side AC: center O1 = (-0.4758, 1.7758), A at -75, C at 15
+  % Right side CB: center O2 = (3.0758, 1.7758), C at 165, B at 255
+  % Bottom side AB: center O3 = (1.3, -1.3), B at 45, A at 135
+  \coordinate (O1) at (-0.4758, 1.7758);
+  \coordinate (O2) at (3.0758, 1.7758);
+  \coordinate (O3) at (1.3, -1.3);
+  \def\R{1.8385}
+
+  % Hatched central curved triangle (intersection of exterior of the 3 circles inside triangle)
+  \begin{scope}
+    \clip (A) -- (B) -- (C) -- cycle;
+    \fill[lehrgang hatch] (A) -- (B) -- (C) -- cycle;
+    \fill[white] (O1) circle (\R);
+    \fill[white] (O2) circle (\R);
+    \fill[white] (O3) circle (\R);
+  \end{scope}
+
+  % Three inward quarter-circle arcs
+  \draw[lehrgang thick] (A) arc (-75:15:\R);
+  \draw[lehrgang thick] (C) arc (165:255:\R);
+  \draw[lehrgang thick] (B) arc (45:135:\R);
+
+  % Construction right triangle on left side
+  \draw[lehrgang thick] (A) -- (O1) -- (C);
+  \pic[draw, angle radius=3.5mm, line width=0.55pt] {angle = A--O1--C};
+  \fill ($(O1) + (-30:2.0mm)$) circle (0.55pt);
+
+  % Equilateral triangle
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Label a
+  \node[font=\footnotesize, right=3pt] at ($(C)!0.5!(B)$) {$a$};
+\end{tikzpicture}
+\end{document}

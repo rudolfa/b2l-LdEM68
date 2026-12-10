@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Four annular segments: inner d=30 -> ri=0.85, outer d=50 -> ro=1.45
+  % Gaps of 30 deg at 0, 90, 180, 270 => segments at 15..75, 105..165, 195..255, 285..345
+  \def\ri{0.85}
+  \def\ro{1.45}
+
+  \foreach \a in {15, 105, 195, 285} {
+    \draw[lehrgang thick]
+      (\a:\ri) -- (\a:\ro) arc (\a:\a+60:\ro) -- (\a+60:\ri) arc (\a+60:\a:\ri) -- cycle;
+  }
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\ro-0.3, 0) -- (\ro+0.3, 0);
+  \draw[lehrgang dashdot] (0, -\ro-0.3) -- (0, \ro+0.3);
+
+  % Angle 30 deg on left gap
+  \draw[line width=0.4pt] (165:\ro) -- (165:\ro+0.5);
+  \draw[line width=0.4pt] (195:\ro) -- (195:\ro+0.5);
+  \draw[lehrgang dim] (165:\ro+0.38) arc (165:195:\ro+0.38);
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt, rotate=90] at (180:\ro+0.38) {$30^\circ$};
+
+  % Diameter 50
+  \draw[lehrgang dim] (140:\ro) -- (-40:\ro)
+    node[pos=0.35, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$50$};
+
+  % Diameter 30
+  \draw[lehrgang dim] (215:\ri) -- (35:\ri)
+    node[pos=0.25, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$30$};
+\end{tikzpicture}
+\end{document}

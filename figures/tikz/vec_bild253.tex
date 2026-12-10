@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Circle diameter 76 -> R = 1.60, V-notch leg a = R/2 = 0.80
+  % Notch corners at (+-0.5657, -0.5657)
+  \def\R{1.60}
+  \def\a{0.80}
+  \pgfmathsetmacro{\xc}{\a/sqrt(2)}
+  \pgfmathsetmacro{\yc}{-\a/sqrt(2)}
+  \pgfmathsetmacro{\ang}{asin(\yc/\R)} % approx -20.7 deg
+  \pgfmathsetmacro{\xedge}{sqrt(\R*\R - \yc*\yc)}
+
+  % Main thick contour
+  \draw[lehrgang thick]
+    (\ang:\R) arc (\ang:180-\ang:\R)
+    -- (-\xc, \yc) -- (0, 0) -- (\xc, \yc) -- cycle;
+
+  % Thin lower-right arc extending circle to 270 deg
+  \draw[lehrgang line] (270:\R) arc (270:360+\ang:\R);
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\R-0.25, 0) -- (\R+0.25, 0);
+  \draw[lehrgang dashdot] (0, -\R-0.25) -- (0, \R+0.25);
+
+  % Right-angle symbol at (0,0)
+  \draw[line width=0.45pt] (225:0.32) arc (225:315:0.32);
+  \fill (270:0.18) circle (0.5pt);
+
+  % Diameter 76
+  \draw[lehrgang dim] (195:\R) -- (15:\R)
+    node[pos=0.28, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$76$};
+
+  % Two equal dimensions a and a along the 315 deg direction
+  \coordinate (C1) at (\xc, \yc);
+  \coordinate (C2) at (315:\R);
+  \draw[line width=0.4pt] (0, 0) -- ++(225:0.55);
+  \draw[line width=0.4pt] (C1) -- ++(225:0.55);
+  \draw[line width=0.4pt] (C2) -- ++(225:0.55);
+  \draw[lehrgang dim] ($(0,0) + (225:0.42)$) -- ($(C1) + (225:0.42)$)
+    node[midway, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$a$};
+  \draw[lehrgang dim] ($(C1) + (225:0.42)$) -- ($(C2) + (225:0.42)$)
+    node[midway, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$a$};
+\end{tikzpicture}
+\end{document}

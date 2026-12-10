@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.65}
+  % Outer circle
+  \draw[lehrgang line] (0, 0) circle (\R);
+
+  % Inscribed rotated square (side a)
+  \draw[lehrgang thick] (0, \R) -- (\R, 0) -- (0, -\R) -- (-\R, 0) -- cycle;
+  \node[above left=0pt and 0pt, font=\footnotesize] at (-0.82, 0.85) {$a$};
+
+  % Inscribed rectangle (width b, height c), vertices on square sides: x + y = R
+  \def\rx{1.02}
+  \def\ry{0.63}
+  \draw[lehrgang thick] (-\rx, -\ry) rectangle (\rx, \ry);
+  \node[above=1pt, font=\footnotesize] at (0, \ry) {$b$};
+  \node[left=1pt, font=\footnotesize] at (-\rx, 0) {$c$};
+
+  % Center point
+  \node[lehrgang openpt] at (0, 0) {};
+\end{tikzpicture}
+\end{document}

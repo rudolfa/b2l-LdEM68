@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Width 24 -> 1.1 cm, Height 96 -> 4.4 cm (scale = 11/240)
+  % Tip height: 12 / tan(60) = 6.928 -> 0.318 cm
+  \def\W{1.1}
+  \def\H{4.4}
+  \def\tip{0.318}
+
+  % Main outline
+  \draw[lehrgang thick]
+    (\W/2, 0) -- (\W, \tip) -- (\W, \H-\tip) -- (\W/2, \H) -- (0, \H-\tip) -- (0, \tip) -- cycle;
+
+  % Width dimension 24 inside
+  \draw[lehrgang dim] (0, \H/2) -- (\W, \H/2)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$24$};
+
+  % Total height dimension 96 on right
+  \draw[line width=0.45pt] (\W/2, \H) -- (\W+0.75, \H);
+  \draw[line width=0.45pt] (\W/2, 0) -- (\W+0.75, 0);
+  \draw[lehrgang dim] (\W+0.6, 0) -- (\W+0.6, \H)
+    node[midway, rotate=90, fill=white, inner sep=2pt, font=\footnotesize] {$96$};
+
+  % 120 deg angle at bottom tip
+  \draw[lehrgang dim] (\W/2, 0) ++(30:0.48) arc[start angle=30, end angle=150, radius=0.48];
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (\W/2, 0.44) {$120^\circ$};
+\end{tikzpicture}
+\end{document}

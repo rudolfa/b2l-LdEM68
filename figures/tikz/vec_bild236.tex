@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Central circle radius r = 1.15, three outer circles of same radius centered at 30, 150, 270 deg
+  \def\r{1.15}
+
+  % Hatched petals (intersections of pairs of outer circles)
+  \begin{scope}
+    \clip (30:\r) circle (\r);
+    \fill[lehrgang hatch] (150:\r) circle (\r);
+  \end{scope}
+  \begin{scope}
+    \clip (150:\r) circle (\r);
+    \fill[lehrgang hatch] (270:\r) circle (\r);
+  \end{scope}
+  \begin{scope}
+    \clip (270:\r) circle (\r);
+    \fill[lehrgang hatch] (30:\r) circle (\r);
+  \end{scope}
+
+  % Circles
+  \draw[lehrgang thick] (0, 0) circle (\r);
+  \draw[lehrgang thick] (30:\r) circle (\r);
+  \draw[lehrgang thick] (150:\r) circle (\r);
+  \draw[lehrgang thick] (270:\r) circle (\r);
+
+  % Open points
+  \node[lehrgang openpt] at (0, 0) {};
+  \foreach \a in {30, 90, 150, 210, 270, 330} {
+    \node[lehrgang openpt] at (\a:\r) {};
+  }
+
+  % Radius r
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt]
+    (0, 0) -- (48:\r)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Outer vertical rectangle
+  \draw[lehrgang thick] (0, 0) rectangle (2.6, 3.2);
+
+  % Central vertical divider and central diamond
+  \draw[lehrgang thick] (1.3, 0) -- (1.3, 1.05);
+  \draw[lehrgang thick] (1.3, 2.15) -- (1.3, 3.2);
+  \draw[lehrgang thick] (1.3, 1.05) -- (1.92, 1.60) -- (1.3, 2.15) -- (0.68, 1.60) -- cycle;
+
+  % Label inside diamond
+  \node[align=center, font=\scriptsize] at (1.3, 1.60) {$A =$\\$1{,}44\,\mathrm{cm}^2$};
+
+  % Left and right inward arrows with open circles
+  \draw[lehrgang line, -{Stealth[length=2.4mm, width=1.2mm]}] (-0.55, 1.60) -- (-0.10, 1.60);
+  \node[lehrgang openpt] at (-0.55, 1.60) {};
+  \draw[lehrgang line, -{Stealth[length=2.4mm, width=1.2mm]}] (3.15, 1.60) -- (2.70, 1.60);
+  \node[lehrgang openpt] at (3.15, 1.60) {};
+
+  % Bottom dimension a = 40
+  \draw[lehrgang line] (0, 0) -- (0, -0.52);
+  \draw[lehrgang line] (2.6, 0) -- (2.6, -0.52);
+  \draw[lehrgang dim] (0, -0.40) -- (2.6, -0.40)
+    node[midway, above=1pt, font=\footnotesize] {$a = 40$};
+\end{tikzpicture}
+\end{document}

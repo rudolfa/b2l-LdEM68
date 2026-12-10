@@ -1,0 +1,75 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 unit = 0.05 cm
+  % r0 = 0.18 (d=6), r1 = 0.55 (r=11), r2 = 1.10 (r=22)
+  % Left tip at (-2.20, 0) (44), lower arc center at (0, -1.75) (35)
+  % Upper-left arc radius = 2.85 (57), angle from (0,-1.75) to (-2.20,0) is 90 + 51.5 = 141.5 deg
+  \def\rz{0.18}
+  \def\ra{0.55}
+  \def\rb{1.10}
+  \def\Lx{2.20}
+  \def\Dy{1.75}
+  \def\Rbig{2.85}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (OL) at (0, -\Dy);
+  \coordinate (T) at (-\Lx, 0);
+
+  % Inner bore
+  \draw[lehrgang thick] (O) circle (\rz);
+
+  % Main cam outline
+  \draw[lehrgang thick]
+    (\rb, 0) arc (0:90:\rb)
+    arc (90:141.5:\Rbig)
+    -- (-\ra, 0)
+    arc (180:360:\ra)
+    -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\ra-0.2, 0) -- (\rb+0.3, 0);
+  \draw[lehrgang dashdot] (0, -\Dy-0.35) -- (0, \rb+0.3);
+
+  % Construction line from OL to T
+  \draw[line width=0.45pt] (T) -- ($(OL) + (-38.5:0.25)$);
+  \node[lehrgang openpt] at (OL) {};
+
+  % Angle 51 deg
+  \draw[lehrgang dim] ($(OL) + (90:0.85)$) arc (90:141.5:0.85)
+    node[midway, fill=white, inner sep=0.8pt, font=\scriptsize] {$51^\circ$};
+
+  % Dimension 44 (bottom)
+  \draw[line width=0.4pt] (T) -- (-\Lx, -\Dy-0.45);
+  \draw[line width=0.4pt] (OL) -- (0, -\Dy-0.45);
+  \draw[lehrgang dim] (-\Lx, -\Dy-0.32) -- (0, -\Dy-0.32)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$44$};
+
+  % Dimension 35 (right)
+  \draw[line width=0.4pt] (\rb, 0) -- (\rb+0.55, 0);
+  \draw[line width=0.4pt] (OL) -- (\rb+0.55, -\Dy);
+  \draw[lehrgang dim] (\rb+0.42, 0) -- (\rb+0.42, -\Dy)
+    node[midway, fill=white, inner sep=1.2pt, rotate=90, font=\scriptsize] {$35$};
+
+  % Radius 22
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (O) -- (32:\rb)
+    node[pos=0.58, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$22$};
+
+  % Radius 11
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (O) -- (235:\ra)
+    node[pos=0.55, left=1pt, font=\scriptsize] {$11$};
+
+  % Bore diameter 6
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (140:\rz+0.35) -- (140:\rz);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (-40:\rz+0.35) -- (-40:\rz);
+  \node[font=\scriptsize, above left=-1pt] at (140:\rz+0.18) {$6$};
+\end{tikzpicture}
+\end{document}

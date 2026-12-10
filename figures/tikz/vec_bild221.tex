@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Circle of radius R = 1.75
+  % Inscribed regular hexagon with vertices at 90, 30, -30, -90, -150, 150
+  % Inscribed square with half-side s = R*(3-sqrt(3))/2 = 1.1094
+  \def\R{1.75}
+  \def\s{1.1094}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (H1) at (90:\R);
+  \coordinate (H2) at (30:\R);
+  \coordinate (H3) at (-30:\R);
+  \coordinate (H4) at (-90:\R);
+  \coordinate (H5) at (-150:\R);
+  \coordinate (H6) at (150:\R);
+
+  \coordinate (S1) at (\s, \s);
+  \coordinate (S2) at (-\s, \s);
+  \coordinate (S3) at (-\s, -\s);
+  \coordinate (S4) at (\s, -\s);
+
+  % Circumcircle
+  \draw[lehrgang line] (O) circle[radius=\R];
+
+  % Hexagon
+  \draw[lehrgang thick] (H1) -- (H2) -- (H3) -- (H4) -- (H5) -- (H6) -- cycle;
+
+  % Square
+  \draw[lehrgang thick] (S1) -- (S2) -- (S3) -- (S4) -- cycle;
+
+  % Center point
+  \node[lehrgang openpt, inner sep=1.3pt] at (O) {};
+
+  % Labels a and b
+  \node[font=\small\itshape, left=1pt] at ($ (H5)!0.5!(H6) $) {$a$};
+  \node[font=\small\itshape, above=1pt] at (0, \s) {$b$};
+
+  % Dimension u along H4--S4 (angle 30 deg, outward normal -60 deg)
+  \draw[line width=0.45pt] (H4) -- ++(-60:0.55);
+  \draw[line width=0.45pt] (S4) -- ++(-60:0.55);
+  \draw[lehrgang dim] ($(H4)+(-60:0.42)$) -- ($(S4)+(-60:0.42)$)
+    node[midway, fill=white, inner sep=1.2pt, font=\small\itshape] {$u$};
+\end{tikzpicture}
+\end{document}

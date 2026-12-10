@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Equilateral triangle of side s = 3.0 (representing 81)
+  % R = 1.7321, ri = 0.8660, rc = ri/3 = 0.2887, dc = 4/3 * ri = 1.1547
+  \def\R{1.7321}
+  \def\ri{0.8660}
+  \def\rc{0.2887}
+  \def\dc{1.1547}
+
+  \coordinate (A) at (210:\R);
+  \coordinate (B) at (330:\R);
+  \coordinate (C) at (90:\R);
+
+  \coordinate (C1) at (90:\dc);
+  \coordinate (C2) at (210:\dc);
+  \coordinate (C3) at (330:\dc);
+
+  % Rounded-corner triangle (hatched)
+  \path[lehrgang hatch]
+    ($(C1) + (30:\rc)$) arc (30:150:\rc)
+    -- ($(C2) + (150:\rc)$) arc (150:270:\rc)
+    -- ($(C3) + (270:\rc)$) arc (270:390:\rc) -- cycle;
+
+  % Circumcircle
+  \draw[lehrgang line] (0, 0) circle (\R);
+
+  % Equilateral triangle and medians
+  \draw[lehrgang line] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang line] (A) -- (30:\ri);
+  \draw[lehrgang line] (B) -- (150:\ri);
+  \draw[lehrgang line] (C) -- (270:\ri);
+
+  % Incircle and 3 corner circles
+  \draw[lehrgang line] (0, 0) circle (\ri);
+  \draw[lehrgang line] (C1) circle (\rc);
+  \draw[lehrgang line] (C2) circle (\rc);
+  \draw[lehrgang line] (C3) circle (\rc);
+
+  % Thick outer boundary of rounded triangle
+  \draw[lehrgang thick]
+    ($(C1) + (30:\rc)$) arc (30:150:\rc)
+    -- ($(C2) + (150:\rc)$) arc (150:270:\rc)
+    -- ($(C3) + (270:\rc)$) arc (270:390:\rc) -- cycle;
+
+  % Dimension 81 at bottom
+  \draw[line width=0.4pt] (A) -- ++(0, -0.55);
+  \draw[line width=0.4pt] (B) -- ++(0, -0.55);
+  \draw[lehrgang dim] ($(A) + (0, -0.4)$) -- ($(B) + (0, -0.4)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$81$};
+\end{tikzpicture}
+\end{document}

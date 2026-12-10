@@ -1,0 +1,93 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=0.042, yscale=0.024]
+  % Double V-belt pulley cross-section
+  % Width = 42 (-21 to 21), Web = 12 (-6 to 6)
+  % Outer D=200 (y=±100), Groove bottom D=176 (y=±88), Inner rim D=152 (y=±76)
+  % Hub D=56 (y=±28), Bore D=38 (y=±19)
+  % Top grooves: (-18,100)--(-16,88)--(-6,88)--(-4,100) and (4,100)--(6,88)--(16,88)--(18,100)
+  % Outer flanges: -21..-18 (width 3), center rib: -4..4 (width 8), grooves: 14 top / 10 bottom
+
+  % Upper hatched section
+  \filldraw[lehrgang hatch, draw=black, lehrgang thick]
+    (-21, 19) -- (21, 19) -- (21, 28) -- (6, 28) -- (6, 76) -- (21, 76) -- (21, 100)
+    -- (18, 100) -- (16, 88) -- (6, 88) -- (4, 100)
+    -- (-4, 100) -- (-6, 88) -- (-16, 88) -- (-18, 100)
+    -- (-21, 100) -- (-21, 76) -- (-6, 76) -- (-6, 28) -- (-21, 28) -- cycle;
+
+  % Lower hatched section (mirror of upper)
+  \filldraw[lehrgang hatch, draw=black, lehrgang thick]
+    (-21, -19) -- (21, -19) -- (21, -28) -- (6, -28) -- (6, -76) -- (21, -76) -- (21, -100)
+    -- (18, -100) -- (16, -88) -- (6, -88) -- (4, -100)
+    -- (-4, -100) -- (-6, -88) -- (-16, -88) -- (-18, -100)
+    -- (-21, -100) -- (-21, -76) -- (-6, -76) -- (-6, -28) -- (-21, -28) -- cycle;
+
+  % Visible vertical edges across recesses and bore
+  \draw[lehrgang thick] (-21, 28) -- (-21, 76);
+  \draw[lehrgang thick] (21, 28) -- (21, 76);
+  \draw[lehrgang thick] (-21, -28) -- (-21, -76);
+  \draw[lehrgang thick] (21, -28) -- (21, -76);
+  \draw[lehrgang thick] (-21, -19) -- (-21, 19);
+  \draw[lehrgang thick] (21, -19) -- (21, 19);
+
+  % Centerline
+  \draw[lehrgang dashdot] (-26, 0) -- (26, 0);
+
+  % Top width dimension 42
+  \draw[line width=0.45pt] (-21, 100) -- (-21, 118);
+  \draw[line width=0.45pt] (21, 100) -- (21, 118);
+  \draw[lehrgang dim] (-21, 112) -- (21, 112)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$42$};
+
+  % Web thickness 12
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-16, 48) -- (-6, 48);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (16, 48) -- (6, 48);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (0, 48) {$12$};
+
+  % Left dimensions: 38 Ø and 56 Ø
+  \draw[line width=0.45pt] (-21, 19) -- (-32, 19);
+  \draw[line width=0.45pt] (-21, -19) -- (-32, -19);
+  \draw[lehrgang dim] (-29, -19) -- (-29, 19)
+    node[midway, rotate=90, fill=white, inner sep=1pt, font=\scriptsize] {$38^\varnothing$};
+
+  \draw[line width=0.45pt] (-21, 28) -- (-44, 28);
+  \draw[line width=0.45pt] (-21, -28) -- (-44, -28);
+  \draw[lehrgang dim] (-41, -28) -- (-41, 28)
+    node[midway, rotate=90, fill=white, inner sep=1pt, font=\scriptsize] {$56^\varnothing$};
+
+  % Right dimensions: 152 Ø, 176 Ø, 200 Ø
+  \draw[line width=0.45pt] (21, 76) -- (34, 76);
+  \draw[line width=0.45pt] (21, -76) -- (34, -76);
+  \draw[lehrgang dim] (31, -76) -- (31, 76)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\scriptsize] {$152^\varnothing$};
+
+  \draw[line width=0.45pt] (21, 88) -- (45, 88);
+  \draw[line width=0.45pt] (21, -88) -- (45, -88);
+  \draw[lehrgang dim] (42, -88) -- (42, 88)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\scriptsize] {$176^\varnothing$};
+
+  \draw[line width=0.45pt] (21, 100) -- (56, 100);
+  \draw[line width=0.45pt] (21, -100) -- (56, -100);
+  \draw[lehrgang dim] (53, -100) -- (53, 100)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\scriptsize] {$200^\varnothing$};
+
+  % Bottom groove dimensions: 10 and 14 (on left groove: -18..-4 top, -16..-6 bottom)
+  \draw[line width=0.45pt] (-16, -88) -- (-16, -118);
+  \draw[line width=0.45pt] (-6, -88) -- (-6, -118);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-24, -113) -- (-16, -113);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (2, -113) -- (-6, -113);
+  \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (-11, -113) {$10$};
+
+  \draw[line width=0.45pt] (-18, -100) -- (-18, -132);
+  \draw[line width=0.45pt] (-4, -100) -- (-4, -132);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-26, -127) -- (-18, -127);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (4, -127) -- (-4, -127);
+  \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (-11, -127) {$14$};
+\end{tikzpicture}
+\end{document}

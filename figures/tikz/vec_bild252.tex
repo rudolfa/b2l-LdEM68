@@ -1,0 +1,73 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Brake drum: outer R = 1.45 (d=420), inner ri = 1.28
+  \def\R{1.45}
+  \def\ri{1.28}
+  \pgfmathsetmacro{\xC}{\R*cos(60)}
+  \pgfmathsetmacro{\yC}{\R*sin(60)}
+
+  % Drum circles
+  \draw[lehrgang thick] (0, 0) circle (\R);
+  \draw[lehrgang line] (0, 0) circle (\ri);
+
+  % Horizontal lever bar with left pivot eye
+  \def\yBarB{2.00}
+  \def\yBarT{2.22}
+  \def\xPiv{-2.00}
+  \def\yPiv{2.11}
+  \def\xEnd{2.35}
+
+  % Pivot eye
+  \draw[lehrgang thick] (\xPiv, \yPiv) circle (0.10);
+  \draw[lehrgang thick] (\xPiv+0.19, \yBarT) arc (30:330:0.22);
+  % Lever bar
+  \draw[lehrgang thick] (\xPiv+0.19, \yBarT) -- (\xEnd, \yBarT);
+  \draw[lehrgang thick] (\xPiv+0.19, \yBarB) -- (\xEnd, \yBarB);
+  % Jagged break at right end
+  \draw[lehrgang thick] (\xEnd, \yBarT) -- (\xEnd-0.06, 2.11) -- (\xEnd, \yBarB);
+
+  % Pivot crosshairs
+  \draw[lehrgang dashdot] (\xPiv-0.32, \yPiv) -- (\xPiv+0.35, \yPiv);
+  \draw[lehrgang dashdot] (\xPiv, \yPiv-0.30) -- (\xPiv, \yPiv+0.30);
+
+  % Brake shoe
+  \draw[lehrgang thick]
+    (-0.95, \yBarB) -- (-0.95, 1.65) -- (-\xC, \yC)
+    arc (120:60:\R)
+    -- (0.95, 1.65) -- (0.95, \yBarB);
+
+  % Centerlines and 60/120 deg radial lines
+  \draw[lehrgang dashdot] (-\R-0.25, 0) -- (\R+0.25, 0);
+  \draw[lehrgang dashdot] (0, -\R-0.25) -- (0, \R+0.25);
+  \draw[lehrgang dashdot] (240:\R+0.15) -- (60:\R+0.15);
+  \draw[lehrgang dashdot] (300:\R+0.15) -- (120:\R+0.15);
+
+  % Angle 60 deg
+  \draw[lehrgang dim] (60:0.90) arc (60:120:0.90);
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (90:0.90) {$60^\circ$};
+
+  % Diameter 420
+  \draw[lehrgang dim] (142:\R) -- (-38:\R)
+    node[pos=0.35, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$420$};
+
+  % Arc length b
+  \draw[line width=0.4pt] (-\xC, \yC) -- (-\xC, 1.92);
+  \draw[line width=0.4pt] (\xC, \yC) -- (\xC, 1.92);
+  \draw[lehrgang dim] (-\xC, 1.75) .. controls (-0.3, 1.90) and (0.3, 1.90) .. (\xC, 1.75)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+
+  % Sagitta a on the right
+  \draw[line width=0.4pt] (0, \R) -- (1.60, \R);
+  \draw[line width=0.4pt] (\xC, \yC) -- (1.60, \yC);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (1.45, \R+0.35) -- (1.45, \R);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (1.45, \yC-0.35) -- (1.45, \yC);
+  \node[font=\scriptsize, right=1pt] at (1.45, 0.5*\R+0.5*\yC) {$a$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.0078]
+  % Hatched trapezoidal channel cross-section
+  % Outer: (-300,210) -- (-125,0) -- (125,0) -- (300,210)
+  % Inner: (-195.86,210) -- (-87.53,80) -- (87.53,80) -- (195.86,210)
+  \filldraw[lehrgang hatch, draw=black, lehrgang thick]
+    (-300, 210) -- (-125, 0) -- (125, 0) -- (300, 210)
+    -- (195.86, 210) -- (87.53, 80) -- (-87.53, 80) -- (-195.86, 210) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -25) -- (0, 235);
+
+  % Top width 600
+  \draw[line width=0.45pt] (-300, 210) -- (-300, 275);
+  \draw[line width=0.45pt] (300, 210) -- (300, 275);
+  \draw[lehrgang dim] (-300, 258) -- (300, 258)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$600$};
+
+  % Bottom width 250
+  \draw[line width=0.45pt] (-125, 0) -- (-125, -75);
+  \draw[line width=0.45pt] (125, 0) -- (125, -75);
+  \draw[lehrgang dim] (-125, -58) -- (125, -58)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$250$};
+
+  % Right height 210
+  \draw[line width=0.45pt] (300, 210) -- (360, 210);
+  \draw[line width=0.45pt] (125, 0) -- (360, 0);
+  \draw[lehrgang dim] (342, 0) -- (342, 210)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$210$};
+
+  % Bottom wall thickness 80
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-45, 130) -- (-45, 80);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-45, -50) -- (-45, 0);
+  \node[fill=white, inner sep=1pt, rotate=90, font=\scriptsize] at (-45, 40) {$80$};
+
+  % Right slanted wall thickness 80
+  % Midpoint of outer right wall: (212.5, 105), inner: (141.7, 145) -> normal (-0.768, 0.640)
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (141.7-42, 145+35) -- (141.7, 145);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (212.5+42, 105-35) -- (212.5, 105);
+  \node[fill=white, inner sep=1pt, rotate=-39.8, font=\scriptsize] at (177.1, 125) {$80$};
+\end{tikzpicture}
+\end{document}

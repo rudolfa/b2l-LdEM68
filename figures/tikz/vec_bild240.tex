@@ -1,0 +1,85 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Expansion loop: R = 18 m -> 1.35 cm, r = 12 m -> 0.90 cm, straight = 4 m -> 0.45 cm
+  % Half-width of pipe = 0.11 cm
+  \def\R{1.35}
+  \def\r{0.90}
+  \def\hw{0.11}
+  \def\st{0.45}
+
+  % Lower centers at distance R+r = 2.25 at angles 220 and -40
+  \coordinate (O) at (0, 0);
+  \coordinate (OL) at (220:2.25);
+  \coordinate (OR) at (-40:2.25);
+
+  % Centerline of pipe
+  \draw[lehrgang dashdot]
+    ($(OL) + (-\st, -\r)$) -- ($(OL) + (0, -\r)$)
+    arc (-90:40:\r)
+    arc (220:-40:\R)
+    arc (140:270:\r)
+    -- ++(\st, 0);
+
+  % Outer/upper pipe wall
+  \draw[lehrgang thick]
+    ($(OL) + (-\st, -\r+\hw)$) -- ($(OL) + (0, -\r+\hw)$)
+    arc (-90:40:\r-\hw)
+    arc (220:-40:\R+\hw)
+    arc (140:270:\r-\hw)
+    -- ++(\st, 0);
+
+  % Inner/lower pipe wall
+  \draw[lehrgang thick]
+    ($(OL) + (-\st, -\r-\hw)$) -- ($(OL) + (0, -\r-\hw)$)
+    arc (-90:40:\r+\hw)
+    arc (220:-40:\R-\hw)
+    arc (140:270:\r+\hw)
+    -- ++(\st, 0);
+
+  % End caps
+  \draw[lehrgang thick] ($(OL) + (-\st, -\r-\hw)$) -- ($(OL) + (-\st, -\r+\hw)$);
+  \draw[lehrgang thick] ($(OR) + (\st, -\r-\hw)$) -- ($(OR) + (\st, -\r+\hw)$);
+
+  % Axes and radial construction lines
+  \draw[lehrgang dashdot] (0, -1.7) -- (0, \R+0.35);
+  \draw[lehrgang dashdot] (-\R-0.35, 0) -- (\R+0.35, 0);
+  \draw[lehrgang dashdot] (O) -- ($(OL) + (220:0.25)$);
+  \draw[lehrgang dashdot] (O) -- ($(OR) + (-40:0.25)$);
+  \draw[lehrgang dashdot] ($(OL) + (0, 0.25)$) -- ($(OL) + (0, -\r-0.35)$);
+  \draw[lehrgang dashdot] ($(OR) + (0, 0.25)$) -- ($(OR) + (0, -\r-0.35)$);
+
+  % Angle 260 deg
+  \draw[lehrgang dim] (-40:0.65) arc (-40:220:0.65);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (90:0.65) {$260^\circ$};
+
+  % Radius 18 m
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (O) -- (28:\R)
+    node[pos=0.52, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$18\,\mathrm{m}$};
+
+  % Radius 12 m
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (OL) -- ++(-20:\r)
+    node[pos=0.5, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$12\,\mathrm{m}$};
+
+  % Straight ends 4 m
+  \draw[line width=0.4pt] ($(OL) + (-\st, -\r-\hw)$) -- ($(OL) + (-\st, -\r-\hw-0.35)$);
+  \draw[line width=0.4pt] ($(OL) + (0, -\r-\hw)$) -- ($(OL) + (0, -\r-\hw-0.35)$);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] ($(OL) + (-\st-0.3, -\r-\hw-0.22)$) -- ($(OL) + (-\st, -\r-\hw-0.22)$);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] ($(OL) + (0.3, -\r-\hw-0.22)$) -- ($(OL) + (0, -\r-\hw-0.22)$);
+  \node[font=\scriptsize] at ($(OL) + (-0.5*\st, -\r-\hw-0.22)$) {$4\,\mathrm{m}$};
+
+  \draw[line width=0.4pt] ($(OR) + (0, -\r-\hw)$) -- ($(OR) + (0, -\r-\hw-0.35)$);
+  \draw[line width=0.4pt] ($(OR) + (\st, -\r-\hw)$) -- ($(OR) + (\st, -\r-\hw-0.35)$);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] ($(OR) + (-0.3, -\r-\hw-0.22)$) -- ($(OR) + (0, -\r-\hw-0.22)$);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] ($(OR) + (\st+0.3, -\r-\hw-0.22)$) -- ($(OR) + (\st, -\r-\hw-0.22)$);
+  \node[font=\scriptsize] at ($(OR) + (0.5*\st, -\r-\hw-0.22)$) {$4\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

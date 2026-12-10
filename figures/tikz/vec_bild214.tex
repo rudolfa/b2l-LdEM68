@@ -1,0 +1,65 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.011]
+  % Exact coordinates:
+  % BR = (252, 0), TR = (252, 280), TL = (47, 280), BL = (0, 0)
+  % P = (-101.04, 71.88) so |P-BL|=124 and angle BL-P-TL = 90 deg
+  \coordinate (BL) at (0, 0);
+  \coordinate (BR) at (252, 0);
+  \coordinate (TR) at (252, 280);
+  \coordinate (TL) at (47, 280);
+  \coordinate (P) at (-101.04, 71.88);
+
+  % Main polygon
+  \draw[lehrgang thick] (BL) -- (BR) -- (TR) -- (TL) -- (P) -- cycle;
+
+  % Right-angle marks at BR, TR, and P
+  \draw[line width=0.45pt] (BR) ++(90:36) arc[start angle=90, end angle=180, radius=36];
+  \fill (BR) ++(135:18) circle[radius=3.5];
+
+  \draw[line width=0.45pt] (TR) ++(180:36) arc[start angle=180, end angle=270, radius=36];
+  \fill (TR) ++(225:18) circle[radius=3.5];
+
+  % At P: direction P->BL is -35.43 deg, direction P->TL is 54.57 deg
+  \draw[line width=0.45pt] (P) ++(-35.43:36) arc[start angle=-35.43, end angle=54.57, radius=36];
+  \fill (P) ++(9.57:18) circle[radius=3.5];
+
+  % Top dimension 205
+  \draw[line width=0.45pt] (TL) -- ++(0, 55);
+  \draw[line width=0.45pt] (TR) -- ++(0, 55);
+  \draw[lehrgang dim] (47, 322) -- (252, 322)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$205$};
+
+  % Right dimension 280
+  \draw[line width=0.45pt] (TR) -- ++(55, 0);
+  \draw[line width=0.45pt] (BR) -- ++(55, 0);
+  \draw[lehrgang dim] (294, 0) -- (294, 280)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$280$};
+
+  % Bottom dimension 252
+  \draw[line width=0.45pt] (BL) -- ++(0, -55);
+  \draw[line width=0.45pt] (BR) -- ++(0, -55);
+  \draw[lehrgang dim] (0, -42) -- (252, -42)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$252$};
+
+  % Slanted dimension a (parallel to P--TL, offset outward by 48)
+  % Unit normal outward to P->TL (angle 54.57+90 = 144.57 deg): (-0.8148, 0.5797)
+  \draw[line width=0.45pt] (P) -- ++(144.57:58);
+  \draw[line width=0.45pt] (TL) -- ++(144.57:58);
+  \draw[lehrgang dim] ($(P)+(144.57:46)$) -- ($(TL)+(144.57:46)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\small\itshape] {$a$};
+
+  % Slanted dimension 124 (parallel to P--BL, offset outward by 46)
+  % Unit normal outward to P->BL (angle -35.43-90 = -125.43 deg)
+  \draw[line width=0.45pt] (P) -- ++(-125.43:58);
+  \draw[line width=0.45pt] (BL) -- ++(-125.43:58);
+  \draw[lehrgang dim] ($(P)+(-125.43:46)$) -- ($(BL)+(-125.43:46)$)
+    node[midway, rotate=-35.43, fill=white, inner sep=1.2pt, font=\footnotesize] {$124$};
+\end{tikzpicture}
+\end{document}

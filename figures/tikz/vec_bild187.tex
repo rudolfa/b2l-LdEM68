@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 m = 0.45 cm -> span 12 m = 5.4 cm, h1 = 3.5 m = 1.575 cm, h2 = 2.8 m = 1.26 cm
+  \coordinate (L) at (-2.7, 0);
+  \coordinate (R) at (2.7, 0);
+  \coordinate (M) at (0, 1.575);
+  \coordinate (T) at (0, 2.835);
+
+  % Centerline
+  \draw[lehrgang dashdot] (0, 0.35) -- (0, 3.45);
+
+  % Main truss/chevron outline
+  \draw[lehrgang thick] (L) -- (T) -- (R) -- (M) -- cycle;
+
+  % Bottom dimension: 12 m
+  \draw[lehrgang line] (L) -- ++(0, -0.65);
+  \draw[lehrgang line] (R) -- ++(0, -0.65);
+  \draw[lehrgang dim] (-2.7, -0.5) -- (2.7, -0.5)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$12\,\mathrm{m}$};
+
+  % Right-side vertical dimensions: 3,5 m and 2,8 m
+  \draw[lehrgang line] (R) -- ++(0.75, 0);
+  \draw[lehrgang line] (M) -- (3.45, 1.575);
+  \draw[lehrgang line] (T) -- (3.45, 2.835);
+  \draw[lehrgang dim] (3.25, 0) -- (3.25, 1.575)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$3{,}5\,\mathrm{m}$};
+  \draw[lehrgang dim] (3.25, 1.575) -- (3.25, 2.835)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$2{,}8\,\mathrm{m}$};
+
+  % Dimension b along L--T
+  \path (L) -- (T) coordinate[pos=0] (b1) coordinate[pos=1] (b2);
+  \draw[lehrgang line] (L) -- ($(L)!0.55cm!90:(T)$);
+  \draw[lehrgang line] (T) -- ($(T)!0.55cm!-90:(L)$);
+  \draw[lehrgang dim] ($(L)!0.42cm!90:(T)$) -- ($(T)!0.42cm!-90:(L)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$b$};
+
+  % Dimension c along M--R
+  \draw[lehrgang line] (M) -- ($(M)!0.55cm!90:(R)$);
+  \draw[lehrgang line] (R) -- ($(R)!0.55cm!-90:(M)$);
+  \draw[lehrgang dim] ($(M)!0.42cm!90:(R)$) -- ($(R)!0.42cm!-90:(M)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$c$};
+\end{tikzpicture}
+\end{document}

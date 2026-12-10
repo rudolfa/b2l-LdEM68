@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Isosceles triangle: base g1 = 3.0, height h = 3.2
+  % Cut at height h1 = 1.15 -> half-width g2/2 = 1.5 * (3.2 - 1.15)/3.2 = 0.961
+  \coordinate (L) at (-1.50, 0);
+  \coordinate (R) at (1.50, 0);
+  \coordinate (T) at (0, 3.20);
+  \coordinate (M) at (0, 0);
+  \coordinate (CL) at (-0.961, 1.15);
+  \coordinate (CR) at (0.961, 1.15);
+
+  % Main triangle, cut line, and altitude
+  \draw[lehrgang thick] (L) -- (T) -- (R) -- cycle;
+  \draw[lehrgang thick] (CL) -- (CR);
+  \draw[lehrgang thick] (M) -- (T);
+
+  % Right angle at M
+  \draw[lehrgang line] (0, 0.30) arc (90:0:0.30);
+  \fill (0.12, 0.12) circle (0.6pt);
+
+  % Bottom dimension g_1
+  \draw[lehrgang line] (L) -- (-1.50, -0.52);
+  \draw[lehrgang line] (R) -- (1.50, -0.52);
+  \draw[lehrgang dim] (-1.50, -0.38) -- (1.50, -0.38)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$g_1$};
+
+  % Cut width dimension g_2
+  \draw[lehrgang line] (CL) -- (-0.961, 1.52);
+  \draw[lehrgang line] (CR) -- (0.961, 1.52);
+  \draw[lehrgang dim] (-0.961, 1.40) -- (0.961, 1.40)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$g_2$};
+
+  % Left heights h_1 and h
+  \draw[lehrgang line] (L) -- (-2.42, 0);
+  \draw[lehrgang line] (CL) -- (-1.95, 1.15);
+  \draw[lehrgang line] (T) -- (-2.42, 3.20);
+  \draw[lehrgang dim] (-1.80, 0) -- (-1.80, 1.15)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$h_1$};
+  \draw[lehrgang dim] (-2.28, 0) -- (-2.28, 3.20)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

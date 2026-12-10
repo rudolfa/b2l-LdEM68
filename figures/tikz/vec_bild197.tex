@@ -1,0 +1,78 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 mm = 0.013 cm
+  % 280 -> 3.64 (+/-1.82), 300 -> 3.90 (0..3.90), 12 -> 0.16, 80 -> 1.04, 20 -> 0.26
+  \def\W{1.82}
+  \def\H{3.90}
+  \def\tf{0.16}
+  \def\tw{0.16}
+  \def\aL{1.04}
+  \def\aT{0.26}
+  \pgfmathsetmacro{\wx}{\W - \aL}       % 0.78 (outer face of web)
+  \pgfmathsetmacro{\wxi}{\wx - \tw}     % 0.62 (inner face of web)
+  \pgfmathsetmacro{\yt}{\H - \tf}       % 3.74
+
+  % Top and bottom flange plates (NE hatch)
+  \fill[lehrgang hatch] (-\W, \yt) rectangle (\W, \H);
+  \draw[lehrgang thick] (-\W, \yt) rectangle (\W, \H);
+  \fill[lehrgang hatch] (-\W, 0) rectangle (\W, \tf);
+  \draw[lehrgang thick] (-\W, 0) rectangle (\W, \tf);
+
+  % Two vertical web plates (NE hatch)
+  \fill[lehrgang hatch] (-\wx, \tf) rectangle (-\wxi, \yt);
+  \draw[lehrgang thick] (-\wx, \tf) rectangle (-\wxi, \yt);
+  \fill[lehrgang hatch] (\wxi, \tf) rectangle (\wx, \yt);
+  \draw[lehrgang thick] (\wxi, \tf) rectangle (\wx, \yt);
+
+  % Four L-angles 80 x 80 x 20 (NW hatch)
+  \tikzset{nw hatch/.style={pattern=north west lines, pattern color=black!75}}
+  % Top-right
+  \fill[nw hatch] (\wx, \yt) -- (\W, \yt) -- (\W, \yt-\aT) -- (\wx+\aT, \yt-\aT) -- (\wx+\aT, \yt-\aL) -- (\wx, \yt-\aL) -- cycle;
+  \draw[lehrgang thick] (\wx, \yt) -- (\W, \yt) -- (\W, \yt-\aT) -- (\wx+\aT, \yt-\aT) -- (\wx+\aT, \yt-\aL) -- (\wx, \yt-\aL) -- cycle;
+  % Top-left
+  \fill[nw hatch] (-\wx, \yt) -- (-\W, \yt) -- (-\W, \yt-\aT) -- (-\wx-\aT, \yt-\aT) -- (-\wx-\aT, \yt-\aL) -- (-\wx, \yt-\aL) -- cycle;
+  \draw[lehrgang thick] (-\wx, \yt) -- (-\W, \yt) -- (-\W, \yt-\aT) -- (-\wx-\aT, \yt-\aT) -- (-\wx-\aT, \yt-\aL) -- (-\wx, \yt-\aL) -- cycle;
+  % Bottom-right
+  \fill[nw hatch] (\wx, \tf) -- (\W, \tf) -- (\W, \tf+\aT) -- (\wx+\aT, \tf+\aT) -- (\wx+\aT, \tf+\aL) -- (\wx, \tf+\aL) -- cycle;
+  \draw[lehrgang thick] (\wx, \tf) -- (\W, \tf) -- (\W, \tf+\aT) -- (\wx+\aT, \tf+\aT) -- (\wx+\aT, \tf+\aL) -- (\wx, \tf+\aL) -- cycle;
+  % Bottom-left
+  \fill[nw hatch] (-\wx, \tf) -- (-\W, \tf) -- (-\W, \tf+\aT) -- (-\wx-\aT, \tf+\aT) -- (-\wx-\aT, \tf+\aL) -- (-\wx, \tf+\aL) -- cycle;
+  \draw[lehrgang thick] (-\wx, \tf) -- (-\W, \tf) -- (-\W, \tf+\aT) -- (-\wx-\aT, \tf+\aT) -- (-\wx-\aT, \tf+\aL) -- (-\wx, \tf+\aL) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -0.22) -- (0, 4.18);
+
+  % Bottom dimension 280
+  \draw[lehrgang line] (-\W, 0) -- (-\W, -0.60);
+  \draw[lehrgang line] (\W, 0) -- (\W, -0.60);
+  \draw[lehrgang dim] (-\W, -0.46) -- (\W, -0.46)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$280$};
+
+  % Right dimension 300
+  \draw[lehrgang line] (\W, 0) -- (2.42, 0);
+  \draw[lehrgang line] (\W, \H) -- (2.42, \H);
+  \draw[lehrgang dim] (2.28, 0) -- (2.28, \H)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$300$};
+
+  % Top flange thickness 12
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (0.22, 4.30) -- (0.22, \H);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (0.22, 3.35) -- (0.22, \yt);
+  \node[left=1pt, rotate=90, anchor=south, font=\scriptsize] at (0.22, 4.05) {$12$};
+
+  % Right web thickness 12
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (0.24, 1.95) -- (\wxi, 1.95);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (1.16, 1.95) -- (\wx, 1.95);
+  \node[above=1pt, font=\scriptsize] at (0.98, 1.95) {$12$};
+
+  % Leader 80 . 80 . 20
+  \draw[lehrgang line] (\wx+\aT, 3.22) -- (1.42, 3.00)
+    node[right=1pt, font=\scriptsize] {$80\cdot 80\cdot 20$};
+\end{tikzpicture}
+\end{document}

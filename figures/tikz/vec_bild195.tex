@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 100 = 0.45 cm -> 680 = 3.06, 220 = 0.99
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.06, 0);
+  \coordinate (D) at (45:0.99);
+  \coordinate (C) at ($(B)+(45:0.99)$);
+
+  % Two circles of radius 220
+  \draw[lehrgang line] (A) circle (0.99);
+  \draw[lehrgang line] (B) circle (0.99);
+
+  % Radius arrow 220 on left circle
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (A) -- (135:0.99)
+    node[midway, fill=white, inner sep=0.5pt, sloped, font=\scriptsize] {$220$};
+
+  % Parallelogram linkage
+  \draw[lehrgang thick] (A) -- (D) node[midway, above left=-1pt and 0pt, font=\footnotesize] {$a$};
+  \draw[lehrgang thick] (D) -- (C) node[midway, above=1pt, font=\footnotesize] {$b$};
+  \draw[lehrgang thick] (B) -- (C) node[midway, below right=-1pt and 1pt, font=\footnotesize] {$c$};
+  \draw[lehrgang thick] (A) -- (B) node[midway, above=1pt, font=\footnotesize] {$d$};
+
+  % Angle 45 deg at A
+  \draw[lehrgang dim] (0.52, 0) arc (0:45:0.52);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (22.5:0.78) {$45^\circ$};
+
+  % Open joints
+  \node[lehrgang openpt, label={[font=\footnotesize]below left:$A$}] at (A) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]below right:$B$}] at (B) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]above right:$C$}] at (C) {};
+  \node[lehrgang openpt, label={[font=\footnotesize]above:$D$}] at (D) {};
+
+  % Bottom dimension 680
+  \draw[lehrgang line] (A) -- (0, -0.62);
+  \draw[lehrgang line] (B) -- (3.06, -0.62);
+  \draw[lehrgang dim] (0, -0.50) -- (3.06, -0.50)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$680$};
+
+  % Right height dimension h
+  \draw[lehrgang line] (B) -- (4.45, 0);
+  \draw[lehrgang line] (C) -- (4.45, 0.70);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (4.30, 1.15) -- (4.30, 0.70);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (4.30, -0.45) -- (4.30, 0);
+  \node[font=\footnotesize, rotate=90] at (4.30, 0.35) {$h$};
+\end{tikzpicture}
+\end{document}

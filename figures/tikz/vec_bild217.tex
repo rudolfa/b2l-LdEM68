@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.072]
+  % Symmetric tapered angle iron: outer legs 48, tip 6, corner diagonal 12
+  % Inner corner at (12/sqrt(2), 12/sqrt(2)) = (8.485, 8.485)
+  \coordinate (O) at (0, 0);
+  \coordinate (I) at (8.485, 8.485);
+
+  \draw[lehrgang thick] (0, 0) -- (48, 0) -- (48, 6) -- (I) -- (6, 48) -- (0, 48) -- cycle;
+
+  % 45 deg symmetry axis
+  \draw[lehrgang dashdot] (-4, -4) -- (22, 22);
+
+  % Left height dimension 48
+  \draw[line width=0.45pt] (0, 48) -- (-10, 48);
+  \draw[line width=0.45pt] (0, 0) -- (-10, 0);
+  \draw[lehrgang dim] (-7.5, 0) -- (-7.5, 48)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$48$};
+
+  % Top tip width 6
+  \draw[line width=0.45pt] (0, 48) -- (0, 56);
+  \draw[line width=0.45pt] (6, 48) -- (6, 56);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-6, 53.5) -- (0, 53.5);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (12, 53.5) -- (6, 53.5);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (3, 53.5) {$6$};
+
+  % Corner diagonal dimension 12 (offset to lower-right along -45 deg)
+  \draw[line width=0.45pt] (O) -- ++(-45:7.5);
+  \draw[line width=0.45pt] (I) -- ++(-45:7.5);
+  \draw[lehrgang dim] ($(O)+(-45:5.5)$) -- ($(I)+(-45:5.5)$)
+    node[midway, rotate=45, fill=white, inner sep=1pt, font=\scriptsize] {$12$};
+\end{tikzpicture}
+\end{document}

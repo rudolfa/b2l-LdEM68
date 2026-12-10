@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Circle radius 32 -> R = 1.35 cm, 90 deg bottom segment hatched
+  \def\R{1.35}
+
+  % Hatched bottom segment
+  \fill[pattern=north west lines, pattern color=black!75]
+    (225:\R) arc (225:315:\R) -- cycle;
+
+  % Circle and chord + radii
+  \draw[lehrgang thick] (0, 0) circle (\R);
+  \draw[lehrgang thick] (225:\R) -- (315:\R);
+  \draw[lehrgang line] (0, 0) -- (225:\R) (0, 0) -- (315:\R);
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\R-0.25, 0) -- (\R+0.25, 0);
+  \draw[lehrgang dashdot] (0, -\R-0.25) -- (0, \R+0.25);
+
+  % Angle 90 deg
+  \draw[lehrgang dim] (225:0.62) arc (225:315:0.62);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (270:0.62) {$90^\circ$};
+
+  % Radius 32
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (0, 0) -- (112:\R)
+    node[pos=0.58, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$32$};
+\end{tikzpicture}
+\end{document}

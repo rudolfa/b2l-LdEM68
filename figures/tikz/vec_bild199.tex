@@ -1,0 +1,86 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.014]
+  % Coordinates in mm!
+  % Centerline at y=0, x=0
+  % Rim: x in [-33, 33], y in [142.5, 160] and [-160, -142.5]
+  % Web: x in [-9, 9], y in [32.5, 142.5] and [-142.5, -32.5]
+  % Hub: x in [-36, 36], y in [17.5, 32.5] and [-32.5, -17.5]
+
+  % Upper hatched cross-section
+  \fill[lehrgang hatch]
+    (-36, 17.5) -- (36, 17.5) -- (36, 32.5) -- (9, 32.5) -- (9, 142.5)
+    -- (33, 142.5) -- (33, 160) -- (-33, 160) -- (-33, 142.5) -- (-9, 142.5)
+    -- (-9, 32.5) -- (-36, 32.5) -- cycle;
+  \draw[lehrgang thick]
+    (-36, 17.5) -- (36, 17.5) -- (36, 32.5) -- (9, 32.5) -- (9, 142.5)
+    -- (33, 142.5) -- (33, 160) -- (-33, 160) -- (-33, 142.5) -- (-9, 142.5)
+    -- (-9, 32.5) -- (-36, 32.5) -- cycle;
+
+  % Lower hatched cross-section
+  \fill[lehrgang hatch]
+    (-36, -17.5) -- (36, -17.5) -- (36, -32.5) -- (9, -32.5) -- (9, -142.5)
+    -- (33, -142.5) -- (33, -160) -- (-33, -160) -- (-33, -142.5) -- (-9, -142.5)
+    -- (-9, -32.5) -- (-36, -32.5) -- cycle;
+  \draw[lehrgang thick]
+    (-36, -17.5) -- (36, -17.5) -- (36, -32.5) -- (9, -32.5) -- (9, -142.5)
+    -- (33, -142.5) -- (33, -160) -- (-33, -160) -- (-33, -142.5) -- (-9, -142.5)
+    -- (-9, -32.5) -- (-36, -32.5) -- cycle;
+
+  % Projected cylinder edges (rim & bore)
+  \draw[lehrgang thick] (-33, 142.5) -- (-33, 32.5);
+  \draw[lehrgang thick] (33, 142.5) -- (33, 32.5);
+  \draw[lehrgang thick] (-33, -142.5) -- (-33, -32.5);
+  \draw[lehrgang thick] (33, -142.5) -- (33, -32.5);
+  \draw[lehrgang thick] (-36, 17.5) -- (-36, -17.5);
+  \draw[lehrgang thick] (36, 17.5) -- (36, -17.5);
+
+  % Horizontal centerline
+  \draw[lehrgang dashdot] (-48, 0) -- (52, 0);
+
+  % Top rim width 66
+  \draw[lehrgang line] (-33, 160) -- (-33, 192);
+  \draw[lehrgang line] (33, 160) -- (33, 192);
+  \draw[lehrgang dim] (-33, 180) -- (33, 180)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$66$};
+
+  % Hub width 72
+  \draw[lehrgang line] (-36, 32.5) -- (-36, 78);
+  \draw[lehrgang line] (36, 32.5) -- (36, 78);
+  \draw[lehrgang dim] (-36, 68) -- (36, 68)
+    node[pos=0.25, fill=white, inner sep=0.5pt, font=\scriptsize] {$72$};
+
+  % Web thickness 18
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (-28, -95) -- (-9, -95);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (28, -95) -- (9, -95);
+  \node[above=1pt, font=\scriptsize] at (20, -95) {$18$};
+
+  % Left diameters: 35 and 65
+  \draw[lehrgang line] (-36, 17.5) -- (-62, 17.5);
+  \draw[lehrgang line] (-36, -17.5) -- (-62, -17.5);
+  \draw[lehrgang dim] (-52, -17.5) -- (-52, 17.5)
+    node[midway, left=1pt, rotate=90, anchor=south, font=\scriptsize] {$35\,\varnothing$};
+
+  \draw[lehrgang line] (-36, 32.5) -- (-88, 32.5);
+  \draw[lehrgang line] (-36, -32.5) -- (-88, -32.5);
+  \draw[lehrgang dim] (-78, -32.5) -- (-78, 32.5)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$65\,\varnothing$};
+
+  % Right diameters: 285 and 320
+  \draw[lehrgang line] (33, 142.5) -- (70, 142.5);
+  \draw[lehrgang line] (33, -142.5) -- (70, -142.5);
+  \draw[lehrgang dim] (58, -142.5) -- (58, 142.5)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$285\,\varnothing$};
+
+  \draw[lehrgang line] (33, 160) -- (102, 160);
+  \draw[lehrgang line] (33, -160) -- (102, -160);
+  \draw[lehrgang dim] (90, -160) -- (90, 160)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$320\,\varnothing$};
+\end{tikzpicture}
+\end{document}

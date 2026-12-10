@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.65}
+  \coordinate (O) at (0, 0);
+  \coordinate (T) at (90:\R);
+  \coordinate (L) at (210:\R);
+  \coordinate (R) at (-30:\R);
+  % Horizontal line through O intersects L--T and R--T at y=0:
+  % T = (0, R), L = (-R*sqrt(3)/2, -R/2) -> y=0 at t = 2/3 from T -> x = +/- R*sqrt(3)/3
+  \coordinate (ML) at ({-\R*0.57735}, 0);
+  \coordinate (MR) at ({\R*0.57735}, 0);
+
+  % Circle
+  \draw[lehrgang line] (O) circle (\R);
+
+  % Hatched lower trapezoid
+  \fill[lehrgang hatch] (L) -- (R) -- (MR) -- (ML) -- cycle;
+
+  % Triangle and horizontal line through O
+  \draw[lehrgang thick] (L) -- (T) -- (R) -- cycle;
+  \draw[lehrgang thick] (ML) -- (MR);
+
+  % Radius r
+  \draw[lehrgang line, -{Stealth[length=2.2mm, width=1.1mm]}] (O) -- (40:\R)
+    node[pos=0.68, fill=white, inner sep=1pt, font=\footnotesize] {$r$};
+
+  % Center open dot
+  \node[lehrgang openpt] at (O) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Four tangent circles of radius R = 0.9, centers at (±R, ±R)
+  \def\R{0.9}
+
+  % Hatched central curvilinear diamond
+  \fill[lehrgang hatch]
+    (0, \R) arc[start angle=180, end angle=270, radius=\R]
+    arc[start angle=90, end angle=180, radius=\R]
+    arc[start angle=0, end angle=90, radius=\R]
+    arc[start angle=270, end angle=360, radius=\R] -- cycle;
+
+  % Four circles
+  \draw[lehrgang thick] (-\R, \R) circle[radius=\R];
+  \draw[lehrgang thick] (\R, \R) circle[radius=\R];
+  \draw[lehrgang thick] (-\R, -\R) circle[radius=\R];
+  \draw[lehrgang thick] (\R, -\R) circle[radius=\R];
+
+  % Square connecting centers
+  \draw[lehrgang thick] (-\R, -\R) rectangle (\R, \R);
+
+  % Open circles at centers
+  \foreach \x in {-\R, \R} {
+    \foreach \y in {-\R, \R} {
+      \node[lehrgang openpt, inner sep=1.2pt] at (\x, \y) {};
+    }
+  }
+
+  % Label a
+  \node[font=\small\itshape, above=1pt] at (0.2, \R) {$a$};
+\end{tikzpicture}
+\end{document}

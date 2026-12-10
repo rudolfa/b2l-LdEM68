@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % 4 scissor bays: pitch 40 -> 0.85 cm, total l = 160 -> 3.40 cm, height a = 120 -> 2.20 cm
+  \def\dx{0.85}
+  \def\H{2.20}
+
+  % Draw 4 X-bays
+  \foreach \i in {0, 1, 2, 3}{
+    \pgfmathsetmacro{\xL}{\i * \dx}
+    \pgfmathsetmacro{\xR}{(\i + 1) * \dx}
+    \draw[lehrgang thick] (\xL, 0) -- (\xR, \H);
+    \draw[lehrgang thick] (\xL, \H) -- (\xR, 0);
+  }
+
+  % Open joints at top, bottom, and centers
+  \foreach \i in {0, 1, 2, 3, 4}{
+    \pgfmathsetmacro{\x}{\i * \dx}
+    \node[lehrgang openpt] at (\x, 0) {};
+    \node[lehrgang openpt] at (\x, \H) {};
+  }
+  \foreach \i in {0, 1, 2, 3}{
+    \pgfmathsetmacro{\x}{(\i + 0.5) * \dx}
+    \node[lehrgang openpt] at (\x, \H/2) {};
+  }
+
+  % Labels A and B on rightmost joints
+  \node[above=2pt, font=\footnotesize] at (4*\dx, \H) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (4*\dx, 0) {$B$};
+
+  % Top-left pitch dimension 40
+  \draw[lehrgang line] (0, \H) -- (0, \H+0.55);
+  \draw[lehrgang line] (\dx, \H) -- (\dx, \H+0.55);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-0.35, \H+0.42) -- (0, \H+0.42);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (\dx+0.35, \H+0.42) -- (\dx, \H+0.42);
+  \node[font=\footnotesize] at (\dx/2, \H+0.42) {$40$};
+
+  % Bottom dimension l = 160
+  \draw[lehrgang line] (0, 0) -- (0, -0.62);
+  \draw[lehrgang line] (4*\dx, 0) -- (4*\dx, -0.62);
+  \draw[lehrgang dim] (0, -0.48) -- (4*\dx, -0.48)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$l = 160$};
+
+  % Right height dimension a = 120
+  \draw[lehrgang line] (4*\dx, 0) -- (4*\dx+0.62, 0);
+  \draw[lehrgang line] (4*\dx, \H) -- (4*\dx+0.62, \H);
+  \draw[lehrgang dim] (4*\dx+0.48, 0) -- (4*\dx+0.48, \H)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$a = 120$};
+\end{tikzpicture}
+\end{document}

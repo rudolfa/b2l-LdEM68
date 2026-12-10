@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.075]
+  % Rounded-top lug: width 24 (-12..12), straight height 30 (0..30), semicircle R=12
+  % Central hole diameter 8 (r=4) at (0, 30)
+  \draw[lehrgang thick] (-12, 0) -- (12, 0) -- (12, 30)
+    arc[start angle=0, end angle=180, radius=12] -- cycle;
+  \draw[lehrgang thick] (0, 30) circle[radius=4];
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, -4) -- (0, 46);
+  \draw[lehrgang dashdot] (-17, 30) -- (17, 30);
+
+  % Bottom width 24
+  \draw[line width=0.45pt] (-12, 0) -- (-12, -9);
+  \draw[line width=0.45pt] (12, 0) -- (12, -9);
+  \draw[lehrgang dim] (-12, -6.5) -- (12, -6.5)
+    node[midway, fill=white, inner sep=1.2pt, font=\footnotesize] {$24$};
+
+  % Right height 30
+  \draw[line width=0.45pt] (12, 30) -- (22, 30);
+  \draw[line width=0.45pt] (12, 0) -- (22, 0);
+  \draw[lehrgang dim] (19.5, 0) -- (19.5, 30)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\footnotesize] {$30$};
+
+  % Hole diameter 8 (external arrows along 40 deg)
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (0, 30) ++(40:10) -- ++(40:-6);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (0, 30) ++(220:10) -- ++(220:-6);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-1.4, 28.4) {$8$};
+\end{tikzpicture}
+\end{document}

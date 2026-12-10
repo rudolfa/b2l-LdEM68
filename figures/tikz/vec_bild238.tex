@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Square of side a = 2.4 with 4 inward semicircles
+  \def\a{2.4}
+  \def\r{1.2}
+
+  % Hatched 4 petals (intersections of adjacent semicircles)
+  \begin{scope}
+    \clip (0, \r) circle (\r);
+    \fill[lehrgang hatch] (\r, \a) circle (\r);
+  \end{scope}
+  \begin{scope}
+    \clip (\a, \r) circle (\r);
+    \fill[lehrgang hatch] (\r, \a) circle (\r);
+  \end{scope}
+  \begin{scope}
+    \clip (0, \r) circle (\r);
+    \fill[lehrgang hatch] (\r, 0) circle (\r);
+  \end{scope}
+  \begin{scope}
+    \clip (\a, \r) circle (\r);
+    \fill[lehrgang hatch] (\r, 0) circle (\r);
+  \end{scope}
+
+  % 4 semicircles
+  \draw[lehrgang thick] (0, 0) arc (-90:90:\r);
+  \draw[lehrgang thick] (\a, \a) arc (90:270:\r);
+  \draw[lehrgang thick] (\a, 0) arc (0:180:\r);
+  \draw[lehrgang thick] (0, \a) arc (180:360:\r);
+
+  % Outer square
+  \draw[lehrgang thick] (0, 0) rectangle (\a, \a);
+
+  % Label a
+  \node[font=\footnotesize, above=2pt] at (\r, \a) {$a$};
+\end{tikzpicture}
+\end{document}

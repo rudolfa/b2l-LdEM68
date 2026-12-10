@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.65}
+  \coordinate (M) at (0, 0);
+  \coordinate (T) at (90:\R);
+  \coordinate (L) at (215:\R);
+  \coordinate (R) at (-35:\R);
+
+  % Circle
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Inscribed chevron
+  \draw[lehrgang thick] (L) -- (T) node[midway, left=2pt, font=\footnotesize] {$b$} -- (R);
+  \draw[lehrgang thick] (L) -- (M) node[midway, below right=-1pt and 1pt, font=\footnotesize] {$a$} -- (R);
+
+  % Radius r
+  \draw[lehrgang line, -{Stealth[length=2.2mm, width=1.1mm]}] (M) -- (8:\R)
+    node[pos=0.65, fill=white, inner sep=1.5pt, font=\footnotesize] {$r$};
+
+  % Open points
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (T) {};
+  \node[lehrgang openpt] at (L) {};
+  \node[lehrgang openpt] at (R) {};
+
+  % Bottom dimension s
+  \draw[lehrgang line] (L) -- ($(L)+(0,-1.05)$);
+  \draw[lehrgang line] (R) -- ($(R)+(0,-1.05)$);
+  \draw[lehrgang dim] ($(L)+(0,-0.92)$) -- ($(R)+(0,-0.92)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$s$};
+\end{tikzpicture}
+\end{document}

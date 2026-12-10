@@ -1,0 +1,76 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.072]
+  % Coordinates directly in mm!
+  % Height 46 (y in [0, 46]), bottom width 32 (+/-16), upper width 30 (+/-15)
+  % Bottom step height 10, 45 deg chamfer from (+/-16, 10) to (+/-15, 11) (slightly emphasized visually: 16->14.5? No, keep exact 16->15, y=10->11, or 16->14.5? Exact 16->15 is 1mm, let's make chamfer 1.8mm visually clean while keeping labels exact: x=16->14.5, y=10->11.5)
+  \draw[lehrgang thick]
+    (-16, 0) -- (-9, 0) -- (-9, 8) -- (9, 8) -- (9, 0) -- (16, 0)
+    -- (16, 10) -- (14.5, 11.5) -- (14.5, 46) -- (11, 46) -- (8, 40)
+    -- (-8, 40) -- (-11, 46) -- (-14.5, 46) -- (-14.5, 11.5) -- (-16, 10) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, 4) -- (0, 44);
+
+  % Top dimensions: 30, 22, 16
+  \draw[lehrgang line] (-14.5, 46) -- (-14.5, 57);
+  \draw[lehrgang line] (14.5, 46) -- (14.5, 57);
+  \draw[lehrgang dim] (-14.5, 55.5) -- (14.5, 55.5)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$30$};
+
+  \draw[lehrgang line] (-11, 46) -- (-11, 53);
+  \draw[lehrgang line] (11, 46) -- (11, 53);
+  \draw[lehrgang dim] (-11, 51.5) -- (11, 51.5)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$22$};
+
+  \draw[lehrgang line] (-8, 40) -- (-8, 49);
+  \draw[lehrgang line] (8, 40) -- (8, 49);
+  \draw[lehrgang dim] (-8, 47.5) -- (8, 47.5)
+    node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$16$};
+
+  % Right notch depth 6
+  \draw[lehrgang line] (14.5, 46) -- (20.5, 46);
+  \draw[lehrgang line] (8, 40) -- (20.5, 40);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (18.5, 51.5) -- (18.5, 46);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (18.5, 34.5) -- (18.5, 40);
+  \node[font=\scriptsize, rotate=90] at (18.5, 43) {$6$};
+
+  % Left heights: 46 and 10
+  \draw[lehrgang line] (-14.5, 46) -- (-27.5, 46);
+  \draw[lehrgang line] (-16, 0) -- (-27.5, 0);
+  \draw[lehrgang dim] (-25.5, 0) -- (-25.5, 46)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$46$};
+
+  \draw[lehrgang line] (-16, 10) -- (-22.5, 10);
+  \draw[lehrgang dim] (-20.8, 0) -- (-20.8, 10)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$10$};
+
+  % 45 deg chamfer annotation
+  \draw[lehrgang line] (-14.5, 11.5) -- ++(45:9);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-14.5, 11.5) ++(115:7.5) arc (115:90:7.5);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-14.5, 11.5) ++(20:7.5) arc (20:45:7.5);
+  \node[font=\scriptsize] at (-9.5, 18.2) {$45^\circ$};
+
+  % Bottom slot height 8
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-4, 13.5) -- (-4, 8);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-4, -5.5) -- (-4, 0);
+  \node[font=\scriptsize, rotate=90] at (-4, 4) {$8$};
+
+  % Bottom widths: 18 and 32
+  \draw[lehrgang line] (-9, 0) -- (-9, -7.5);
+  \draw[lehrgang line] (9, 0) -- (9, -7.5);
+  \draw[lehrgang dim] (-9, -5.8) -- (9, -5.8)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$18$};
+
+  \draw[lehrgang line] (-16, 0) -- (-16, -12);
+  \draw[lehrgang line] (16, 0) -- (16, -12);
+  \draw[lehrgang dim] (-16, -10.2) -- (16, -10.2)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$32$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.016]
+  % Tapered frustum: bottom 128 (-64..64), top 62 (-31..31), height 210
+  % Surface at y = 165.45 where width = 76 (-38..38)
+  \def\ya{165.45}
+
+  % Hatched horizontal surface on left and right
+  \path[lehrgang hatch] (-125, \ya) rectangle (-38, \ya-18);
+  \path[lehrgang hatch] (38, \ya) rectangle (100, \ya-18);
+  \draw[lehrgang thick] (-125, \ya) -- (-38, \ya);
+  \draw[lehrgang thick] (38, \ya) -- (100, \ya);
+
+  % Frustum outline
+  \draw[lehrgang thick] (-64, 0) -- (64, 0) -- (31, 210) -- (-31, 210) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -12) -- (0, 225);
+
+  % Top width 62
+  \draw[line width=0.45pt] (-31, 210) -- (-31, 250);
+  \draw[line width=0.45pt] (31, 210) -- (31, 250);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-65, 238) -- (-31, 238);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (65, 238) -- (31, 238);
+  \node[fill=white, inner sep=1.2pt, font=\scriptsize] at (0, 238) {$62$};
+
+  % Surface width 76 inside
+  \draw[line width=0.45pt] (-38, \ya) -- (-38, 122);
+  \draw[line width=0.45pt] (38, \ya) -- (38, 122);
+  \draw[lehrgang dim] (-38, 134) -- (38, 134)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$76$};
+
+  % Bottom width 128
+  \draw[line width=0.45pt] (-64, 0) -- (-64, -40);
+  \draw[line width=0.45pt] (64, 0) -- (64, -40);
+  \draw[lehrgang dim] (-64, -28) -- (64, -28)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$128$};
+
+  % Left height a
+  \draw[line width=0.45pt] (-64, 0) -- (-110, 0);
+  \draw[lehrgang dim] (-98, 0) -- (-98, \ya)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\small\itshape] {$a$};
+
+  % Right height 210
+  \draw[line width=0.45pt] (31, 210) -- (125, 210);
+  \draw[line width=0.45pt] (64, 0) -- (125, 0);
+  \draw[lehrgang dim] (113, 0) -- (113, 210)
+    node[midway, rotate=90, fill=white, inner sep=1.5pt, font=\scriptsize] {$210$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Two intersecting circles of radius r = 1.5, centers at (-0.75, 0) and (0.75, 0)
+  \def\r{1.5}
+  \def\d{0.75}
+
+  % Hatched lens
+  \begin{scope}
+    \clip (-\d, 0) circle (\r);
+    \fill[lehrgang hatch] (\d, 0) circle (\r);
+  \end{scope}
+
+  % Extended arcs
+  \draw[lehrgang thick] (-\d, 0) ++(-82:\r) arc (-82:82:\r);
+  \draw[lehrgang thick] (\d, 0) ++(98:\r) arc (98:262:\r);
+
+  % Centers
+  \node[lehrgang openpt] at (-\d, 0) {};
+  \node[lehrgang openpt] at (\d, 0) {};
+
+  % Radius r
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt]
+    (\d, 0) -- ++(62:\r)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$r$};
+\end{tikzpicture}
+\end{document}

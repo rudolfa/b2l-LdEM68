@@ -1,0 +1,84 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Bent strip: inner radius ri = 1.6 (52), thickness t = 0.35 (12), outer ro = 1.95
+  % Included angle = 78 deg => bend angle alpha = 102 deg (from 219 to 321 deg)
+  \def\ri{1.60}
+  \def\ro{1.95}
+  \def\angL{219}
+  \def\angR{321}
+  \def\arm{1.35}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (IL) at (\angL:\ri);
+  \coordinate (IR) at (\angR:\ri);
+  \coordinate (OL) at (\angL:\ro);
+  \coordinate (OR) at (\angR:\ro);
+
+  % Ends of straight arms (tangent directions: 129 deg on left, 51 deg on right)
+  \coordinate (ELi) at ($(IL) + (129:\arm)$);
+  \coordinate (ELo) at ($(OL) + (129:\arm)$);
+  \coordinate (ERi) at ($(IR) + (51:\arm)$);
+  \coordinate (ERo) at ($(OR) + (51:\arm)$);
+
+  % Inner and outer contours
+  \draw[lehrgang thick] (ELi) -- (IL) arc (\angL:\angR:\ri) -- (ERi);
+  \draw[lehrgang thick] (ELo) -- (OL) arc (\angL:\angR:\ro) -- (ERo);
+
+  % Wavy break lines at arm ends
+  \draw[lehrgang thick] (ELi) .. controls ($(ELi)!0.33!(ELo) + (129:0.08)$) and ($(ELi)!0.67!(ELo) + (-51:0.08)$) .. (ELo);
+  \draw[lehrgang thick] (ERi) .. controls ($(ERi)!0.33!(ERo) + (51:0.08)$) and ($(ERi)!0.67!(ERo) + (231:0.08)$) .. (ERo);
+
+  % Centerline and radial construction lines
+  \draw[lehrgang dashdot] (0, 0.3) -- (0, -2.85);
+  \draw[line width=0.45pt] (O) -- ($(OL) + (\angL:0.2)$);
+  \draw[line width=0.45pt] (O) -- ($(OR) + (\angR:0.2)$);
+
+  % Extensions of inner arms meeting at bottom
+  \coordinate (V) at (0, -\ri/0.6293); % -ri / cos(51)
+  \draw[line width=0.45pt] (IL) -- ($(V) + (-51:0.25)$);
+  \draw[line width=0.45pt] (IR) -- ($(V) + (231:0.25)$);
+
+  % Center open point
+  \node[lehrgang openpt] at (O) {};
+
+  % Right-angle symbols
+  \pic[draw, angle radius=2.8mm, line width=0.45pt] {angle = O--IL--ELi};
+  \fill ($(IL) + (84:1.6mm)$) circle (0.45pt);
+  \pic[draw, angle radius=2.8mm, line width=0.45pt] {angle = ERi--IR--O};
+  \fill ($(IR) + (96:1.6mm)$) circle (0.45pt);
+
+  % Angle 78 deg at top
+  \draw[lehrgang dim] ($(V) + (129:3.45)$) arc (129:51:3.45)
+    node[midway, fill=white, inner sep=1.2pt, font=\scriptsize] {$78^\circ$};
+
+  % Angle alpha inside
+  \draw[lehrgang dim] (\angL:1.0) arc (\angL:\angR:1.0);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (285:1.0) {$\alpha$};
+
+  % Radius 52 and thickness 12
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (O) -- (252:\ri)
+    node[pos=0.4, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$52$};
+  \draw[{Stealth[length=1.8mm, width=1.0mm]}-, line width=0.45pt]
+    (252:\ro) -- (252:\ro+0.35);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt, sloped] at (252:\ri+0.18) {$12$};
+
+  % Arc lengths b1 and b2
+  \draw[line width=0.4pt] (IL) -- ($(IL) + (0, -1.25)$);
+  \draw[line width=0.4pt] (IR) -- ($(IR) + (0, -1.25)$);
+  \draw[lehrgang dim] ($(IL) + (0, -1.08)$) .. controls (-0.6, -2.55) and (0.6, -2.55) .. ($(IR) + (0, -1.08)$)
+    node[pos=0.72, fill=white, inner sep=1pt, font=\scriptsize] {$b_1$};
+
+  \draw[line width=0.4pt] (OL) -- ($(OL) + (0, -1.45)$);
+  \draw[line width=0.4pt] (OR) -- ($(OR) + (0, -1.45)$);
+  \draw[lehrgang dim] ($(OL) + (0, -1.28)$) .. controls (-0.75, -3.05) and (0.75, -3.05) .. ($(OR) + (0, -1.28)$)
+    node[pos=0.3, fill=white, inner sep=1pt, font=\scriptsize] {$b_2$};
+\end{tikzpicture}
+\end{document}

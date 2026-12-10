@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  % Square [0, S] x [0, S] with two inscribed equilateral triangles
+  % tan(15 deg) = 2 - sqrt(3) = 0.26795
+  \def\S{3.2}
+  \def\t{0.8574} % S * tan(15)
+  \def\u{2.3426} % S * (1 - tan(15))
+
+  % Outer square
+  \draw[lehrgang thick] (0, 0) rectangle (\S, \S);
+
+  % Triangle 1: (0,0) -- (S, t) -- (t, S)
+  \path[name path=T1a] (0, 0) -- (\S, \t);
+  \path[name path=T1b] (\S, \t) -- (\t, \S);
+  \path[name path=T1c] (\t, \S) -- (0, 0);
+
+  % Triangle 2: (S,S) -- (0, u) -- (u, 0)
+  \path[name path=T2a] (\S, \S) -- (0, \u);
+  \path[name path=T2b] (0, \u) -- (\u, 0);
+  \path[name path=T2c] (\u, 0) -- (\S, \S);
+
+  % Intersections forming the central hexagon
+  \path[name intersections={of=T1c and T2a, by=P1}];
+  \path[name intersections={of=T1b and T2a, by=P2}];
+  \path[name intersections={of=T1b and T2c, by=P3}];
+  \path[name intersections={of=T1a and T2c, by=P4}];
+  \path[name intersections={of=T1a and T2b, by=P5}];
+  \path[name intersections={of=T1c and T2b, by=P6}];
+
+  % Hatched central hexagon
+  \fill[lehrgang hatch] (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- (P6) -- cycle;
+
+  % Draw both triangles
+  \draw[lehrgang thick] (0, 0) -- (\S, \t) -- (\t, \S) -- cycle;
+  \draw[lehrgang thick] (\S, \S) -- (0, \u) -- (\u, 0) -- cycle;
+
+  % Open circles at the 6 hexagon vertices
+  \foreach \p in {P1, P2, P3, P4, P5, P6} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+\end{tikzpicture}
+\end{document}

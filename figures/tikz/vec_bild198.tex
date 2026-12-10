@@ -1,0 +1,88 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.0072cm, y=0.0072cm]
+  % Coordinates directly in mm!
+  % Outer outline: x in [0, 570], y in [0, 510]
+  % Upper body centered: width 300 -> x in [135, 435], eaves y=400, peak (285, 510)
+  \draw[lehrgang thick]
+    (0, 0) -- (120, 0) -- (120, 40) -- (220, 40) -- (220, 80) -- (340, 80)
+    -- (340, 0) -- (450, 0) -- (450, 80) -- (570, 80) -- (570, 130)
+    -- (435, 130) -- (435, 400) -- (285, 510) -- (135, 400) -- (135, 130)
+    -- (0, 130) -- cycle;
+
+  % Inner pentagonal cutout: height 220 (y=120..340), width 100 top/bot, 140 peak
+  \draw[lehrgang thick]
+    (225, 120) -- (325, 120) -- (365, 230) -- (325, 340) -- (225, 340) -- cycle;
+
+  % Top width 300
+  \draw[lehrgang line] (135, 400) -- (135, 575);
+  \draw[lehrgang line] (435, 400) -- (435, 575);
+  \draw[lehrgang dim] (135, 555) -- (435, 555)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$300$};
+
+  % Inner cutout dimensions: 140, 100, 220
+  \draw[lehrgang line] (225, 340) -- (225, 425);
+  \draw[lehrgang line] (325, 340) -- (325, 390);
+  \draw[lehrgang line] (365, 230) -- (365, 425);
+  \draw[lehrgang dim] (225, 375) -- (325, 375)
+    node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$100$};
+  \draw[lehrgang dim] (225, 412) -- (365, 412)
+    node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$140$};
+  \draw[lehrgang dim] (275, 120) -- (275, 340)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$220$};
+
+  % Left heights: 510, 400, 130
+  \draw[lehrgang line] (285, 510) -- (-145, 510);
+  \draw[lehrgang line] (135, 400) -- (-98, 400);
+  \draw[lehrgang line] (0, 130) -- (-52, 130);
+  \draw[lehrgang line] (0, 0) -- (-145, 0);
+  \draw[lehrgang dim] (-128, 0) -- (-128, 510)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$510$};
+  \draw[lehrgang dim] (-82, 0) -- (-82, 400)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$400$};
+  \draw[lehrgang dim] (-38, 0) -- (-38, 130)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$130$};
+
+  % Bottom step heights: 40 and 80
+  \draw[lehrgang line] (220, 80) -- (165, 80);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (182, 128) -- (182, 80);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (182, -5) -- (182, 40);
+  \node[left=1pt, rotate=90, anchor=south, font=\scriptsize] at (175, 40) {$40$};
+
+  \draw[lehrgang line] (340, 0) -- (260, 0);
+  \draw[lehrgang dim] (280, 0) -- (280, 80)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$80$};
+
+  % Right wing thickness 50
+  \draw[lehrgang line] (570, 130) -- (625, 130);
+  \draw[lehrgang line] (570, 80) -- (625, 80);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (608, 178) -- (608, 130);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (608, 32) -- (608, 80);
+  \node[font=\scriptsize, rotate=90] at (608, 105) {$50$};
+
+  % Bottom cumulative dimensions: 120, 220, 340, 450, 570
+  \draw[lehrgang line] (0, 0) -- (0, -225);
+  \draw[lehrgang line] (120, 0) -- (120, -60);
+  \draw[lehrgang line] (220, 40) -- (220, -100);
+  \draw[lehrgang line] (340, 0) -- (340, -140);
+  \draw[lehrgang line] (450, 0) -- (450, -180);
+  \draw[lehrgang line] (570, 80) -- (570, -225);
+
+  \draw[lehrgang dim] (0, -45) -- (120, -45)
+    node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$120$};
+  \draw[lehrgang dim] (0, -85) -- (220, -85)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$220$};
+  \draw[lehrgang dim] (0, -125) -- (340, -125)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$340$};
+  \draw[lehrgang dim] (0, -165) -- (450, -165)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$450$};
+  \draw[lehrgang dim] (0, -208) -- (570, -208)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$570$};
+\end{tikzpicture}
+\end{document}

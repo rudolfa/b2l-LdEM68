@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Inner radius ri = 1.25 (d=410), outer radius ro = 1.45, arc = 210 deg (-15 to 195)
+  \def\ri{1.25}
+  \def\ro{1.45}
+
+  % Intersection of tangent at -15 deg with y = -ri and y = -ro:
+  % Tangent at -15 deg has equation x cos(-15) + y sin(-15) = r
+  % For y = -r: x cos(15) + r sin(15) = r => x = r (1 - sin(15)) / cos(15) = r * tan(37.5)
+  \pgfmathsetmacro{\xi}{\ri * (1 - sin(15)) / cos(15)}
+  \pgfmathsetmacro{\xo}{\ro * (1 - sin(15)) / cos(15)}
+
+  % Dashed lower arcs completing the circles
+  \draw[lehrgang aux] (195:\ri) arc (195:345:\ri);
+  \draw[lehrgang aux] (195:\ro) arc (195:345:\ro);
+
+  % Thick inner contour
+  \draw[lehrgang thick]
+    (-\xi, -\ri) -- (195:\ri) arc (195:-15:\ri) -- (\xi, -\ri) -- cycle;
+
+  % Thick outer contour
+  \draw[lehrgang thick]
+    (-\xo, -\ro) -- (195:\ro) arc (195:-15:\ro) -- (\xo, -\ro) -- cycle;
+
+  % Centerlines and radial lines at -15 and 195 deg
+  \draw[lehrgang dashdot] (0, -\ro-0.3) -- (0, \ro+0.3);
+  \draw[lehrgang dashdot] (-\ro-0.3, 0) -- (\ro+0.3, 0);
+  \draw[line width=0.45pt] (0, 0) -- (195:\ro+0.25);
+  \draw[line width=0.45pt] (0, 0) -- (-15:\ro+0.25);
+
+  % Right-angle symbols at inner tangent points
+  \coordinate (O) at (0, 0);
+  \coordinate (TL) at (195:\ri);
+  \coordinate (TR) at (-15:\ri);
+  \coordinate (BL) at (-\xi, -\ri);
+  \coordinate (BR) at (\xi, -\ri);
+  \pic[draw, angle radius=3.0mm, line width=0.45pt] {angle = BL--TL--O};
+  \fill ($(TL) + (-30:1.7mm)$) circle (0.5pt);
+  \pic[draw, angle radius=3.0mm, line width=0.45pt] {angle = O--TR--BR};
+  \fill ($(TR) + (210:1.7mm)$) circle (0.5pt);
+
+  % Angle 210 deg
+  \draw[lehrgang dim] (-15:0.72) arc (-15:195:0.72);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (90:0.72) {$210^\circ$};
+
+  % Diameter 410
+  \draw[lehrgang dim] (225:\ri) -- (45:\ri)
+    node[pos=0.35, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$410$};
+\end{tikzpicture}
+\end{document}

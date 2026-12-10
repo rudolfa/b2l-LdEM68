@@ -1,0 +1,71 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 mm = 0.018 cm
+  % 220 -> 3.96 (+/-1.98), 170 -> 3.06 (+/-1.53), 50 -> 0.90 (+/-0.45)
+  % 160 -> 2.88, 30 -> 0.54, 20 -> 0.36 (inner wall at +/-1.17)
+  \fill[lehrgang hatch]
+    (-1.98, 0) -- (-0.45, 0) -- (-0.45, 0.54) -- (-1.17, 0.54) -- (-1.17, 2.34)
+    -- (1.17, 2.34) -- (1.17, 0.54) -- (0.45, 0.54) -- (0.45, 0) -- (1.98, 0)
+    -- (1.98, 0.54) -- (1.53, 0.54) -- (1.53, 2.88) -- (-1.53, 2.88)
+    -- (-1.53, 0.54) -- (-1.98, 0.54) -- cycle;
+
+  \draw[lehrgang thick]
+    (-1.98, 0) -- (-0.45, 0) -- (-0.45, 0.54) -- (-1.17, 0.54) -- (-1.17, 2.34)
+    -- (1.17, 2.34) -- (1.17, 0.54) -- (0.45, 0.54) -- (0.45, 0) -- (1.98, 0)
+    -- (1.98, 0.54) -- (1.53, 0.54) -- (1.53, 2.88) -- (-1.53, 2.88)
+    -- (-1.53, 0.54) -- (-1.98, 0.54) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -0.25) -- (0, 3.12);
+
+  % Top dimension 170
+  \draw[lehrgang line] (-1.53, 2.88) -- (-1.53, 3.50);
+  \draw[lehrgang line] (1.53, 2.88) -- (1.53, 3.50);
+  \draw[lehrgang dim] (-1.53, 3.36) -- (1.53, 3.36)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$170$};
+
+  % Bottom dimension 220
+  \draw[lehrgang line] (-1.98, 0) -- (-1.98, -0.95);
+  \draw[lehrgang line] (1.98, 0) -- (1.98, -0.95);
+  \draw[lehrgang dim] (-1.98, -0.82) -- (1.98, -0.82)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$220$};
+
+  % Bottom slot 50
+  \draw[lehrgang line] (-0.45, 0) -- (-0.45, -0.52);
+  \draw[lehrgang line] (0.45, 0) -- (0.45, -0.52);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-1.00, -0.38) -- (-0.45, -0.38);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (1.00, -0.38) -- (0.45, -0.38);
+  \node[font=\footnotesize] at (0, -0.38) {$50$};
+
+  % Left height 160
+  \draw[lehrgang line] (-1.53, 2.88) -- (-2.85, 2.88);
+  \draw[lehrgang line] (-1.98, 0) -- (-2.85, 0);
+  \draw[lehrgang dim] (-2.70, 0) -- (-2.70, 2.88)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$160$};
+
+  % Left bottom flange 30
+  \draw[lehrgang line] (-1.98, 0.54) -- (-2.42, 0.54);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-2.30, 1.00) -- (-2.30, 0.54);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-2.30, -0.45) -- (-2.30, 0);
+  \node[font=\scriptsize, rotate=90] at (-2.30, 0.27) {$30$};
+
+  % Right top flange 30
+  \draw[lehrgang line] (1.53, 2.88) -- (2.25, 2.88);
+  \draw[lehrgang line] (1.17, 2.34) -- (2.25, 2.34);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (2.10, 3.35) -- (2.10, 2.88);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (2.10, 1.88) -- (2.10, 2.34);
+  \node[font=\scriptsize, rotate=90] at (2.10, 2.61) {$30$};
+
+  % Right wall thickness 20
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (0.68, 1.48) -- (1.17, 1.48);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (2.02, 1.48) -- (1.53, 1.48);
+  \node[above=1pt, font=\scriptsize] at (0.90, 1.48) {$20$};
+\end{tikzpicture}
+\end{document}

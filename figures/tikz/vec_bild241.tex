@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Scale: 1 unit = 0.06 cm -> r1 = 0.54 (d=18), r2 = 1.02 (d=34), R = 2.70 (r=45)
+  \def\ri{0.54}
+  \def\rm{1.02}
+  \def\R{2.70}
+
+  % Inner circle
+  \draw[lehrgang thick] (0, 0) circle (\ri);
+
+  % Outer ring + 60 deg top sector
+  \draw[lehrgang thick]
+    (120:\rm) arc (120:420:\rm)
+    -- (60:\R) arc (60:120:\R) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, -\rm-0.3) -- (0, \R+0.3);
+  \draw[lehrgang dashdot] (-\rm-0.3, 0) -- (\rm+0.3, 0);
+
+  % Angle 60 deg
+  \draw[lehrgang dim] (60:1.85) arc (60:120:1.85);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (80:1.85) {$60^\circ$};
+
+  % Diameter 18
+  \draw[lehrgang dim] (210:\ri) -- (30:\ri);
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (210:0.25) {$18$};
+
+  % Diameter 34
+  \draw[lehrgang dim] (140:\rm) -- (-40:\rm);
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt, sloped] at (140:0.35) {$34$};
+
+  % Radius 45 (with extended arc to the right)
+  \draw[line width=0.4pt] (60:\R) arc (60:40:\R);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt]
+    (0, 0) -- (45:\R)
+    node[pos=0.72, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$45$};
+\end{tikzpicture}
+\end{document}

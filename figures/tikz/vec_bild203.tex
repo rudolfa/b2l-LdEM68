@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Rectangle ABCD: width a = 2.6, height b = 3.6
+  % K on diagonal DB at t = 0.30 from D: x = 0.78 (d), y = 2.52 (c)
+  \def\a{2.6}
+  \def\b{3.6}
+  \def\d{0.78}
+  \def\c{2.52}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (\a, 0);
+  \coordinate (C) at (\a, \b);
+  \coordinate (D) at (0, \b);
+  \coordinate (E) at (\d, 0);
+  \coordinate (G) at (\d, \b);
+  \coordinate (H) at (0, \c);
+  \coordinate (F) at (\a, \c);
+  \coordinate (K) at (\d, \c);
+
+  % Main rectangle, diagonal, and inner lines
+  \draw[lehrgang thick] (A) rectangle (C);
+  \draw[lehrgang thick] (D) -- (B);
+  \draw[lehrgang thick] (E) -- (G);
+  \draw[lehrgang thick] (H) -- (F);
+
+  % Vertex labels
+  \node[below=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below=1pt, font=\footnotesize] at (B) {$B$};
+  \node[above right=-1pt and 0pt, font=\footnotesize] at (C) {$C$};
+  \node[left=1pt, font=\footnotesize] at (D) {$D$};
+  \node[below=1pt, font=\footnotesize] at (E) {$E$};
+  \node[above right=-1pt and 0pt, font=\footnotesize] at (G) {$G$};
+  \node[left=1pt, font=\footnotesize] at (H) {$H$};
+  \node[above right=-1pt and 0pt, font=\footnotesize] at (F) {$F$};
+  \node[above right=-1pt and 0pt, font=\footnotesize] at (K) {$K$};
+
+  % Top dimensions d and a
+  \draw[lehrgang line] (D) -- (0, \b+0.78);
+  \draw[lehrgang line] (G) -- (\d, \b+0.42);
+  \draw[lehrgang line] (C) -- (\a, \b+0.78);
+  \draw[lehrgang dim] (0, \b+0.30) -- (\d, \b+0.30)
+    node[midway, fill=white, inner sep=0.5pt, font=\footnotesize] {$d$};
+  \draw[lehrgang dim] (0, \b+0.64) -- (\a, \b+0.64)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$a$};
+
+  % Right dimensions c and b
+  \draw[lehrgang line] (B) -- (\a+0.92, 0);
+  \draw[lehrgang line] (F) -- (\a+0.52, \c);
+  \draw[lehrgang line] (C) -- (\a+0.92, \b);
+  \draw[lehrgang dim] (\a+0.38, 0) -- (\a+0.38, \c)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$c$};
+  \draw[lehrgang dim] (\a+0.78, 0) -- (\a+0.78, \b)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$b$};
+\end{tikzpicture}
+\end{document}

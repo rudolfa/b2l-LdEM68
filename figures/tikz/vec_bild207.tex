@@ -1,0 +1,78 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.052]
+  % Coordinates directly in mm!
+  % Width 86 (+/-43), height 32 (0..32)
+  % Bottom step: width 48 (+/-24), height 8
+  % Top step: width 64 (+/-32), depth 4 (y=28)
+  % Dovetail groove: top 20 (+/-10 at y=28), depth 12 (y=16), bottom 33 (+/-16.5 at y=16)
+
+  \fill[pattern=north west lines, pattern color=black!75]
+    (-24, 0) -- (24, 0) -- (24, 8) -- (43, 8) -- (43, 32) -- (32, 32) -- (32, 28)
+    -- (10, 28) -- (16.5, 16) -- (-16.5, 16) -- (-10, 28) -- (-32, 28) -- (-32, 32)
+    -- (-43, 32) -- (-43, 8) -- (-24, 8) -- cycle;
+
+  \draw[lehrgang thick]
+    (-24, 0) -- (24, 0) -- (24, 8) -- (43, 8) -- (43, 32) -- (32, 32) -- (32, 28)
+    -- (10, 28) -- (16.5, 16) -- (-16.5, 16) -- (-10, 28) -- (-32, 28) -- (-32, 32)
+    -- (-43, 32) -- (-43, 8) -- (-24, 8) -- cycle;
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -3) -- (0, 31);
+
+  % Top dimensions: 86, 64, 20
+  \draw[lehrgang line] (-43, 32) -- (-43, 44);
+  \draw[lehrgang line] (43, 32) -- (43, 44);
+  \draw[lehrgang dim] (-43, 42) -- (43, 42)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$86$};
+
+  \draw[lehrgang line] (-32, 32) -- (-32, 39);
+  \draw[lehrgang line] (32, 32) -- (32, 39);
+  \draw[lehrgang dim] (-32, 37) -- (32, 37)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$64$};
+
+  \draw[lehrgang line] (-10, 28) -- (-10, 34);
+  \draw[lehrgang line] (10, 28) -- (10, 34);
+  \draw[lehrgang dim] (-10, 32) -- (10, 32)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$20$};
+
+  % Dovetail bottom width 33
+  \draw[lehrgang line] (-16.5, 16) -- (-16.5, 9.5);
+  \draw[lehrgang line] (16.5, 16) -- (16.5, 9.5);
+  \draw[lehrgang dim] (-16.5, 11.5) -- (16.5, 11.5)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$33$};
+
+  % Dovetail depth 12
+  \draw[lehrgang line] (-10, 28) -- (-4, 28);
+  \draw[lehrgang dim] (-6, 16) -- (-6, 28)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$12$};
+
+  % Top step depth 4
+  \draw[lehrgang line] (-32, 32) -- (-24, 32);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-26, 36.5) -- (-26, 32);
+  \draw[lehrgang line, -{Stealth[length=1.5mm, width=0.85mm]}] (-26, 23.5) -- (-26, 28);
+  \node[fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] at (-26, 30) {$4$};
+
+  % Bottom width 48
+  \draw[lehrgang line] (-24, 0) -- (-24, -8);
+  \draw[lehrgang line] (24, 0) -- (24, -8);
+  \draw[lehrgang dim] (-24, -6) -- (24, -6)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$48$};
+
+  % Left heights: 32 and 8
+  \draw[lehrgang line] (-43, 32) -- (-51, 32);
+  \draw[lehrgang line] (-24, 0) -- (-51, 0);
+  \draw[lehrgang dim] (-49, 0) -- (-49, 32)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$32$};
+
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (-30, 14) -- (-30, 8);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (-30, -6) -- (-30, 0);
+  \node[fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] at (-30, 4) {$8$};
+\end{tikzpicture}
+\end{document}
