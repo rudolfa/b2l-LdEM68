@@ -1,0 +1,103 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Top: Oblique circular cylinder with s = 4r, top left C directly above bottom right B
+  \def\rx{1.0}
+  \def\ry{0.42}
+  \def\dx{2.0}
+  \def\dy{2.15}
+
+  \coordinate (M) at (0, 0);
+  \coordinate (A) at (-\rx, 0);
+  \coordinate (B) at (\rx, 0);
+  \coordinate (Mt) at (\dx, \dy);
+  \coordinate (C) at (\dx-\rx, \dy); % directly above B since dx = 2*rx
+
+  % Bottom ellipse
+  \draw[lehrgang aux] (\rx, 0) arc (0:180:\rx cm and \ry cm);
+  \draw[lehrgang thick] (-\rx, 0) arc (180:360:\rx cm and \ry cm);
+
+  % Top ellipse
+  \draw[lehrgang thick] (Mt) ellipse (\rx cm and \ry cm);
+
+  % Slanted contour lines
+  \draw[lehrgang thick] (A) -- (C) node[midway, above left=0pt and 1pt, sloped, font=\scriptsize] {$s = 4r$};
+  \draw[lehrgang thick] (B) -- (\dx+\rx, \dy);
+
+  % Axis M -- Mt
+  \draw[lehrgang line] (M) -- (Mt);
+
+  % Diameters and vertical center ticks
+  \draw[lehrgang line] (A) -- (B);
+  \draw[lehrgang line] (C) -- (\dx+\rx, \dy);
+  \draw[lehrgang line] (0, -\ry-0.18) -- (0, \ry+0.18);
+  \draw[lehrgang line] (\dx, \dy-\ry-0.18) -- (\dx, \dy+\ry+0.18);
+
+  % Vertical height CB with right-angle mark at B
+  \draw[lehrgang thick] (B) -- (C);
+  \draw[lehrgang line] ($(B)+(-0.22,0)$) arc (180:90:0.22);
+  \fill ($(B)+(-0.09,0.09)$) circle (0.6pt);
+
+  % Height dimension h
+  \draw[lehrgang line] (C) -- ++(-0.55, 0);
+  \draw[lehrgang dim] (0.62, 0) -- (0.62, \dy)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$h$};
+
+  % Normal cross-section ellipse at midpoint (1.0, 1.075), tilted -42 deg
+  \coordinate (F) at (1.0, 1.075);
+  \begin{scope}[shift={(F)}, rotate=-42]
+    \draw[lehrgang thick] (-0.75, 0) arc (180:360:0.75cm and 0.36cm);
+    \draw[lehrgang aux] (0.75, 0) arc (0:180:0.75cm and 0.36cm);
+    \draw[lehrgang line] (-0.75, 0) -- (0.75, 0);
+    \coordinate (D) at (0.75, 0);
+    \coordinate (E) at (-0.75, 0);
+    \draw[lehrgang dim] (0, 0.22) -- (0.75, 0.22)
+      node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$b$};
+  \end{scope}
+
+  % Radius r on bottom ellipse
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (M) -- ({-\rx*cos(55)}, {-\ry*sin(55)})
+    node[midway, fill=white, inner sep=0.5pt, font=\scriptsize] {$r$};
+
+  % Open points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (B) {};
+  \node[lehrgang openpt] at (C) {};
+  \node[lehrgang openpt] at (Mt) {};
+  \node[lehrgang openpt] at (F) {};
+  \node[lehrgang openpt] at (D) {};
+  \node[lehrgang openpt] at (E) {};
+
+  \node[left=2pt, font=\scriptsize] at (A) {$A$};
+  \node[below right=0pt and 1pt, font=\scriptsize] at (M) {$M$};
+  \node[right=2pt, font=\scriptsize] at (B) {$B$};
+  \node[above left=0pt and 1pt, font=\scriptsize] at (C) {$C$};
+  \node[right=2pt, font=\scriptsize] at (D) {$D$};
+  \node[above left=0pt and 2pt, font=\scriptsize] at (F) {$E$};
+  \node[below left=0pt and 2pt, font=\scriptsize] at (F) {$F$};
+
+  % Bottom: Top view (Grundriss)
+  \begin{scope}[yshift=-2.05cm]
+    \draw[lehrgang thick] (0, \rx) arc (90:270:\rx);
+    \draw[lehrgang aux] (0, -\rx) arc (-90:90:\rx);
+    \draw[lehrgang thick] (\dx, 0) circle (\rx);
+    \draw[lehrgang thick] (0, \rx) -- (\dx, \rx);
+    \draw[lehrgang thick] (0, -\rx) -- (\dx, -\rx);
+
+    \draw[lehrgang dashdot] (-\rx-0.2, 0) -- (\dx+\rx+0.2, 0);
+    \draw[lehrgang dashdot] (0, -\rx-0.2) -- (0, \rx+0.2);
+    \draw[lehrgang dashdot] (\dx, -\rx-0.2) -- (\dx, \rx+0.2);
+
+    \node[lehrgang openpt] at (0, 0) {};
+    \node[lehrgang openpt] at (\dx, 0) {};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

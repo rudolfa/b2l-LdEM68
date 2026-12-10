@@ -1,0 +1,76 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rBase{1.5}
+  \def\H{3.8}
+  \pgfmathsetmacro{\sLen}{sqrt(\rBase*\rBase + \H*\H)}
+  \pgfmathsetmacro{\rOne}{\rBase*\H/(\rBase + \sLen)}
+  \pgfmathsetmacro{\sinA}{\rBase/\sLen}
+  \pgfmathsetmacro{\cosA}{\H/\sLen}
+  \pgfmathsetmacro{\rTwo}{\rOne*(1-\sinA)/(1+\sinA)}
+  \pgfmathsetmacro{\yTwo}{2*\rOne + \rTwo}
+
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (-\rBase,0);
+  \coordinate (Ar) at (\rBase,0);
+  \coordinate (C) at (0,\H);
+  \coordinate (M1) at (0,\rOne);
+  \coordinate (M2) at (0,\yTwo);
+
+  % Tangent points F and D on AC
+  \coordinate (F) at ({-\rOne*\cosA}, {\rOne + \rOne*\sinA});
+  \coordinate (D) at ({-\rTwo*\cosA}, {\yTwo + \rTwo*\sinA});
+
+  % Cone triangle and axis
+  \draw[lehrgang thick] (A) -- (C) -- (Ar) -- cycle;
+  \draw[lehrgang line] (B) -- (C);
+
+  % Inscribed circles
+  \draw[lehrgang thick] (M1) circle (\rOne);
+  \draw[lehrgang thick] (M2) circle (\rTwo);
+
+  % Radii M1-F and M2-D
+  \draw[lehrgang line] (M1) -- (F) node[midway, below, inner sep=1.5pt] {\scriptsize $r_1$};
+  \draw[lehrgang line] (M2) -- (D) node[midway, below, inner sep=1.5pt] {\scriptsize $r_2$};
+
+  % Right angles at F, D, B
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=M1--F--C};
+  \fill ($(F)+(0.09,0.06)$) circle (0.5pt);
+  \pic[draw, lehrgang line, angle radius=0.18cm] {angle=M2--D--C};
+  \fill ($(D)+(0.08,0.05)$) circle (0.5pt);
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=M1--B--A};
+  \fill ($(B)+(-0.08,0.08)$) circle (0.5pt);
+
+  % Dimension s along AC
+  \coordinate (Aoff) at ($(A) + ({-0.42*\cosA}, {0.42*\sinA})$);
+  \coordinate (Coff) at ($(C) + ({-0.42*\cosA}, {0.42*\sinA})$);
+  \draw[lehrgang aux] (A) -- (Aoff);
+  \draw[lehrgang aux] (C) -- (Coff);
+  \draw[lehrgang dim] ($(A) + ({-0.34*\cosA}, {0.34*\sinA})$) -- ($(C) + ({-0.34*\cosA}, {0.34*\sinA})$)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $s$};
+
+  % Dimension h on right
+  \draw[lehrgang aux] (C) -- (\rBase+0.55,\H);
+  \draw[lehrgang aux] (Ar) -- (\rBase+0.55,0);
+  \draw[lehrgang dim] (\rBase+0.42,0) -- (\rBase+0.42,\H)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h$};
+
+  % Labels
+  \node[below=2pt] at ($0.5*(A)+0.5*(B)$) {\scriptsize $r$};
+  \node[below left=1pt] at (A) {\scriptsize $A$};
+  \node[below=2pt] at (B) {\scriptsize $B$};
+  \node[above=2pt] at (C) {\scriptsize $C$};
+  \node[left=2pt] at (F) {\scriptsize $F$};
+  \node[left=2pt] at (D) {\scriptsize $D$};
+  \node[lehrgang openpt] at (M1) {};
+  \node[right=2pt] at (M1) {\scriptsize $M_1$};
+  \node[lehrgang openpt] at (M2) {};
+  \node[right=2pt] at (M2) {\scriptsize $M_2$};
+\end{tikzpicture}
+\end{document}

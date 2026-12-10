@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 2. Guldinsche Regel am Zylinder (Rechteck r x h rotiert um Achse)
+  \def\rx{1.35}
+  \def\ry{0.55}
+  \def\H{2.6}
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-0.8) -- (0,\H+0.75);
+
+  % Deck- und Grundellipse
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Mantellinien
+  \draw[lehrgang thick] (-\rx,0) -- (-\rx,\H);
+  \draw[lehrgang thick] (\rx,0) -- (\rx,\H);
+
+  % Schraffiertes Rechteck (Winkel -45 deg auf der Ellipse: x = 0.95, y = -0.39)
+  \coordinate (B0) at (0,0);
+  \coordinate (B1) at (0.95,-0.39);
+  \coordinate (T1) at (0.95,\H-0.39);
+  \coordinate (T0) at (0,\H);
+  \fill[lehrgang hatch] (B0) -- (B1) -- (T1) -- (T0) -- cycle;
+  \draw[line width=1.4pt] (B0) -- (B1) -- (T1) -- (T0) -- cycle;
+
+  % Schwerpunkt S (Mitte des Rechtecks) und Schwerpunktkreis
+  \coordinate (M) at (0,0.5*\H);
+  \coordinate (S) at (0.475,0.5*\H-0.195);
+  \draw[lehrgang dashdot] (M) ellipse [x radius=0.675, y radius=0.275];
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.6pt] (-0.35,0.5*\H+0.24) -- (-0.15,0.5*\H+0.27);
+  \draw[lehrgang line] (M) -- (S) node[midway, above right=-1pt, font=\scriptsize] {$r_s$};
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (T0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (B0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Beschriftungen
+  \node[font=\scriptsize, below=2pt] at (S) {$S$};
+  \node[font=\scriptsize, right=2pt] at (0.95,0.5*\H-0.2) {$h$};
+  \node[font=\scriptsize, below left=-1pt] at (0.48,-0.20) {$r$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.52,0.5*\H-0.38) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

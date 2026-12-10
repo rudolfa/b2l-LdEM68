@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Zylinderhuf mit senkrechtem Durchmesser AB, Mittelpunkt F, Radius FC=r, Hoehe CD=h
+  \coordinate (A) at (0, 0);
+  \coordinate (F) at (0, 1.35);
+  \coordinate (B) at (0, 2.70);
+  \coordinate (C) at (1.55, 1.50);
+  \coordinate (D) at (2.40, -0.15);
+
+  % Schraffiertes Dreieck FCD (Rand-Schraffur nach innen bzw. voll schraffiert)
+  \fill[lehrgang hatch] (F) -- (C) -- (D) -- cycle;
+
+  % Verdeckter Halbkreisbogen A--C (gestrichelt) und C--B (gestrichelt oben)
+  \draw[lehrgang aux, line width=0.75pt] (A) .. controls (0.95, 0.35) and (1.45, 0.95) .. (C);
+  \draw[lehrgang aux, line width=0.75pt] (C) .. controls (1.68, 1.90) and (1.65, 2.25) .. (1.50, 2.48);
+
+  % Sichtbare Kanten (dick)
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang thick] (F) -- (C) -- (D) -- cycle;
+
+  % Aeussere Kontur des Zylinderhufs
+  % Bogen B -> oben rechts -> D
+  \draw[lehrgang thick] (B) .. controls (0.95, 2.95) and (1.55, 2.75) .. (1.75, 2.20)
+    .. controls (2.25, 1.25) and (2.65, 0.35) .. (D);
+  % Schnittkurve B -> D (vordere Ellipsenkontur)
+  \draw[lehrgang thick] (B) .. controls (1.35, 2.15) and (2.35, 1.15) .. (D);
+  % Unterer Bogen A -> D
+  \draw[lehrgang thick] (A) .. controls (0.95, -0.45) and (1.95, -0.55) .. (D);
+
+  % Rechter Winkel bei C zwischen FC und CD
+  \draw[lehrgang line] ($(C)!0.32cm!(F)$) .. controls ($(C)+(-0.18,-0.22)$) .. ($(C)!0.32cm!(D)$);
+  \fill ($(C)+(-0.10,-0.12)$) circle (0.8pt);
+
+  % Offene Punkte
+  \foreach \p in {A, F, B, D} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Beschriftungen
+  \node[font=\footnotesize, left=2pt] at (A) {$A$};
+  \node[font=\footnotesize, left=2pt] at (F) {$F$};
+  \node[font=\footnotesize, left=2pt] at (B) {$B$};
+  \node[font=\footnotesize, above=2pt] at (C) {$C$};
+  \node[font=\footnotesize, right=2pt] at (D) {$D$};
+
+  \node[font=\footnotesize, left=2pt] at ($(A)!0.5!(F)$) {$r$};
+  \node[font=\footnotesize, left=2pt] at ($(F)!0.5!(B)$) {$r$};
+  \node[font=\footnotesize, above=1pt] at ($(F)!0.5!(C)$) {$r$};
+  \node[font=\footnotesize, right=2pt] at ($(C)!0.5!(D)$) {$h$};
+\end{tikzpicture}
+\end{document}

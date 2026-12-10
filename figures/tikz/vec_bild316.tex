@@ -1,0 +1,103 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.92]
+  \def\R{1.1}
+
+  % 1. Kugelabschnitt (spherical cap)
+  \begin{scope}[shift={(0,0)}]
+    \draw[lehrgang line] (0,0) circle (\R);
+    % Section ellipse
+    \draw[lehrgang thick] (0,0.55) ellipse [x radius=0.88, y radius=0.45];
+    % Axis & rotation arrow
+    \draw[lehrgang line] (0,0) -- (0,\R+0.55);
+    \draw[lehrgang line, -{Stealth[length=1.6mm, width=1.0mm]}]
+      (0.35,\R+0.5) arc[start angle=-10, end angle=-260, x radius=0.35, y radius=0.14];
+    % Hatched half-cap
+    \coordinate (N) at (0,0.92);
+    \coordinate (C) at (0,0.55);
+    \coordinate (P) at (0.62,0.23);
+    \filldraw[lehrgang hatch, draw=black, line width=0.9pt]
+      (C) -- (N) .. controls (0.35,0.75) and (0.55,0.48) .. (P) -- cycle;
+    \node[lehrgang openpt] at (0,0) {};
+    \node[lehrgang openpt] at (C) {};
+    \node[lehrgang openpt] at (N) {};
+    \node[lehrgang openpt] at (P) {};
+  \end{scope}
+
+  % 2. Halbkugel (hemisphere)
+  \begin{scope}[shift={(2.85,0)}]
+    \draw[lehrgang line] (0,0) circle (\R);
+    % Equator ellipse
+    \draw[lehrgang thick] (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius=0.52];
+    \draw[lehrgang thick, dashed] (\R,0) arc[start angle=0, end angle=180, x radius=\R, y radius=0.52];
+    % Axis & rotation arrow
+    \draw[lehrgang line] (0,0) -- (0,\R+0.55);
+    \draw[lehrgang line, -{Stealth[length=1.6mm, width=1.0mm]}]
+      (0.35,\R+0.5) arc[start angle=-10, end angle=-260, x radius=0.35, y radius=0.14];
+    % Hatched quarter-circle
+    \coordinate (N) at (0,0.92);
+    \coordinate (P) at (0.72,-0.38);
+    \filldraw[lehrgang hatch, draw=black, line width=0.9pt]
+      (0,0) -- (N) .. controls (0.48,0.55) and (0.78,0.05) .. (P) -- cycle;
+    \node[lehrgang openpt] at (0,0) {};
+    \node[lehrgang openpt] at (N) {};
+    \node[lehrgang openpt] at (P) {};
+  \end{scope}
+
+  % 3. Kugelschicht (spherical zone)
+  \begin{scope}[shift={(5.7,0)}]
+    \draw[lehrgang line] (0,0) circle (\R);
+    % Lower ellipse
+    \draw[lehrgang thick] (-1.08,-0.22) arc[start angle=180, end angle=360, x radius=1.08, y radius=0.48];
+    \draw[lehrgang thick, dashed] (1.08,-0.22) arc[start angle=0, end angle=180, x radius=1.08, y radius=0.48];
+    % Upper ellipse
+    \draw[lehrgang thick] (0,0.58) ellipse [x radius=0.88, y radius=0.45];
+    % Axis & rotation arrow
+    \draw[lehrgang line] (0,-0.22) -- (0,\R+0.55);
+    \draw[lehrgang line, -{Stealth[length=1.6mm, width=1.0mm]}]
+      (0.35,\R+0.5) arc[start angle=-10, end angle=-260, x radius=0.35, y radius=0.14];
+    % Hatched half-zone
+    \coordinate (C1) at (0,-0.22);
+    \coordinate (C2) at (0,0.58);
+    \coordinate (P1) at (0.72,-0.57);
+    \coordinate (P2) at (0.62,0.26);
+    \filldraw[lehrgang hatch, draw=black, line width=0.9pt]
+      (C1) -- (C2) -- (P2) .. controls (0.78,-0.08) and (0.78,-0.35) .. (P1) -- cycle;
+    \node[lehrgang openpt] at (C1) {};
+    \node[lehrgang openpt] at (0,0) {};
+    \node[lehrgang openpt] at (C2) {};
+    \node[lehrgang openpt] at (P1) {};
+    \node[lehrgang openpt] at (P2) {};
+  \end{scope}
+
+  % 4. Kugelausschnitt (spherical sector)
+  \begin{scope}[shift={(8.55,0)}]
+    \draw[lehrgang line] (0,0) circle (\R);
+    % Upper ellipse
+    \draw[lehrgang thick] (0,0.55) ellipse [x radius=0.88, y radius=0.45];
+    % Cone left edge
+    \draw[lehrgang line] (0,0) -- (-0.65,0.25);
+    % Axis & rotation arrow
+    \draw[lehrgang line] (0,0) -- (0,\R+0.55);
+    \draw[lehrgang line, -{Stealth[length=1.6mm, width=1.0mm]}]
+      (0.35,\R+0.5) arc[start angle=-10, end angle=-260, x radius=0.35, y radius=0.14];
+    % Hatched sector (cap + cone)
+    \coordinate (N) at (0,0.92);
+    \coordinate (C) at (0,0.55);
+    \coordinate (P) at (0.62,0.23);
+    \filldraw[lehrgang hatch, draw=black, line width=0.9pt]
+      (0,0) -- (N) .. controls (0.35,0.75) and (0.55,0.48) .. (P) -- cycle;
+    \draw[lehrgang thick] (C) -- (P);
+    \node[lehrgang openpt] at (0,0) {};
+    \node[lehrgang openpt] at (C) {};
+    \node[lehrgang openpt] at (N) {};
+    \node[lehrgang openpt] at (P) {};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

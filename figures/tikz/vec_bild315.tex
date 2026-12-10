@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.45}
+  \coordinate (M) at (0,0);
+  \coordinate (C) at (0,0.82);
+
+  % Sphere outline
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Upper section ellipse
+  \draw[lehrgang thick, line width=1.3pt] (C) ellipse [x radius=1.12, y radius=0.5];
+
+  % Cone generators from M to ellipse
+  \draw[lehrgang thick] (M) -- (-0.98,0.58);
+  \draw[lehrgang thick] (M) -- (0.98,0.58);
+
+  % Vertical axis from M to C (broken slightly at front rim)
+  \draw[lehrgang line] (M) -- (0,0.25);
+  \draw[lehrgang line] (0,0.38) -- (C);
+  \draw[lehrgang line] ($(C)+(-0.18,0)$) -- ($(C)+(0.18,0)$);
+
+  % Open points
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (C) {};
+\end{tikzpicture}
+\end{document}

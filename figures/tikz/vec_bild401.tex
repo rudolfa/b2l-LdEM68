@@ -1,0 +1,86 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Oblique cylinder (length 64, radius 32) with V-notch (60 deg, width 36, top slot 8, outer 120 deg)
+  % Front face centered at (0,0) in skewed coordinates:
+  % u = (cos(25), sin(25)), v = (0, 1)
+  % Back face shifted by (-1.95, 1.05)
+  \def\dx{-1.95}
+  \def\dy{1.05}
+
+  \begin{scope}[cm={0.9, 0.42, 0, 1, (0,0)}]
+    % Front face circle of radius 1.15 with bottom V-cutout
+    \def\R{1.15}
+    % Outer arc from -30 deg to 210 deg (240 deg arc, leaving 120 deg at bottom)
+    \draw[lehrgang thick] (-30:\R) arc (-30:210:\R);
+
+    % Bottom V-notch with small rectangular slot at apex
+    \coordinate (L1) at (210:\R);
+    \coordinate (R1) at (-30:\R);
+    \coordinate (L2) at (-0.65, -0.70);
+    \coordinate (R2) at (0.65, -0.70);
+    \coordinate (S1) at (-0.12, 0.25);
+    \coordinate (S2) at (-0.12, 0.50);
+    \coordinate (S3) at (0.12, 0.50);
+    \coordinate (S4) at (0.12, 0.25);
+
+    \draw[lehrgang thick] (L1) -- (L2) -- (S1) -- (S2) -- (S3) -- (S4) -- (R2) -- (R1);
+
+    % Centerlines
+    \draw[lehrgang dashdot] (-1.35, 0) -- (1.35, 0);
+    \draw[lehrgang dashdot] (0, -0.85) -- (0, 0.85);
+
+    % Radius 32
+    \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+      (0, 0) -- (30:\R)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$32$};
+
+    % Top slot width 8
+    \draw[lehrgang line] (S2) -- ++(0, 0.35);
+    \draw[lehrgang line] (S3) -- ++(0, 0.35);
+    \draw[-{Stealth[length=1.8mm, width=1.0mm]}, lehrgang line] (-0.42, 0.78) -- (-0.12, 0.78);
+    \draw[-{Stealth[length=1.8mm, width=1.0mm]}, lehrgang line] (0.42, 0.78) -- (0.12, 0.78);
+    \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (0, 0.78) {$8$};
+
+    % Width 36
+    \draw[lehrgang line] (L2) -- ++(0, -0.45);
+    \draw[lehrgang line] (R2) -- ++(0, -0.45);
+    \draw[lehrgang dim] (-0.65, -1.05) -- (0.65, -1.05)
+      node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$36$};
+
+    % Angle 60 deg
+    \draw[lehrgang line] (L2) -- ++(-0.35, -0.62);
+    \draw[lehrgang line] (R2) -- ++(0.35, -0.62);
+    \draw[lehrgang dim] (-120:1.48) arc (-120:-60:1.48);
+    \node[fill=white, inner sep=1pt, font=\scriptsize] at (-90:1.48) {$60^\circ$};
+
+    % Angle 120 deg
+    \draw[lehrgang line] (0, 0) -- (210:1.85);
+    \draw[lehrgang line] (0, 0) -- (-30:1.85);
+    \draw[lehrgang dim] (210:1.72) arc (210:330:1.72);
+    \node[fill=white, inner sep=1pt, font=\scriptsize] at (-70:1.72) {$120^\circ$};
+  \end{scope}
+
+  % Cylinder barrel extending back-left
+  % Tangent points on front ellipse (approx): top (0.35, 1.18), bottom-left (-1.00, -0.96)
+  \coordinate (FT) at (0.35, 1.18);
+  \coordinate (FB) at (-0.90, -0.96);
+  \coordinate (BT) at ($(FT)+(\dx,\dy)$);
+  \coordinate (BB) at ($(FB)+(\dx,\dy)$);
+
+  \draw[lehrgang thick] (FT) -- (BT);
+  \draw[lehrgang thick] (FB) -- (BB);
+  % Back contour arc
+  \draw[lehrgang thick] (BT) .. controls (-2.45, 2.35) and (-3.25, 0.75) .. (BB);
+
+  % Length 64 dimension along barrel
+  \draw[lehrgang dim] (-0.28, 0.88) -- (-2.18, 1.88)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$64$};
+\end{tikzpicture}
+\end{document}

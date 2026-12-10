@@ -1,0 +1,72 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.75}
+  \def\aval{3.45}
+  \pgfmathsetmacro{\yC}{\R*\R/\aval}
+  \pgfmathsetmacro{\xE}{sqrt(\R*\R - \yC*\yC)}
+
+  \coordinate (M) at (0,0);
+  \coordinate (P) at (0,\aval);
+  \coordinate (D) at (0,\R);
+  \coordinate (Bot) at (0,-\R);
+  \coordinate (C) at (0,\yC);
+  \coordinate (E) at (-\xE,\yC);
+  \coordinate (Er) at (\xE,\yC);
+
+  % Circle
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Vertical axis
+  \draw[lehrgang thick] (Bot) -- (P);
+
+  % Tangents from P
+  \draw[lehrgang thick] (P) -- (E);
+  \draw[lehrgang thick] (P) -- (Er);
+
+  % Chord E - Er and radius ME
+  \draw[lehrgang thick] (E) -- (Er);
+  \draw[lehrgang thick] (M) -- (E) node[midway, below left, inner sep=1pt] {\scriptsize $r$};
+  \node[above=1pt] at ($0.5*(E)+0.5*(C)$) {\scriptsize $r_1$};
+
+  % Right angle at E
+  \pic[draw, lehrgang line, angle radius=0.28cm] {angle=M--E--P};
+  \fill ($(E)+(0.14,0.03)$) circle (0.5pt);
+
+  % Dimension a on left
+  \draw[lehrgang aux] (P) -- (-0.42,\aval);
+  \draw[lehrgang aux] (M) -- (-0.42,0);
+  \draw[lehrgang dim] (-0.32,0) -- (-0.32,\aval)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $a$};
+
+  % Dimension h on right (C to D)
+  \draw[lehrgang aux] (D) -- (0.48,\R);
+  \draw[lehrgang dim] (0.38,\yC) -- (0.38,\R)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h$};
+
+  % Dimension r-h = sqrt(r^2 - r1^2) on right (M to C)
+  \draw[lehrgang aux] (M) -- (0.48,0);
+  \draw[lehrgang dim] (0.38,0) -- (0.38,\yC);
+  \node[right=0pt, rotate=90, anchor=north] at (0.45,-0.1*\yC) {\scriptsize $r-h=\sqrt{r^2-r_1^2}$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (P) {};
+  \node[right=2pt] at (P) {\scriptsize $P$};
+  \node[lehrgang openpt] at (D) {};
+  \node[above right=1pt] at (D) {\scriptsize $D$};
+  \node[lehrgang openpt] at (C) {};
+  \node[above right=1pt] at (C) {\scriptsize $C$};
+  \node[lehrgang openpt] at (E) {};
+  \node[left=2pt] at (E) {\scriptsize $E$};
+  \node[lehrgang openpt] at (Er) {};
+  \node[lehrgang openpt] at (M) {};
+  \node[below right=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang openpt] at (Bot) {};
+\end{tikzpicture}
+\end{document}

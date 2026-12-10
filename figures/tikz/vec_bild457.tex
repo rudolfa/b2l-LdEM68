@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rOne{2.1}
+  \def\rTwo{1.15}
+  \pgfmathsetmacro{\aval}{\rOne - \rTwo}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (\aval,0);
+
+  % Circles
+  \draw[lehrgang thick] (M1) circle (\rOne);
+  \draw[lehrgang thick] (M2) circle (\rTwo);
+
+  % Distance a
+  \draw[lehrgang line] (M1) -- (M2) node[midway, fill=white, inner sep=1.5pt] {\scriptsize $a$};
+
+  % Radius r1
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (M1) -- ({ \rOne*cos(242) }, { \rOne*sin(242) })
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Radius r2
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (M2) -- ($(M2) + ({ \rTwo*cos(62) }, { \rTwo*sin(62) })$)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r_2$};
+
+  % Centers and labels
+  \node[lehrgang openpt] at (M1) {};
+  \node[above=2pt] at (M1) {\scriptsize $M_1$};
+  \node[lehrgang openpt] at (M2) {};
+  \node[below right=1pt] at (M2) {\scriptsize $M_2$};
+
+  \node at (-0.35, 1.35) {\scriptsize $V_1$};
+  \node at (\aval-0.1, -0.68) {\scriptsize $V_2$};
+\end{tikzpicture}
+\end{document}

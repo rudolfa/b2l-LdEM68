@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.2}
+  \def\ang{58} % angle of C on semicircle
+  \coordinate (A) at (-\R,0);
+  \coordinate (B) at (\R,0);
+  \coordinate (M) at (0,0);
+  \coordinate (C) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (Cl) at ({-\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (Mt) at (0,{\R*sin(\ang)});
+  \coordinate (D) at ({\R*cos(\ang)},0);
+
+  % Semicircle
+  \draw[lehrgang line] (B) arc[start angle=0, end angle=180, radius=\R];
+
+  % Trapezoid and diagonal AC, altitude CD, center vertical
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (Cl) -- cycle;
+  \draw[lehrgang thick] (A) -- (C);
+  \draw[lehrgang line] (M) -- (Mt);
+  \draw[lehrgang line] (C) -- (D);
+
+  % Right angle at C (between CA and CB)
+  \begin{scope}
+    \clip (A) -- (C) -- (B) -- cycle;
+    \draw[lehrgang line] (C) circle (0.34);
+  \end{scope}
+  \fill ($(C)+(-90:0.18)$) circle (0.65pt);
+
+  % Braces / dimensions
+  % r1 under AM
+  \draw[lehrgang line, decorate, decoration={brace, amplitude=3.5pt, mirror}]
+    ($(A)+(0,-0.08)$) -- ($(M)+(0,-0.08)$)
+    node[midway, below=4pt, font=\footnotesize] {$r_1$};
+
+  % x under DB
+  \draw[lehrgang line, decorate, decoration={brace, amplitude=3.5pt, mirror}]
+    ($(D)+(0,-0.08)$) -- ($(B)+(0,-0.08)$)
+    node[midway, below=4pt, font=\footnotesize] {$x$};
+
+  % r2 under Cl-Mt
+  \draw[lehrgang line, decorate, decoration={brace, amplitude=3.5pt, mirror}]
+    ($(Cl)+(0,-0.08)$) -- ($(Mt)+(0,-0.08)$)
+    node[midway, below=4pt, font=\footnotesize] {$r_2$};
+
+  % Labels
+  \node[font=\footnotesize, left=2pt of A] {$A$};
+  \node[font=\footnotesize, right=2pt of B] {$B$};
+  \node[font=\footnotesize, above right=1pt and 1pt of C] {$C$};
+  \node[font=\footnotesize, below left=1pt and 0pt of D] {$D$};
+
+  \node[font=\footnotesize, above left=-2pt and -3pt] at ($(A)!0.42!(C)$) {$s_1$};
+  \node[font=\footnotesize, right=-1pt and -2pt] at ($(B)!0.42!(C)$) {$s_2$};
+  \node[font=\footnotesize, left=2pt] at ($(D)!0.48!(C)$) {$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, line join=round, line cap=round]
+  % Triangular pyramid frustum extended to apex S
+  % Bottom triangle A1: L (left), F (front), R (right)
+  \coordinate (L) at (0, 1.35);
+  \coordinate (F) at (1.15, 0.0);
+  \coordinate (R) at (3.65, 0.62);
+  \coordinate (M1) at ($(L)!0.5!(F)$); % midpoint of LF
+  \coordinate (O1) at (1.70, 0.65);     % centroid-like foot of altitude
+  \coordinate (S)  at (1.70, 4.05);     % apex
+
+  % Top triangle A2 at t = 0.58 from base to apex
+  \pgfmathsetmacro{\t}{0.58}
+  \coordinate (L2) at ($(L)!\t!(S)$);
+  \coordinate (F2) at ($(F)!\t!(S)$);
+  \coordinate (R2) at ($(R)!\t!(S)$);
+  \coordinate (M2) at ($(L2)!0.5!(F2)$);
+  \coordinate (O2) at ($(O1)!\t!(S)$);
+
+  % Bottom triangle
+  \draw[lehrgang thick] (L) -- (F) -- (R);
+  \draw[lehrgang aux, line width=0.65pt] (L) -- (R);
+
+  % Frustum lateral edges (thick)
+  \draw[lehrgang thick] (L) -- (L2) (F) -- (F2) (R) -- (R2);
+  % Upper pyramid edges (thin)
+  \draw[lehrgang line] (L2) -- (S) (F2) -- (S) (R2) -- (S);
+
+  % Top triangle (thick)
+  \draw[lehrgang thick] (L2) -- (F2) -- (R2) -- cycle;
+
+  % Medians h1, h2 and slant line S--M1
+  \draw[lehrgang line] (M1) -- (R);
+  \draw[lehrgang line] (M2) -- (R2);
+  \draw[lehrgang line] (S) -- (M1);
+
+  % Vertical axis S--O1
+  \draw[lehrgang line] (S) -- (O1);
+
+  % Open circles at M1, O1, M2, O2
+  \foreach \p in {M1, O1, M2, O2} {
+    \draw[fill=white, line width=0.55pt] (\p) circle (1.3pt);
+  }
+
+  % Right-angle arcs
+  \draw[lehrgang line] ($(O1)+(90:0.26)$) arc (90:180:0.26);
+  \fill ($(O1)+(135:0.13)$) circle (0.55pt);
+  \draw[lehrgang line] ($(O2)+(90:0.20)$) arc (90:180:0.20);
+  \fill ($(O2)+(135:0.10)$) circle (0.5pt);
+  \draw[lehrgang line] ($(M1)+(0:0.26)$) arc (0:-50:0.26);
+  \fill ($(M1)+(-25:0.13)$) circle (0.55pt);
+  \draw[lehrgang line] ($(M2)+(0:0.20)$) arc (0:-50:0.20);
+  \fill ($(M2)+(-25:0.10)$) circle (0.5pt);
+
+  % Labels
+  \node[left, font=\footnotesize]  at (M1) {$a_1$};
+  \node[left, font=\footnotesize]  at (M2) {$a_2$};
+  \node[below, font=\footnotesize] at ($(O1)!0.22!(R)$) {$h_1$};
+  \node[below, font=\scriptsize]   at ($(O2)!0.25!(R2)$) {$h_2$};
+  \node[font=\footnotesize] at (1.35, 0.35) {$A_1$};
+  \node[font=\footnotesize] at (2.25, 2.25) {$A_2$};
+  \node[right, font=\footnotesize] at ($(O1)!0.50!(O2)$) {$h$};
+  \node[right, font=\footnotesize] at ($(O2)!0.52!(S)$) {$x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(-0.55cm,0.32cm)},
+  y={(0.55cm,0.32cm)},
+  z={(0cm,0.62cm)}
+]
+  % Cuboid 5 x 3 x 3 (a=5 along x, b=3 along y, c=3 along z)
+  % Outer hidden edges
+  \draw[lehrgang thick, dashed] (5,0,0) -- (5,3,0) -- (0,3,0);
+  \draw[lehrgang thick, dashed] (5,3,0) -- (5,3,3);
+
+  % Unit cube at (4,0,0) (leftmost front) with hatching
+  \fill[pattern=vertical lines, pattern color=black!75] (5,0,0) -- (4,0,0) -- (4,0,1) -- (5,0,1) -- cycle;
+  \fill[pattern=north east lines, pattern color=black!75] (4,0,0) -- (4,1,0) -- (4,1,1) -- (4,0,1) -- cycle;
+  \fill[pattern=north east lines, pattern color=black!75] (5,0,1) -- (4,0,1) -- (4,1,1) -- (5,1,1) -- cycle;
+
+  % Bottom row along a (x from 0 to 5, y=0..1, z=0..1)
+  \foreach \i in {0,1,2,3,4}{
+    \draw[lehrgang thick] (\i,0,0) -- (\i+1,0,0) -- (\i+1,0,1) -- (\i,0,1) -- cycle;
+    \draw[lehrgang thick] (\i,0,1) -- (\i+1,0,1) -- (\i+1,1,1) -- (\i,1,1) -- cycle;
+  }
+  % Bottom row along b (y from 0 to 3, x=0..1, z=0..1)
+  \foreach \j in {0,1,2}{
+    \draw[lehrgang thick] (0,\j,0) -- (0,\j+1,0) -- (0,\j+1,1) -- (0,\j,1) -- cycle;
+    \draw[lehrgang thick] (0,\j,1) -- (0,\j+1,1) -- (1,\j+1,1) -- (1,\j,1) -- cycle;
+  }
+  % Vertical column at front corner A (x=0..1, y=0..1, z=1..3)
+  \foreach \k in {1,2}{
+    \draw[lehrgang thick] (0,0,\k) -- (1,0,\k) -- (1,0,\k+1) -- (0,0,\k+1) -- cycle;
+    \draw[lehrgang thick] (0,0,\k) -- (0,1,\k) -- (0,1,\k+1) -- (0,0,\k+1) -- cycle;
+  }
+  \draw[lehrgang thick] (0,0,3) -- (1,0,3) -- (1,1,3) -- (0,1,3) -- cycle;
+
+  % Outer visible cuboid edges
+  \draw[lehrgang thick] (0,0,0) -- (5,0,0) -- (5,0,3) -- (5,3,3) -- (0,3,3) -- (0,3,0) -- cycle;
+  \draw[lehrgang thick] (0,0,0) -- (0,0,3) -- (5,0,3);
+  \draw[lehrgang thick] (0,0,3) -- (0,3,3);
+
+  % Corner A dot and label
+  \node[lehrgang openpt] at (0,0,0) {};
+  \node[font=\footnotesize, below=2pt] at (0,0,0) {$A$};
+
+  % Dimensions a, b, c
+  \draw[lehrgang line] (0,0,0) -- (0,-1.5,0);
+  \draw[lehrgang line] (5,0,0) -- (5,-1.5,0);
+  \draw[lehrgang dim] (0,-1.2,0) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$a$} (5,-1.2,0);
+
+  \draw[lehrgang line] (0,0,0) -- (-1.3,0,0);
+  \draw[lehrgang line] (0,3,0) -- (-1.3,3,0);
+  \draw[lehrgang dim] (-1.0,0,0) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$b$} (-1.0,3,0);
+
+  \draw[lehrgang line] (0,3,0) -- (0,4.2,0);
+  \draw[lehrgang line] (0,3,3) -- (0,4.2,3);
+  \draw[lehrgang dim] (0,3.9,0) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$c$} (0,3.9,3);
+
+  % 1 cm dimensions on the hatched unit cube
+  \draw[lehrgang line] (4,0,0) -- (4,-0.8,0);
+  \draw[lehrgang dim] (4,-0.55,0) -- (5,-0.55,0);
+  \node[font=\scriptsize, below left=-1pt and -2pt] at (4.5,-0.55,0) {$1\,\mathrm{cm}$};
+
+  \draw[lehrgang line] (5,0,0) -- (6.0,0,0);
+  \draw[lehrgang line] (5,0,1) -- (6.0,0,1);
+  \draw[lehrgang dim] (5.7,0,0) -- (5.7,0,1);
+  \node[font=\scriptsize, left=1pt] at (5.7,0,0.5) {$1\,\mathrm{cm}$};
+
+  \draw[lehrgang line] (5,1,1) -- (5.9,1,1);
+  \draw[lehrgang dim] (5.5,0,1) -- (5.5,1,1);
+  \node[font=\scriptsize, above left=0pt and -2pt] at (5.5,0.5,1) {$1\,\mathrm{cm}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.022]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-12) -- (0,196);
+
+  % Funnel contour:
+  % Top y=186: dia 110 (-55..55)
+  % Junction y=100: dia 20 (-10..10)
+  % Bottom y=0: dia 10 (-5..5)
+  \draw[lehrgang thick] (-55,186) -- (55,186) -- (10,100) -- (5,0) -- (-5,0) -- (-10,100) -- cycle;
+  \draw[lehrgang thick] (-10,100) -- (10,100);
+
+  % Top diameter 110
+  \draw[lehrgang line] (-55,186) -- (-55,212);
+  \draw[lehrgang line] (55,186) -- (55,212);
+  \draw[lehrgang dim] (-55,202) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$110\,\varnothing$} (55,202);
+
+  % Middle diameter 20 (external arrows)
+  \draw[lehrgang line] (-10,100) -- (-10,126);
+  \draw[lehrgang line] (10,100) -- (10,126);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-30,118) -- (-10,118);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (30,118) -- (10,118);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0,118) {$20\,\varnothing$};
+
+  % Bottom diameter 10 (external arrows)
+  \draw[lehrgang line] (-5,0) -- (-5,-22);
+  \draw[lehrgang line] (5,0) -- (5,-22);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-22,-15) -- (-5,-15);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (22,-15) -- (5,-15);
+  \node[font=\scriptsize, below=2pt] at (0,-15) {$10\,\varnothing$};
+
+  % Right height dimensions: 100 and 186
+  \draw[lehrgang line] (5,0) -- (80,0);
+  \draw[lehrgang line] (10,100) -- (62,100);
+  \draw[lehrgang line] (55,186) -- (80,186);
+
+  \draw[lehrgang dim] (54,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$100$} (54,100);
+  \draw[lehrgang dim] (72,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$186$} (72,186);
+\end{tikzpicture}
+\end{document}

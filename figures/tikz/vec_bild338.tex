@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.025]
+  % Symmetric stepped wedge/chisel cross-section
+  % Top trapezoid: width 60 at y=160, width 30 at y=60
+  % Bottom trapezoid: width 20 at y=60, width 2 at y=0
+  \draw[lehrgang thick]
+    (-30, 160) -- (30, 160) -- (15, 60) -- (10, 60) -- (1, 0) -- (-1, 0) -- (-10, 60) -- (-15, 60) -- cycle;
+
+  % Centerline (dash-dot)
+  \draw[lehrgang dashdot] (0, -14) -- (0, 174);
+
+  % Dimension 60 (top)
+  \draw[lehrgang line] (-30, 160) -- (-30, 182);
+  \draw[lehrgang line] (30, 160) -- (30, 182);
+  \draw[lehrgang dim] (-30, 174) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$60$} (30, 174);
+
+  % Dimension 30 (middle step)
+  \draw[lehrgang line] (-15, 60) -- (-15, 92);
+  \draw[lehrgang line] (15, 60) -- (15, 92);
+  \draw[lehrgang dim] (-15, 84) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$30$} (15, 84);
+
+  % Dimension 20 (lower top width)
+  \draw[lehrgang line] (-10, 60) -- (-10, 32);
+  \draw[lehrgang line] (10, 60) -- (10, 32);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (-28, 38) -- (-10, 38);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (28, 38) -- (10, 38);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0, 38) {$20$};
+
+  % Dimension 2 (bottom tip)
+  \draw[lehrgang line] (-1, 0) -- (-1, -24);
+  \draw[lehrgang line] (1, 0) -- (1, -24);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (-20, -16) -- (-1, -16);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (20, -16) -- (1, -16);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0, -16) {$2$};
+
+  % Heights 100 and 60 on the right
+  \draw[lehrgang line] (30, 160) -- (54, 160);
+  \draw[lehrgang line] (15, 60) -- (54, 60);
+  \draw[lehrgang line] (1, 0) -- (54, 0);
+  \draw[lehrgang dim] (46, 60) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$100$} (46, 160);
+  \draw[lehrgang dim] (46, 0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$60$} (46, 60);
+\end{tikzpicture}
+\end{document}

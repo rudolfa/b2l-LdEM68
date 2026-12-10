@@ -1,0 +1,91 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Regular triangular frustum
+  % Bottom triangle A1: D (left), E (front-right), F (back)
+  \coordinate (D) at (0, 1.35);
+  \coordinate (E) at (3.65, 0.0);
+  \coordinate (F) at (2.70, 2.35);
+  \coordinate (G) at ($(D)!0.5!(E)$); % midpoint of DE
+  \coordinate (M) at ($(E)!0.5!(F)$); % midpoint of EF
+  \coordinate (A) at (2.12, 1.23);    % centroid of bottom triangle
+
+  % Top triangle A2 (scaled around A and shifted up by 2.45)
+  \pgfmathsetmacro{\sc}{0.40}
+  \pgfmathsetmacro{\H}{2.45}
+  \coordinate (B)  at ($(A)+(0,\H)$);
+  \coordinate (C)  at ($(B)+\sc*(D)-\sc*(A)$);
+  \coordinate (E2) at ($(B)+\sc*(E)-\sc*(A)$);
+  \coordinate (F2) at ($(B)+\sc*(F)-\sc*(A)$);
+  \coordinate (P)  at ($(C)!0.5!(E2)$);
+
+  % Projection of C onto base median DM -> H
+  \coordinate (H) at ($(A)+\sc*(D)-\sc*(A)$);
+  % Projection of P onto base median FG -> L
+  \coordinate (L) at ($(A)+\sc*(G)-\sc*(A)$);
+
+  % Base edges
+  \draw[lehrgang thick] (D) -- (E);
+  \draw[lehrgang aux, line width=0.65pt] (D) -- (F) -- (E);
+
+  % Base medians
+  \draw[lehrgang line] (D) -- (M) (F) -- (G);
+
+  % Hatched right triangle CDH (left)
+  \fill[pattern=north west lines, pattern color=black!65] (C) -- (D) -- (H) -- cycle;
+  \draw[lehrgang thick] (C) -- (D);
+  \draw[lehrgang line] (C) -- (H) -- (D);
+
+  % Hatched right triangle PGL (center)
+  \fill[lehrgang hatch] (P) -- (G) -- (L) -- cycle;
+  \draw[lehrgang thick] (P) -- (G);
+  \draw[lehrgang line] (P) -- (L) -- (G);
+
+  % Other lateral edges and vertical axis AB
+  \draw[lehrgang thick] (E) -- (E2);
+  \draw[lehrgang aux, line width=0.65pt] (F) -- (F2);
+  \draw[lehrgang line] (A) -- (B);
+
+  % Top triangle and its medians
+  \draw[lehrgang thick] (C) -- (E2) -- (F2) -- cycle;
+  \draw[lehrgang line] (C) -- ($(E2)!0.5!(F2)$) (F2) -- (P);
+
+  % Open circles at A and B
+  \draw[fill=white, line width=0.55pt] (A) circle (1.3pt);
+  \draw[fill=white, line width=0.55pt] (B) circle (1.3pt);
+
+  % Right-angle symbols
+  \draw[lehrgang line] ($(H)+(90:0.25)$) arc (90:-5:0.25);
+  \fill ($(H)+(42:0.12)$) circle (0.55pt);
+  \draw[lehrgang line] ($(A)+(90:0.25)$) arc (90:58:0.25);
+  \fill ($(A)+(74:0.14)$) circle (0.55pt);
+  \draw[lehrgang line] ($(G)+(58:0.25)$) arc (58:-20:0.25);
+  \fill ($(G)+(18:0.12)$) circle (0.55pt);
+  \draw[lehrgang line] ($(M)+(175:0.25)$) arc (175:112:0.25);
+  \fill ($(M)+(144:0.12)$) circle (0.55pt);
+
+  % Labels
+  \node[left, font=\footnotesize]  at (D) {$D$};
+  \node[left, font=\footnotesize]  at (C) {$C$};
+  \node[below, font=\footnotesize] at (H) {$H$};
+  \node[below, font=\footnotesize] at (G) {$G$};
+  \node[below right, font=\footnotesize] at (L) {$L$};
+  \node[above right, font=\footnotesize] at (A) {$A$};
+  \node[above, font=\footnotesize] at (B) {$B$};
+  \node[below left, font=\footnotesize] at (P) {$P$};
+  \node[left, font=\footnotesize]  at ($(D)!0.55!(C)$) {$k$};
+  \node[right, font=\footnotesize] at ($(H)!0.50!(C)$) {$h$};
+  \node[left, font=\footnotesize]  at ($(G)!0.42!(P)$) {$m$};
+  \node[above, font=\footnotesize] at ($(C)!0.5!(F2)$) {$b$};
+  \node[below, font=\footnotesize] at ($(G)!0.55!(E)$) {$a$};
+  \node[font=\footnotesize] at (2.65, 0.72) {$A_1$};
+  \node[font=\scriptsize]   at (2.30, 3.45) {$A_2$};
+  \node[font=\footnotesize] at (1.60, 2.75) {$A_3$};
+\end{tikzpicture}
+\end{document}

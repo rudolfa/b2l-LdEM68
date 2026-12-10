@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 2. Guldinsche Regel am Kegel (rechtwinkliges Dreieck r x h)
+  \def\rx{1.45}
+  \def\ry{0.52}
+  \def\H{3.1}
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-0.75) -- (0,\H+0.35);
+
+  % Grundellipse
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Kegelmantel
+  \draw[lehrgang thick] (-\rx,0) -- (0,\H) -- (\rx,0);
+
+  % Schraffiertes Dreieck
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0,\H);
+  \coordinate (B) at (0.95,-0.39);
+  \fill[lehrgang hatch] (O) -- (B) -- (A) -- cycle;
+  \draw[line width=1.4pt] (O) -- (B) -- (A) -- cycle;
+
+  % Schwerpunkt S = (O + B + A)/3 = (0.317, H/3 - 0.13)
+  \coordinate (M) at (0,\H/3);
+  \coordinate (S) at (0.317,\H/3-0.13);
+  \draw[lehrgang dashdot] (M) ellipse [x radius=0.48, y radius=0.17];
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.55pt] (-0.30,\H/3+0.13) -- (-0.12,\H/3+0.165);
+  \draw[lehrgang line] (M) -- (S) node[midway, above right=-2pt, font=\scriptsize] {$r_s$};
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (O) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Bemassung h links
+  \draw[lehrgang line] (A) -- (-0.82,\H-0.38);
+  \draw[lehrgang line] (O) -- (-0.82,-0.38);
+  \draw[lehrgang dim] (-0.68,-0.32) -- (-0.68,\H-0.32)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$h$};
+
+  % Beschriftungen
+  \node[font=\scriptsize, above right=-1pt] at (S) {$S$};
+  \node[font=\scriptsize, below left=-1pt] at (0.48,-0.20) {$r$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.32,\H/3-0.25) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.05]
+  % Right triangular prism divided by altitude plane
+  \coordinate (A) at (0, 0);        % front-left bottom
+  \coordinate (B) at (3.2, -0.35);  % front-right bottom
+  \coordinate (C) at (1.25, 0.72);  % back bottom
+  \coordinate (F) at (0.8, -0.09);  % foot of altitude on A--B
+
+  \def\h{2.55}
+  \coordinate (A1) at (0, \h);
+  \coordinate (B1) at (3.2, \h-0.35);
+  \coordinate (C1) at (1.25, \h+0.72);
+  \coordinate (F1) at (0.8, \h-0.09);
+
+  % Hatched altitude plane F--C--C1--F1
+  \fill[pattern=north west lines, pattern color=black!75] (F) -- (C) -- (C1) -- (F1) -- cycle;
+
+  % Hidden bottom edges
+  \draw[lehrgang thick, dashed] (A) -- (C) -- (B);
+
+  % Visible prism edges
+  \draw[lehrgang thick] (A) -- (B) -- (B1) -- (A1) -- cycle;
+  \draw[lehrgang thick] (A1) -- (C1) -- (B1);
+  \draw[lehrgang thick] (C) -- (C1);
+  \draw[lehrgang thick] (F) -- (F1);
+  \draw[lehrgang thick] (F) -- (C);
+  \draw[lehrgang thick] (F1) -- (C1);
+
+  % Right-angle mark on top face at F1
+  \draw[lehrgang line] ($(F1)+(-0.26,0.03)$) to[bend left=40] ($(F1)+(0.12,0.22)$);
+  \fill ($(F1)+(-0.08,0.11)$) circle (0.7pt);
+
+  % Height line h with open dots
+  \coordinate (Hbot) at (1.45, 0.25);
+  \coordinate (Htop) at (1.45, \h+0.25);
+  \draw[lehrgang line] (Hbot) -- node[right, font=\footnotesize] {$h$} (Htop);
+  \node[lehrgang openpt] at (Hbot) {};
+  \node[lehrgang openpt] at (Htop) {};
+
+  % Labels V1, V2, A1, A2
+  \node[font=\footnotesize] at (0.38, 1.45) {$V_1$};
+  \node[font=\footnotesize] at (2.25, 1.45) {$V_2$};
+  \node[font=\footnotesize] at (0.58, 0.16) {$A_1$};
+  \node[font=\footnotesize] at (1.85, -0.02) {$A_2$};
+\end{tikzpicture}
+\end{document}

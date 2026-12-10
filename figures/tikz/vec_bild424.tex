@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.9]
+  % --- Linke Ansicht (Giebelansicht) ---
+  % Hausbreite 9,6 m -> 3.2 cm, Dachhoehe 3,8 m -> 1.27 cm
+  \def\W{3.2}
+  \def\H{1.27}
+
+  % Hauswaende
+  \draw[lehrgang thick] (0, -1.1) -- (0, 0);
+  \draw[lehrgang thick] (\W, -1.1) -- (\W, 0);
+  % Dachdreieck mit leichtem Ueberstand
+  \draw[lehrgang thick] (-0.22, 0) -- (\W+0.22, 0) -- (\W/2, \H) -- cycle;
+
+  % Dachgaube links (waagerechter First bis zur Dachflaeche)
+  % Dachflaeche links: y = H * (x + 0.22) / (W/2 + 0.22)
+  \draw[lehrgang thick] (0.12, 0.24) -- (0.12, 0.72) -- (0.88, 0.72);
+
+  % Mass 9,6 m unten
+  \draw[lehrgang dim] (0, -0.72) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$9{,}6\,\text{m}$} (\W, -0.72);
+
+  % Mass 3,8 m Dachhoehe
+  \draw[lehrgang line] (\W/2, \H) -- (\W/2+0.75, \H);
+  \draw[lehrgang dim] (\W/2+0.55, 0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$3{,}8\,\text{m}$} (\W/2+0.55, \H);
+
+  % --- Rechte Ansicht (Vorderansicht mit halbkreisfoermiger Gaube) ---
+  \begin{scope}[xshift=4.3cm]
+    % Hauswand links und Dachflaeche
+    \draw[lehrgang thick] (0, -1.1) -- (0, 0);
+    \draw[lehrgang thick] (-0.15, 0) -- (1.45, 0);
+    \draw[lehrgang thick] (-0.15, 0) -- (0.18, \H) -- (1.45, \H);
+
+    % Halbkreisfoermige Gaube (Radius 0,4 m -> 0.48 cm)
+    \def\rg{0.48}
+    \coordinate (Gc) at (0.82, 0.24);
+    \draw[lehrgang thick] ($(Gc)+(-\rg, 0)$) -- ($(Gc)+(\rg, 0)$) arc (0:180:\rg);
+
+    % Mittellinie (Strichpunkt)
+    \draw[lehrgang dashdot] (0.82, -0.10) -- (0.82, 0.92);
+
+    % Radiuspfeil 0,4 m
+    \draw[lehrgang line] (Gc) -- ($(Gc)+(45:\rg)$);
+    \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Gc)+(45:\rg+0.42)$) -- ($(Gc)+(45:\rg)$);
+    \node[font=\scriptsize, rotate=45, right=1pt] at ($(Gc)+(45:\rg+0.02)$) {$0{,}4\,\text{m}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

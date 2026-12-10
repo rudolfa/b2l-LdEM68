@@ -1,0 +1,81 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Bottom rectangle A1
+  \coordinate (B1) at (0.00,0.78);  % front-left
+  \coordinate (B2) at (1.38,0.00);  % front-bottom
+  \coordinate (B3) at (3.95,1.02);  % front-right
+  \coordinate (B4) at (2.57,1.80);  % back
+
+  % Top rectangle A2
+  \coordinate (T1) at (0.95,2.08);  % front-left
+  \coordinate (T2) at (1.22,1.92);  % front-bottom
+  \coordinate (T3) at (3.05,2.65);  % front-right
+  \coordinate (T4) at (2.78,2.81);  % back
+
+  % Wedge ridge above A2
+  \coordinate (R1) at (1.18,2.42);
+  \coordinate (R2) at (2.82,3.08);
+
+  % Mid-section Am (midpoints of lateral edges)
+  \coordinate (M1) at ($(B1)!0.5!(T1)$);
+  \coordinate (M2) at ($(B2)!0.5!(T2)$);
+  \coordinate (M3) at ($(B3)!0.5!(T3)$);
+  \coordinate (M4) at ($(B4)!0.5!(T4)$);
+
+  % Border-hatched mid-section
+  \begin{scope}
+    \clip (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+    \draw[pattern=north east lines, pattern color=black!75, draw=none]
+      (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+    \fill[white]
+      ($(M1)!0.22!(M3)$) -- ($(M2)!0.22!(M4)$) -- ($(M3)!0.22!(M1)$) -- ($(M4)!0.22!(M2)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (T4) -- (R2);
+
+  % Mid-section outline
+  \draw[lehrgang line] (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+
+  % Thin extension to ridge
+  \draw[lehrgang line] (T1) -- (R1) -- (T2);
+  \draw[lehrgang line] (T3) -- (R2);
+  \draw[lehrgang line] (R1) -- (R2);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- (T4) -- cycle;
+  \draw[lehrgang thick] (B1) -- (T1);
+  \draw[lehrgang thick] (B2) -- (T2);
+  \draw[lehrgang thick] (B3) -- (T3);
+
+  % Height h
+  \coordinate (Hbot) at (1.98,0.90);
+  \coordinate (Htop) at (1.98,2.36);
+  \draw[lehrgang line] (Hbot) -- (Htop);
+  \node[lehrgang openpt] at (Hbot) {};
+  \node[lehrgang openpt] at (Htop) {};
+  \node[font=\footnotesize] at (2.15,1.82) {$h$};
+
+  % Leader for c
+  \draw[lehrgang line] ($(T2)!0.25!(T3)$) -- ++(0,0.68) node[above, font=\footnotesize] {$c$};
+
+  % Labels
+  \node[font=\footnotesize] at (0.50,0.22) {$b$};
+  \node[font=\footnotesize] at (2.70,0.32) {$a$};
+  \node[font=\footnotesize] at (0.92,1.82) {$d$};
+  \node[font=\footnotesize] at (0.95,1.00) {$x$};
+  \node[font=\footnotesize] at (2.42,1.26) {$y$};
+  \node[font=\footnotesize] at (2.82,1.05) {$A_1$};
+  \node[font=\footnotesize] at (2.85,1.85) {$A_m$};
+  \node[font=\footnotesize] at (2.42,2.52) {$A_2$};
+\end{tikzpicture}
+\end{document}

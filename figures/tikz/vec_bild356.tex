@@ -1,0 +1,78 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, line join=round, line cap=round]
+  % Top portion of a cube with all 4 top corners beveled by equilateral triangles of side 20
+  % Isometric top corners:
+  % Front: F=(0, 0), Left: L=(-1.7, 0.95), Back: K=(0, 1.90), Right: R=(1.7, 0.95)
+  \coordinate (F) at (0, 0);
+  \coordinate (L) at (-1.7, 0.95);
+  \coordinate (K) at (0, 1.90);
+  \coordinate (R) at (1.7, 0.95);
+
+  % Vertical edges going down
+  \pgfmathsetmacro{\vlen}{2.3}
+  \pgfmathsetmacro{\t}{0.22} % bevel fraction
+
+  % Bevel points around F
+  \coordinate (FL) at ($(F)!\t!(L)$);
+  \coordinate (FR) at ($(F)!\t!(R)$);
+  \coordinate (FD) at ($(F)+(0, -0.52)$);
+
+  % Bevel points around L
+  \coordinate (LF) at ($(L)!\t!(F)$);
+  \coordinate (LK) at ($(L)!\t!(K)$);
+  \coordinate (LD) at ($(L)+(0, -0.52)$);
+
+  % Bevel points around K
+  \coordinate (KL) at ($(K)!\t!(L)$);
+  \coordinate (KR) at ($(K)!\t!(R)$);
+
+  % Bevel points around R
+  \coordinate (RF) at ($(R)!\t!(F)$);
+  \coordinate (RK) at ($(R)!\t!(K)$);
+  \coordinate (RD) at ($(R)+(0, -0.52)$);
+
+  % Main cube top octagon and vertical edges
+  \draw[lehrgang thick] (FL) -- (LF) (LK) -- (KL) (KR) -- (RK) (RF) -- (FR);
+  \draw[lehrgang thick] (FD) -- (0, -\vlen);
+  \draw[lehrgang thick] (LD) -- (-1.7, 0.95-\vlen);
+  \draw[lehrgang thick] (RD) -- (1.7, 0.95-\vlen);
+
+  % Bevel triangles (thick)
+  \draw[lehrgang thick] (FL) -- (FR) -- (FD) -- cycle;
+  \draw[lehrgang thick] (LF) -- (LK) -- (LD) -- cycle;
+  \draw[lehrgang thick] (RF) -- (RK) -- (RD) -- cycle;
+  \draw[lehrgang thick] (KL) -- (KR);
+
+  % Original cube corners shown thinly inside bevels
+  \draw[lehrgang line] (FL) -- (F) -- (FR) (F) -- (FD);
+  \draw[lehrgang line] (LF) -- (L) -- (LK) (L) -- (LD);
+  \draw[lehrgang line] (RF) -- (R) -- (RK) (R) -- (RD);
+  \draw[lehrgang line] (KL) -- (K) -- (KR);
+
+  % Dimensions 20 on front bevel triangle
+  % Top edge FL--FR
+  \draw[lehrgang line] (FL) -- ++(0, 0.32);
+  \draw[lehrgang line] (FR) -- ++(0, 0.32);
+  \draw[lehrgang dim] ($(FL)+(0, 0.22)$) -- ($(FR)+(0, 0.22)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$20$};
+
+  % Left edge FL--FD
+  \draw[lehrgang line] (FL) -- ++(-0.30, -0.15);
+  \draw[lehrgang line] (FD) -- ++(-0.30, -0.15);
+  \draw[lehrgang dim] ($(FL)+(-0.22, -0.11)$) -- ($(FD)+(-0.22, -0.11)$)
+    node[midway, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$20$};
+
+  % Right edge FR--FD
+  \draw[lehrgang line] (FR) -- ++(0.30, -0.15);
+  \draw[lehrgang line] (FD) -- ++(0.30, -0.15);
+  \draw[lehrgang dim] ($(FR)+(0.22, -0.11)$) -- ($(FD)+(0.22, -0.11)$)
+    node[midway, fill=white, inner sep=0.8pt, sloped, font=\scriptsize] {$20$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 1. Guldinsche Regel am Kegelstumpf (Mantellinie s)
+  \def\rxB{1.45}
+  \def\ryB{0.52}
+  \def\rxT{1.00}
+  \def\ryT{0.36}
+  \def\H{2.6}
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-0.75) -- (0,\H+0.45);
+
+  % Deck- und Grundellipse
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\rxT, y radius=\ryT];
+  \draw[lehrgang thick] (-\rxB,0) arc[start angle=180, end angle=360, x radius=\rxB, y radius=\ryB];
+  \draw[lehrgang aux] (\rxB,0) arc[start angle=0, end angle=180, x radius=\rxB, y radius=\ryB];
+
+  % Mantellinien
+  \draw[lehrgang thick] (-\rxB,0) -- (-\rxT,\H);
+  \draw[lehrgang thick] (\rxB,0) -- (\rxT,\H);
+
+  % Erzeugende Mantellinie s (sehr dick)
+  \coordinate (O) at (0,0);
+  \coordinate (OT) at (0,\H);
+  \coordinate (T) at (0.62,\H-0.28);
+  \coordinate (B) at (0.90,-0.41);
+  \draw[line width=1.6pt] (T) -- (B);
+
+  % Radien r2, r_s, r1
+  \coordinate (M) at (0,0.5*\H);
+  \coordinate (S) at (0.76,0.5*\H-0.345);
+  \draw[lehrgang line] (OT) -- (T) node[midway, above right=-1pt, font=\scriptsize] {$r_2$};
+  \draw[lehrgang line] (M) -- (S) node[midway, above right=-1pt, font=\scriptsize] {$r_s$};
+  \draw[lehrgang line] (O) -- (B) node[midway, above right=-1pt, font=\scriptsize] {$r_1$};
+
+  % Schwerpunktkreis
+  \draw[lehrgang dashdot] (M) ellipse [x radius=1.225, y radius=0.44];
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.6pt] (-0.75,0.5*\H+0.35) -- (-0.42,0.5*\H+0.41);
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (OT) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (O) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Bemassungen s/2 und s/2 rechts
+  \draw[lehrgang line] (T) -- ($(T)+(0.95,0.42)$);
+  \draw[lehrgang line] (S) -- ($(S)+(0.95,0.42)$);
+  \draw[lehrgang line] (B) -- ($(B)+(0.95,0.42)$);
+  \draw[lehrgang dim] ($(T)+(0.82,0.36)$) -- ($(S)+(0.82,0.36)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$\frac{s}{2}$};
+  \draw[lehrgang dim] ($(S)+(0.82,0.36)$) -- ($(B)+(0.82,0.36)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$\frac{s}{2}$};
+
+  % Beschriftungen
+  \node[font=\scriptsize, below right=-1pt] at (S) {$S$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.52,0.5*\H-0.25) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

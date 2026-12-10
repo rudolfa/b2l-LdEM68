@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Niet: Gesamthoehe 84 -> 3.4, Schaft d=26 -> r=0.52, Kopf d=35 -> r=0.78
+  \def\rS{0.52}
+  \def\rK{0.78}
+  \def\yK{2.95}
+  \def\yTop{3.40}
+  % Kugelkalotte durch (-rK, yK), (0, yTop), (rK, yK):
+  % h = 0.45, R_arc = (rK^2 + h^2)/(2h) = (0.6084 + 0.2025)/0.9 = 0.901
+  % Mittelpunkt bei y = 3.40 - 0.901 = 2.499, Winkel asin(0.78/0.901) = 60.0 deg
+  \draw[lehrgang thick] (-\rS,0) -- (\rS,0) -- (\rS,\yK) -- (-\rS,\yK) -- cycle;
+  \draw[lehrgang thick] (-\rK,\yK) -- (\rK,\yK);
+  \draw[lehrgang thick] (\rK,\yK) arc[start angle=30, end angle=150, radius=0.901];
+
+  % Mittellinie
+  \draw[lehrgang dashdot] (0,-0.25) -- (0,\yTop+0.25);
+
+  % Radius 40
+  \draw[lehrgang line] (-0.2,2.499) -- (0.2,2.499);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0,2.499) -- ($(0,2.499)+(20:0.901)$);
+  \draw[lehrgang line] (\rK,\yK) arc[start angle=30, end angle=12, radius=0.901];
+  \node[font=\scriptsize, above] at (0.32,2.58) {$40$};
+
+  % Kopfdurchmesser 35
+  \draw[lehrgang line] (-\rK,\yK) -- (-\rK,3.95);
+  \draw[lehrgang line] (\rK,\yK) -- (\rK,3.95);
+  \draw[lehrgang dim] (-\rK,3.8) -- (\rK,3.8)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$35^\varnothing$};
+
+  % Gesamthoehe 84
+  \draw[lehrgang line] (0,\yTop) -- (1.75,\yTop);
+  \draw[lehrgang line] (\rS,0) -- (1.75,0);
+  \draw[lehrgang dim] (1.6,0) -- (1.6,\yTop)
+    node[midway, fill=white, inner sep=2pt, rotate=90, font=\scriptsize] {$84$};
+
+  % Schaftdurchmesser 26
+  \draw[lehrgang line] (-\rS,0) -- (-\rS,-0.6);
+  \draw[lehrgang line] (\rS,0) -- (\rS,-0.6);
+  \draw[lehrgang dim] (-\rS,-0.45) -- (\rS,-0.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$26^\varnothing$};
+\end{tikzpicture}
+\end{document}

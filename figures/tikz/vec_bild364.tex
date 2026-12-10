@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.65, line join=round, line cap=round]
+  % Square silo/hopper: upper square prism (4m x 5m) + lower square frustum (4m -> 2.8m, height 3m)
+  % Scale: 1m = 0.65 units -> 4m = 2.6, 2.8m = 1.82, 5m = 3.25, 3m = 1.95
+  % Use direct units (1m = 0.6):
+  \pgfmathsetmacro{\wTop}{1.20} % half of 4m
+  \pgfmathsetmacro{\wBot}{0.84} % half of 2.8m
+  \pgfmathsetmacro{\hBot}{1.80} % 3m
+  \pgfmathsetmacro{\hTop}{3.00} % 5m
+
+  % Centerline
+  \draw[lehrgang dashdot] (0, -0.55) -- (0, \hBot+\hTop+0.55);
+
+  % Lower frustum
+  \draw[lehrgang thick] (-\wBot, 0) -- (-\wTop, \hBot) -- (\wTop, \hBot) -- (\wBot, 0) -- cycle;
+  % Upper prism
+  \draw[lehrgang thick] (-\wTop, \hBot) rectangle (\wTop, \hBot+\hTop);
+
+  % Top width 4 m square
+  \draw[lehrgang line] (-\wTop, \hBot+\hTop) -- (-\wTop, \hBot+\hTop+0.85);
+  \draw[lehrgang line] (\wTop, \hBot+\hTop) -- (\wTop, \hBot+\hTop+0.85);
+  \draw[lehrgang dim] (-\wTop, \hBot+\hTop+0.60) -- (\wTop, \hBot+\hTop+0.60)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$4\,\mathrm{m}^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  % Bottom width 2,8 m square (arrows from outside)
+  \draw[lehrgang line] (-\wBot, 0) -- (-\wBot, -0.85);
+  \draw[lehrgang line] (\wBot, 0) -- (\wBot, -0.85);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-\wBot-0.65, -0.60) -- (-\wBot, -0.60);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\wBot+0.65, -0.60) -- (\wBot, -0.60);
+  \node[font=\footnotesize] at (0, -0.60) {$2,8\,\mathrm{m}^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  % Right heights: 5 m and 3 m
+  \draw[lehrgang line] (\wTop, \hBot+\hTop) -- (\wTop+1.0, \hBot+\hTop);
+  \draw[lehrgang line] (\wTop, \hBot) -- (\wTop+1.0, \hBot);
+  \draw[lehrgang line] (\wBot, 0) -- (\wTop+1.0, 0);
+
+  \draw[lehrgang dim] (\wTop+0.75, \hBot) -- (\wTop+0.75, \hBot+\hTop)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$5\,\mathrm{m}$};
+  \draw[lehrgang dim] (\wTop+0.75, 0) -- (\wTop+0.75, \hBot)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$3\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

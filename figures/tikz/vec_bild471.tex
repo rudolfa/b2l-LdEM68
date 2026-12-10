@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Biconcave lens: diameter 45, R = 60, centers at +-62 (scaled by 1/20)
+  \def\H{1.125}   % 45/2 / 20
+  \def\R{3.0}     % 60 / 20
+  \def\xc{3.1}    % 62 / 20
+  \pgfmathsetmacro{\ang}{asin(\H/\R)}
+  \pgfmathsetmacro{\xEdge}{\xc - \R*cos(\ang)}
+
+  % Axes
+  \draw[lehrgang dashdot] (-\xc-0.25,0) -- (\xc+0.25,0);
+  \draw[lehrgang dashdot] (0,-\H-0.75) -- (0,\H+0.35);
+
+  % Lens body (hatched)
+  \draw[lehrgang thick, lehrgang hatch]
+    (-\xEdge,\H) -- (\xEdge,\H)
+    arc[start angle=180-\ang, end angle=180+\ang, radius=\R]
+    -- (-\xEdge,-\H)
+    arc[start angle=-\ang, end angle=\ang, radius=\R] -- cycle;
+
+  % Vertical reference edges at +-xEdge
+  \draw[lehrgang line] (-\xEdge,-\H) -- (-\xEdge,\H);
+  \draw[lehrgang line] (\xEdge,-\H) -- (\xEdge,\H);
+
+  % Centers of curvature ticks
+  \draw[lehrgang line] (-\xc,-0.18) -- (-\xc,0.18);
+  \draw[lehrgang line] (\xc,-0.18) -- (\xc,0.18);
+
+  % Radius 60 arrows
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (-\xc,0) -- (-\xEdge,\H)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $60$};
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (\xc,0) -- (\xEdge,-\H)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $60$};
+
+  % Bottom dimensions 62 and 62
+  \draw[lehrgang aux] (-\xc,0) -- (-\xc,-\H-0.75);
+  \draw[lehrgang aux] (\xc,0) -- (\xc,-\H-0.75);
+  \draw[lehrgang dim] (-\xc,-\H-0.6) -- (0,-\H-0.6)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $62$};
+  \draw[lehrgang dim] (0,-\H-0.6) -- (\xc,-\H-0.6)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $62$};
+
+  % Diameter 45^\varnothing on right
+  \draw[lehrgang aux] (\xEdge,\H) -- (\xEdge+0.68,\H);
+  \draw[lehrgang aux] (\xEdge,-\H) -- (\xEdge+0.68,-\H);
+  \draw[lehrgang dim] (\xEdge+0.55,-\H) -- (\xEdge+0.55,\H)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $45^\varnothing$};
+
+  % Labels A pointing to concave surfaces
+  \draw[lehrgang line] (-0.18,0.52) -- (-0.68,0.68) node[left=1pt] {\scriptsize $A$};
+  \draw[lehrgang line] (0.18,0.52) -- (0.68,0.68) node[right=1pt] {\scriptsize $A$};
+\end{tikzpicture}
+\end{document}

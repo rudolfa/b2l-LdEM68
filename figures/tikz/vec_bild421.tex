@@ -1,0 +1,65 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Zylinderhuf mit schraffiertem rechtwinkligem Dreieck (r, h, Hypotenusenabschnitte p, q)
+  \coordinate (A) at (-1.40, 0.25);
+  \coordinate (B) at (0.85, -1.15);
+  \coordinate (F) at (-0.275, -0.45);
+  \coordinate (C) at (0.90, 0.15);
+  \coordinate (D) at (0.90, 2.65);
+
+  % Fusspunkt der Hoehe von C auf Hypotenuse FD
+  \coordinate (H) at ($(F)!(C)!(D)$);
+
+  % Schraffiertes Dreieck FCD
+  \fill[lehrgang hatch] (F) -- (C) -- (D) -- cycle;
+
+  % Grundkreis hinten (gestrichelt)
+  \draw[lehrgang aux, line width=0.75pt]
+    (A) .. controls (-0.60, 0.65) and (0.35, 0.50) .. (C)
+        .. controls (1.35, -0.05) and (1.52, -0.45) .. (1.48, -0.70);
+
+  % Vorderer Grundkreis rechts unten
+  \draw[lehrgang thick] (B) .. controls (1.28, -0.95) and (1.50, -0.70) .. (1.48, -0.45);
+
+  % Durchmesser AB
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Obere Ellipsenkurve A -> D -> rechts
+  \draw[lehrgang thick] (A) .. controls (-0.70, 1.85) and (0.20, 2.78) .. (D)
+    .. controls (1.55, 2.40) and (1.62, 1.35) .. (1.48, -0.45);
+  \draw[lehrgang thick] (B) -- (1.46, 0.95);
+
+  % Dreieck FCD und Hoehe CH
+  \draw[lehrgang thick] (F) -- (C) -- (D) -- cycle;
+  \draw[lehrgang thick] (C) -- (H);
+
+  % Rechter Winkel bei C (zwischen FC und CD)
+  \draw[lehrgang line] ($(C)!0.28cm!(F)$) arc (207:90:0.28);
+  \fill ($(C)+(148:0.14)$) circle (0.7pt);
+
+  % Rechter Winkel bei H (zwischen HD und HC)
+  \pgfmathsetmacro{\angHD}{atan2(2.65 - (-0.45), 0.90 - (-0.275))}
+  \pgfmathsetmacro{\angHC}{\angHD - 90}
+  \draw[lehrgang line] ($(H)+(\angHC:0.28)$) arc (\angHC:\angHD:0.28);
+  \fill ($(H)+(\angHC+45:0.14)$) circle (0.7pt);
+
+  % Geschweifte Klammern / Masslinien fuer p (F--H) und q (H--D)
+  \draw[lehrgang line] (F) -- ($(F)!0.42cm!90:(D)$);
+  \draw[lehrgang line] (H) -- ($(H)!0.42cm!90:(D)$);
+  \draw[lehrgang line] (D) -- ($(D)!0.42cm!-90:(F)$);
+
+  \draw[lehrgang dim] ($(F)!0.30cm!90:(D)$) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$p$} ($(H)!0.30cm!90:(D)$);
+  \draw[lehrgang dim] ($(H)!0.30cm!90:(D)$) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$q$} ($(D)!0.30cm!-90:(F)$);
+
+  % Beschriftungen r und h
+  \node[font=\footnotesize, below right=1pt] at ($(F)!0.5!(C)$) {$r$};
+  \node[font=\footnotesize, right=2pt] at ($(C)!0.5!(D)$) {$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.55, line join=round, line cap=round]
+  % Stepped square-tapered punch (two stacked square frustums)
+  % Scaled by 1/15:
+  % Lower frustum: y from 0 to 4.0 (60), bottom width 1.2 (18), top width 1.67 (25)
+  % Upper frustum: y from 4.0 to 8.0 (60), bottom width 2.0 (30), top width 3.0 (45)
+  \pgfmathsetmacro{\wBot}{0.60}
+  \pgfmathsetmacro{\wMidA}{0.83}
+  \pgfmathsetmacro{\wMidB}{1.00}
+  \pgfmathsetmacro{\wTop}{1.50}
+
+  % Centerline
+  \draw[lehrgang dashdot] (0, -0.8) -- (0, 8.6);
+
+  % Upper frustum
+  \draw[lehrgang thick] (-\wMidB, 4.0) -- (-\wTop, 8.0) -- (\wTop, 8.0) -- (\wMidB, 4.0) -- cycle;
+  % Lower frustum
+  \draw[lehrgang thick] (-\wBot, 0.0) -- (-\wMidA, 4.0) -- (\wMidA, 4.0) -- (\wBot, 0.0) -- cycle;
+
+  % Top width 45 square
+  \draw[lehrgang line] (-\wTop, 8.0) -- (-\wTop, 9.0);
+  \draw[lehrgang line] (\wTop, 8.0) -- (\wTop, 9.0);
+  \draw[lehrgang dim] (-\wTop, 8.7) -- (\wTop, 8.7)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$45^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  % Middle widths 30 square and 25 square (dimensioned inside upper frustum)
+  \draw[lehrgang line] (-\wMidB, 4.0) -- (-\wMidB, 6.2);
+  \draw[lehrgang line] (\wMidB, 4.0) -- (\wMidB, 6.2);
+  \draw[lehrgang dim] (-\wMidB, 5.85) -- (\wMidB, 5.85)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$30^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  \draw[lehrgang line] (-\wMidA, 4.0) -- (-\wMidA, 5.15);
+  \draw[lehrgang line] (\wMidA, 4.0) -- (\wMidA, 5.15);
+  \draw[lehrgang dim] (-\wMidA, 4.85) -- (\wMidA, 4.85)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$25^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  % Bottom width 18 square (arrows from outside)
+  \draw[lehrgang line] (-\wBot, 0.0) -- (-\wBot, -0.85);
+  \draw[lehrgang line] (\wBot, 0.0) -- (\wBot, -0.85);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-\wBot-0.65, -0.55) -- (-\wBot, -0.55);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\wBot+0.65, -0.55) -- (\wBot, -0.55);
+  \node[below, font=\footnotesize] at (0, -0.55) {$18^{\mbox{\tikz[baseline=-0.1ex]\draw[line width=0.45pt](0,0)rectangle(0.65ex,0.65ex);}}$};
+
+  % Right heights: 60 and 60
+  \draw[lehrgang line] (\wTop, 8.0) -- (2.6, 8.0);
+  \draw[lehrgang line] (\wMidB, 4.0) -- (2.6, 4.0);
+  \draw[lehrgang line] (\wBot, 0.0) -- (2.6, 0.0);
+
+  \draw[lehrgang dim] (2.35, 4.0) -- (2.35, 8.0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$60$};
+  \draw[lehrgang dim] (2.35, 0.0) -- (2.35, 4.0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$60$};
+\end{tikzpicture}
+\end{document}

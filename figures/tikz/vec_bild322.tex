@@ -1,0 +1,92 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.15]
+  % Isometric cube: edge length s = 2.0, angles 30 deg
+  \def\s{2.0}
+  \pgfmathsetmacro{\dx}{\s*cos(30)}
+  \pgfmathsetmacro{\dy}{\s*sin(30)}
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (\dx, \dy);
+  \coordinate (L) at (-\dx, \dy);
+  \coordinate (D) at (0, \s);
+  \coordinate (C) at (\dx, \s+\dy);
+  \coordinate (TL) at (-\dx, \s+\dy);
+  \coordinate (T) at (0, \s+2*\dy);
+
+  % Cube visible edges
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (T) -- (TL) -- (L) -- cycle;
+  \draw[lehrgang thick] (A) -- (D) -- (C);
+  \draw[lehrgang thick] (D) -- (TL);
+
+  % Top face E1 diagonals and midlines
+  \coordinate (M1) at (0, \s+\dy);
+  \draw[lehrgang line] (TL) -- (C);
+  \draw[lehrgang line] (D) -- (T);
+  \draw[lehrgang line] ($(TL)!0.5!(D)$) -- ($(T)!0.5!(C)$);
+  \draw[lehrgang line] ($(TL)!0.5!(T)$) -- ($(D)!0.5!(C)$);
+  % Inscribed ellipse E1
+  \draw[lehrgang thick] (M1) ellipse [x radius=1.225, y radius=0.707];
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M1)+(0.28,0.22)$) {$E_1$};
+
+  % Left face E2 diagonals and midlines
+  \coordinate (M2) at (-0.5*\dx, 0.5*\s+0.5*\dy);
+  \draw[lehrgang line] (L) -- (D);
+  \draw[lehrgang line] (A) -- (TL);
+  \draw[lehrgang line] ($(L)!0.5!(TL)$) -- ($(A)!0.5!(D)$);
+  \draw[lehrgang line] ($(L)!0.5!(A)$) -- ($(TL)!0.5!(D)$);
+  % Inscribed ellipse E2 (major axis along A--TL, rotated 120 deg)
+  \draw[lehrgang thick, rotate around={120:(M2)}] (M2) ellipse [x radius=1.225, y radius=0.707];
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M2)+(-0.22,0.45)$) {$E_2$};
+
+  % Points E, F, G, H on E2 (intersections with diagonals)
+  \coordinate (Fpt) at ($(M2)!0.707!(TL)$);
+  \coordinate (Gpt) at ($(M2)!0.707!(A)$);
+  \coordinate (Ept) at ($(M2)!0.707!(D)$);
+  \coordinate (Hpt) at ($(M2)!0.707!(L)$);
+  \node[lehrgang openpt] at (Fpt) {}; \node[font=\scriptsize, below left=0pt and 0pt] at (Fpt) {$F$};
+  \node[lehrgang openpt] at (Gpt) {}; \node[font=\scriptsize, above left=0pt and 0pt] at (Gpt) {$G$};
+  \node[lehrgang openpt] at (Ept) {}; \node[font=\scriptsize, below=1pt] at (Ept) {$E$};
+  \node[lehrgang openpt] at (Hpt) {}; \node[font=\scriptsize, below right=0pt and 0pt] at (Hpt) {$H$};
+
+  % Right face E3 diagonals and midlines
+  \coordinate (M3) at (0.5*\dx, 0.5*\s+0.5*\dy);
+  \draw[lehrgang line] (A) -- (C);
+  \draw[lehrgang line] (B) -- (D);
+  \draw[lehrgang line] ($(A)!0.5!(D)$) -- ($(B)!0.5!(C)$);
+  \draw[lehrgang line] ($(A)!0.5!(B)$) -- ($(D)!0.5!(C)$);
+  % Inscribed ellipse E3 (major axis along A--C, rotated 60 deg)
+  \draw[lehrgang thick, rotate around={60:(M3)}] (M3) ellipse [x radius=1.225, y radius=0.707];
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M3)+(0.25,0.42)$) {$E_3$};
+
+  % Vertex open dots and labels
+  \node[lehrgang openpt] at (A) {}; \node[font=\footnotesize, below right=1pt and 0pt] at (A) {$A$};
+  \node[lehrgang openpt] at (B) {}; \node[font=\footnotesize, right=2pt] at (B) {$B$};
+  \node[lehrgang openpt] at (C) {}; \node[font=\footnotesize, above=2pt] at (C) {$C$};
+  \node[font=\footnotesize, below right=1pt and 1pt] at (D) {$D$};
+
+  % Horizontal reference line at A and angles alpha, beta
+  \draw[lehrgang line] (-1.35, 0) -- (1.35, 0);
+  \draw[lehrgang dim] (150:1.0) arc (150:180:1.0);
+  \node[font=\scriptsize] at (165:0.75) {$\alpha$};
+  \draw[lehrgang dim] (0:1.0) arc (0:30:1.0);
+  \node[font=\scriptsize] at (15:0.75) {$\beta$};
+
+  % Dimensions a, b, c
+  \draw[lehrgang line] (L) -- ++(0, -0.85);
+  \draw[lehrgang line] (A) -- ++(0, -0.85);
+  \draw[lehrgang line] (B) -- ++(0, -0.85);
+  \draw[lehrgang dim] ($(L)+(0,-0.65)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$a$} ($(A)+(0,-0.65)$);
+  \draw[lehrgang dim] ($(A)+(0,-0.65)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$b$} ($(B)+(0,-0.65)$);
+
+  \draw[lehrgang line] (B) -- ++(0.65, 0.375);
+  \draw[lehrgang line] (C) -- ++(0.65, 0.375);
+  \draw[lehrgang dim] ($(B)+(0.5,0.289)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$c$} ($(C)+(0.5,0.289)$);
+\end{tikzpicture}
+\end{document}

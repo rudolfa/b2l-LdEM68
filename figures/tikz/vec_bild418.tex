@@ -1,0 +1,70 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Zylinderhuf in Perspektive mit Zerlegung in Streifen m1, m2, m3
+  \coordinate (A) at (-1.55, 0.25);
+  \coordinate (B) at (1.05, -1.35);
+  \coordinate (F) at (-0.25, -0.55);
+  \coordinate (C) at (1.10, 0.15);
+  \coordinate (D) at (1.10, 1.85);
+
+  % Grundkreis-Halbkreis hinten (gestrichelt)
+  \draw[lehrgang aux, line width=0.75pt]
+    (A) .. controls (-0.65, 0.68) and (0.45, 0.55) .. (C)
+        .. controls (1.55, -0.10) and (1.75, -0.55) .. (1.68, -0.82);
+
+  % Sichtbarer vorderer Teil des Grundkreises rechts unten
+  \draw[lehrgang thick] (B) .. controls (1.48, -1.15) and (1.72, -0.82) .. (1.68, -0.55);
+
+  % Durchmesser AB (dick)
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Obere Ellipsenkurve A -> D -> B (dick)
+  \draw[lehrgang thick] (A) .. controls (-0.70, 1.25) and (0.35, 1.98) .. (D)
+    .. controls (1.75, 1.55) and (1.85, 0.65) .. (1.68, -0.55);
+  % Vordere Kante von B nach oben rechts (Mantellinie / Kontur)
+  \draw[lehrgang thick] (B) -- (1.66, 0.65);
+
+  % Radius FC = r und Hoehe CD = h
+  \draw[lehrgang line] (F) -- node[below right=0pt, font=\footnotesize] {$r$} (C);
+  \draw[lehrgang line] (C) -- node[right=1pt, font=\footnotesize] {$h$} (D);
+  \draw[lehrgang line] (F) -- (D);
+
+  % Rechter Winkel bei C
+  \draw[lehrgang line] ($(C)!0.32cm!(F)$) arc (208:90:0.32);
+  \fill ($(C)+(150:0.16)$) circle (0.8pt);
+
+  % Zwischenpunkte auf Grundkreis und Schnittkurve (m1, m2, m3)
+  \coordinate (P1b) at (0.05, 0.45);
+  \coordinate (P1t) at (0.05, 1.62);
+  \coordinate (P2b) at (-0.60, 0.48);
+  \coordinate (P2t) at (-0.60, 1.22);
+  \coordinate (P3b) at (-1.08, 0.40);
+  \coordinate (P3t) at (-1.08, 0.80);
+
+  \foreach \b/\t in {P1b/P1t, P2b/P2t, P3b/P3t} {
+    \draw[lehrgang line] (\b) -- (\t);
+    \draw[lehrgang line] (F) -- (\b);
+    \draw[lehrgang line] (F) -- (\t);
+    \node[lehrgang openpt, inner sep=1.0pt] at (\b) {};
+    \node[lehrgang openpt, inner sep=1.0pt] at (\t) {};
+  }
+
+  % Offene Punkte F, C, D
+  \foreach \p in {F, C, D} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Beschriftungen
+  \node[font=\footnotesize, below=2pt] at (F) {$F$};
+  \node[font=\footnotesize] at (0.52, 1.15) {$m_1$};
+  \node[font=\footnotesize] at (-0.28, 0.92) {$m_2$};
+  \node[font=\footnotesize] at (-0.82, 0.68) {$m_3$};
+\end{tikzpicture}
+\end{document}

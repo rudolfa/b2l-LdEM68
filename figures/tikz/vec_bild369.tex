@@ -1,0 +1,84 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.92]
+  % Top triangle A2: A, B, C
+  \coordinate (A) at (1.65,4.95);
+  \coordinate (B) at (0.40,4.02);
+  \coordinate (C) at (2.10,3.62);
+
+  % Bottom quad A1: G, H, F, D
+  \coordinate (G) at (0.00,0.72);
+  \coordinate (H) at (2.82,0.00);
+  \coordinate (F) at (3.48,1.82);
+  \coordinate (D) at (1.65,2.00);
+
+  % Midpoints for mid-section Am
+  \coordinate (Mbg) at ($(B)!0.5!(G)$);
+  \coordinate (K)   at ($(C)!0.5!(H)$);
+  \coordinate (L)   at ($(C)!0.5!(F)$);
+  \coordinate (Maf) at ($(A)!0.5!(F)$);
+  \coordinate (Mad) at ($(A)!0.5!(D)$);
+
+  % Interior point M on mid-section
+  \coordinate (M) at (1.30,2.80);
+
+  % Border-hatched mid-section polygon
+  \begin{scope}
+    \clip (Mbg) -- (K) -- (L) -- (Maf) -- (Mad) -- cycle;
+    \draw[pattern=north west lines, pattern color=black!75, draw=none]
+      (Mbg) -- (K) -- (L) -- (Maf) -- (Mad) -- cycle;
+    \fill[white]
+      ($(Mbg)!0.22!(M)$) -- ($(K)!0.22!(M)$) -- ($(L)!0.22!(M)$) -- ($(Maf)!0.22!(M)$) -- ($(Mad)!0.22!(M)$) -- cycle;
+  \end{scope}
+
+  % Hidden bottom and lateral edges
+  \draw[lehrgang aux] (G) -- (D) -- (F);
+  \draw[lehrgang aux] (A) -- (D);
+
+  % Mid-section outline
+  \draw[lehrgang line] (Mbg) -- (K) -- (L) -- (Maf) -- (Mad) -- cycle;
+
+  % Rays from M to vertices
+  \draw[lehrgang line] (M) -- (A);
+  \draw[lehrgang line] (M) -- (B);
+  \draw[lehrgang line] (M) -- (C);
+  \draw[lehrgang line] (M) -- (G);
+  \draw[lehrgang line] (M) -- (H);
+  \draw[lehrgang line] (M) -- (F);
+  \draw[lehrgang line] (M) -- (D);
+  \draw[lehrgang line] (M) -- (K);
+  \draw[lehrgang line] (M) -- (L);
+
+  % Visible outer edges
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (G) -- (H) -- (F);
+  \draw[lehrgang thick] (B) -- (G);
+  \draw[lehrgang thick] (C) -- (H);
+  \draw[lehrgang thick] (C) -- (F);
+  \draw[lehrgang thick] (A) -- (F);
+
+  % Point M
+  \node[lehrgang openpt] at (M) {};
+
+  % Labels
+  \node[font=\scriptsize, above] at (A) {$A$};
+  \node[font=\scriptsize, left] at (B) {$B$};
+  \node[font=\scriptsize, above right] at (C) {$C$};
+  \node[font=\scriptsize, left] at (G) {$G$};
+  \node[font=\scriptsize, below] at (H) {$H$};
+  \node[font=\scriptsize, right] at (F) {$F$};
+  \node[font=\scriptsize, below] at (D) {$D$};
+  \node[font=\scriptsize, below left] at (K) {$K$};
+  \node[font=\scriptsize, below right] at (L) {$L$};
+  \node[font=\scriptsize, left] at ($(M)+(-0.08,-0.02)$) {$M$};
+  \node[font=\footnotesize] at (1.25,4.28) {$A_2$};
+  \node[font=\footnotesize] at (1.88,3.05) {$A_m$};
+  \node[font=\footnotesize] at (1.42,0.92) {$A_1$};
+\end{tikzpicture}
+\end{document}

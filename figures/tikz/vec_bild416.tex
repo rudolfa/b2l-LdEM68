@@ -1,0 +1,82 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Zylindertank unter 30 Grad geneigt: Laenge L = 3.34, Durchmesser D = 1.25
+  \def\ang{30}
+  \def\L{3.1}
+  \def\D{1.15}
+
+  \coordinate (B0) at (0, 0);
+  \coordinate (B1) at (\ang:\L);
+  \coordinate (T0) at (\ang+90:\D);
+  \coordinate (T1) at ($(B1)+(\ang+90:\D)$);
+
+  % Wasserspiegel waagerecht durch B1 (y = L*sin(30))
+  \pgfmathsetmacro{\yW}{\L*sin(\ang)}
+  % Schnittpunkt Wasserspiegel mit oberer Wand T0--T1:
+  % T0 = (-D*sin(30), D*cos(30)), Richtung (cos 30, sin 30)
+  % y = D*cos(30) + s*sin(30) = L*sin(30) => s = L - D*cot(30)
+  \pgfmathsetmacro{\sW}{\L - \D/tan(\ang)}
+  \coordinate (W0) at ($(T0)+(\ang:\sW)$);
+
+  % Wasserflaeche (gestrichelte waagerechte Linien geclippt auf Trapez B0-B1-W0-T0)
+  \begin{scope}
+    \clip (B0) -- (B1) -- (W0) -- (T0) -- cycle;
+    \foreach \y in {0.14, 0.28, 0.42, 0.56, 0.70, 0.84, 0.98, 1.12, 1.26, 1.40} {
+      \draw[line width=0.45pt, dash pattern=on 6pt off 3pt] (-1.0, \y) -- (3.0, \y);
+    }
+  \end{scope}
+
+  % Wasserspiegel-Linie und Dreieckssymbol
+  \draw[lehrgang thick] (W0) -- (B1);
+  \coordinate (Wmid) at ($(W0)!0.48!(B1)$);
+  \draw[lehrgang line] (Wmid) -- ++(-0.12, 0.18) -- ++(0.24, 0) -- cycle;
+
+  % Auflage / Fundament (schraffiert)
+  \coordinate (F1) at (-1.1, -0.15);
+  \coordinate (F2) at (-0.55, -0.15);
+  \coordinate (F3) at (-0.55, 0.35);
+  \coordinate (F4) at (-0.25, 0.35);
+  \coordinate (F5) at (3.35, \yW);
+  \coordinate (F6) at (3.35, -0.15);
+  \coordinate (F7) at (3.85, -0.15);
+
+  \fill[lehrgang hatch]
+    (F1) -- (F2) -- (F3) -- (F4) -- (B0) -- (B1) -- (F5) -- (F6) -- (F7)
+    -- ++(0, -0.18) -- (3.18, -0.33) -- (3.18, \yW-0.18) -- ($(B1)+(0,-0.18)$)
+    -- (0, -0.18) -- (-0.38, 0.18) -- (-0.42, 0.18) -- (-0.42, -0.33) -- (-1.1, -0.33) -- cycle;
+
+  \draw[lehrgang thick] (F1) -- (F2) -- (F3) -- (F4) -- (B0) -- (B1) -- (F5) -- (F6) -- (F7);
+
+  % Zylinder-Umriss (dick)
+  \draw[lehrgang thick] (B0) -- (B1) -- (T1) -- (T0) -- cycle;
+
+  % Waagerechte Hilfslinie und Winkel 30 Grad
+  \draw[lehrgang line] (B0) -- (2.8, 0);
+  \draw[lehrgang dim] (1.65, 0) arc (0:\ang:1.65);
+  \node[font=\footnotesize] at (1.98, 0.45) {$30^\circ$};
+
+  % Mass h entlang der oberen Wand von T0 bis W0
+  \draw[lehrgang line] (T0) -- ($(T0)+(\ang+90:0.45)$);
+  \draw[lehrgang line] (W0) -- ($(W0)+(\ang+90:0.45)$);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(T0)+(\ang+90:0.32)+(\ang:-0.45)$) -- ($(T0)+(\ang+90:0.32)$);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(W0)+(\ang+90:0.32)+(\ang:0.45)$) -- ($(W0)+(\ang+90:0.32)$);
+  \node[font=\footnotesize, sloped, above=1pt] at ($(T0)!0.5!(W0)+(\ang+90:0.15)$) {$h$};
+
+  % Mass 3,34 m entlang der oberen Wand
+  \draw[lehrgang line] (T0) -- ($(T0)+(\ang+90:0.95)$);
+  \draw[lehrgang line] (T1) -- ($(T1)+(\ang+90:0.95)$);
+  \draw[lehrgang dim] ($(T0)+(\ang+90:0.82)$) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$3{,}34\,\text{m}$} ($(T1)+(\ang+90:0.82)$);
+
+  % Mass 1,25 m am rechten Ende
+  \draw[lehrgang line] (B1) -- ($(B1)+(\ang:0.65)$);
+  \draw[lehrgang line] (T1) -- ($(T1)+(\ang:0.65)$);
+  \draw[lehrgang dim] ($(B1)+(\ang:0.52)$) -- node[fill=white, inner sep=1pt, font=\scriptsize, sloped] {$1{,}25\,\text{m}$} ($(T1)+(\ang:0.52)$);
+\end{tikzpicture}
+\end{document}

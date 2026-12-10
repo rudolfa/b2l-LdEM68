@@ -1,0 +1,72 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Cone base r1=1.55, ry1=0.55; Cylinder r2=0.82, ry2=0.30; Height H=3.6
+  % Intersection height x = H*(1 - r2/r1) = 3.6*(1 - 0.82/1.55) = 1.695
+  \def\rone{1.55}
+  \def\ryone{0.55}
+  \def\rtwo{0.82}
+  \def\rytwo{0.30}
+  \def\H{3.6}
+  \def\hx{1.70}
+
+  % Hatched annulus at bottom (front solid, back dashed)
+  \begin{scope}
+    \clip (-\rone,0) arc[start angle=180, end angle=360, x radius=\rone, y radius=\ryone]
+          -- (\rone,0) arc[start angle=0, end angle=180, x radius=\rone, y radius=\ryone] -- cycle;
+    \fill[pattern=north west lines, pattern color=black!75] (-\rone,-\ryone) rectangle (\rone,\ryone);
+    \fill[white] (0,0) ellipse[x radius=\rtwo, y radius=\rytwo];
+  \end{scope}
+
+  % Base ellipses
+  \draw[lehrgang thick] (-\rone,0) arc[start angle=180, end angle=360, x radius=\rone, y radius=\ryone];
+  \draw[lehrgang thick, densely dashed] (\rone,0) arc[start angle=0, end angle=180, x radius=\rone, y radius=\ryone];
+  \draw[lehrgang thick] (0,0) ellipse[x radius=\rtwo, y radius=\rytwo];
+
+  % Cylinder vertical walls
+  \draw[lehrgang thick] (-\rtwo,0) -- (-\rtwo,\H);
+  \draw[lehrgang thick] (\rtwo,0) -- (\rtwo,\H);
+
+  % Top ellipse of cylinder
+  \draw[lehrgang thick] (0,\H) ellipse[x radius=\rtwo, y radius=\rytwo];
+
+  % Intersection ellipse
+  \draw[lehrgang thick] (0,\hx) ellipse[x radius=\rtwo, y radius=\rytwo];
+
+  % Cone slant edges (from bottom outer to top center)
+  \draw[lehrgang thick] (-\rone,0) -- (0,\H) -- (\rone,0);
+
+  % Central axis
+  \draw[lehrgang line] (0,0) -- (0,\H);
+
+  % Dimension h (left of axis)
+  \draw[lehrgang line] (0,0) -- (-0.32,0);
+  \draw[lehrgang line] (0,\H) -- (-0.32,\H);
+  \draw[lehrgang dim] (-0.22,0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$h$} (-0.22,\H);
+
+  % Dimensions x and h-x (right of axis)
+  \draw[lehrgang line] (0,0) -- (0.32,0);
+  \draw[lehrgang line] (0,\hx) -- (0.32,\hx);
+  \draw[lehrgang line] (0,\H) -- (0.32,\H);
+  \draw[lehrgang dim] (0.22,0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$x$} (0.22,\hx);
+  \draw[lehrgang dim] (0.22,\hx) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$h-x$} (0.22,\H);
+
+  % Radius arrows r1 and r2
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (0,0) -- (-1.05,-0.40);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-0.42,-0.16) {$r_1$};
+
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (0,\hx) -- (-0.52,\hx+0.23);
+  \node[font=\scriptsize, below left=-1pt and 1pt] at (-0.25,\hx+0.12) {$r_2$};
+
+  % Open points
+  \node[lehrgang openpt] at (0,0) {};
+  \node[lehrgang openpt] at (0,\hx) {};
+  \node[lehrgang openpt] at (0,\H) {};
+\end{tikzpicture}
+\end{document}

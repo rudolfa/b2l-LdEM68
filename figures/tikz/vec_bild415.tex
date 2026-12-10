@@ -1,0 +1,69 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Massstab: 80 -> 2.4 cm, 24 -> 0.72 cm (r_out = 0.36), 18 -> 0.54 cm (r_in = 0.27)
+  % Referenzpunkt unten rechts = (2.4, 0)
+  \def\L{2.4}
+  \def\ro{0.38}
+  \def\ri{0.26}
+
+  % Koordinaten der Ecken (Achsen bei x=0 und y=L)
+  % Linker vertikaler Schenkel: x in [-ro, ro], y in [0, L+ro]
+  % Oberer horizontaler Schenkel: x in [-ro, L], y in [L-ro, L+ro]
+
+  % Schraffierte Rohrwaende (linke Wand, obere Wand, innere vertikale Wand, innere horizontale Wand)
+  \fill[lehrgang hatch] (-\ro, 0) -- (-\ro, \L+\ro) -- (-\ri, \L+\ri) -- (-\ri, 0) -- cycle;
+  \fill[lehrgang hatch] (-\ro, \L+\ro) -- (\L, \L+\ro) -- (\L, \L+\ri) -- (-\ri, \L+\ri) -- cycle;
+  \fill[lehrgang hatch] (\ri, 0) -- (\ri, \L-\ri) -- (\ro, \L-\ro) -- (\ro, 0) -- cycle;
+  \fill[lehrgang hatch] (\ri, \L-\ri) -- (\L, \L-\ri) -- (\L, \L-\ro) -- (\ro, \L-\ro) -- cycle;
+
+  % Umrisslinien (dick)
+  \draw[lehrgang thick] (-\ro, 0) -- (-\ro, \L+\ro) -- (\L, \L+\ro) -- (\L, \L-\ro) -- (\ro, \L-\ro) -- (\ro, 0) -- cycle;
+  \draw[lehrgang thick] (-\ri, 0) -- (-\ri, \L+\ri) -- (\L, \L+\ri);
+  \draw[lehrgang thick] (\ri, 0) -- (\ri, \L-\ri) -- (\L, \L-\ri);
+  % Gehrungslinie 45 Grad
+  \draw[lehrgang thick] (-\ro, \L+\ro) -- (\ro, \L-\ro);
+
+  % Gestrichelte Boegen (alternativer gekruemmter Kruemmer, Zentrum bei (L, 0))
+  \draw[lehrgang aux, line width=0.65pt] (\L, \L+\ri) arc (90:180:\L+\ri);
+  \draw[lehrgang aux, line width=0.65pt] (\L, \L+\ro) arc (90:180:\L+\ro);
+  \draw[lehrgang aux, line width=0.65pt] (\L, \L-\ri) arc (90:180:\L-\ri);
+  \draw[lehrgang aux, line width=0.65pt] (\L, \L-\ro) arc (90:180:\L-\ro);
+
+  % Mittellinien (Strichpunkt)
+  \draw[lehrgang dashdot] (0, -0.25) -- (0, \L);
+  \draw[lehrgang dashdot] (0, \L) -- (\L+0.5, \L);
+
+  % Hilfslinien zum Referenzpunkt (L, 0)
+  \draw[lehrgang line] (\ro, 0) -- (\L, 0) -- (\L, \L-\ro);
+  \fill (\L, 0) circle (1.4pt);
+
+  % Mass 80 unten
+  \draw[lehrgang line] (0, 0) -- (0, -0.58);
+  \draw[lehrgang line] (\L, 0) -- (\L, -0.58);
+  \draw[lehrgang dim] (0, -0.42) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$80$} (\L, -0.42);
+
+  % Mass 80 rechts
+  \draw[lehrgang line] (\L, 0) -- (\L+1.15, 0);
+  \draw[lehrgang line] (\L+0.5, \L) -- (\L+1.15, \L);
+  \draw[lehrgang dim] (\L+1.0, 0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$80$} (\L+1.0, \L);
+
+  % Mass 18 Durchmesser (innen)
+  \draw[lehrgang line] (\L, \L+\ri) -- (\L+0.42, \L+\ri);
+  \draw[lehrgang line] (\L, \L-\ri) -- (\L+0.42, \L-\ri);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\L+0.3, \L+\ri+0.32) -- (\L+0.3, \L+\ri);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\L+0.3, \L-\ri-0.32) -- (\L+0.3, \L-\ri);
+  \node[font=\scriptsize, rotate=90, fill=white, inner sep=0.5pt] at (\L+0.3, \L) {$18\,\varnothing$};
+
+  % Mass 24 Durchmesser (aussen)
+  \draw[lehrgang line] (\L, \L+\ro) -- (\L+0.82, \L+\ro);
+  \draw[lehrgang line] (\L, \L-\ro) -- (\L+0.82, \L-\ro);
+  \draw[lehrgang dim] (\L+0.68, \L-\ro) -- node[fill=white, inner sep=0.5pt, font=\scriptsize, rotate=90] {$24\,\varnothing$} (\L+0.68, \L+\ro);
+\end{tikzpicture}
+\end{document}

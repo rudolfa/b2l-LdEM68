@@ -1,0 +1,72 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.82, line join=round, line cap=round]
+  % Reusable vertex offsets for prism ABC-DGF
+  % Bottom: D=(0,0), F=(1.8,0.55), G=(0.7,1.15)
+  % Top (shift +2.5 in y): B=(0,2.5), C=(1.8,3.05), A=(0.7,3.65)
+  \newcommand{\prismverts}[1]{% x-offset
+    \coordinate (D) at (#1+0.0, 0.0);
+    \coordinate (F) at (#1+1.8, 0.55);
+    \coordinate (G) at (#1+0.7, 1.15);
+    \coordinate (B) at (#1+0.0, 2.5);
+    \coordinate (C) at (#1+1.8, 3.05);
+    \coordinate (A) at (#1+0.7, 3.65);
+  }
+
+  % 1) Full prism ABC-DGF
+  \prismverts{0}
+  \draw[lehrgang thick] (D) -- (F) -- (C) -- (B) -- (D);
+  \draw[lehrgang thick] (B) -- (A) -- (C);
+  \draw[lehrgang aux, line width=0.65pt] (D) -- (G) -- (F) (G) -- (A);
+  % Cutting diagonals
+  \draw[lehrgang line] (A) -- (D) (A) -- (F) (B) -- (F);
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[left, font=\footnotesize]  at (B) {$B$};
+  \node[right, font=\footnotesize] at (C) {$C$};
+  \node[below, font=\footnotesize] at (D) {$D$};
+  \node[below right, font=\footnotesize] at (F) {$F$};
+  \node[left, font=\footnotesize]  at (G) {$G$};
+
+  % 2) Tetrahedron 1 (V1): ABDF
+  \prismverts{2.35}
+  \draw[lehrgang thick] (D) -- (F) (B) -- (D) (B) -- (A);
+  \draw[lehrgang line] (A) -- (F) (B) -- (F);
+  \draw[lehrgang aux, line width=0.65pt] (A) -- (D);
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[left, font=\footnotesize]  at (B) {$B$};
+  \node[below, font=\footnotesize] at (D) {$D$};
+  \node[below right, font=\footnotesize] at (F) {$F$};
+  \node[font=\footnotesize] at (2.35+0.72, 1.15) {$V_1$};
+  \node[circle, draw, inner sep=1pt, font=\scriptsize] at (2.35+0.62, 0.58) {$1$};
+
+  % 3) Tetrahedron 2 (V2): ADGF
+  \prismverts{4.45}
+  \draw[lehrgang thick] (D) -- (F);
+  \draw[lehrgang line] (A) -- (D) (A) -- (F);
+  \draw[lehrgang aux, line width=0.65pt] (D) -- (G) -- (F) (G) -- (A);
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[below, font=\footnotesize] at (D) {$D$};
+  \node[below right, font=\footnotesize] at (F) {$F$};
+  \node[above right, font=\footnotesize] at (G) {$G$};
+  \node[font=\footnotesize] at (4.45+1.05, 1.75) {$V_2$};
+  \node[circle, draw, inner sep=1pt, font=\scriptsize] at (4.45+0.78, 0.62) {$2$};
+
+  % 4) Tetrahedron 3 (V3): ABCF
+  \prismverts{6.25}
+  \draw[lehrgang thick] (B) -- (A) -- (C) -- (B) (C) -- (F);
+  \draw[lehrgang line] (B) -- (F);
+  \draw[lehrgang aux, line width=0.65pt] (A) -- (F);
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[left, font=\footnotesize]  at (B) {$B$};
+  \node[right, font=\footnotesize] at (C) {$C$};
+  \node[below right, font=\footnotesize] at (F) {$F$};
+  \node[font=\footnotesize] at (6.25+0.90, 2.05) {$V_3$};
+  \node[circle, draw, inner sep=1pt, font=\scriptsize] at (6.25+1.25, 1.55) {$3$};
+\end{tikzpicture}
+\end{document}

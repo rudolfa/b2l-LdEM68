@@ -1,0 +1,88 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(-0.866cm,-0.5cm)},
+  y={(0.866cm,-0.5cm)},
+  z={(0cm,1cm)},
+  scale=0.82
+]
+  \def\L{3.2}
+  \def\H{3.6}
+
+  % Plane borders
+  \draw[lehrgang thick] (0,0,0) -- (\L,0,0) -- (\L,0,\H) -- (0,0,\H) -- cycle;
+  \draw[lehrgang thick] (0,0,0) -- (0,\L,0) -- (0,\L,\H) -- (0,0,\H) -- cycle;
+  \draw[lehrgang thick] (0,0,0) -- (\L,0,0) -- (\L,\L,0) -- (0,\L,0) -- cycle;
+
+  % Plane labels
+  \node[font=\footnotesize] at (0.35,0,\H-0.25) {$E_1$};
+  \node[font=\footnotesize] at (0,0.35,\H-0.25) {$E_2$};
+  \node[font=\footnotesize] at (\L-0.35,0.4,0) {$E_3$};
+
+  % Rotated square prism vertices in (x,y)
+  % P1=(1.6,1.3), P2=(2.55,1.6), P3=(2.25,2.55), P4=(1.3,2.25)
+  \def\za{1.05} \def\zb{2.65}
+
+  % Projection A1 on E1 (y=0): x spans [1.3, 2.55], internal edges at 1.6 (hidden) and 2.25 (visible)
+  \draw[lehrgang thick] (1.3,0,\za) -- (2.55,0,\za) -- (2.55,0,\zb) -- (1.3,0,\zb) -- cycle;
+  \draw[lehrgang thick] (2.25,0,\za) -- (2.25,0,\zb);
+  \draw[lehrgang thick, dashed] (1.6,0,\za) -- (1.6,0,\zb);
+  \node[font=\footnotesize] at (1.92,0,1.85) {$A_1$};
+
+  % Projection A2 on E2 (x=0): y spans [1.3, 2.55], internal edges at 1.6 (visible) and 2.25 (hidden)
+  \draw[lehrgang thick] (0,1.3,\za) -- (0,2.55,\za) -- (0,2.55,\zb) -- (0,1.3,\zb) -- cycle;
+  \draw[lehrgang thick] (0,1.6,\za) -- (0,1.6,\zb);
+  \draw[lehrgang thick, dashed] (0,2.25,\za) -- (0,2.25,\zb);
+  \node[font=\footnotesize] at (0,1.92,1.85) {$A_2$};
+
+  % Projection A3 on E3 (z=0)
+  \draw[lehrgang thick] (1.6,1.3,0) -- (2.55,1.6,0) -- (2.25,2.55,0) -- (1.3,2.25,0) -- cycle;
+  \node[font=\footnotesize] at (1.92,1.92,0) {$A_3$};
+
+  % Projection lines on E1, E2, E3
+  \draw[lehrgang line] (0,0,\za) -- (1.3,0,\za) (0,0,\zb) -- (1.3,0,\zb);
+  \draw[lehrgang line] (0,0,\za) -- (0,1.3,\za) (0,0,\zb) -- (0,1.3,\zb);
+  \foreach \x in {1.3,1.6,2.25,2.55} {
+    \draw[lehrgang line] (\x,0,0) -- (\x,0,\za);
+  }
+  \foreach \y in {1.3,1.6,2.25,2.55} {
+    \draw[lehrgang line] (0,\y,0) -- (0,\y,\za);
+  }
+  \draw[lehrgang line] (1.6,0,0) -- (1.6,1.3,0) (2.55,0,0) -- (2.55,1.6,0) (2.25,0,0) -- (2.25,2.55,0) (1.3,0,0) -- (1.3,2.25,0);
+  \draw[lehrgang line] (0,1.3,0) -- (1.6,1.3,0) (0,1.6,0) -- (2.55,1.6,0) (0,2.55,0) -- (2.25,2.55,0) (0,2.25,0) -- (1.3,2.25,0);
+
+  % Space projection rays
+  \draw[lehrgang line] (1.6,0,\zb) -- (1.6,1.3,\zb) (2.55,0,\zb) -- (2.55,1.6,\zb) (2.25,0,\zb) -- (2.25,2.55,\zb) (1.3,0,\zb) -- (1.3,2.25,\zb);
+  \draw[lehrgang line] (0,1.3,\zb) -- (1.6,1.3,\zb) (0,1.6,\zb) -- (2.55,1.6,\zb) (0,2.55,\zb) -- (2.25,2.55,\zb) (0,2.25,\zb) -- (1.3,2.25,\zb);
+  \draw[lehrgang line] (2.55,0,\za) -- (2.55,1.6,\za) (0,2.55,\za) -- (2.25,2.55,\za);
+  \draw[lehrgang aux] (1.6,0,\za) -- (1.6,1.3,\za) (0,1.3,\za) -- (1.6,1.3,\za);
+  \draw[lehrgang line] (2.55,1.6,0) -- (2.55,1.6,\za) (2.25,2.55,0) -- (2.25,2.55,\za) (1.3,2.25,0) -- (1.3,2.25,\za);
+  \draw[lehrgang aux] (1.6,1.3,0) -- (1.6,1.3,\za);
+
+  % Prism in space
+  % Hidden edges
+  \draw[lehrgang thick, dashed] (1.6,1.3,\za) -- (1.6,1.3,\zb);
+  \draw[lehrgang thick, dashed] (1.6,1.3,\za) -- (2.55,1.6,\za);
+  \draw[lehrgang thick, dashed] (1.6,1.3,\za) -- (1.3,2.25,\za);
+  % Visible edges
+  \draw[lehrgang thick] (1.6,1.3,\zb) -- (2.55,1.6,\zb) -- (2.25,2.55,\zb) -- (1.3,2.25,\zb) -- cycle;
+  \draw[lehrgang thick] (2.55,1.6,\za) -- (2.25,2.55,\za) -- (1.3,2.25,\za);
+  \draw[lehrgang thick] (2.55,1.6,\za) -- (2.55,1.6,\zb) (2.25,2.55,\za) -- (2.25,2.55,\zb) (1.3,2.25,\za) -- (1.3,2.25,\zb);
+
+  % Open points at visible vertices
+  \foreach \p in {(1.6,1.3,\zb),(2.55,1.6,\zb),(2.25,2.55,\zb),(1.3,2.25,\zb),(2.55,1.6,\za),(2.25,2.55,\za),(1.3,2.25,\za)} {
+    \node[lehrgang openpt] at \p {};
+  }
+
+  % Dimension b on E3
+  \draw[lehrgang line] (2.55,1.6,0) -- (2.95,1.45,0);
+  \draw[lehrgang line] (2.25,2.55,0) -- (2.65,2.4,0);
+  \draw[lehrgang dim] (2.85,1.49,0) -- (2.55,2.44,0) node[midway, below=1pt, font=\footnotesize] {$b$};
+\end{tikzpicture}
+\end{document}

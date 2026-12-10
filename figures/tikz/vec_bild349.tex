@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Oblique triangular prism tilted up-right
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (2.2, -0.05);
+  \coordinate (C) at (1.05, 0.78);
+
+  % Shift vector (up-right): (1.50, 2.05)
+  \coordinate (S) at (1.50, 2.05);
+  \coordinate (A1) at ($(A)+(S)$);
+  \coordinate (B1) at ($(B)+(S)$);
+  \coordinate (C1) at ($(C)+(S)$);
+
+  % Base triangle
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang aux, line width=0.65pt] (A) -- (C) -- (B);
+
+  % Lateral edges
+  \draw[lehrgang thick] (A) -- (A1);
+  \draw[lehrgang thick] (B) -- (B1);
+  \draw[lehrgang aux, line width=0.65pt] (C) -- (C1);
+
+  % Top triangle
+  \draw[lehrgang thick] (A1) -- (B1) -- (C1) -- cycle;
+
+  % Midpoints of AC and A1C1 for slant line m and base altitude
+  \coordinate (M)  at ($(A)!0.5!(C)$);
+  \coordinate (M1) at ($(A1)!0.5!(C1)$);
+  \draw[lehrgang line] (M) -- (M1) node[midway, above left, font=\footnotesize] {$m$};
+  \draw[lehrgang line] (M) -- (B);
+
+  % Right-angle arc at M between MA and MB (base altitude)
+  \draw[lehrgang line] ($(M)+(-15:0.28)$) arc (-15:-140:0.28);
+  \fill ($(M)+(-80:0.14)$) circle (0.6pt);
+
+  % Angle 60 deg between M--M1 and M--B
+  \draw[lehrgang dim] ($(M)+(-18:0.55)$) arc (-18:54:0.55);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at ($(M)+(18:0.35)$) {$60^\circ$};
+
+  % Label a
+  \node[below, font=\footnotesize] at ($(A)!0.45!(B)$) {$a$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.25}
+  \def\ry{0.48}
+  \def\H{3.1}
+  \def\dH{0.92}
+
+  \coordinate (M1) at (0, 0);
+  \coordinate (M2) at (0, \H);
+
+  % Punkte auf Grundkreis (Winkel -150 und +30 fuer A und B)
+  \coordinate (A0) at ({-\rx*cos(30)}, {-\ry*sin(30)});
+  \coordinate (B0) at ({\rx*cos(30)}, {\ry*sin(30)});
+  % Punkte auf Schnittellipse
+  \coordinate (A) at ({-\rx*cos(30)}, {\H - \dH - \ry*sin(30)});
+  \coordinate (B) at ({\rx*cos(30)}, {\H + \dH + \ry*sin(30)});
+  \coordinate (C) at ({\rx*sin(30)}, {\H - \ry*cos(30)});
+  \coordinate (D) at ({-\rx*sin(30)}, {\H + \ry*cos(30)});
+
+  % Grundkreis (hinten gestrichelt, vorne durchgezogen)
+  \draw[lehrgang aux, line width=0.7pt] (\rx, 0) arc (0:180:\rx cm and \ry cm);
+  \draw[lehrgang thick] (-\rx, 0) arc (180:360:\rx cm and \ry cm);
+
+  % Waagerechter Hilfskreis in Hoehe M2
+  \draw[lehrgang line] (M2) ellipse (\rx cm and \ry cm);
+
+  % Mantellinien links und rechts (Umriss)
+  \draw[lehrgang thick] (-\rx, 0) -- (-\rx, {\H - \dH*cos(30)});
+  \draw[lehrgang thick] (\rx, 0) -- (\rx, {\H + \dH*cos(30)});
+
+  % Hilfslinien von A0->A und B0->B
+  \draw[lehrgang line] (A0) -- (A);
+  \draw[lehrgang line] (B0) -- (B);
+
+  % Achse M1 -- M2
+  \draw[lehrgang line] (M1) -- (M2);
+  \node[font=\footnotesize, right=1pt] at (0, 1.55) {$h$};
+
+  % Schnittellipse (parametrisch: x = rx*cos(t), y = H + dH*cos(t-30) + ry*sin(t))
+  \draw[lehrgang thick, smooth, variable=\t, domain=0:360, samples=90]
+    plot ({\rx*cos(\t)}, {\H + \dH*cos(\t-30) + \ry*sin(\t)});
+
+  % Hauptachse AB und Nebenachse CD
+  \draw[lehrgang line] (A) -- (B);
+  \draw[lehrgang line] (C) -- (D);
+
+  % Radius r
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.55pt]
+    (M1) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$r$} ({\rx*cos(-40)}, {\ry*sin(-40)});
+
+  % Mass h1 links
+  \draw[lehrgang line] (A0) -- (-1.85, {-\ry*sin(30)});
+  \draw[lehrgang line] (A) -- (-1.85, {\H - \dH - \ry*sin(30)});
+  \draw[lehrgang dim] (-1.75, {-\ry*sin(30)}) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$h_1$} (-1.75, {\H - \dH - \ry*sin(30)});
+
+  % Mass h2 rechts
+  \draw[lehrgang line] (B0) -- (1.85, {\ry*sin(30)});
+  \draw[lehrgang line] (B) -- (1.85, {\H + \dH + \ry*sin(30)});
+  \draw[lehrgang dim] (1.75, {\ry*sin(30)}) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$h_2$} (1.75, {\H + \dH + \ry*sin(30)});
+
+  % Mass 2a parallel zu AB
+  \coordinate (Aext) at ($(A)!0.42cm!90:(B)$);
+  \coordinate (Bext) at ($(B)!0.42cm!-90:(A)$);
+  \draw[lehrgang line] (A) -- ($(A)!0.50cm!90:(B)$);
+  \draw[lehrgang line] (B) -- ($(B)!0.50cm!-90:(A)$);
+  \draw[lehrgang dim] (Aext) -- node[fill=white, inner sep=1pt, font=\scriptsize, sloped] {$2a$} (Bext);
+
+  % Mass 2b parallel zu CD
+  \coordinate (Dext) at ($(D)!0.38cm!-90:(C)$);
+  \coordinate (Cext) at ($(C)!0.38cm!90:(D)$);
+  \draw[lehrgang line] (D) -- ($(D)!0.46cm!-90:(C)$);
+  \draw[lehrgang line] (C) -- ($(C)!0.46cm!90:(D)$);
+  \draw[lehrgang dim] (Dext) -- node[fill=white, inner sep=1pt, font=\scriptsize, sloped] {$2b$} (Cext);
+
+  % Offene Punkte
+  \foreach \p in {M1, M2, A, B, C, D, A0, B0} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Beschriftungen
+  \node[font=\footnotesize, left=2pt] at (M1) {$M_1$};
+  \node[font=\footnotesize, left=2pt] at (M2) {$M_2$};
+  \node[font=\footnotesize, above=2pt] at (A) {$A$};
+  \node[font=\footnotesize, above right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, below right=1pt] at (C) {$C$};
+  \node[font=\footnotesize, above left=1pt] at (D) {$D$};
+\end{tikzpicture}
+\end{document}

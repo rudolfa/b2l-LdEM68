@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.2}
+  \def\ry{0.46}
+  \coordinate (M) at (0,0);
+  \coordinate (S) at (\rx,2.85);
+
+  % Base ellipse
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Cone generators
+  \draw[lehrgang thick] (-\rx,0.08) -- (S) -- (\rx,0);
+
+  % Axis M-S
+  \draw[lehrgang line] (M) -- (S);
+  \draw[lehrgang line] ($(M)+(-0.18,0)$) -- (1.35,0);
+  \draw[lehrgang line] (1.28,0.08) -- (1.28,-0.08);
+  \node[lehrgang openpt] at (M) {};
+
+  % Labels
+  \node[font=\footnotesize, above=1pt] at (S) {$S$};
+  \node[font=\footnotesize, below=2pt] at (M) {$M$};
+
+  % Dimension h
+  \draw[lehrgang line] (S) -- ++(0.75,-0.45);
+  \draw[lehrgang line] (1.28,0) -- ++(0.68,-0.41);
+  \draw[lehrgang dim] ($(S)+(0.65,-0.39)$) -- ($(1.28,0)+(0.57,-0.34)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

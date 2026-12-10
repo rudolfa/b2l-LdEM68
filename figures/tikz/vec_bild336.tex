@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.05]
+  % Regular hexagonal prism
+  % Bottom vertices (P1..P6 counterclockwise starting from front-left)
+  \def\rx{1.65}
+  \def\ry{0.62}
+  \def\h{2.25}
+  \coordinate (P1) at (-0.5*\rx, -\ry);      % front-left bottom
+  \coordinate (P2) at (0.5*\rx, -\ry);       % front-right bottom
+  \coordinate (P3) at (\rx, 0);              % right bottom (B)
+  \coordinate (P4) at (0.5*\rx, \ry);        % back-right bottom
+  \coordinate (P5) at (-0.5*\rx, \ry);       % back-left bottom (A)
+  \coordinate (P6) at (-\rx, 0);             % left bottom
+
+  \coordinate (Q1) at (-0.5*\rx, \h-\ry);
+  \coordinate (Q2) at (0.5*\rx, \h-\ry);
+  \coordinate (Q3) at (\rx, \h);
+  \coordinate (Q4) at (0.5*\rx, \h+\ry);
+  \coordinate (Q5) at (-0.5*\rx, \h+\ry);
+  \coordinate (Q6) at (-\rx, \h);
+
+  % Hatched right triangles:
+  % Triangle 1 (d1): P1 -- P4 -- Q4
+  \fill[pattern=north east lines, pattern color=black!75] (P1) -- (P4) -- (Q4) -- cycle;
+  % Triangle 2 (d2): P3 -- P5 -- Q5
+  \fill[pattern=north west lines, pattern color=black!75] (P3) -- (P5) -- (Q5) -- cycle;
+
+  % Hidden bottom edges
+  \draw[lehrgang thick, dashed] (P6) -- (P5) -- (P4) -- (P3);
+
+  % Vertical back edges (part of the hatched triangles)
+  \draw[lehrgang thick] (P4) -- node[right, pos=0.5, font=\footnotesize, fill=white, inner sep=0.5pt] {$h$} (Q4);
+  \draw[lehrgang thick] (P5) -- (Q5);
+
+  % Space diagonals d1, d2 and base diagonals
+  \draw[lehrgang thick] (P1) -- (P4);
+  \draw[lehrgang thick] (P1) -- node[above left, pos=0.78, font=\footnotesize, fill=white, inner sep=0.5pt] {$d_1$} (Q4);
+  \draw[lehrgang thick] (P3) -- (P5);
+  \draw[lehrgang thick] (P3) -- node[above right, pos=0.78, font=\footnotesize, fill=white, inner sep=0.5pt] {$d_2$} (Q5);
+
+  % Visible prism edges
+  \draw[lehrgang thick] (P6) -- (P1) -- (P2) -- (P3);
+  \draw[lehrgang thick] (Q1) -- (Q2) -- (Q3) -- node[above right, font=\footnotesize] {$a$} (Q4) -- node[above, font=\footnotesize] {$a$} (Q5) -- node[above left, font=\footnotesize] {$a$} (Q6) -- cycle;
+  \draw[lehrgang thick] (P6) -- (Q6);
+  \draw[lehrgang thick] (P1) -- (Q1);
+  \draw[lehrgang thick] (P2) -- (Q2);
+  \draw[lehrgang thick] (P3) -- (Q3);
+
+  % Vertex labels A and B
+  \node[font=\footnotesize, left=1pt] at (P5) {$A$};
+  \node[font=\footnotesize, right=1pt] at (P3) {$B$};
+\end{tikzpicture}
+\end{document}

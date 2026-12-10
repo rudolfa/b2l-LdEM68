@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Kegelschnitt (Dreieck) mit angeklappter Mantelabwicklung (Kreissektor mit Winkel alpha)
+  \def\r{0.75}
+  \def\h{2.70}
+  \pgfmathsetmacro{\s}{sqrt(\r*\r + \h*\h)}
+  \pgfmathsetmacro{\angR}{atan2(-\h, \r)} % Winkel der rechten Mantellinie (~ -74.5 Grad)
+  \def\alphaDeg{85} % Sektorwinkel alpha
+
+  \coordinate (M) at (0, 0);
+  \coordinate (A) at (-\r, 0);
+  \coordinate (B) at (\r, 0);
+  \coordinate (S) at (0, \h);
+
+  % Achse (Strichpunkt)
+  \draw[lehrgang dashdot] (0, -0.3) -- (0, \h+0.35);
+  \node[font=\footnotesize, right=1pt] at (0, 1.15) {$h$};
+
+  % Kegeldreieck (dick)
+  \draw[lehrgang thick] (A) -- (B) -- (S) -- cycle;
+
+  % Kreissektor rechts an SB angeklappt
+  \draw[lehrgang thick] (S) -- (B) arc (\angR:\angR+\alphaDeg:\s) -- cycle;
+
+  % Winkel alpha bei S
+  \draw[lehrgang dim] ($(S)+(\angR:0.58)$) arc (\angR:\angR+\alphaDeg:0.58);
+  \node[font=\footnotesize] at ($(S)+(\angR+\alphaDeg/2:0.35)$) {$\alpha$};
+
+  % Rechter Winkel bei M (zwischen MA und MS)
+  \draw[lehrgang line] ($(M)+(180:0.28)$) arc (180:90:0.28);
+  \fill ($(M)+(135:0.14)$) circle (0.7pt);
+
+  % Mass r unten
+  \draw[lehrgang line] (A) -- (-\r, -0.52);
+  \draw[lehrgang line] (M) -- (0, -0.52);
+  \draw[lehrgang dim] (-\r, -0.38) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$r$} (0, -0.38);
+
+  % Offene Punkte A, M
+  \node[lehrgang openpt, inner sep=1.1pt] at (A) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+
+  % Beschriftungen
+  \node[font=\footnotesize, left=2pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (M) {$M$};
+  \node[font=\footnotesize, left=2pt] at (S) {$S$};
+  \node[font=\footnotesize, left=2pt] at ($(A)!0.5!(S)$) {$s$};
+\end{tikzpicture}
+\end{document}

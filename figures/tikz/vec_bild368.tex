@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Bottom triangle
+  \coordinate (B1) at (0,0.65);     % front-left
+  \coordinate (B2) at (2.85,0);     % front-right
+  \coordinate (B3) at (1.92,1.52);  % back
+
+  % Top triangle
+  \coordinate (T1) at (0.45,3.05);  % front-left
+  \coordinate (T2) at (2.42,2.52);  % front-right
+  \coordinate (T3) at (1.78,3.68);  % back
+
+  % Hatched border inside diagonal section triangle (B1)--(T2)--(T3)
+  \begin{scope}
+    \clip (B1) -- (T2) -- (T3) -- cycle;
+    \draw[pattern=north east lines, pattern color=black!75, draw=none]
+      (B1) -- (T2) -- (T3) -- cycle;
+    \fill[white]
+      ($(B1)!0.18!(T2)!0.18!(T3)$) -- ($(T2)!0.18!(T3)!0.18!(B1)$) -- ($(T3)!0.18!(B1)!0.18!(T2)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B3) -- (B2);
+  \draw[lehrgang aux] (B3) -- (T3);
+
+  % Visible frustum edges
+  \draw[lehrgang thick] (B1) -- (B2);
+  \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- cycle;
+  \draw[lehrgang thick] (B1) -- (T1);
+  \draw[lehrgang thick] (B2) -- (T2);
+
+  % Diagonal section edges
+  \draw[lehrgang thick] (B1) -- (T2);
+  \draw[lehrgang thick] (B1) -- (T3);
+
+  % Height h with open circles
+  \coordinate (Hbot) at (1.65,0.68);
+  \coordinate (Htop) at (1.65,3.05);
+  \draw[lehrgang line] (Hbot) -- (Htop);
+  \node[lehrgang openpt] at (Hbot) {};
+  \node[lehrgang openpt] at (Htop) {};
+  \node[font=\footnotesize] at (1.82,1.15) {$h$};
+
+  % Labels
+  \node[font=\footnotesize] at (1.20,0.18) {$a$};
+  \node[font=\footnotesize] at (0.90,3.52) {$b$};
+  \node[font=\footnotesize] at (1.35,2.22) {$A$};
+  \node[font=\footnotesize] at (2.25,1.72) {$V_1$};
+  \node[font=\footnotesize] at (0.62,2.28) {$V_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 2. Guldinsche Regel: Rotation einer Flaeche F um eine Achse
+  % Drehachse
+  \draw[lehrgang thick] (0,-1.45) -- (0,1.65);
+
+  % Obere kleine Ellipse (bei y = 0.75, rx = 0.65, ry = 0.30)
+  \draw[lehrgang thick] (0,0.75) ellipse [x radius=0.65, y radius=0.30];
+
+  % Aeussere Schalen-Ellipse (bei y = 0.20, rx = 2.0, ry = 0.90)
+  \draw[lehrgang thick] (0,0.20) ellipse [x radius=2.0, y radius=0.90];
+
+  % Untere Ellipse (bei y = -0.45, rx = 1.25, ry = 0.55)
+  \draw[lehrgang thick] (-1.25,-0.45) arc[start angle=180, end angle=360, x radius=1.25, y radius=0.55];
+  \draw[lehrgang aux] (1.25,-0.45) arc[start angle=0, end angle=180, x radius=1.25, y radius=0.55];
+
+  % Aeusserer Mantel links und rechts
+  \draw[lehrgang thick] (-1.92,-0.05) -- (-1.05,-0.82);
+  \draw[lehrgang thick] (1.92,-0.05) -- (1.05,-0.82);
+
+  % Schwerpunktkreis (dashdot) bei y = 0.0, rx = 1.20, ry = 0.52
+  \draw[lehrgang dashdot] (0,0) ellipse [x radius=1.20, y radius=0.52];
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, line width=0.65pt] (-1.05,0.25) -- (-0.82,0.38);
+
+  % Schraffiertes Dreieck F rechts vorne
+  \coordinate (A) at (0.45,0.52);
+  \coordinate (B) at (1.35,-0.52);
+  \coordinate (C) at (0.78,-0.92);
+  \fill[lehrgang hatch] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Verbindungslinien zur Achse
+  \draw[lehrgang line] (0,0.75) -- (A);
+  \draw[lehrgang line] (0,-0.45) -- (C);
+
+  % Schwerpunkt S und Radius r_s
+  \coordinate (S) at (0.86,-0.31);
+  \draw[lehrgang line] (0,0) -- (S) node[midway, below left=-1pt, font=\scriptsize] {$r_s$};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+  \node[font=\scriptsize, right=1pt] at (S) {$S$};
+
+  % Achsenpunkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,0.75) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,-0.45) {};
+
+  % Beschriftungen
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.65,-0.22) {$W = 2\pi r_s$};
+  \node[font=\small] at (1.12,-1.05) {$F$};
+\end{tikzpicture}
+\end{document}

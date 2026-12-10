@@ -1,0 +1,111 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+  % Coordinates for equilateral triangular prism + frustum (broken view)
+  % Bottom triangle
+  \coordinate (B1) at (0,0);        % front
+  \coordinate (B2) at (-0.95,0.65); % back-left
+  \coordinate (B3) at (1.35,0.50);  % back-right
+  \coordinate (BC) at (0.13,0.38);  % bottom centroid
+
+  % Middle triangle (base of frustum)
+  \coordinate (M1) at (0,2.85);
+  \coordinate (M2) at (-0.95,3.50);
+  \coordinate (M3) at (1.35,3.35);
+  \coordinate (MC) at (0.13,3.23);
+
+  % Top triangle (smaller)
+  \coordinate (T1) at (0.08,5.15);
+  \coordinate (T2) at (-0.30,5.42);
+  \coordinate (T3) at (0.62,5.35);
+  \coordinate (TC) at (0.13,5.31);
+
+  % Bottom part of broken prism
+  \coordinate (P1a) at (0,1.25);
+  \coordinate (P2a) at (-0.95,1.85);
+  \coordinate (P3a) at (1.35,1.75);
+
+  % Top part of broken prism
+  \coordinate (P1b) at (0,1.95);
+  \coordinate (P2b) at (-0.95,2.55);
+  \coordinate (P3b) at (1.35,2.45);
+
+  % Hidden back edges
+  \draw[lehrgang aux] (B2) -- (B3);
+  \draw[lehrgang aux] (M2) -- (M3);
+  \draw[lehrgang aux] (TC) -- (M2);
+  \draw[lehrgang aux] (TC) -- (M3);
+
+  % Bottom prism edges
+  \draw[lehrgang thick] (B2) -- (B1) -- (B3);
+  \draw[lehrgang thick] (B2) -- (P2a);
+  \draw[lehrgang thick] (B1) -- (P1a);
+  \draw[lehrgang thick] (B3) -- (P3a);
+
+  % Jagged break lines (lower)
+  \draw[lehrgang line] (P2a) -- (-0.65,1.72) -- (-0.45,1.52) -- (-0.20,1.42) -- (P1a)
+    -- (0.35,1.42) -- (0.65,1.58) -- (1.00,1.62) -- (P3a);
+  \draw[lehrgang line] (P2a) -- (-0.40,1.90) -- (0.15,1.84) -- (0.75,1.90) -- (P3a);
+
+  % Upper prism edges
+  \draw[lehrgang thick] (P2b) -- (M2);
+  \draw[lehrgang thick] (P1b) -- (M1);
+  \draw[lehrgang thick] (P3b) -- (M3);
+
+  % Jagged break lines (upper)
+  \draw[lehrgang line] (P2b) -- (-0.65,2.35) -- (-0.35,2.18) -- (P1b)
+    -- (0.38,2.10) -- (0.75,2.28) -- (1.05,2.35) -- (P3b);
+
+  % Middle triangle front edges
+  \draw[lehrgang thick] (M2) -- (M1) -- (M3);
+
+  % Frustum lateral edges and top triangle
+  \draw[lehrgang thick] (M2) -- (T2);
+  \draw[lehrgang thick] (M1) -- (T1);
+  \draw[lehrgang thick] (M3) -- (T3);
+  \draw[lehrgang thick] (T2) -- (T1) -- (T3) -- cycle;
+
+  % Vertical axis with open circles
+  \draw[lehrgang line] (BC) -- (TC);
+  \node[lehrgang openpt] at (BC) {};
+  \node[lehrgang openpt] at (MC) {};
+  \node[lehrgang openpt] at (TC) {};
+
+  % 60 degree angle arcs at bottom
+  \draw[lehrgang line] ($(B2)!0.42!(B1)$) to[bend right=20] ($(B2)!0.38!(B3)$);
+  \node[font=\scriptsize] at (-1.35,0.82) {$60^\circ$};
+  \draw[lehrgang line] ($(B3)!0.35!(B2)$) to[bend right=20] ($(B3)!0.38!(B1)$);
+  \node[font=\scriptsize] at (1.72,0.58) {$60^\circ$};
+
+  % 60 degree angle arcs at top
+  \node[font=\scriptsize] at (-0.82,5.38) {$60^\circ$};
+  \node[font=\scriptsize] at (1.10,5.38) {$60^\circ$};
+
+  % Top edge dimension: 5
+  \draw[line width=0.45pt] (T2) -- ++(0.32,0.35);
+  \draw[line width=0.45pt] (T3) -- ++(0.32,0.35);
+  \draw[lehrgang dim] ($(T2)+(0.22,0.24)$) -- ($(T3)+(0.22,0.24)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$5$};
+
+  % Bottom-left edge dimension: 20
+  \draw[line width=0.45pt] (B2) -- ++(-0.48,-0.22);
+  \draw[line width=0.45pt] (B1) -- ++(-0.48,-0.22);
+  \draw[lehrgang dim] ($(B2)+(-0.36,-0.16)$) -- ($(B1)+(-0.36,-0.16)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$20$};
+
+  % Right height dimensions: 55 and 65
+  \draw[line width=0.45pt] (TC) -- (2.25,5.08);
+  \draw[line width=0.45pt] (MC) -- (2.25,3.00);
+  \draw[line width=0.45pt] (BC) -- (2.25,0.15);
+  \draw[lehrgang dim] (2.05,3.02) -- (2.05,5.10)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$55$};
+  \draw[lehrgang dim] (2.05,0.17) -- (2.05,3.02)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$65$};
+\end{tikzpicture}
+\end{document}

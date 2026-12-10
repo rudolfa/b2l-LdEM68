@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.1}
+  \def\yB{0.92}
+  \pgfmathsetmacro{\rx}{sqrt(\R*\R - \yB*\yB)}
+  \def\ry{0.62}
+
+  \coordinate (M) at (0,0);
+  \coordinate (D) at (0,\R-0.22);
+  \coordinate (A) at (0,-\R+0.22);
+  \coordinate (B) at (0,\yB);
+  \coordinate (C) at ({\rx*cos(218)},{\yB+\ry*sin(218)});
+
+  % Outer sphere
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Cap base ellipse
+  \draw[lehrgang thick] (-\rx,\yB) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,\yB) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Vertical diameter AD and triangle ACD + altitude CB
+  \draw[lehrgang line] (A) -- (D);
+  \draw[lehrgang line] (D) -- (C) -- (A);
+  \draw[lehrgang line] (B) -- (C) node[midway, below right, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Right angle at B (between BD and BC)
+  \pic[draw, lehrgang line, angle radius=0.28cm] {angle=D--B--C};
+  \fill ($(B)+(-0.11,0.08)$) circle (0.5pt);
+
+  % Right angle at C (between CA and CD)
+  \pic[draw, lehrgang line, angle radius=0.28cm] {angle=A--C--D};
+  \fill ($(C)+(0.14,-0.02)$) circle (0.5pt);
+
+  % Dimensions h and 2r-h to the right
+  \draw[lehrgang aux] (D) -- (0.62,\R+0.05);
+  \draw[lehrgang aux] (B) -- (0.62,\yB+0.27);
+  \draw[lehrgang aux] (A) -- (0.62,-\R+0.49);
+
+  \draw[lehrgang dim] (0.55,\R+0.02) -- (0.55,\yB+0.24)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h$};
+  \draw[lehrgang dim] (0.55,\yB+0.24) -- (0.55,-\R+0.46)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $2r-h$};
+
+  % Points and labels
+  \node[lehrgang closedpt] at (M) {};
+  \node[lehrgang closedpt] at (A) {};
+  \node[below right=1pt] at (A) {\scriptsize $A$};
+  \node[lehrgang closedpt] at (B) {};
+  \node[below right=1pt] at (B) {\scriptsize $B$};
+  \node[lehrgang closedpt] at (C) {};
+  \node[below left=1pt] at (C) {\scriptsize $C$};
+  \node[lehrgang closedpt] at (D) {};
+  \node[below left=1pt] at (D) {\scriptsize $D$};
+\end{tikzpicture}
+\end{document}

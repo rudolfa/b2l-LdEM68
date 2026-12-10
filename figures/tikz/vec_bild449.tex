@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.025]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-18) -- (0,152);
+
+  % Outer crucible: inner bottom y=10 (dia 100 -> -50..50), inner top y=140 (dia 125 -> -62.5..62.5)
+  % Wall thickness ~10, bottom plate y=0..10
+  % Left & right walls + bottom plate (with center hole for pin dia 16 -> -8..8)
+  \fill[pattern=north east lines, pattern color=black!80]
+    (-60,0) -- (-72.5,140) -- (-62.5,140) -- (-50,10) -- (-8,10) -- (-8,0) -- cycle;
+  \fill[pattern=north east lines, pattern color=black!80]
+    (8,0) -- (8,10) -- (50,10) -- (62.5,140) -- (72.5,140) -- (60,0) -- cycle;
+
+  % Inner tapered core (hatched north west lines):
+  % Top y=140: dia 98 (-49..49), bottom y=10: dia 30 (-15..15), with bottom recess (-8..8, y=10..32)
+  \fill[pattern=north west lines, pattern color=black!80]
+    (-49,140) -- (49,140) -- (15,10) -- (8,10) -- (8,32) -- (-8,32) -- (-8,10) -- (-15,10) -- cycle;
+
+  % Outlines of crucible
+  \draw[lehrgang thick] (-60,0) -- (-72.5,140) -- (-62.5,140) -- (-50,10) -- (-8,10) -- (-8,0) -- cycle;
+  \draw[lehrgang thick] (8,0) -- (8,10) -- (50,10) -- (62.5,140) -- (72.5,140) -- (60,0) -- cycle;
+  \draw[lehrgang thick] (-62.5,140) -- (62.5,140);
+  \draw[lehrgang thick] (-8,0) -- (8,0);
+
+  % Outlines of inner core
+  \draw[lehrgang thick] (-49,140) -- (-15,10);
+  \draw[lehrgang thick] (49,140) -- (15,10);
+  \draw[lehrgang thick] (-8,10) -- (-8,32) -- (8,32) -- (8,10);
+
+  % Top dimensions: 98 and 125
+  \draw[lehrgang line] (-49,140) -- (-49,162);
+  \draw[lehrgang line] (49,140) -- (49,162);
+  \draw[lehrgang dim] (-49,154) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$98\,\varnothing$} (49,154);
+
+  \draw[lehrgang line] (-62.5,140) -- (-62.5,182);
+  \draw[lehrgang line] (62.5,140) -- (62.5,182);
+  \draw[lehrgang dim] (-62.5,174) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$125\,\varnothing$} (62.5,174);
+
+  % Bottom dimensions: 30 and 100
+  \draw[lehrgang line] (-15,10) -- (-15,-22);
+  \draw[lehrgang line] (15,10) -- (15,-22);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-32,-15) -- (-15,-15);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (32,-15) -- (15,-15);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0,-15) {$30\,\varnothing$};
+
+  \draw[lehrgang line] (-50,10) -- (-50,-38);
+  \draw[lehrgang line] (50,10) -- (50,-38);
+  \draw[lehrgang dim] (-50,-31) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$100\,\varnothing$} (50,-31);
+
+  % Right height dimension: h = 130
+  \draw[lehrgang line] (72.5,140) -- (98,140);
+  \draw[lehrgang line] (50,10) -- (98,10);
+  \draw[lehrgang dim] (90,10) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$h=130$} (90,140);
+\end{tikzpicture}
+\end{document}

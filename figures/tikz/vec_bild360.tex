@@ -1,0 +1,67 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, line join=round, line cap=round]
+  % Regular square frustum with base diagonal d, top diagonal f, altitude h to P
+  \coordinate (A) at (0, 0.90);
+  \coordinate (B) at (1.75, 0.0);
+  \coordinate (C) at (3.20, 0.68);
+  \coordinate (D) at (1.45, 1.58);
+  \coordinate (O) at (1.60, 0.79); % base center
+
+  % Top square (scale 0.5 around O, shifted up by 1.95)
+  \pgfmathsetmacro{\sc}{0.5}
+  \pgfmathsetmacro{\H}{1.95}
+  \coordinate (O2) at ($(O)+(0,\H)$);
+  \coordinate (A2) at ($(O2)+\sc*(A)-\sc*(O)$);
+  \coordinate (B2) at ($(O2)+\sc*(B)-\sc*(O)$);
+  \coordinate (C2) at ($(O2)+\sc*(C)-\sc*(O)$);
+  \coordinate (D2) at ($(O2)+\sc*(D)-\sc*(O)$);
+
+  % Projection P of A2 onto base diagonal AC
+  \coordinate (P) at ($(O)+\sc*(A)-\sc*(O)$);
+
+  % Base edges
+  \draw[lehrgang thick] (A) -- (B) -- (C);
+  \draw[lehrgang aux, line width=0.65pt] (A) -- (D) -- (C);
+
+  % Base diagonal d (AC)
+  \draw[lehrgang line] (A) -- (C);
+
+  % Lateral edges
+  \draw[lehrgang thick] (A) -- (A2) (B) -- (B2) (C) -- (C2);
+  \draw[lehrgang aux, line width=0.65pt] (D) -- (D2);
+
+  % Top square and top diagonal f (A2C2)
+  \draw[lehrgang thick] (A2) -- (B2) -- (C2) -- (D2) -- cycle;
+  \draw[lehrgang line] (A2) -- (C2);
+
+  % Vertical axis OO2 and altitude A2P
+  \draw[lehrgang line] (O) -- (O2);
+  \draw[lehrgang line] (A2) -- (P);
+
+  % Open circles at P, O, O2
+  \foreach \p in {P, O, O2} {
+    \draw[fill=white, line width=0.55pt] (\p) circle (1.3pt);
+  }
+
+  % Right-angle arc at P between PA and PA2
+  \draw[lehrgang line] ($(P)+(90:0.26)$) arc (90:176:0.26);
+  \fill ($(P)+(133:0.13)$) circle (0.55pt);
+
+  % Labels
+  \node[left, font=\footnotesize]  at (A) {$A$};
+  \node[above right, font=\footnotesize] at (P) {$P$};
+  \node[left, font=\footnotesize]  at ($(A)!0.52!(A2)$) {$k$};
+  \node[right, font=\footnotesize] at ($(P)!0.52!(A2)$) {$h$};
+  \node[below left, font=\footnotesize] at ($(A)!0.48!(B)$) {$a$};
+  \node[above right, font=\footnotesize] at ($(D2)!0.5!(C2)$) {$b$};
+  \node[above, font=\footnotesize] at ($(O)!0.42!(C)$) {$d$};
+  \node[below right, font=\footnotesize] at (O2) {$f$};
+\end{tikzpicture}
+\end{document}

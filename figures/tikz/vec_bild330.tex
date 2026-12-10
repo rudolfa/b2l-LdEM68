@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(-0.82cm,0.42cm)},
+  y={(0.65cm,0.52cm)},
+  z={(0cm,1.0cm)}
+]
+  \def\a{1.5}
+  \def\b{2.3}
+  \def\c{2.0}
+  \coordinate (O) at (0,0,0);
+  \coordinate (L) at (\b,0,0);
+  \coordinate (R) at (0,\a,0);
+  \coordinate (B) at (\b,\a,0);
+  \coordinate (O1) at (0,0,\c);
+  \coordinate (L1) at (\b,0,\c);
+  \coordinate (R1) at (0,\a,\c);
+  \coordinate (B1) at (\b,\a,\c);
+
+  % Hatched diagonal triangle B--O--B1
+  \fill[lehrgang hatch] (B) -- (O) -- (B1) -- cycle;
+
+  % Hidden edges
+  \draw[lehrgang thick, dashed] (L) -- (B) -- (R);
+
+  % Diagonal triangle edges
+  \draw[lehrgang thick] (B) -- (B1);
+  \draw[lehrgang thick] (B) -- node[below left, font=\footnotesize] {$f$} (O);
+  \draw[lehrgang thick] (B1) -- node[right, pos=0.55, font=\footnotesize] {$d$} (O);
+
+  % Visible edges
+  \draw[lehrgang thick] (O) -- (L) -- (L1) -- node[above left, font=\footnotesize] {$a$} (B1) -- node[above right, font=\footnotesize] {$b$} (R1) -- node[right, font=\footnotesize] {$c$} (R) -- (O);
+  \draw[lehrgang thick] (O) -- (O1) -- (L1);
+  \draw[lehrgang thick] (O1) -- (R1);
+\end{tikzpicture}
+\end{document}

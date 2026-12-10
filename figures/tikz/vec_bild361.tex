@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Isosceles trapezoid with inscribed circle of radius r = 1.0
+  % Top base b = r = 1.0 -> half-top = 0.5
+  % For tangential isosceles trapezoid: (a/2)*(b/2) = r^2 => a/2 = r^2 / (r/2) = 2r = 2.0
+  \pgfmathsetmacro{\r}{1.0}
+  \coordinate (O) at (0, \r);
+  \coordinate (BL) at (-2.0*\r, 0);
+  \coordinate (BR) at (2.0*\r, 0);
+  \coordinate (TR) at (0.5*\r, 2.0*\r);
+  \coordinate (TL) at (-0.5*\r, 2.0*\r);
+
+  % Trapezoid
+  \draw[lehrgang thick] (BL) -- (BR) -- (TR) -- (TL) -- cycle;
+
+  % Inscribed circle
+  \draw[lehrgang thick] (O) circle (\r);
+
+  % Radius arrow to right tangent point
+  % Normal angle to right leg: leg vector is (-1.5, 2.0), outward normal is (2.0, 1.5) -> angle atan2(1.5, 2.0) = 36.87 deg
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, line width=0.6pt] (O) -- ++(36.87:\r)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$r$};
+  \draw[fill=white, line width=0.55pt] (O) circle (1.3pt);
+
+  % Label b = r above top base
+  \node[above, font=\footnotesize] at (0, 2.0*\r) {$b = r$};
+\end{tikzpicture}
+\end{document}

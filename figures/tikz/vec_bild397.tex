@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.022]
+  % Bearing block cross-section
+  % Outer width 170 (x = -85..85), height 140 (y = 0..140)
+  % Top recess: width 150 (x = -75..75), depth 20 (y = 120..140)
+  % Semicircular cutout: center (0, 120), radius 60
+
+  \fill[lehrgang hatch]
+    (-85, 0) -- (85, 0) -- (85, 140) -- (75, 140) -- (75, 120) -- (60, 120)
+    arc (0:-180:60) -- (-75, 120) -- (-75, 140) -- (-85, 140) -- cycle;
+
+  \draw[lehrgang thick]
+    (-85, 0) -- (85, 0) -- (85, 140) -- (75, 140) -- (75, 120) -- (60, 120)
+    arc (0:-180:60) -- (-75, 120) -- (-75, 140) -- (-85, 140) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, -10) -- (0, 134);
+  \draw[lehrgang dashdot] (-70, 120) -- (70, 120);
+
+  % Radius 60
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (0, 120) -- ({-60*cos(35)}, {120 - 60*sin(35)})
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$60$};
+
+  % Top width 150
+  \draw[lehrgang line] (-75, 140) -- (-75, 168);
+  \draw[lehrgang line] (75, 140) -- (75, 168);
+  \draw[lehrgang dim] (-75, 160) -- (75, 160)
+    node[midway, fill=white, inner sep=2pt, font=\scriptsize] {$150$};
+
+  % Bottom width 170
+  \draw[lehrgang line] (-85, 0) -- (-85, -28);
+  \draw[lehrgang line] (85, 0) -- (85, -28);
+  \draw[lehrgang dim] (-85, -20) -- (85, -20)
+    node[midway, fill=white, inner sep=2pt, font=\scriptsize] {$170$};
+
+  % Left height 140
+  \draw[lehrgang line] (-85, 0) -- (-112, 0);
+  \draw[lehrgang line] (-85, 140) -- (-112, 140);
+  \draw[lehrgang dim] (-104, 0) -- (-104, 140)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$140$};
+
+  % Recess depth 20 (top right)
+  \draw[lehrgang line] (75, 140) -- (40, 140);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (46, 158) -- (46, 140);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (46, 102) -- (46, 120);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (46, 130) {$20$};
+\end{tikzpicture}
+\end{document}

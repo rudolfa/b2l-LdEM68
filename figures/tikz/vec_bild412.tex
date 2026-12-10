@@ -1,0 +1,61 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\r{1.15}
+  \def\hOne{2.3}
+  \def\hTwo{4.0}
+  \pgfmathsetmacro{\hMid}{(\hOne+\hTwo)/2}
+
+  \coordinate (BL) at (-\r, 0);
+  \coordinate (BR) at (\r, 0);
+  \coordinate (TL) at (-\r, \hOne);
+  \coordinate (TR) at (\r, \hTwo);
+  \coordinate (M1) at (0, 0);
+  \coordinate (M2) at (0, \hMid);
+
+  % Hilfslinien Rechteck bis Hoehe h
+  \draw[lehrgang line] (-\r, \hOne) -- (-\r, \hMid) -- (\r, \hMid);
+
+  % Hauptumriss (dick)
+  \draw[lehrgang thick] (BL) -- (BR) -- (TR) -- (TL) -- cycle;
+
+  % Achse (Strichpunkt)
+  \draw[lehrgang dashdot] (0, -0.3) -- (0, \hMid+0.45);
+  \node[font=\footnotesize, right=2pt] at (0, 1.8) {$h$};
+
+  % Winkel alpha bei TL
+  \draw[lehrgang line] (TL) -- (-\r+0.9, \hOne);
+  \pgfmathsetmacro{\ang}{atan2(\hTwo-\hOne, 2*\r)}
+  \draw[lehrgang line] ($(TL)+(0:0.65)$) arc (0:\ang:0.65);
+  \node[font=\footnotesize] at ($(TL)+(\ang/2:0.42)$) {$\alpha$};
+
+  % Mass h1 links
+  \draw[lehrgang line] (BL) -- (-\r-0.65, 0);
+  \draw[lehrgang line] (TL) -- (-\r-0.65, \hOne);
+  \draw[lehrgang dim] (-\r-0.5, 0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$h_1$} (-\r-0.5, \hOne);
+
+  % Mass h2 rechts
+  \draw[lehrgang line] (BR) -- (\r+0.65, 0);
+  \draw[lehrgang line] (TR) -- (\r+0.65, \hTwo);
+  \draw[lehrgang dim] (\r+0.5, 0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$h_2$} (\r+0.5, \hTwo);
+
+  % Mass 2a parallel zur schraegen Kante
+  \coordinate (TLext) at ($(TL)!0.42cm!90:(TR)$);
+  \coordinate (TRext) at ($(TR)!0.42cm!-90:(TL)$);
+  \draw[lehrgang line] (TL) -- ($(TL)!0.52cm!90:(TR)$);
+  \draw[lehrgang line] (TR) -- ($(TR)!0.52cm!-90:(TL)$);
+  \draw[lehrgang dim] (TLext) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$2a$} (TRext);
+
+  % Offene Punkte M1, M2
+  \node[lehrgang openpt, inner sep=1.1pt] at (M1) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M2) {};
+  \node[font=\footnotesize, below right=1pt] at (M1) {$M_1$};
+  \node[font=\footnotesize, below right=1pt] at (M2) {$M_2$};
+\end{tikzpicture}
+\end{document}

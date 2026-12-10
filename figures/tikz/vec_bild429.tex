@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Hohlkegel-Querschnitt (Kegelschale): Hoehe 180, Mantellinie 480, Wandstaerke 30
+  % Massstab: 100 -> 0.65 cm -> H = 1.17, s = 3.12, r = sqrt(3.12^2 - 1.17^2) = 2.89
+  \def\R{2.90}
+  \def\H{1.15}
+  \def\d{0.22}
+  % Innerer Kegel: parallel verschoben um d senkrecht zur Mantellinie
+  \pgfmathsetmacro{\ang}{atan2(\H, \R)}
+  \pgfmathsetmacro{\dy}{\d/cos(\ang)}
+  \pgfmathsetmacro{\dx}{\d/sin(\ang)}
+  \pgfmathsetmacro{\Ri}{\R - \dx}
+  \pgfmathsetmacro{\Hi}{\H - \dy}
+
+  \coordinate (L) at (-\R, 0);
+  \coordinate (R) at (\R, 0);
+  \coordinate (T) at (0, \H);
+  \coordinate (Li) at (-\Ri, 0);
+  \coordinate (Ri) at (\Ri, 0);
+  \coordinate (Ti) at (0, \Hi);
+
+  % Schraffierte Wand (links und rechts)
+  \fill[lehrgang hatch] (L) -- (T) -- (R) -- (Ri) -- (Ti) -- (Li) -- cycle;
+
+  % Umrisslinien (dick)
+  \draw[lehrgang thick] (L) -- (T) -- (R) -- cycle;
+  \draw[lehrgang thick] (Li) -- (Ti) -- (Ri);
+
+  % Mittellinie (Strichpunkt)
+  \draw[lehrgang dashdot] (0, -0.25) -- (0, \H+0.65);
+
+  % Mass 180 links
+  \draw[lehrgang line] (L) -- (-\R-0.45, 0);
+  \draw[lehrgang line] (T) -- (-\R-0.45, \H);
+  \draw[lehrgang dim] (-\R-0.30, 0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$180$} (-\R-0.30, \H);
+
+  % Mass 480 entlang der rechten Mantellinie
+  \draw[lehrgang line] (R) -- (\R, 0.55);
+  \draw[lehrgang dim] (0, \H+0.42) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$480$} (\R, 0.42);
+
+  % Mass 30 (Wandstaerke links)
+  \coordinate (Pout) at ($(L)!0.62!(T)$);
+  \coordinate (Pin) at ($(Pout)+(\ang-90:\d)$);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Pout)+(\ang+90:0.38)$) -- (Pout);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Pin)+(\ang-90:0.38)$) -- (Pin);
+  \node[font=\scriptsize, rotate=\ang-90, right=1pt] at ($(Pin)+(\ang-90:0.02)$) {$30$};
+\end{tikzpicture}
+\end{document}

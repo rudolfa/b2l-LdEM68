@@ -1,0 +1,36 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+  % Welle mit Durchmesser 38, Laenge 94, 90-Grad-Einkerbung bis zur Mittellinie
+  % Massstab: 94 -> 4.7 cm, 38 -> 1.9 cm (halbe Hoehe = 0.95 cm)
+  \def\L{4.7}
+  \def\r{0.95}
+
+  % Umriss (dick)
+  \draw[lehrgang thick]
+    (0, -\r) -- (\L, -\r) -- (\L, \r) -- (\L/2+\r, \r) -- (\L/2, 0) -- (\L/2-\r, \r) -- (0, \r) -- cycle;
+
+  % Mittellinie (Strichpunkt)
+  \draw[lehrgang dashdot] (-0.3, 0) -- (\L+0.3, 0);
+
+  % Winkel 90 Grad in der Kerbe
+  \draw[lehrgang dim] (\L/2, 0) ++(45:0.78) arc (45:135:0.78);
+  \node[fill=white, inner sep=1pt, font=\footnotesize] at (\L/2, 0.82) {$90^\circ$};
+
+  % Mass 38 Durchmesser links
+  \draw[lehrgang line] (0, -\r) -- (-0.65, -\r);
+  \draw[lehrgang line] (0, \r) -- (-0.65, \r);
+  \draw[lehrgang dim] (-0.48, -\r) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$38\,\varnothing$} (-0.48, \r);
+
+  % Mass 94 unten
+  \draw[lehrgang line] (0, -\r) -- (0, -\r-0.62);
+  \draw[lehrgang line] (\L, -\r) -- (\L, -\r-0.62);
+  \draw[lehrgang dim] (0, -\r-0.46) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$94$} (\L, -\r-0.46);
+\end{tikzpicture}
+\end{document}

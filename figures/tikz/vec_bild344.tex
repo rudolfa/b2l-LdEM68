@@ -1,0 +1,69 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85, line join=round, line cap=round]
+  % Centerline
+  \draw[lehrgang dashdot] (0, 3.6) -- (0, -3.5);
+
+  % Top view (elevation): cylinder/prism of height 3.0 (representing 50), width 2.8
+  \pgfmathsetmacro{\R}{1.4}
+  \pgfmathsetmacro{\H}{3.0}
+  \pgfmathsetmacro{\th}{0.20}
+  \pgfmathsetmacro{\ybase}{0.35}
+
+  \draw[lehrgang thick] (-\R, \ybase) rectangle (\R, \ybase+\H);
+  % Bottom plate thickness 3
+  \draw[lehrgang thick] (-\R, \ybase+\th) -- (\R, \ybase+\th);
+  % Dashed inner vertical lines (hollow triangular prism)
+  \draw[lehrgang aux, line width=0.65pt] (-\R+0.25, \ybase+\th) -- (-\R+0.25, \ybase+\H);
+  \draw[lehrgang aux, line width=0.65pt] (\R-0.25, \ybase+\th) -- (\R-0.25, \ybase+\H);
+
+  % Dimensions on right of elevation: 50 and 3
+  \draw[lehrgang line] (\R, \ybase) -- (\R+1.05, \ybase);
+  \draw[lehrgang line] (\R, \ybase+\th) -- (\R+0.55, \ybase+\th);
+  \draw[lehrgang line] (\R, \ybase+\H) -- (\R+1.05, \ybase+\H);
+
+  \draw[lehrgang dim] (\R+0.90, \ybase) -- (\R+0.90, \ybase+\H)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$50$};
+
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\R+0.40, \ybase+\th+0.42) -- (\R+0.40, \ybase+\th);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (\R+0.40, \ybase-0.42) -- (\R+0.40, \ybase);
+  \node[font=\footnotesize, rotate=90] at (\R+0.58, \ybase+0.10) {$3$};
+
+  % Bottom view (plan): circle of radius R centered at (0, -1.85)
+  \coordinate (O) at (0, -1.85);
+  \draw[lehrgang thick] (O) circle (\R);
+
+  % Outer inscribed equilateral triangle
+  \coordinate (T1) at ($(O)+(90:\R)$);
+  \coordinate (T2) at ($(O)+(210:\R)$);
+  \coordinate (T3) at ($(O)+(330:\R)$);
+  \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- cycle;
+
+  % Inner equilateral triangle (wall thickness 3)
+  \pgfmathsetmacro{\rIn}{\R - 0.34}
+  \coordinate (I1) at ($(O)+(90:\rIn)$);
+  \coordinate (I2) at ($(O)+(210:\rIn)$);
+  \coordinate (I3) at ($(O)+(330:\rIn)$);
+  \draw[lehrgang thick] (I1) -- (I2) -- (I3) -- cycle;
+  \draw[lehrgang line] (T1) -- (I1) (T2) -- (I2) (T3) -- (I3);
+
+  % Dimension 35 along right side T1--T3
+  \draw[lehrgang line] (T1) -- ++(30:0.65);
+  \draw[lehrgang line] (T3) -- ++(30:0.65);
+  \draw[lehrgang dim] ($(T1)+(30:0.50)$) -- ($(T3)+(30:0.50)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\footnotesize] {$35$};
+
+  % Wall thickness 3 on left side T1--T2
+  \coordinate (Mout) at ($(T1)!0.48!(T2)$);
+  \coordinate (Min)  at ($(I1)!0.48!(I2)$);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Mout)+(150:0.48)$) -- (Mout);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Min)+(-30:0.48)$) -- (Min);
+  \node[font=\footnotesize, rotate=60] at ($(Mout)+(150:0.35)+(60:0.22)$) {$3$};
+\end{tikzpicture}
+\end{document}

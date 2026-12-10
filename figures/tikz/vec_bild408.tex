@@ -1,0 +1,70 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Oblique circular cylinder in two-view orthographic projection
+  % Radius R = 0.85, height h = 2.40, horizontal shift m = 1.40
+  \def\R{0.85}
+  \def\h{2.40}
+  \def\m{1.40}
+
+  % === Front view (Aufriss, y in [0, h]) ===
+  \draw[lehrgang thick] (-\R,0) -- (\R,0) -- (\m+\R,\h) -- (\m-\R,\h) -- cycle;
+  % Cylinder axis (dash-dot)
+  \draw[lehrgang dashdot] (-0.12,-0.20) -- (\m+0.12,\h+0.20);
+
+  % Normal cross-section perpendicular to axis at midpoint (m/2, h/2)
+  % Axis vector (1.40, 2.40), length L = 2.778; normal unit vector (-2.40/L, 1.40/L) = (-0.864, 0.504)
+  % Half-width of normal section b = R * h / L = 0.85 * 2.40 / 2.778 = 0.734
+  \coordinate (Mid) at (0.70, 1.20);
+  \coordinate (N1)  at (0.066, 1.570);
+  \coordinate (N2)  at (1.334, 0.830);
+  \draw[lehrgang thick] (N1) -- (N2);
+  % Right-angle mark at Mid
+  \draw[lehrgang line] ($(Mid)+(0.12,0.20)$) .. controls ($(Mid)+(-0.04,0.24)$) .. ($(Mid)+(-0.20,0.12)$);
+  \fill ($(Mid)+(-0.04,0.13)$) circle (0.6pt);
+  % Dimension b (half-width of normal section)
+  \draw[lehrgang dim] ($(Mid)+(-0.10,-0.17)$) -- ($(N2)+(-0.10,-0.17)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+
+  % Dimension h (left)
+  \draw[lehrgang line] (-\R,0) -- (-1.35,0) (\m-\R,\h) -- (-1.35,\h);
+  \draw[lehrgang dim] (-1.22,0) -- (-1.22,\h)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$h$};
+
+  % Projection lines & dimension m
+  \draw[lehrgang line] (0,0) -- (0,-0.80);
+  \draw[lehrgang line] (\m,\h) -- (\m,-0.80);
+  \draw[lehrgang dim] (0,-0.55) -- (\m,-0.55)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$m$};
+
+  % === Top view (Grundriss, centered at y = -2.05) ===
+  \def\yc{-2.05}
+  % Horizontal centerline
+  \draw[lehrgang dashdot] (-\R-0.25,\yc) -- (\m+\R+0.25,\yc);
+  % Vertical centerlines for base, normal section, top
+  \draw[lehrgang dashdot] (0,\yc-\R-0.20) -- (0,\yc+\R+0.20);
+  \draw[lehrgang dashdot] (0.70,\yc-\R-0.20) -- (0.70,\yc+\R+0.20);
+  \draw[lehrgang dashdot] (\m,\yc-\R-0.20) -- (\m,\yc+\R+0.20);
+
+  % Outer top & bottom tangent lines
+  \draw[lehrgang thick] (0,\yc+\R) -- (\m,\yc+\R);
+  \draw[lehrgang thick] (0,\yc-\R) -- (\m,\yc-\R);
+
+  % Base circle at (0, yc): left half solid, right half dashed
+  \draw[lehrgang thick] (0,\yc+\R) arc (90:270:\R);
+  \draw[lehrgang aux, line width=0.75pt] (0,\yc-\R) arc (-90:90:\R);
+
+  % Middle normal-section ellipse at (0.70, yc): semi-axes (0.63, R), left solid, right dashed
+  \draw[lehrgang thick] (0.70,\yc+\R) arc (90:270:0.63cm and \R cm);
+  \draw[lehrgang aux, line width=0.75pt] (0.70,\yc-\R) arc (-90:90:0.63cm and \R cm);
+
+  % Top circle at (m, yc): fully visible (solid)
+  \draw[lehrgang thick] (\m,\yc) circle (\R);
+\end{tikzpicture}
+\end{document}

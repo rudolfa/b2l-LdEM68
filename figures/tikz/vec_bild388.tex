@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.05}
+  \def\H{2.1}
+
+  % Main rectangle and vertical center line
+  \draw[lehrgang thick] (-\R, 0) rectangle (\R, \H);
+  \draw[lehrgang thick] (0, 0) -- (0, \H);
+
+  % Top semicircle and 4-segment inscribed polygon
+  \draw[lehrgang line] (\R, \H) arc (0:180:\R);
+  \foreach \ang in {30, 90, 150} {
+    \draw[lehrgang thick] (0, \H) -- ++(\ang:\R);
+  }
+  \draw[lehrgang thick] (\R, \H) -- ($(0,\H)+(30:\R)$) -- ($(0,\H)+(90:\R)$) -- ($(0,\H)+(150:\R)$) -- (-\R, \H);
+
+  % Bottom semicircle and 4-segment inscribed polygon
+  \draw[lehrgang line] (-\R, 0) arc (180:360:\R);
+  \foreach \ang in {210, 270, 330} {
+    \draw[lehrgang thick] (0, 0) -- ++(\ang:\R);
+  }
+  \draw[lehrgang thick] (-\R, 0) -- ($(0,0)+(210:\R)$) -- ($(0,0)+(270:\R)$) -- ($(0,0)+(330:\R)$) -- (\R, 0);
+
+  % Dimension a on the right
+  \draw[lehrgang line] (\R, 0) -- (\R + 0.55, 0);
+  \draw[lehrgang line] (\R, \H) -- (\R + 0.55, \H);
+  \draw[lehrgang dim] (\R + 0.42, 0) -- (\R + 0.42, \H)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$a$};
+
+  % Dimension b (radius in bottom semicircle)
+  \draw[lehrgang dim] (0, 0) -- (-65:\R)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+\end{tikzpicture}
+\end{document}

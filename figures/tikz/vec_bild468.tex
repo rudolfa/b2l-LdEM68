@@ -1,0 +1,77 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.85}
+  \pgfmathsetmacro{\H}{2*\R}
+  % Line AC: y = 2*(x + R). Intersect with x^2 + y^2 = R^2:
+  % x^2 + 4(x+R)^2 = R^2 => 5x^2 + 8Rx + 3R^2 = 0 => (5x+3R)(x+R)=0 => x = -3/5 R, y = 4/5 R
+  \pgfmathsetmacro{\xD}{-0.6*\R}
+  \pgfmathsetmacro{\yD}{0.8*\R}
+
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (F) at (\R,0);
+  \coordinate (C) at (0,\H);
+  \coordinate (D) at (\xD,\yD);
+  \coordinate (Dr) at (-\xD,\yD);
+  \coordinate (B) at (\xD,0);
+
+  % Semicircle
+  \draw[lehrgang thick] (F) arc[start angle=0, end angle=180, radius=\R];
+
+  % Triangle ACF and vertical axis CM
+  \draw[lehrgang thick] (A) -- (C) -- (F) -- cycle;
+  \draw[lehrgang thick] (M) -- (C);
+
+  % Chord D-Dr, vertical DB, and diagonal DF
+  \draw[lehrgang thick] (D) -- (Dr);
+  \draw[lehrgang thick] (D) -- (B);
+  \draw[lehrgang thick] (D) -- (F);
+
+  % Right angle at M
+  \pic[draw, lehrgang line, angle radius=0.28cm] {angle=C--M--A};
+  \fill ($(M)+(-0.1,0.1)$) circle (0.5pt);
+
+  % Dimension h = 2r on right
+  \draw[lehrgang aux] (C) -- (\R+0.55,\H);
+  \draw[lehrgang aux] (F) -- (\R+0.55,0);
+  \draw[lehrgang dim] (\R+0.42,0) -- (\R+0.42,\H)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h=2r$};
+
+  % Dimension r1 inside
+  \draw[lehrgang aux] (Dr) -- (-\xD,\yD-0.42);
+  \draw[lehrgang dim] (0,\yD-0.32) -- (-\xD,\yD-0.32)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Dimension x along DB
+  \draw[lehrgang dim] (\xD+0.28,0) -- (\xD+0.28,\yD)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $x$};
+
+  % Bottom dimensions: r-r1 and r
+  \draw[lehrgang aux] (A) -- (-\R,-0.45);
+  \draw[lehrgang aux] (B) -- (\xD,-0.45);
+  \draw[lehrgang aux] (M) -- (0,-0.45);
+  \draw[lehrgang aux] (F) -- (\R,-0.45);
+
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (-\R-0.45,-0.32) -- (-\R,-0.32);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (\xD+0.45,-0.32) -- (\xD,-0.32);
+  \node at ({0.5*(-\R+\xD)},-0.32) {\scriptsize $r-r_1$};
+
+  \draw[lehrgang dim] (0,-0.32) -- (\R,-0.32)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+  % Labels
+  \node[left=2pt] at (A) {\scriptsize $A$};
+  \node[above left=1pt] at (B) {\scriptsize $B$};
+  \node[below left=1pt] at (M) {\scriptsize $M$};
+  \node[right=2pt] at (F) {\scriptsize $F$};
+  \node[above=2pt] at (C) {\scriptsize $C$};
+  \node[left=2pt] at (D) {\scriptsize $D$};
+\end{tikzpicture}
+\end{document}

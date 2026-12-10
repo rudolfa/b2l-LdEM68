@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.65}
+  \def\ry{0.55}
+
+  \coordinate (M) at (0,0);
+  \coordinate (Top) at (0,\R);
+  \coordinate (Bot) at (0,-\R);
+
+  % Cylinder bottom ellipse
+  \draw[lehrgang thick] (-\R,-\R) arc[start angle=180, end angle=360, x radius=\R, y radius=\ry];
+  \draw[lehrgang aux] (\R,-\R) arc[start angle=0, end angle=180, x radius=\R, y radius=\ry];
+
+  % Cylinder sides
+  \draw[lehrgang thick] (-\R,-\R) -- (-\R,\R);
+  \draw[lehrgang thick] (\R,-\R) -- (\R,\R);
+
+  % Cylinder top ellipse
+  \draw[lehrgang thick] (0,\R) ellipse [x radius=\R, y radius=\ry];
+
+  % Inscribed sphere
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Inscribed cone
+  \draw[lehrgang thick] (Top) -- (-\R,-\R);
+  \draw[lehrgang thick] (Top) -- (\R,-\R);
+
+  % Vertical axis
+  \draw[lehrgang line] (Bot) -- (Top);
+
+  % Radius r
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (M) -- ({\R*cos(28)},{\R*sin(28)})
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+  \node[lehrgang openpt] at (M) {};
+\end{tikzpicture}
+\end{document}

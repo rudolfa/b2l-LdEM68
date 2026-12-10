@@ -1,0 +1,71 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(0.055cm,-0.032cm)},
+  y={(0.055cm,0.032cm)},
+  z={(0cm,0.062cm)}
+]
+  % Trapezoidal prism (Erdwall / Keil):
+  % Bottom length = 62 (x from 0 to 62), top length = 43 (x from 9.5 to 52.5)
+  % Width = 20 (y from 0 to 20), slanted side = 20 -> height = sqrt(20^2 - 9.5^2) = 17.6
+  \def\H{17.6}
+  \coordinate (A) at (0, 0, 0);
+  \coordinate (B) at (62, 0, 0);
+  \coordinate (C) at (62, 20, 0);
+  \coordinate (D) at (0, 20, 0);
+  \coordinate (A1) at (9.5, 0, \H);
+  \coordinate (B1) at (52.5, 0, \H);
+  \coordinate (C1) at (52.5, 20, \H);
+  \coordinate (D1) at (9.5, 20, \H);
+
+  % Midpoints for symmetry and triangle division
+  \coordinate (Mbot) at (31, 0, 0);
+  \coordinate (Mtop) at (31, 0, \H);
+  \coordinate (Mback) at (31, 20, \H);
+
+  % Visible prism edges
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (C1) -- (D1) -- (A1) -- cycle;
+  \draw[lehrgang thick] (A1) -- (B1) -- (C1);
+  \draw[lehrgang thick] (B) -- (B1);
+
+  % Front face triangulation (Kr, Fl, Kr)
+  \draw[lehrgang thick] (A1) -- (Mbot) -- (B1);
+  \draw[lehrgang dashdot] (31, 0, -5) -- (31, 0, \H+5);
+  \draw[lehrgang dashdot] (31, -3, \H) -- (31, 23, \H);
+
+  \node[font=\footnotesize] at (13, 0, 6.5) {$Kr$};
+  \node[font=\footnotesize] at (49, 0, 6.5) {$Kr$};
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at (35, 0, 10) {$Fl$};
+
+  % Dimension 62 (bottom front)
+  \draw[lehrgang line] (A) -- (0, 0, -14);
+  \draw[lehrgang line] (B) -- (62, 0, -14);
+  \draw[lehrgang dim] (0, 0, -10) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$62$} (62, 0, -10);
+
+  % Dimension 43 (top back)
+  \draw[lehrgang line] (D1) -- (9.5, 20, \H+13);
+  \draw[lehrgang line] (C1) -- (52.5, 20, \H+13);
+  \draw[lehrgang dim] (9.5, 20, \H+9.5) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$43$} (52.5, 20, \H+9.5);
+
+  % Dimension 20 (bottom-right width)
+  \draw[lehrgang line] (B) -- (74, 0, 0);
+  \draw[lehrgang line] (C) -- (74, 20, 0);
+  \draw[lehrgang dim] (70, 0, 0) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$20$} (70, 20, 0);
+
+  % Dimension 20 (left slanted side)
+  \draw[lehrgang line] (A) -- (-10, 0, 0);
+  \draw[lehrgang line] (A1) -- (-0.5, 0, \H);
+  \draw[lehrgang dim] (-7, 0, 0) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$20$} (2.5, 0, \H);
+
+  % Dimension 20 (right slanted side)
+  \draw[lehrgang line] (C) -- (73, 20, 0);
+  \draw[lehrgang line] (C1) -- (63.5, 20, \H);
+  \draw[lehrgang dim] (69.5, 20, 0) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$20$} (60, 20, \H);
+\end{tikzpicture}
+\end{document}

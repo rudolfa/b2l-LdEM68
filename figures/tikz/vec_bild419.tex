@@ -1,0 +1,64 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Zylinderhuf mit A, B, F, C, D, r, h, a, alpha
+  \coordinate (A) at (-1.55, 0.25);
+  \coordinate (B) at (1.05, -1.35);
+  \coordinate (F) at (-0.25, -0.55);
+  \coordinate (C) at (1.10, 0.15);
+  \coordinate (D) at (1.10, 1.85);
+
+  % Grundkreis-Halbkreis hinten (gestrichelt)
+  \draw[lehrgang aux, line width=0.75pt]
+    (A) .. controls (-0.65, 0.68) and (0.45, 0.55) .. (C)
+        .. controls (1.55, -0.10) and (1.75, -0.55) .. (1.68, -0.82);
+
+  % Sichtbarer vorderer Teil des Grundkreises rechts unten
+  \draw[lehrgang thick] (B) .. controls (1.48, -1.15) and (1.72, -0.82) .. (1.68, -0.55);
+
+  % Durchmesser AB (dick)
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Obere Ellipsenkurve A -> D -> rechts (dick)
+  \draw[lehrgang thick] (A) .. controls (-0.70, 1.25) and (0.35, 1.98) .. (D)
+    .. controls (1.75, 1.55) and (1.85, 0.65) .. (1.68, -0.55);
+  % Vordere Kante von B nach oben rechts
+  \draw[lehrgang thick] (B) -- (1.66, 0.65);
+
+  % Dreieck FCD
+  \draw[lehrgang line] (F) -- node[below right=0pt, font=\footnotesize] {$r$} (C);
+  \draw[lehrgang line] (C) -- node[right=1pt, font=\footnotesize] {$h$} (D);
+  \draw[lehrgang line] (F) -- node[above left=0pt, font=\footnotesize] {$a$} (D);
+
+  % Rechter Winkel bei C
+  \draw[lehrgang line] ($(C)!0.32cm!(F)$) arc (208:90:0.32);
+  \fill ($(C)+(150:0.16)$) circle (0.8pt);
+
+  % Winkel alpha bei F zwischen FC und FD
+  \pgfmathsetmacro{\angFC}{atan2(0.70, 1.35)}
+  \pgfmathsetmacro{\angFD}{atan2(2.40, 1.35)}
+  \draw[lehrgang line] ($(F)+(\angFC:0.52)$) arc (\angFC:\angFD:0.52);
+  \node[font=\footnotesize] at ($(F)+({(\angFC+\angFD)/2}:0.34)$) {$\alpha$};
+
+  % Offene Punkte F, C, D
+  \foreach \p in {F, C, D} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Beschriftungen
+  \node[font=\footnotesize, left=2pt] at (A) {$A$};
+  \node[font=\footnotesize, below=2pt] at (B) {$B$};
+  \node[font=\footnotesize, below left=1pt] at (F) {$F$};
+  \node[font=\footnotesize, right=2pt] at (C) {$C$};
+  \node[font=\footnotesize, above=2pt] at (D) {$D$};
+
+  \node[font=\footnotesize, below left=1pt] at ($(A)!0.5!(F)$) {$r$};
+  \node[font=\footnotesize, below left=1pt] at ($(F)!0.5!(B)$) {$r$};
+\end{tikzpicture}
+\end{document}

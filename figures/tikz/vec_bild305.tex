@@ -1,0 +1,74 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\Rx{1.2}
+  \def\Ry{0.48}
+  \def\rx{0.78}
+  \def\ry{0.32}
+  \def\H{2.6}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (0,\H);
+  % Angle -55 deg for hatched wall strip
+  \coordinate (Ai) at ({\rx*cos(-55)},{\ry*sin(-55)});
+  \coordinate (Ao) at ({\Rx*cos(-55)},{\Ry*sin(-55)});
+  \coordinate (Bi) at ({\rx*cos(-55)},{\H+\ry*sin(-55)});
+  \coordinate (Bo) at ({\Rx*cos(-55)},{\H+\Ry*sin(-55)});
+
+  % Bottom outer ellipse
+  \draw[lehrgang thick] (-\Rx,0) arc[start angle=180, end angle=360, x radius=\Rx, y radius=\Ry];
+  \draw[lehrgang thick, dashed] (\Rx,0) arc[start angle=0, end angle=180, x radius=\Rx, y radius=\Ry];
+  % Bottom inner ellipse (fully dashed)
+  \draw[lehrgang thick, dashed] (M1) ellipse [x radius=\rx, y radius=\ry];
+
+  % Top outer & inner ellipses
+  \draw[lehrgang thick] (M2) ellipse [x radius=\Rx, y radius=\Ry];
+  \draw[lehrgang thick] (M2) ellipse [x radius=\rx, y radius=\ry];
+
+  % Outer vertical generators
+  \draw[lehrgang thick] (-\Rx,0) -- (-\Rx,\H);
+  \draw[lehrgang thick] (\Rx,0) -- (\Rx,\H);
+  % Inner vertical generators (dashed)
+  \draw[lehrgang thick, dashed] (-\rx,0) -- (-\rx,\H);
+  \draw[lehrgang thick, dashed] (\rx,0) -- (\rx,\H);
+
+  % Axis
+  \draw[lehrgang line] (M1) -- (0,\H+0.78);
+  \draw[lehrgang line] ($(M1)+(-0.22,0)$) -- ($(M1)+(0.22,0)$);
+  \draw[lehrgang line] ($(M2)+(-0.22,0)$) -- ($(M2)+(0.22,0)$);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.1mm]}]
+    (0.12,\H+0.73) arc[start angle=40, end angle=-240, x radius=0.2, y radius=0.09];
+
+  % Radius lines to strip
+  \draw[lehrgang line] (M1) -- (Ao);
+  \draw[lehrgang line] (M2) -- (Bo);
+
+  % Hatched wall strip
+  \begin{scope}
+    \clip (Ai) -- (Ao) -- (Bo) -- (Bi) -- cycle;
+    \draw[lehrgang hatch, draw=none] (Ai) -- (Ao) -- (Bo) -- (Bi) -- cycle;
+    \fill[white] ($(Ai)+(0.08,0.04)$) -- ($(Ao)+(-0.08,0.1)$) -- ($(Bo)+(-0.08,-0.04)$) -- ($(Bi)+(0.08,-0.1)$) -- cycle;
+  \end{scope}
+  \draw[lehrgang thick] (Ai) -- (Ao) -- (Bo) -- (Bi) -- cycle;
+
+  % Open points
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (Ai) {};
+  \node[lehrgang openpt] at (Ao) {};
+  \node[lehrgang openpt] at (Bi) {};
+  \node[lehrgang openpt] at (Bo) {};
+
+  % Dimension h
+  \draw[lehrgang line] (Bo) -- ++(0.9,-0.5);
+  \draw[lehrgang line] (Ao) -- ++(0.9,-0.5);
+  \draw[lehrgang dim] ($(Bo)+(0.78,-0.43)$) -- ($(Ao)+(0.78,-0.43)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

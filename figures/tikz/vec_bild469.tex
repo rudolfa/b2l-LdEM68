@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.0}
+  \def\yC{-0.65}
+  \pgfmathsetmacro{\rx}{sqrt(\R*\R - \yC*\yC)}
+  \def\ry{0.62}
+
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (0,\R-0.2);
+  \coordinate (B) at (0,-\R+0.2);
+  \coordinate (C) at (0,\yC);
+  \coordinate (P) at ({\rx*cos(42)},{\yC+\ry*sin(42)});
+
+  % Sphere
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Lower cap ellipse
+  \draw[lehrgang thick] (-\rx,\yC) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,\yC) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Vertical diameter AB
+  \draw[lehrgang line] (B) -- (A);
+
+  % Triangle M-C-P
+  \draw[lehrgang line] (M) -- (P) node[midway, below, inner sep=1pt] {\scriptsize $r$};
+  \draw[lehrgang line] (C) -- (P) node[midway, below right, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Right angle at C
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=P--C--M};
+  \fill ($(C)+(0.08,0.1)$) circle (0.5pt);
+
+  % Dimensions x and h on left
+  \draw[lehrgang aux] (A) -- (-0.52,\R-0.48);
+  \draw[lehrgang aux] (C) -- (-0.52,\yC-0.28);
+  \draw[lehrgang aux] (B) -- (-0.52,-\R-0.08);
+
+  \draw[lehrgang dim] (-0.42,\R-0.42) -- (-0.42,\yC-0.22)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $x$};
+  \draw[lehrgang dim] (-0.42,\yC-0.22) -- (-0.42,-\R-0.02)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (A) {};
+  \node[right=2pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[right=2pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (C) {};
+  \node[lehrgang openpt] at (P) {};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.1, line join=round, line cap=round]
+  % Wall thickness d = 2.0 (x in [0, 2.0])
+  % Lower channel edge: from (0, 0) to (2.0, 2.0*tan(30)) = (2.0, 1.155)
+  % Upper channel edge: shifted up by 1.32 -> (0, 1.32) to (2.0, 2.475)
+  \pgfmathsetmacro{\d}{2.0}
+  \pgfmathsetmacro{\rise}{\d*tan(30)}
+  \pgfmathsetmacro{\open}{1.32}
+
+  % Top hatched wall section
+  \draw[lehrgang thick, pattern=north west lines, pattern color=black!75]
+    (0, \open) -- (\d, \open+\rise) -- (\d, \open+\rise+0.85)
+    .. controls (1.55, \open+\rise+0.95) and (1.35, \open+\rise+0.60) .. (1.0, \open+\rise+0.70)
+    .. controls (0.65, \open+\rise+0.80) and (0.35, \open+\rise+0.55) .. (0, \open+\rise+0.65)
+    -- cycle;
+
+  % Bottom hatched wall section
+  \draw[lehrgang thick, pattern=north west lines, pattern color=black!75]
+    (0, 0) -- (\d, \rise) -- (\d, -0.85)
+    .. controls (1.55, -1.05) and (1.25, -1.15) .. (0.9, -0.95)
+    .. controls (0.55, -0.75) and (0.25, -0.95) .. (0, -0.85)
+    -- cycle;
+
+  % Vertical wall lines across opening
+  \draw[lehrgang thick] (0, 0) -- (0, \open);
+  \draw[lehrgang thick] (\d, \rise) -- (\d, \open+\rise);
+
+  % Horizontal reference line from (0,0) to right
+  \draw[lehrgang line] (0, 0) -- (\d+0.85, 0);
+  % Angle 30 deg
+  \draw[lehrgang dim] (0.95, 0) arc (0:30:0.95);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (0.72, 0.22) {$30^\circ$};
+
+  % Right dimensions: 0,8 m and 0,7 m
+  \draw[lehrgang line] (\d, \open+\rise) -- (\d+0.85, \open+\rise);
+  \draw[lehrgang line] (\d, \rise) -- (\d+0.85, \rise);
+  \draw[lehrgang dim] (\d+0.65, \rise) -- (\d+0.65, \open+\rise)
+    node[midway, right, font=\footnotesize, rotate=90, anchor=north] {$0,8\,\mathrm{m}$};
+  \draw[lehrgang dim] (\d+0.65, 0) -- (\d+0.65, \rise)
+    node[midway, right, font=\footnotesize, rotate=90, anchor=north] {$0,7\,\mathrm{m}$};
+
+  % Bottom dimension d
+  \draw[lehrgang line] (0, -0.85) -- (0, -1.55);
+  \draw[lehrgang line] (\d, -0.85) -- (\d, -1.55);
+  \draw[lehrgang dim] (0, -1.35) -- (\d, -1.35)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$d$};
+
+  % Left perpendicular width b
+  \draw[lehrgang line] (0, 0) -- ++(210:0.65);
+  \draw[lehrgang line] (0, \open) -- ++(210:0.95);
+  \coordinate (Bbot) at ($(0,0)+(210:0.45)$);
+  \coordinate (Btop) at ($(Bbot)+(120:{\open*cos(30)})$);
+  \draw[lehrgang dim] (Bbot) -- (Btop)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\footnotesize] {$b$};
+
+  % Labels A and B
+  \node[left, font=\footnotesize] at (-0.05, 0.95) {$A$};
+  \node[right, font=\footnotesize] at (\d+0.05, \open+\rise-0.35) {$B$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.09]
+  % Timber cross-section: left=40, bottom=25, right=12, top=5
+  \begin{scope}
+    \clip (0,0) -- (25,0) -- (25,12) -- (5,40) -- (0,40) -- cycle;
+    % Wood growth rings centered around pith (11.5, 11.5)
+    \foreach \r in {2.2, 4.8, 7.8, 11.2, 14.8, 18.8, 23.0, 27.5}{
+      \draw[lehrgang line] (11.5, 11.5) circle [radius=\r];
+    }
+    % Radial wood cracks
+    \draw[lehrgang line] (11.5, 11.5) -- (3, 39);
+    \draw[lehrgang line] (11.5, 11.5) -- (20, 23);
+    \draw[lehrgang line] (11.5, 11.5) -- (25, 6);
+    \draw[lehrgang line] (11.5, 11.5) -- (5, 0);
+    \draw[lehrgang line] (11.5, 11.5) -- (0, 17);
+  \end{scope}
+
+  % Outer profile
+  \draw[lehrgang thick] (0,0) -- (25,0) -- (25,12) -- (5,40) -- (0,40) -- cycle;
+
+  % Dimension 40 (left)
+  \draw[lehrgang line] (0,0) -- (-6,0);
+  \draw[lehrgang line] (0,40) -- (-6,40);
+  \draw[lehrgang dim] (-4.2,0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$40$} (-4.2,40);
+
+  % Dimension 25 (bottom)
+  \draw[lehrgang line] (0,0) -- (0,-6);
+  \draw[lehrgang line] (25,0) -- (25,-6);
+  \draw[lehrgang dim] (0,-4.2) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$25$} (25,-4.2);
+
+  % Dimension 12 (right)
+  \draw[lehrgang line] (25,0) -- (31,0);
+  \draw[lehrgang line] (25,12) -- (31,12);
+  \draw[lehrgang dim] (29.2,0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$12$} (29.2,12);
+
+  % Dimension 5 (top)
+  \draw[lehrgang line] (0,40) -- (0,46);
+  \draw[lehrgang line] (5,40) -- (5,46);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (-5.5,44) -- (0,44);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (10.5,44) -- (5,44);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (2.5,44) {$5$};
+\end{tikzpicture}
+\end{document}

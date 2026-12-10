@@ -1,0 +1,100 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.2}
+  \def\xval{0.85}
+  \def\hval{0.75}
+  \pgfmathsetmacro{\ytop}{\xval+\hval}
+
+  % Left: Cylinder - cone cross section
+  \coordinate (M1) at (0,0);
+
+  % Hatched trapezoids
+  \fill[lehrgang hatch] (-\R,\xval) -- (-\xval,\xval) -- (-\ytop,\ytop) -- (-\R,\ytop) -- cycle;
+  \fill[lehrgang hatch] (\xval,\xval) -- (\R,\xval) -- (\R,\ytop) -- (\ytop,\ytop) -- cycle;
+
+  % Rectangle and cone lines
+  \draw[lehrgang thick] (-\R,0) rectangle (\R,\R);
+  \draw[lehrgang thick] (-\R,\R) -- (M1) -- (\R,\R);
+  \draw[lehrgang thick] (-\R,\xval) -- (\R,\xval);
+  \draw[lehrgang thick] (-\R,\ytop) -- (\R,\ytop);
+  \draw[lehrgang line] (0,0) -- (0,\R);
+
+  % Dimensions
+  \draw[lehrgang dim] (0,-0.32) -- (\R,-0.32) node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+  \draw[lehrgang aux] (0,0) -- (0,-0.4);
+  \draw[lehrgang aux] (\R,0) -- (\R,-0.4);
+
+  \draw[lehrgang dim] (\R+0.32,0) -- (\R+0.32,\R) node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+  \draw[lehrgang aux] (\R,0) -- (\R+0.4,0);
+  \draw[lehrgang aux] (\R,\R) -- (\R+0.4,\R);
+
+  \draw[lehrgang dim] (0.28,0) -- (0.28,\xval) node[midway, fill=white, inner sep=1pt] {\scriptsize $x$};
+  \draw[lehrgang dim] (0.28,\xval) -- (0.28,\ytop) node[midway, fill=white, inner sep=1pt] {\scriptsize $h$};
+
+  \draw[lehrgang dim] (-\xval,\xval+0.25) -- (0,\xval+0.25) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+  \draw[lehrgang dim] (-\ytop,\ytop+0.28) -- (0,\ytop+0.28) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_2$};
+  \draw[lehrgang aux] (-\xval,\xval) -- (-\xval,\xval+0.33);
+  \draw[lehrgang aux] (-\ytop,\ytop) -- (-\ytop,\ytop+0.36);
+
+  \node[lehrgang closedpt] at (M1) {};
+  \node[below left=1pt] at (M1) {\scriptsize $M_1$};
+
+  % Right: Hemisphere cross section
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (M2) at (0,0);
+    \pgfmathsetmacro{\rOne}{sqrt(\R*\R - \xval*\xval)}
+    \pgfmathsetmacro{\rTwo}{sqrt(\R*\R - \ytop*\ytop)}
+    \pgfmathsetmacro{\angB}{180 - asin(\xval/\R)}
+    \pgfmathsetmacro{\angD}{180 - asin(\ytop/\R)}
+    \pgfmathsetmacro{\angBr}{asin(\xval/\R)}
+    \pgfmathsetmacro{\angDr}{asin(\ytop/\R)}
+
+    \coordinate (A) at (0,\xval);
+    \coordinate (B) at (-\rOne,\xval);
+    \coordinate (C) at (0,\ytop);
+    \coordinate (D) at (-\rTwo,\ytop);
+
+    % Hatched spherical zone
+    \fill[lehrgang hatch] (\rOne,\xval) arc[start angle=\angBr, end angle=\angDr, radius=\R]
+      -- (-\rTwo,\ytop) arc[start angle=\angD, end angle=\angB, radius=\R] -- cycle;
+
+    % Semicircle and chords
+    \draw[lehrgang thick] (-\R,0) -- (\R,0) arc[start angle=0, end angle=180, radius=\R] -- cycle;
+    \draw[lehrgang thick] (-\rOne,\xval) -- (\rOne,\xval);
+    \draw[lehrgang thick] (-\rTwo,\ytop) -- (\rTwo,\ytop);
+    \draw[lehrgang line] (0,0) -- (0,\R);
+    \draw[lehrgang line] (M2) -- (B);
+    \draw[lehrgang line] (M2) -- (D);
+
+    % Dimensions
+    \draw[lehrgang dim] (0,-0.32) -- (\R,-0.32) node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+    \draw[lehrgang aux] (0,0) -- (0,-0.4);
+    \draw[lehrgang aux] (\R,0) -- (\R,-0.4);
+
+    \draw[lehrgang dim] (0.28,0) -- (0.28,\xval) node[midway, fill=white, inner sep=1pt] {\scriptsize $x$};
+    \draw[lehrgang dim] (0.28,\xval) -- (0.28,\ytop) node[midway, fill=white, inner sep=1pt] {\scriptsize $h$};
+
+    \draw[lehrgang dim] (-\rOne,\xval-0.25) -- (0,\xval-0.25) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+    \draw[lehrgang aux] (-\rOne,\xval) -- (-\rOne,\xval-0.33);
+
+    \draw[lehrgang dim] (-\rTwo,\ytop+0.28) -- (0,\ytop+0.28) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_2$};
+    \draw[lehrgang aux] (-\rTwo,\ytop) -- (-\rTwo,\ytop+0.36);
+
+    % Points and labels
+    \node[lehrgang openpt] at (M2) {};
+    \node[below left=1pt] at (M2) {\scriptsize $M_2$};
+    \node[lehrgang openpt] at (A) {};
+    \node[above left=1pt] at (A) {\scriptsize $A$};
+    \node[left=2pt] at (B) {\scriptsize $B$};
+    \node[above right=1pt] at (C) {\scriptsize $C$};
+    \node[above left=1pt] at (D) {\scriptsize $D$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

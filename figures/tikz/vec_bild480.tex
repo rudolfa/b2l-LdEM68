@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Kugel (d=54 -> R=1.4) mit zylindrischem Ausschnitt (Hoehe 22 -> +-0.57)
+  \def\R{1.4}
+  \def\yH{0.57}
+  \def\xH{1.2787} % sqrt(1.4^2 - 0.57^2)
+  % Winkel: asin(0.57/1.4) = 24.02 deg
+
+  % Schraffierte Randsegmente
+  \fill[lehrgang hatch] (\xH,-\yH) arc[start angle=-24.02, end angle=24.02, radius=\R] -- cycle;
+  \fill[lehrgang hatch] (-\xH,\yH) arc[start angle=155.98, end angle=204.02, radius=\R] -- cycle;
+
+  % Kreis und Rechteck
+  \draw[lehrgang thick] (0,0) circle (\R);
+  \draw[lehrgang thick] (-\xH,-\yH) rectangle (\xH,\yH);
+
+  % Mittellinien
+  \draw[lehrgang dashdot] (0,-\R-0.25) -- (0,\R+0.25);
+  \draw[lehrgang dashdot] (-\R-0.25,0) -- (\R+0.25,0);
+
+  % Durchmesser 54
+  \draw[lehrgang dim] (-135:\R) -- (45:\R)
+    node[pos=0.38, sloped, fill=white, inner sep=1.5pt, font=\scriptsize] {$54$};
+
+  % Hoehe 22 links
+  \draw[lehrgang line] (-\xH,\yH) -- (-1.95,\yH);
+  \draw[lehrgang line] (-\xH,-\yH) -- (-1.95,-\yH);
+  \draw[lehrgang dim] (-1.8,-\yH) -- (-1.8,\yH)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$22$};
+\end{tikzpicture}
+\end{document}

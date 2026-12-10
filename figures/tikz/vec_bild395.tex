@@ -1,0 +1,83 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Isometric connecting link with two hollow cylindrical bosses
+  % Left boss center at (0, 0), height 1.75 (35)
+  % Right boss center at (2.15, -1.15), height 1.25 (25)
+  \def\Rx{0.62}
+  \def\Ry{0.32}
+  \def\rx{0.34}
+  \def\ry{0.17}
+  \def\HL{1.75}
+  \def\HR{1.25}
+  \def\W{0.40} % web thickness 8
+
+  \coordinate (L0) at (0, 0);
+  \coordinate (Lt) at (0, \HL);
+  \coordinate (R0) at (2.15, -1.15);
+  \coordinate (Rt) at (2.15, -1.15+\HR);
+
+  % Left boss
+  \draw[lehrgang thick] (-\Rx, 0) -- (-\Rx, \HL);
+  \draw[lehrgang thick] (\Rx, 0) -- (\Rx, \HL);
+  \draw[lehrgang thick] (Lt) ellipse (\Rx cm and \Ry cm);
+  \draw[lehrgang thick] (Lt) ellipse (\rx cm and \ry cm);
+  \draw[lehrgang thick] (-\Rx, 0) arc (180:235:\Rx cm and \Ry cm);
+  \draw[lehrgang thick] ({-\Rx*cos(55)}, {-\Ry*sin(55)}) -- ({-\Rx*cos(55)}, {\HL-\Ry*sin(55)});
+  \draw[lehrgang thick] ({-\Rx*cos(55)}, {\W-\Ry*sin(55)}) arc (235:360:\Rx cm and \Ry cm);
+
+  % Connecting web
+  \draw[lehrgang thick] ({-\Rx*cos(55)}, {-\Ry*sin(55)}) -- ($(R0)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$);
+  \draw[lehrgang thick] ({-\Rx*cos(55)}, {\W-\Ry*sin(55)}) -- ($(R0)+({-\Rx*cos(55)}, {\W-\Ry*sin(55)})$);
+  \draw[lehrgang thick] (\Rx, \W) -- ($(R0)+(-\Rx, \W+0.50)$);
+
+  % Right boss
+  \draw[lehrgang thick] ($(R0)+(-\Rx, 0.25)$) -- ($(Rt)+(-\Rx, 0)$);
+  \draw[lehrgang thick] ($(R0)+(\Rx, 0)$) -- ($(Rt)+(\Rx, 0)$);
+  \draw[lehrgang thick] (Rt) ellipse (\Rx cm and \Ry cm);
+  \draw[lehrgang thick] (Rt) ellipse (\rx cm and \ry cm);
+  \draw[lehrgang thick] ($(R0)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$) arc (235:360:\Rx cm and \Ry cm);
+  \draw[lehrgang thick] ($(R0)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$) -- ($(Rt)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$);
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, 0.15) -- (0, \HL+0.55);
+  \draw[lehrgang dashdot] (-\Rx-0.2, \HL) -- (\Rx+0.2, \HL);
+  \draw[lehrgang dashdot] (2.15, -1.15+0.2) -- (2.15, -1.15+\HR+0.55);
+  \draw[lehrgang dashdot] (2.15-\Rx-0.2, -1.15+\HR) -- (2.15+\Rx+0.2, -1.15+\HR);
+
+  % Dimension 92 (center-to-center, klar oberhalb der Hohlzylinder)
+  \draw[lehrgang line] (0, \HL+0.55) -- (0, \HL+1.05);
+  \draw[lehrgang line] (2.15, -1.15+\HR+0.55) -- (2.15, -1.15+\HR+1.05);
+  \draw[lehrgang dim] (0, \HL+0.95) -- (2.15, -1.15+\HR+0.95)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$92$};
+
+  % Dimension 35 (left boss height)
+  \draw[lehrgang line] ({-\Rx*cos(55)}, {-\Ry*sin(55)}) -- ++(-0.65, -0.35);
+  \draw[lehrgang line] ({-\Rx*cos(55)}, {\HL-\Ry*sin(55)}) -- ++(-0.65, -0.35);
+  \draw[lehrgang dim] ({-\Rx*cos(55)-0.52}, {-\Ry*sin(55)-0.28}) -- ({-\Rx*cos(55)-0.52}, {\HL-\Ry*sin(55)-0.28})
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$35$};
+
+  % Dimension 8 (web thickness)
+  \coordinate (Wbot) at (0.65, -0.62);
+  \coordinate (Wtop) at (0.65, -0.62+\W);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] ($(Wtop)+(0,0.35)$) -- (Wtop);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] ($(Wbot)+(0,-0.35)$) -- (Wbot);
+  \node[left=1pt, font=\scriptsize] at ($0.5*(Wbot)+0.5*(Wtop)$) {$8$};
+
+  % Dimension 25 (right boss height)
+  \draw[lehrgang line] ($(R0)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$) -- ++(-0.55, -0.30);
+  \draw[lehrgang line] ($(Rt)+({-\Rx*cos(55)}, {-\Ry*sin(55)})$) -- ++(-0.55, -0.30);
+  \draw[lehrgang dim] ($(R0)+({-\Rx*cos(55)-0.42}, {-\Ry*sin(55)-0.23})$) -- ($(Rt)+({-\Rx*cos(55)-0.42}, {-\Ry*sin(55)-0.23})$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$25$};
+
+  % Outer diameter 30 on left hollow cylinder
+  \draw[lehrgang dim] ({-\Rx*cos(55)}, {\HL-\Ry*sin(55)}) -- ({\Rx*cos(55)}, {\HL+\Ry*sin(55)});
+  \node[anchor=west, font=\scriptsize, inner sep=1pt] at ({\Rx*cos(55)+0.04}, {\HL+\Ry*sin(55)+0.06}) {$30$};
+\end{tikzpicture}
+\end{document}

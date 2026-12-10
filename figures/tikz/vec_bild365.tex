@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+  % Hatched left and right cross-sections
+  \fill[pattern=north west lines, pattern color=black!75]
+    (-2.0,0) -- (-0.75,0) -- (-1.1,2.5) -- (-2.0,2.5) -- cycle;
+  \fill[pattern=north west lines, pattern color=black!75]
+    (0.75,0) -- (2.0,0) -- (2.0,2.5) -- (1.1,2.5) -- cycle;
+
+  % Outer contour and inner frustum edges
+  \draw[lehrgang thick] (-2.0,0) rectangle (2.0,2.5);
+  \draw[lehrgang thick] (-0.75,0) -- (-1.1,2.5);
+  \draw[lehrgang thick] (0.75,0) -- (1.1,2.5);
+
+  % Diagonals in inner cavity
+  \draw[lehrgang line] (-1.1,2.5) -- (0.75,0);
+  \draw[lehrgang line] (1.1,2.5) -- (-0.75,0);
+
+  % Centerline
+  \draw[lehrgang dashdot] (0,-0.25) -- (0,2.75);
+
+  % Top dimension: 22^[]
+  \draw[line width=0.45pt] (-1.1,2.5) -- (-1.1,3.15);
+  \draw[line width=0.45pt] (1.1,2.5) -- (1.1,3.15);
+  \draw[lehrgang dim] (-1.1,2.95) -- (1.1,2.95)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$22^{\scriptscriptstyle\smwhtsquare}$};
+
+  % Right dimension: 25
+  \draw[line width=0.45pt] (2.0,0) -- (2.75,0);
+  \draw[line width=0.45pt] (2.0,2.5) -- (2.75,2.5);
+  \draw[lehrgang dim] (2.55,0) -- (2.55,2.5)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$25$};
+
+  % Bottom inner dimension: 15^[]
+  \draw[line width=0.45pt] (-0.75,0) -- (-0.75,-0.65);
+  \draw[line width=0.45pt] (0.75,0) -- (0.75,-0.65);
+  \draw[lehrgang dim] (-0.75,-0.45) -- (0.75,-0.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$15^{\scriptscriptstyle\smwhtsquare}$};
+
+  % Bottom outer dimension: 40^[]
+  \draw[line width=0.45pt] (-2.0,0) -- (-2.0,-1.15);
+  \draw[line width=0.45pt] (2.0,0) -- (2.0,-1.15);
+  \draw[lehrgang dim] (-2.0,-0.95) -- (2.0,-0.95)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$40^{\scriptscriptstyle\smwhtsquare}$};
+\end{tikzpicture}
+\end{document}

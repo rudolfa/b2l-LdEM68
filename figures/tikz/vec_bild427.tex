@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Schiefer Kreiskegel mit Spitze S senkrecht ueber B auf dem Grundkreis
+  \def\rx{1.55}
+  \def\ry{0.68}
+
+  \coordinate (M) at (0, 0);
+  % Durchmesser AB schraeg durch M: A hinten links (135 Grad), B vorne rechts (-45 Grad)
+  \coordinate (A) at ({\rx*cos(125)}, {\ry*sin(125)});
+  \coordinate (B) at ({\rx*cos(-55)}, {\ry*sin(-55)});
+  \coordinate (S) at ({\rx*cos(-55)}, 2.55);
+
+  % Schraffiertes rechtwinkliges Dreieck ABS
+  \fill[lehrgang hatch] (A) -- (B) -- (S) -- cycle;
+
+  % Grundkreis (hinten gestrichelt, vorne durchgezogen)
+  \draw[lehrgang aux, line width=0.75pt] ({\rx*cos(15)}, {\ry*sin(15)}) arc (15:165:\rx cm and \ry cm);
+  \draw[lehrgang thick] ({\rx*cos(165)}, {\ry*sin(165)}) arc (165:375:\rx cm and \ry cm);
+
+  % Aeussere Mantellinien des Kegels (dick)
+  \draw[lehrgang thick] (S) -- ({\rx*cos(172)}, {\ry*sin(172)});
+  \draw[lehrgang thick] (S) -- ({\rx*cos(5)}, {\ry*sin(5)});
+
+  % Dreieck ABS (dick)
+  \draw[lehrgang thick] (A) -- (B) -- (S) -- cycle;
+
+  % Rechter Winkel bei B (zwischen BA und BS)
+  \pgfmathsetmacro{\angBA}{atan2(\ry*sin(125) - \ry*sin(-55), \rx*cos(125) - \rx*cos(-55))}
+  \draw[lehrgang line] ($(B)+(90:0.34)$) arc (90:\angBA:0.34);
+  \fill ($(B)+({(90+\angBA)/2}:0.17)$) circle (0.7pt);
+
+  % Radius r
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.55pt]
+    (M) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$r$} ({\rx*cos(220)}, {\ry*sin(220)});
+
+  % Offene Punkte S, A, M, B
+  \foreach \p in {S, A, M, B} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\p) {};
+  }
+
+  % Beschriftungen
+  \node[font=\footnotesize, right=2pt] at (S) {$S$};
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below=2pt] at (M) {$M$};
+  \node[font=\footnotesize, below=2pt] at (B) {$B$};
+
+  \node[font=\footnotesize, right=2pt] at ($(B)!0.55!(S)$) {$h$};
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at ($(A)!0.58!(S)+(-0.08, 0.05)$) {$s$};
+\end{tikzpicture}
+\end{document}

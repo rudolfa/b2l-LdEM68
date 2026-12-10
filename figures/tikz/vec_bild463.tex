@@ -1,0 +1,66 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rOne{1.55}
+  \def\H{3.1}
+  \def\yD{0.35}
+  \pgfmathsetmacro{\rTwo}{\rOne*(1 - \yD/\H)}
+
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (-\rOne,0);
+  \coordinate (Ar) at (\rOne,0);
+  \coordinate (C) at (0,\H);
+  \coordinate (E) at (0,\yD);
+  \coordinate (D) at (-\rTwo,\yD);
+  \coordinate (Dr) at (\rTwo,\yD);
+
+  % Cone triangle
+  \draw[lehrgang thick] (A) -- (C) -- (Ar) -- cycle;
+
+  % Vertical dashdot axis
+  \draw[lehrgang dashdot] (0,-0.4) -- (0,\H+0.4);
+
+  % Horizontal chord D - Dr and shallow arc through D, B, Dr
+  \draw[lehrgang thick] (D) -- (Dr);
+  \draw[lehrgang thick] (D) to[bend right=15] (B) to[bend right=15] (Dr);
+
+  % Dimension r1 at bottom
+  \draw[lehrgang aux] (A) -- (-\rOne,-0.5);
+  \draw[lehrgang aux] (B) -- (0,-0.5);
+  \draw[lehrgang dim] (-\rOne,-0.38) -- (0,-0.38) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Dimension r2 above DE
+  \draw[lehrgang aux] (D) -- (-\rTwo,\yD+0.6);
+  \draw[lehrgang dim] (-\rTwo,\yD+0.45) -- (0,\yD+0.45) node[midway, fill=white, inner sep=1pt] {\scriptsize $r_2$};
+
+  % Dimension 2r1 on right
+  \draw[lehrgang aux] (C) -- (\rOne+0.65,\H);
+  \draw[lehrgang aux] (Ar) -- (\rOne+0.65,0);
+  \draw[lehrgang dim] (\rOne+0.5,0) -- (\rOne+0.5,\H)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $2r_1$};
+
+  % Small external arrows on left for height yD
+  \draw[lehrgang aux] (A) -- (-\rOne-0.55,0);
+  \draw[lehrgang aux] (D) -- (-\rOne-0.55,\yD);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (-\rOne-0.42,\yD+0.45) -- (-\rOne-0.42,\yD);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (-\rOne-0.42,-0.45) -- (-\rOne-0.42,0);
+
+  % Points and labels
+  \node[lehrgang openpt] at (A) {};
+  \node[below left=1pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[below right=1pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (C) {};
+  \node[above right=1pt] at (C) {\scriptsize $C$};
+  \node[lehrgang openpt] at (D) {};
+  \node[above left=1pt] at (D) {\scriptsize $D$};
+  \node[lehrgang openpt] at (E) {};
+  \node[above right=1pt] at (E) {\scriptsize $E$};
+\end{tikzpicture}
+\end{document}

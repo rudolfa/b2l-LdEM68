@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Top-left rectangle (A1)
+  \draw[lehrgang thick, line width=1.5pt] (0,1.6) rectangle (0.65,3.05);
+  % Top-right rectangle (A2)
+  \draw[lehrgang thick, line width=1.5pt] (1.3,1.6) rectangle (2.55,3.05);
+  % Bottom-left rectangle (A3)
+  \draw[lehrgang thick, line width=1.5pt] (0,0) rectangle (0.65,1.1);
+\end{tikzpicture}
+\end{document}

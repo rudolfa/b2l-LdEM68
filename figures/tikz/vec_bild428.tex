@@ -1,0 +1,105 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % --- Linke Figur: Kegel mit einbeschriebenem Wuerfel ---
+  \def\rx{1.45}
+  \def\ry{0.58}
+  \def\H{3.1}
+  \def\b{1.10}
+
+  \coordinate (M) at (0, 0);
+  \coordinate (S) at (0, \H);
+
+  % Grundkreis (hinten gestrichelt, vorne durchgezogen)
+  \draw[lehrgang aux, line width=0.7pt] ({\rx*cos(12)}, {\ry*sin(12)}) arc (12:168:\rx cm and \ry cm);
+  \draw[lehrgang thick] ({\rx*cos(168)}, {\ry*sin(168)}) arc (168:372:\rx cm and \ry cm);
+
+  % Aeussere Mantellinien
+  \draw[lehrgang thick] (S) -- (-\rx, 0);
+  \draw[lehrgang thick] (S) -- (\rx, 0);
+
+  % Einbeschriebener Wuerfel (isometrisch/perspektivisch)
+  \coordinate (W1) at (0, -0.45);       % vorne unten
+  \coordinate (W2) at (0.82, 0.0);      % rechts unten
+  \coordinate (W3) at (0, 0.45);        % hinten unten
+  \coordinate (W4) at (-0.82, 0.0);     % links unten
+  \coordinate (T1) at (0, -0.45+\b);    % vorne oben
+  \coordinate (T2) at (0.82, \b);       % rechts oben
+  \coordinate (T3) at (0, 0.45+\b);     % hinten oben
+  \coordinate (T4) at (-0.82, \b);      % links oben
+
+  % Sichtbare Wuerfelkanten
+  \draw[lehrgang thick] (W4) -- (W1) -- (W2) -- (T2) -- (T3) -- (T4) -- cycle;
+  \draw[lehrgang thick] (T4) -- (T1) -- (T2);
+  \draw[lehrgang thick] (W1) -- (T1);
+
+  % Achse
+  \draw[lehrgang line] (M) -- (S);
+  % Mass h rechts neben der Achse
+  \draw[lehrgang line] (M) -- (0.45, 0);
+  \draw[lehrgang line] (S) -- (0.45, \H);
+  \draw[lehrgang dim] (0.35, 0) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$h$} (0.35, \H);
+
+  % Offene Punkte auf der Achse
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0, \b) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  \node[font=\footnotesize, below right=1pt] at ($(W1)!0.5!(W2)$) {$b$};
+
+  % --- Rechte Figur: Achsenschnitt ---
+  \begin{scope}[xshift=3.4cm]
+    \def\R{1.40}
+    \def\Hs{3.1}
+    \def\bs{1.40}
+    % Halbe Breite des Quadrats/Rechtecks = b/2 -> 0.77
+    \pgfmathsetmacro{\halfb}{\R*(1 - \bs/\Hs)}
+
+    \coordinate (A) at (-\R, 0);
+    \coordinate (B) at (0, 0);
+    \coordinate (E) at (\R, 0);
+    \coordinate (C) at (0, \Hs);
+    \coordinate (D) at (-\halfb, \bs);
+    \coordinate (F) at (0, \bs);
+    \coordinate (G) at (\halfb, \bs);
+
+    % Kegeldreieck und einbeschriebenes Rechteck
+    \draw[lehrgang thick] (A) -- (E) -- (C) -- cycle;
+    \draw[lehrgang thick] (-\halfb, 0) rectangle (\halfb, \bs);
+
+    % Achse (Strichpunkt)
+    \draw[lehrgang dashdot] (0, -0.5) -- (0, \Hs+0.3);
+
+    % Mass r unten links
+    \draw[lehrgang line] (A) -- (-\R, -0.42);
+    \draw[lehrgang dim] (-\R, -0.30) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$r$} (0, -0.30);
+
+    % Mass b/2 im linken Rechteckteil
+    \draw[lehrgang dim] (-\halfb, 0.78) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$\frac{b}{2}$} (0, 0.78);
+
+    % Mass h-b links oben
+    \draw[lehrgang line] (C) -- (-0.42, \Hs);
+    \draw[lehrgang dim] (-0.28, \bs) -- node[fill=white, inner sep=0.5pt, font=\scriptsize, rotate=90] {$h-b$} (-0.28, \Hs);
+
+    % Mass h rechts der Achse
+    \draw[lehrgang line] (C) -- (0.42, \Hs);
+    \draw[lehrgang dim] (0.28, 0) -- node[fill=white, inner sep=0.5pt, font=\scriptsize, rotate=90] {$h$} (0.28, \Hs);
+
+    % Mass b rechts im Rechteck
+    \draw[lehrgang dim] (0.55, 0) -- node[fill=white, inner sep=0.5pt, font=\scriptsize, rotate=90] {$b$} (0.55, \bs);
+
+    % Beschriftungen
+    \node[font=\footnotesize, below left=0pt] at (A) {$A$};
+    \node[font=\footnotesize, below right=0pt] at (B) {$B$};
+    \node[font=\footnotesize, above right=0pt] at (C) {$C$};
+    \node[font=\footnotesize, left=1pt] at (D) {$D$};
+    \node[font=\footnotesize, above right=0pt] at (F) {$F$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

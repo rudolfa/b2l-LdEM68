@@ -1,0 +1,78 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.02]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-15) -- (0,122);
+
+  % Coordinates (mm):
+  % Hub: bore dia 30 (-15..15), outer dia 40 (-20..20)
+  % Hub bottom y=0, plate bottom y=30, plate top y=40, hub top y=50, rim top y=110
+  % Outer bowl: bottom dia 230 (-115..115) at y=30, top dia 280 (-140..140) at y=110
+  % Inner bowl: top dia 260 (-130..130) at y=110, bottom at y=40 -> x = 130 - (25/80)*70 = 108.1
+  % Left hatched section
+  \fill[pattern=north east lines, pattern color=black!80]
+    (-15,0) -- (-20,0) -- (-20,30) -- (-115,30) -- (-140,110) -- (-130,110)
+    -- (-108,40) -- (-20,40) -- (-20,50) -- (-15,50) -- cycle;
+
+  % Right hatched section
+  \fill[pattern=north east lines, pattern color=black!80]
+    (15,0) -- (20,0) -- (20,30) -- (115,30) -- (140,110) -- (130,110)
+    -- (108,40) -- (20,40) -- (20,50) -- (15,50) -- cycle;
+
+  % Outlines
+  \draw[lehrgang thick] (-15,0) -- (-20,0) -- (-20,30) -- (-115,30) -- (-140,110) -- (-130,110)
+    -- (-108,40) -- (-20,40) -- (-20,50) -- (-15,50) -- cycle;
+  \draw[lehrgang thick] (15,0) -- (20,0) -- (20,30) -- (115,30) -- (140,110) -- (130,110)
+    -- (108,40) -- (20,40) -- (20,50) -- (15,50) -- cycle;
+
+  % Connecting horizontal edges across bore/top
+  \draw[lehrgang thick] (-130,110) -- (130,110);
+  \draw[lehrgang thick] (-15,50) -- (15,50);
+  \draw[lehrgang thick] (-15,0) -- (15,0);
+
+  % Top dimensions: 260 and 280
+  \draw[lehrgang line] (-130,110) -- (-130,136);
+  \draw[lehrgang line] (130,110) -- (130,136);
+  \draw[lehrgang dim] (-130,128) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$260\,\varnothing$} (130,128);
+
+  \draw[lehrgang line] (-140,110) -- (-140,158);
+  \draw[lehrgang line] (140,110) -- (140,158);
+  \draw[lehrgang dim] (-140,150) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$280\,\varnothing$} (140,150);
+
+  % Bottom dimensions: 30, 40, 230
+  \draw[lehrgang line] (-15,0) -- (-15,-22);
+  \draw[lehrgang line] (15,0) -- (15,-22);
+  \draw[lehrgang dim] (-15,-14) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$30\,\varnothing$} (15,-14);
+
+  \draw[lehrgang line] (-20,0) -- (-20,-42);
+  \draw[lehrgang line] (20,0) -- (20,-42);
+  \draw[lehrgang dim] (-20,-34) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$40\,\varnothing$} (20,-34);
+
+  \draw[lehrgang line] (-115,30) -- (-115,-64);
+  \draw[lehrgang line] (115,30) -- (115,-64);
+  \draw[lehrgang dim] (-115,-56) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$230\,\varnothing$} (115,-56);
+
+  % Right height dimensions: 30, 10, 110
+  \draw[lehrgang line] (20,0) -- (180,0);
+  \draw[lehrgang line] (115,30) -- (160,30);
+  \draw[lehrgang line] (108,40) -- (160,40);
+  \draw[lehrgang line] (140,110) -- (180,110);
+
+  \draw[lehrgang dim] (152,0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$30$} (152,30);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (152,55) -- (152,40);
+  \node[font=\scriptsize, right=1pt] at (152,35) {$10$};
+  \draw[lehrgang dim] (172,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$110$} (172,110);
+
+  % Hub protrusion 10 above plate
+  \draw[lehrgang line] (20,50) -- (62,50);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (54,66) -- (54,50);
+  \draw[lehrgang line, -{Stealth[length=1.6mm, width=0.9mm]}] (54,24) -- (54,40);
+  \node[font=\scriptsize, above left=-1pt and 1pt, rotate=90] at (54,50) {$10$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Left: Cylinder with inverted cone
+  \def\R{2.0}
+  \def\ry{0.62}
+  \def\H{2.0}
+  \def\xval{1.15}
+  \def\rcone{1.15}
+  \def\rconey{0.356}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (T1) at (0,\H);
+  \coordinate (A) at (0,\xval);
+
+  % Bottom ellipse of cylinder
+  \draw[lehrgang thick] (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius=\ry];
+  \draw[lehrgang aux] (\R,0) arc[start angle=0, end angle=180, x radius=\R, y radius=\ry];
+
+  % Cylinder vertical sides
+  \draw[lehrgang thick] (-\R,0) -- (-\R,\H);
+  \draw[lehrgang thick] (\R,0) -- (\R,\H);
+
+  % Top ellipse of cylinder
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\R, y radius=\ry];
+
+  % Inverted cone edges from M1 to top ellipse
+  \draw[lehrgang thick] (M1) -- (-\R,\H);
+  \draw[lehrgang thick] (M1) -- (\R,\H);
+
+  % Section plane at height x: outer ellipse (cylinder) and inner ellipse (cone)
+  \draw[lehrgang line] (0,\xval) ellipse [x radius=\R, y radius=\ry];
+  \draw[lehrgang line] (0,\xval) ellipse [x radius=\rcone, y radius=\rconey];
+
+  % Vertical axis
+  \draw[lehrgang line] (M1) -- (T1);
+
+  % Radii on top and at section x (angle 40 deg)
+  \coordinate (Ptop) at ({\R*cos(40)},{\H+\ry*sin(40)});
+  \coordinate (B) at ({\rcone*cos(40)},{\xval+\rconey*sin(40)});
+  \coordinate (Pbot) at ({\R*cos(40)},{\ry*sin(40)});
+  \coordinate (Bbot) at ({\rcone*cos(40)},{\rconey*sin(40)});
+
+  \draw[lehrgang line] (T1) -- (Ptop) node[midway, above left, inner sep=1pt] {\scriptsize $r$};
+  \draw[lehrgang line] (A) -- (B) node[midway, above left, inner sep=1pt] {\scriptsize $r_1$};
+  \draw[lehrgang line] (M1) -- (Ptop);
+  \draw[lehrgang aux] (Ptop) -- (Pbot) -- (M1);
+  \draw[lehrgang aux] (B) -- (Bbot);
+
+  % Right angle marks at T1 and A
+  \draw[lehrgang line] ($(T1)+(0,-0.22)$) arc[start angle=-90, end angle=22, radius=0.22];
+  \fill ($(T1)+(0.08,-0.08)$) circle (0.5pt);
+  \draw[lehrgang line] ($(A)+(0,-0.22)$) arc[start angle=-90, end angle=22, radius=0.22];
+  \fill ($(A)+(0.08,-0.08)$) circle (0.5pt);
+
+  % Bottom radius r arrow
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (M1) -- ({-\R*cos(25)},{-\ry*sin(25)})
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+  % Height x dimension
+  \draw[lehrgang aux] (A) -- (-0.45,\xval);
+  \draw[lehrgang aux] (M1) -- (-0.45,0);
+  \draw[lehrgang dim] (-0.35,0) -- (-0.35,\xval) node[midway, fill=white, inner sep=1pt] {\scriptsize $x$};
+
+  % Points and labels
+  \node[lehrgang closedpt] at (M1) {};
+  \node[below=2pt] at (M1) {\scriptsize $M_1$};
+  \node[lehrgang openpt] at (T1) {};
+  \node[lehrgang openpt] at (A) {};
+  \node[left=2pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[right=2pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (Ptop) {};
+  \node at (-1.52,\xval+0.28) {\scriptsize $A_R$};
+
+  % Right: Hemisphere
+  \begin{scope}[xshift=5.2cm]
+    \coordinate (M2) at (0,0);
+    \coordinate (C) at (0,\xval);
+    \pgfmathsetmacro{\rk}{sqrt(\R*\R - \xval*\xval)}
+    \pgfmathsetmacro{\rky}{\rk*\ry/\R}
+
+    % Bottom ellipse of hemisphere
+    \draw[lehrgang thick] (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius=\ry];
+    \draw[lehrgang aux] (\R,0) arc[start angle=0, end angle=180, x radius=\R, y radius=\ry];
+
+    % Hemisphere dome
+    \draw[lehrgang thick] (\R,0) arc[start angle=0, end angle=180, radius=\R];
+
+    % Section circle at height x
+    \draw[lehrgang line] (0,\xval) ellipse [x radius=\rk, y radius=\rky];
+
+    % Axis M2 to C
+    \draw[lehrgang line] (M2) -- (C) node[midway, left=1pt] {\scriptsize $x$};
+
+    % Radius r2 from C to D
+    \coordinate (D) at ({\rk*cos(38)},{\xval+\rky*sin(38)});
+    \draw[lehrgang line] (C) -- (D) node[midway, above left, inner sep=1pt] {\scriptsize $r_2$};
+    \draw[lehrgang line] (M2) -- (D) node[midway, right=2pt] {\scriptsize $r$};
+
+    % Right angle mark at C
+    \draw[lehrgang line] ($(C)+(0,-0.22)$) arc[start angle=-90, end angle=20, radius=0.22];
+    \fill ($(C)+(0.08,-0.08)$) circle (0.5pt);
+
+    % Bottom radius r arrow
+    \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (M2) -- ({-\R*cos(25)},{-\ry*sin(25)})
+      node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+    % Points and labels
+    \node[lehrgang closedpt] at (M2) {};
+    \node[below=2pt] at (M2) {\scriptsize $M_2$};
+    \node[lehrgang openpt] at (C) {};
+    \node[left=2pt] at (C) {\scriptsize $C$};
+    \node[lehrgang openpt] at (D) {};
+    \node[above right=1pt] at (D) {\scriptsize $D$};
+    \node at (-0.95,\xval+0.12) {\scriptsize $A_K$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Hip roof (Walmdach)
+  % Base rectangle: 12 m x 5 m
+  \coordinate (B1) at (0.00,1.25);  % front-left
+  \coordinate (B2) at (2.68,0.00);  % front-bottom
+  \coordinate (B3) at (3.92,0.65);  % front-right
+  \coordinate (B4) at (1.24,1.90);  % back (hidden)
+
+  % Top ridge: 7 m
+  \coordinate (R1) at (1.32,2.35);  % left ridge end
+  \coordinate (R2) at (2.42,1.82);  % right ridge end
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (R1);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (R1) -- (R2);
+  \draw[lehrgang thick] (B1) -- (R1);
+  \draw[lehrgang thick] (B2) -- (R2);
+  \draw[lehrgang thick] (B3) -- (R2);
+
+  % Dimension: 12 m (front-left base)
+  \draw[line width=0.45pt] (B1) -- ++(-0.35,-0.20);
+  \draw[line width=0.45pt] (B2) -- ++(-0.35,-0.20);
+  \draw[lehrgang dim] ($(B1)+(-0.26,-0.15)$) -- ($(B2)+(-0.26,-0.15)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$12\,\mathrm{m}$};
+
+  % Dimension: 5 m (front-right base)
+  \draw[line width=0.45pt] (B2) -- ++(0.35,-0.20);
+  \draw[line width=0.45pt] (B3) -- ++(0.35,-0.20);
+  \draw[lehrgang dim] ($(B2)+(0.26,-0.15)$) -- ($(B3)+(0.26,-0.15)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$5\,\mathrm{m}$};
+
+  % Dimension: 7 m (top ridge)
+  \draw[line width=0.45pt] (R1) -- ++(0.38,0.22);
+  \draw[line width=0.45pt] (R2) -- ++(0.38,0.22);
+  \draw[lehrgang dim] ($(R1)+(0.28,0.16)$) -- ($(R2)+(0.28,0.16)$)
+    node[midway, fill=white, inner sep=1pt, sloped, font=\scriptsize] {$7\,\mathrm{m}$};
+
+  % Dimension: 4 m (height on left)
+  \draw[line width=0.45pt] (R1) -- (0.12,2.92);
+  \draw[line width=0.45pt] (0.85,1.48) -- (0.12,1.84);
+  \draw[lehrgang dim] (0.28,1.76) -- (0.28,2.84)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$4\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

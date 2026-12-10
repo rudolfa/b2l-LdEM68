@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Regular triangular pyramid
+  \coordinate (C) at (0, 0.72);
+  \coordinate (D) at (2.85, 0.0);
+  \coordinate (E) at (1.95, 1.48);
+  \coordinate (B) at ($(C)!0.5!(D)$); % midpoint of CD
+  \coordinate (M) at ($(C)!0.5!(E)$); % midpoint of CE
+  % Centroid A = (C+D+E)/3
+  \coordinate (A) at (1.60, 0.733);
+  \coordinate (S) at (1.60, 3.55);
+
+  % Base edges
+  \draw[lehrgang thick] (C) -- (D);
+  \draw[lehrgang aux, line width=0.65pt] (C) -- (E) -- (D);
+
+  % Medians in base
+  \draw[lehrgang line] (E) -- (B) (D) -- (M);
+
+  % Right-angle symbol at M (between MC and MD)
+  \draw[lehrgang line] ($(M)+(21:0.32)$) arc (21:-30:0.32);
+  \fill ($(M)+(-5:0.16)$) circle (0.6pt);
+
+  % Hatched right triangle SAB
+  \fill[lehrgang hatch] (S) -- (A) -- (B) -- cycle;
+  \draw[lehrgang thick] (S) -- (A) -- (B) -- cycle;
+
+  % Right-angle symbol at A (between AS and AE)
+  \draw[lehrgang line] ($(A)+(90:0.32)$) arc (90:62:0.32);
+  \fill ($(A)+(76:0.18)$) circle (0.6pt);
+
+  % Lateral edges
+  \draw[lehrgang thick] (C) -- (S) (D) -- (S);
+  \draw[lehrgang aux, line width=0.65pt] (E) -- (S);
+
+  % Labels
+  \node[above right, font=\footnotesize] at (S) {$S$};
+  \node[left, font=\footnotesize] at (C) {$C$};
+  \node[below, font=\footnotesize] at (B) {$B$};
+  \node[right, font=\footnotesize] at (A) {$A$};
+  \node[left, font=\footnotesize] at ($(C)!0.45!(S)$) {$k$};
+  \node[left, font=\footnotesize] at ($(B)!0.42!(S)$) {$m$};
+  \node[right, font=\footnotesize] at ($(A)!0.45!(S)$) {$h$};
+  \node[above left, font=\footnotesize] at (M) {$b$};
+  \node[font=\footnotesize] at (1.15, 2.25) {$A_1$};
+\end{tikzpicture}
+\end{document}

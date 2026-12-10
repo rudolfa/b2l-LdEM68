@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.026]
+  % Linke Ansicht (Vorderansicht):
+  % Unten: x in [-65, 65] (130), y = 0
+  % Oben aussen: x in [-57.5, 57.5] (115), y = 90
+  % Einschnitt oben: x in [-37, 37] (Beschriftung 95 wie im Original), y = 90
+  % Einschnitt unten: x in [-23, 23] (Beschriftung 55), y = 30 (Tiefe 60)
+  \draw[lehrgang thick]
+    (-65,0) -- (65,0) -- (50,90) -- (28,90) -- (18,30) -- (-18,30) -- (-28,90) -- (-50,90) -- cycle;
+
+  % Masslinie 130 (unten)
+  \draw[lehrgang line] (-65,0) -- (-65,-24) (65,0) -- (65,-24);
+  \draw[lehrgang dim] (-65,-18) -- (65,-18)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$130$};
+
+  % Masslinie 55 (Einschnitt unten)
+  \draw[lehrgang line] (-18,30) -- (-18,8) (18,30) -- (18,8);
+  \draw[lehrgang dim] (-18,14) -- (18,14)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$55$};
+
+  % Masslinie 95 (Einschnitt oben)
+  \draw[lehrgang line] (-28,90) -- (-28,118) (28,90) -- (28,118);
+  \draw[lehrgang dim] (-28,110) -- (28,110)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$95$};
+
+  % Masslinie 115 (Oberkante gesamt)
+  \draw[lehrgang line] (-50,90) -- (-50,136) (50,90) -- (50,136);
+  \draw[lehrgang dim] (-50,128) -- (50,128)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$115$};
+
+  % Masslinie 60 (Einschnitttiefe)
+  \draw[lehrgang line] (18,30) -- (44,30);
+  \draw[lehrgang dim] (38,30) -- (38,90)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$60$};
+
+  % Masslinie 90 (Gesamthoehe)
+  \draw[lehrgang line] (50,90) -- (80,90) (65,0) -- (80,0);
+  \draw[lehrgang dim] (73,0) -- (73,90)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$90$};
+
+  % Rechte Ansicht (Seitenansicht): gleichschenkliges Dreieck Basis 105, Hoehe 90
+  \begin{scope}[shift={(145,0)}]
+    \draw[lehrgang thick] (-52.5,0) -- (52.5,0) -- (0,90) -- cycle;
+    % Gestrichelte Linie fuer Einschnittboden bei y = 30
+    \draw[lehrgang aux, line width=0.75pt] (-35,30) -- (35,30);
+    % Masslinie 105 (unten)
+    \draw[lehrgang line] (-52.5,0) -- (-52.5,-24) (52.5,0) -- (52.5,-24);
+    \draw[lehrgang dim] (-52.5,-18) -- (52.5,-18)
+      node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$105$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

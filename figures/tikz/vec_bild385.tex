@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Square base a x a
+  \coordinate (B1) at (0.00,0.88);  % front-left
+  \coordinate (B2) at (1.58,0.00);  % front-bottom
+  \coordinate (B3) at (3.12,0.88);  % front-right
+  \coordinate (B4) at (1.54,1.76);  % back (hidden)
+  \coordinate (M)  at ($(B3)!0.5!(B4)$); % midpoint of back-right edge
+
+  % Top edge b (directly above B4--B3, height h)
+  \coordinate (T1) at (1.92,3.48);
+  \coordinate (T2) at (2.74,3.02);
+  \coordinate (TM) at ($(T1)!0.5!(T2)$);
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (T1);
+
+  % Midline and vertical altitude with right-angle mark
+  \draw[lehrgang line] ($(B1)!0.5!(B2)$) -- (M) -- (TM);
+  \draw[lehrgang line] ($(M)+(0,0.28)$) arc (90:210:0.25);
+  \fill ($(M)+(-0.10,0.08)$) circle (0.6pt);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (T1) -- (T2);
+  \draw[lehrgang thick] (B1) -- (T1);
+  \draw[lehrgang thick] (B2) -- (T2) -- (B3);
+
+  % Top dimension: b
+  \draw[line width=0.45pt] (T1) -- ++(0.38,0.22);
+  \draw[line width=0.45pt] (T2) -- ++(0.38,0.22);
+  \draw[lehrgang dim] ($(T1)+(0.28,0.16)$) -- ($(T2)+(0.28,0.16)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$b$};
+
+  % Base dimensions: a (front-left), a (front-right)
+  \draw[line width=0.45pt] (B1) -- ++(-0.35,-0.20);
+  \draw[line width=0.45pt] (B2) -- ++(-0.35,-0.20);
+  \draw[lehrgang dim] ($(B1)+(-0.26,-0.15)$) -- ($(B2)+(-0.26,-0.15)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$a$};
+
+  \draw[line width=0.45pt] (B2) -- ++(0.35,-0.20);
+  \draw[line width=0.45pt] (B3) -- ++(0.35,-0.20);
+  \draw[lehrgang dim] ($(B2)+(0.26,-0.15)$) -- ($(B3)+(0.26,-0.15)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$a$};
+
+  % Right height dimension: h
+  \draw[line width=0.45pt] (T2) -- (3.85,2.42);
+  \draw[line width=0.45pt] (B3) -- (3.85,0.48);
+  \draw[lehrgang dim] (3.65,0.58) -- (3.65,2.52)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Oblique view of a semicircular arch with inner semicircular bore
+  % Front face at (0,0), back face shifted by (0.65, 0.85)
+  \def\R{1.65}
+  \def\r{0.50}
+  \def\dx{0.62}
+  \def\dy{0.82}
+
+  % Front face
+  \draw[lehrgang thick] (-\R, 0) -- (-\r, 0);
+  \draw[lehrgang thick] (\r, 0) -- (\R, 0);
+  \draw[lehrgang thick] (\r, 0) arc (0:180:\r cm and 0.44cm);
+  \draw[lehrgang thick] (\R, 0) arc (0:180:\R cm and 1.25cm);
+
+  % Back face (hidden parts dashed, visible outer arc solid)
+  \draw[lehrgang aux] (-\R+\dx, \dy) -- (\R+\dx, \dy);
+  \draw[lehrgang aux] (\r+\dx, \dy) arc (0:180:\r cm and 0.44cm);
+  \draw[lehrgang aux] (-\R+\dx, \dy) arc (180:140:\R cm and 1.25cm);
+  \draw[lehrgang thick] ({-\R*cos(40)+\dx}, {1.25*sin(40)+\dy}) arc (140:0:\R cm and 1.25cm);
+
+  % Connecting edges
+  \draw[lehrgang thick] (\R, 0) -- (\R+\dx, \dy);
+  \draw[lehrgang aux] (-\R, 0) -- (-\R+\dx, \dy);
+  % Left tangent line between front and back outer arcs
+  \draw[lehrgang thick] ({-\R*cos(40)}, {1.25*sin(40)}) -- ({-\R*cos(40)+\dx}, {1.25*sin(40)+\dy});
+
+  % Center axis (dash-dot)
+  \draw[lehrgang dashdot] (-0.42, -0.56) -- (1.05, 1.40);
+
+  % Radius 320 (outer)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (0, 0) -- ({-\R*cos(22)}, {1.25*sin(22)})
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$320$};
+
+  % Radius 75 (inner)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (0, 0) -- (0, 0.44);
+  \node[left=1pt, font=\scriptsize] at (0, 0.24) {$75$};
+
+  % Depth 80 on the right
+  \draw[lehrgang line] (\R, 0) -- (\R + 0.52, 0);
+  \draw[lehrgang line] (\R+\dx, \dy) -- (\R+\dx + 0.52, \dy);
+  \draw[lehrgang dim] (\R + 0.36, 0) -- (\R+\dx + 0.36, \dy)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$80$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.05]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-8) -- (0,68);
+
+  % Outer frustum: bottom dia 52 (-26..26), top dia 38 (-19..19), H=60
+  % Wall thickness 10 (perpendicular -> horizontal ~ 10.07, use 10)
+  % Left wall hatched
+  \fill[pattern=north east lines, pattern color=black!80]
+    (-26,0) -- (-19,60) -- (-9,60) -- (-16,0) -- cycle;
+  % Right wall hatched
+  \fill[pattern=north east lines, pattern color=black!80]
+    (16,0) -- (9,60) -- (19,60) -- (26,0) -- cycle;
+
+  % Outlines
+  \draw[lehrgang thick] (-26,0) -- (-19,60) -- (19,60) -- (26,0) -- cycle;
+  \draw[lehrgang thick] (-16,0) -- (-9,60);
+  \draw[lehrgang thick] (16,0) -- (9,60);
+
+  % Top diameter 38
+  \draw[lehrgang line] (-19,60) -- (-19,74);
+  \draw[lehrgang line] (19,60) -- (19,74);
+  \draw[lehrgang dim] (-19,69) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$38\,\varnothing$} (19,69);
+
+  % Bottom diameter 52
+  \draw[lehrgang line] (-26,0) -- (-26,-14);
+  \draw[lehrgang line] (26,0) -- (26,-14);
+  \draw[lehrgang dim] (-26,-9) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$52\,\varnothing$} (26,-9);
+
+  % Right height 60
+  \draw[lehrgang line] (19,60) -- (38,60);
+  \draw[lehrgang line] (26,0) -- (38,0);
+  \draw[lehrgang dim] (33,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$60$} (33,60);
+
+  % Wall thickness 10 on left wall (perpendicular external arrows)
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-32,41.2) -- (-21.3,40);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-0.7,37.6) -- (-11.3,38.8);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-16.3,39.4) {$10$};
+\end{tikzpicture}
+\end{document}

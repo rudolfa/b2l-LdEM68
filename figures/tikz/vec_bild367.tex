@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.1]
+  % Coordinates (1 unit = 1 m)
+  % Top funnel: width 1.2 (from -0.6 to 0.6), height 0.8 (y=4.0 down to 3.2)
+  % Middle vertical shaft: width 0.5 (from -0.25 to 0.25), y=3.2 down to 1.5
+  % Bottom slanted chute: horizontal width 0.5, angle 60 deg, y=1.5 down to 0
+  % dx = 1.5 / tan(60) = 0.866
+  \pgfmathsetmacro{\dx}{1.5/sqrt(3)}
+
+  % Funnel
+  \draw[lehrgang thick] (-0.6,4.0) -- (0.6,4.0) -- (0.25,3.2) -- (-0.25,3.2) -- cycle;
+  % Vertical shaft
+  \draw[lehrgang thick] (-0.25,3.2) -- (-0.25,1.5) -- (0.25,1.5) -- (0.25,3.2);
+  % Slanted chute
+  \draw[lehrgang thick] (-0.25,1.5) -- ({-0.25-\dx},0) -- ({0.25-\dx},0) -- (0.25,1.5);
+
+  % Top width dimension: 1,2 m^[]
+  \draw[line width=0.45pt] (-0.6,4.0) -- (-0.6,4.55);
+  \draw[line width=0.45pt] (0.6,4.0) -- (0.6,4.55);
+  \draw[lehrgang dim] (-0.6,4.38) -- (0.6,4.38)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$1,2\,\mathrm{m}^{\scriptscriptstyle\smwhtsquare}$};
+
+  % Shaft width dimension: 0,5 m^[]
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (-0.72,2.35) -- (-0.25,2.35);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0.72,2.35) -- (0.25,2.35);
+  \node[font=\scriptsize, anchor=west] at (0.30,2.10) {$0,5\,\mathrm{m}^{\scriptscriptstyle\smwhtsquare}$};
+
+  % Right height dimensions: 0,8 m, 2,5 m, 4 m
+  \draw[line width=0.45pt] (0.6,4.0) -- (1.85,4.0);
+  \draw[line width=0.45pt] (0.25,3.2) -- (1.15,3.2);
+  \draw[line width=0.45pt] (0.25,1.5) -- (1.50,1.5);
+  \draw[line width=0.45pt] ({0.25-\dx},0) -- (1.85,0);
+
+  \draw[lehrgang dim] (0.95,3.2) -- (0.95,4.0)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$0,8\,\mathrm{m}$};
+  \draw[lehrgang dim] (1.35,1.5) -- (1.35,4.0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$2,5\,\mathrm{m}$};
+  \draw[lehrgang dim] (1.72,0) -- (1.72,4.0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$4\,\mathrm{m}$};
+
+  % 60 degree angle at bottom
+  \coordinate (Pbot) at ({0.25-\dx},0);
+  \draw[lehrgang dim] ($(Pbot)+(0.68,0)$) arc (0:60:0.68);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize, rotate=-30] at ($(Pbot)+(0.58,0.34)$) {$60^\circ$};
+\end{tikzpicture}
+\end{document}

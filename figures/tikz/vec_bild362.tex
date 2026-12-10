@@ -1,0 +1,77 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, line join=round, line cap=round]
+  % Triangular frustum extended to apex S with hatched mid-section Am
+  \coordinate (L) at (0, 0.80);
+  \coordinate (F) at (1.90, 0.0);
+  \coordinate (R) at (2.40, 1.45);
+  \coordinate (O1) at (1.43, 0.75);
+  \coordinate (S)  at (1.43, 4.45);
+
+  % Top section A2 at t2 = 0.62, mid-section Am at tm = 0.31
+  \pgfmathsetmacro{\tTwo}{0.62}
+  \pgfmathsetmacro{\tMid}{0.31}
+
+  \coordinate (L2) at ($(L)!\tTwo!(S)$);
+  \coordinate (F2) at ($(F)!\tTwo!(S)$);
+  \coordinate (R2) at ($(R)!\tTwo!(S)$);
+  \coordinate (O2) at ($(O1)!\tTwo!(S)$);
+
+  \coordinate (Lm) at ($(L)!\tMid!(S)$);
+  \coordinate (Fm) at ($(F)!\tMid!(S)$);
+  \coordinate (Rm) at ($(R)!\tMid!(S)$);
+  \coordinate (Om) at ($(O1)!\tMid!(S)$);
+
+  % Bottom triangle A1
+  \draw[lehrgang thick] (L) -- (F) -- (R);
+  \draw[lehrgang aux, line width=0.65pt] (L) -- (R);
+
+  % Hatched mid-section Am
+  \fill[lehrgang hatch] (Lm) -- (Fm) -- (Rm) -- cycle;
+  \draw[lehrgang thick] (Lm) -- (Fm) -- (Rm) -- cycle;
+
+  % Top triangle A2
+  \draw[lehrgang thick] (L2) -- (F2) -- (R2) -- cycle;
+
+  % Frustum lateral edges (thick) and upper pyramid edges (thin)
+  \draw[lehrgang thick] (L) -- (L2) (F) -- (F2) (R) -- (R2);
+  \draw[lehrgang line] (L2) -- (S) (F2) -- (S) (R2) -- (S);
+
+  % Vertical axis S--O1
+  \draw[lehrgang line] (S) -- (O1);
+  \foreach \p in {O1, Om, O2} {
+    \draw[fill=white, line width=0.55pt] (\p) circle (1.3pt);
+  }
+
+  % Dimension lines on left: x, (h-x)/2, (h-x)/2
+  \coordinate (xL) at (0.85, 0);
+  \draw[lehrgang line] (S) -- (0.72, 4.45);
+  \draw[lehrgang line] (O2) -- (0.72, 3.044);
+  \draw[lehrgang line] (Om) -- (0.72, 1.897);
+  \draw[lehrgang line] (O1) -- (0.72, 0.75);
+
+  \draw[lehrgang dim] (0.85, 3.044) -- (0.85, 4.45)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$x$};
+  \draw[lehrgang dim] (0.85, 1.897) -- (0.85, 3.044)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$\frac{h-x}{2}$};
+  \draw[lehrgang dim] (0.85, 0.75) -- (0.85, 1.897)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90, font=\scriptsize] {$\frac{h-x}{2}$};
+
+  % Dimension line on right: h
+  \draw[lehrgang line] (S) -- (2.15, 4.45);
+  \draw[lehrgang line] (O1) -- (2.15, 0.75);
+  \draw[lehrgang dim] (2.00, 0.75) -- (2.00, 4.45)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$h$};
+
+  % Labels A1, Am, A2
+  \node[below left, font=\footnotesize] at (O1) {$A_1$};
+  \node[below left, fill=white, inner sep=0.5pt, font=\footnotesize] at ($(Om)+(0.05,-0.08)$) {$A_m$};
+  \node[above left, font=\footnotesize] at ($(O2)+(-0.02,0.12)$) {$A_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.25}
+  \def\ry{0.46}
+  \def\H{2.95}
+
+  \coordinate (M) at (0,0);
+  \coordinate (S) at (0,\H);
+  \coordinate (A) at ({\rx*cos(-52)},{\ry*sin(-52)});
+
+  % Base ellipse
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Cone generators
+  \draw[lehrgang thick] (-\rx,0.06) -- (S) -- (\rx,0.06);
+
+  % Axial right triangle M-A-S with inner border hatching
+  \begin{scope}
+    \clip (M) -- (A) -- (S) -- cycle;
+    \draw[lehrgang hatch, draw=none] (M) -- (A) -- (S) -- cycle;
+    \fill[white] ($(M)+(0.12,0.05)$) -- ($(A)+(-0.18,0.16)$) -- ($(S)+(0.08,-0.45)$) -- cycle;
+  \end{scope}
+  \draw[lehrgang thick] (M) -- (A) -- (S) -- cycle;
+
+  % Right angle at M
+  \draw[lehrgang line] ($(M)+(0,0.22)$) arc[start angle=90, end angle=-26, radius=0.22];
+  \fill ($(M)+(0.08,0.06)$) circle (0.6pt);
+
+  % Axis extension and rotation arrow at top
+  \draw[lehrgang line] (S) -- (0,\H+0.78);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.1mm]}]
+    (0.14,\H+0.72) arc[start angle=35, end angle=-245, x radius=0.22, y radius=0.09];
+
+  % Open point M
+  \draw[lehrgang line] ($(M)+(-0.18,0)$) -- (M);
+  \node[lehrgang openpt] at (M) {};
+
+  % Labels
+  \node[font=\footnotesize, above right=0pt and 1pt] at (S) {$S$};
+  \node[font=\footnotesize, left=4pt] at (M) {$M$};
+  \node[font=\footnotesize, below=2pt] at (A) {$A$};
+  \node[font=\footnotesize, below left=-1pt and 1pt] at ($(M)!0.48!(A)$) {$r$};
+
+  % Dimension h
+  \draw[lehrgang line] (S) -- ++(1.65,-0.9);
+  \draw[lehrgang line] (A) -- ++(0.9,-0.5);
+  \draw[lehrgang dim] ($(S)+(1.52,-0.83)$) -- ($(A)+(0.75,-0.42)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

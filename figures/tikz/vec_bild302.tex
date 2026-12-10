@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Left: Obelisk / truncated rectangular wedge
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (0,0.3);
+    \coordinate (B) at (1.95,0);
+    \coordinate (C) at (2.65,0.7);
+    \coordinate (D) at (0.7,1.0);
+
+    \coordinate (A1) at (0.6,2.1);
+    \coordinate (B1) at (0.95,2.05);
+    \coordinate (C1) at (1.95,3.1);
+    \coordinate (D1) at (1.6,3.15);
+
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (D1);
+    \draw[lehrgang thick] (A) -- (B) -- (C);
+    \draw[lehrgang thick] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+    \draw[lehrgang thick] (A) -- (A1) (B) -- (B1) (C) -- (C1);
+
+    % Height h
+    \coordinate (Ht) at (1.3,2.6);
+    \coordinate (Hb) at (1.3,0.5);
+    \draw[lehrgang line] (Hb) -- (Ht) node[midway, right, font=\footnotesize] {$h$};
+    \node[lehrgang openpt] at (Ht) {};
+    \node[lehrgang openpt] at (Hb) {};
+  \end{scope}
+
+  % Right: Wedge / Prismatoid with ridge top
+  \begin{scope}[shift={(3.6,0.1)}]
+    \coordinate (A) at (0,0.6);
+    \coordinate (B) at (1.2,0);
+    \coordinate (C) at (2.3,0.95);
+    \coordinate (D) at (0.85,0.95);
+    \coordinate (E) at (0.65,2.7);
+    \coordinate (F) at (1.45,2.5);
+
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (E) (D) -- (F);
+    \draw[lehrgang thick] (A) -- (B) -- (C);
+    \draw[lehrgang thick] (E) -- (F);
+    \draw[lehrgang thick] (A) -- (E) (B) -- (E) (B) -- (F) (C) -- (F);
+
+    % Height h
+    \coordinate (Ht) at (1.15,2.57);
+    \coordinate (Hb) at (1.15,0.55);
+    \draw[lehrgang line] (Hb) -- (Ht) node[pos=0.75, left, font=\footnotesize] {$h$};
+    \node[lehrgang openpt] at (Hb) {};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

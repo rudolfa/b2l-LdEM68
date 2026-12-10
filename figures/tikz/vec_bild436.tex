@@ -1,0 +1,73 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rone{1.65}
+  \def\rtwo{0.90}
+  \def\H{3.1}
+  \def\ya{2.006} % 3.1 * 1.65 / (1.65+0.90)
+  \def\ra{0.582} % 1.65 * 0.90 / (1.65+0.90)
+
+  \coordinate (A) at (-\rone,0);
+  \coordinate (B) at (0,0);
+  \coordinate (Ar) at (\rone,0);
+  \coordinate (F) at (-\rtwo,\H);
+  \coordinate (E) at (0,\H);
+  \coordinate (Fr) at (\rtwo,\H);
+  \coordinate (C) at (-\ra,\ya);
+  \coordinate (D) at (0,\ya);
+  \coordinate (Cr) at (\ra,\ya);
+
+  % Main cross-section lines
+  \draw[lehrgang thick] (A) -- (Ar);
+  \draw[lehrgang thick] (F) -- (Fr);
+  \draw[lehrgang thick] (C) -- (Cr);
+  \draw[lehrgang thick] (A) -- (E) -- (Ar);
+  \draw[lehrgang thick] (F) -- (B) -- (Fr);
+
+  % Vertical dash-dot axis
+  \draw[lehrgang dashdot] (0,-0.45) -- (0,\H+0.45);
+
+  % Horizontal dimension r1 (bottom left)
+  \draw[lehrgang line] (A) -- (-\rone,-0.5);
+  \draw[lehrgang line] (B) -- (0,-0.5);
+  \draw[lehrgang dim] (-\rone,-0.38) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$r_1$} (0,-0.38);
+
+  % Horizontal dimension r2 (top left)
+  \draw[lehrgang line] (F) -- (-\rtwo,\H+0.48);
+  \draw[lehrgang line] (E) -- (0,\H+0.48);
+  \draw[lehrgang dim] (-\rtwo,\H+0.36) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$r_2$} (0,\H+0.36);
+
+  % Horizontal dimension a (middle left)
+  \draw[lehrgang line] (C) -- (-\ra,\ya-0.65);
+  \draw[lehrgang dim] (-\ra,\ya-0.55) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$a$} (0,\ya-0.55);
+
+  % Vertical dimensions h1, h2, h (right)
+  \draw[lehrgang line] (Ar) -- (2.35,0);
+  \draw[lehrgang line] (Cr) -- (1.95,\ya);
+  \draw[lehrgang line] (Fr) -- (2.35,\H);
+
+  \draw[lehrgang dim] (1.85,0) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$h_1$} (1.85,\ya);
+  \draw[lehrgang dim] (1.85,\ya) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$h_2$} (1.85,\H);
+  \draw[lehrgang dim] (2.25,0) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$h$} (2.25,\H);
+
+  % Open points and labels
+  \node[lehrgang openpt] at (A) {};
+  \node[font=\footnotesize, below left=1pt and 1pt of A] {$A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[font=\footnotesize, below right=1pt and 1pt of B] {$B$};
+  \node[lehrgang openpt] at (C) {};
+  \node[font=\footnotesize, left=2pt of C] {$C$};
+  \node[lehrgang openpt] at (D) {};
+  \node[font=\footnotesize, below right=1pt and 1pt of D] {$D$};
+  \node[lehrgang openpt] at (E) {};
+  \node[font=\footnotesize, above right=1pt and 1pt of E] {$E$};
+  \node[lehrgang openpt] at (F) {};
+  \node[font=\footnotesize, left=2pt of F] {$F$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.05}
+  \def\ry{0.46}
+  \def\H{2.0}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (0,\H);
+
+  % Bottom ellipse (fully solid as in scan)
+  \draw[lehrgang thick] (M1) ellipse [x radius=\rx, y radius=\ry];
+
+  % Left and right vertical generators up to oblique cut
+  \draw[lehrgang thick] (-\rx,0) -- (-\rx,1.15);
+  \draw[lehrgang thick] (\rx,0) -- (\rx,2.85);
+
+  % Axis
+  \draw[lehrgang line] (M1) -- (0,1.0);
+  \draw[lehrgang aux] (0,1.0) -- (0,1.5);
+  \draw[lehrgang line] (0,1.5) -- (M2);
+  \draw[lehrgang line] ($(M1)+(-0.25,0)$) -- ($(M1)+(0.25,0)$);
+  \draw[lehrgang line] ($(M2)+(-0.18,0)$) -- ($(M2)+(0.18,0)$);
+
+  % Cutting plane parallelogram
+  \coordinate (P1) at (-2.1,1.55);
+  \coordinate (P2) at (-0.55,0.5);
+  \coordinate (P3) at (1.55,2.05);
+  \coordinate (P4) at (0.0,3.1);
+  \draw[lehrgang line] (P1) -- (P2) -- (P3);
+  \draw[lehrgang line] (P1) -- (P4);
+  \draw[lehrgang line] (P3) -- ($(P3)!0.42!(P4)$);
+  \draw[lehrgang line] (P4) -- ($(P4)!0.1!(P3)$);
+
+  % Horizontal reference circle at M2
+  \draw[lehrgang thick] (-\rx,\H) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick] (-\rx,\H) arc[start angle=180, end angle=115, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] ({\rx*cos(115)},{\H+\ry*sin(115)}) arc[start angle=115, end angle=0, x radius=\rx, y radius=\ry];
+
+  % Oblique cut ellipse centered at M2
+  \begin{scope}[shift={(M2)}, rotate=41]
+    % Front/right half and bottom-left solid, back-upper-left dashed
+    \draw[lehrgang thick] (0,-0.6) arc[start angle=-90, end angle=90, x radius=1.5, y radius=0.6];
+    \draw[lehrgang thick] (-1.5,0) arc[start angle=180, end angle=270, x radius=1.5, y radius=0.6];
+    \draw[lehrgang thick, dashed] (0,0.6) arc[start angle=90, end angle=180, x radius=1.5, y radius=0.6];
+    % Intersection diameter
+    \draw[lehrgang thick] (0,-0.6) -- (0,0.6);
+    \node[lehrgang openpt] at (0,-0.6) {};
+    \node[lehrgang openpt] at (0,0.6) {};
+  \end{scope}
+
+  % Open points
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M2) {};
+\end{tikzpicture}
+\end{document}

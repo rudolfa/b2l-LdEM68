@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.15]
+  % Dimetric cube (7 deg left, 42 deg right, foreshortening 1 : 0.5 : 1)
+  \def\s{2.4}
+  \pgfmathsetmacro{\ax}{-\s*cos(7)}
+  \pgfmathsetmacro{\ay}{\s*sin(7)}
+  \pgfmathsetmacro{\bx}{0.5*\s*cos(42)}
+  \pgfmathsetmacro{\by}{0.5*\s*sin(42)}
+
+  \coordinate (O) at (0, 0);
+  \coordinate (L) at (\ax, \ay);
+  \coordinate (R) at (\bx, \by);
+  \coordinate (D) at (0, \s);
+  \coordinate (TL) at (\ax, \s+\ay);
+  \coordinate (TR) at (\bx, \s+\by);
+  \coordinate (T) at (\ax+\bx, \s+\ay+\by);
+
+  % Cube edges
+  \draw[lehrgang thick] (O) -- (R) -- (TR) -- (T) -- (TL) -- (L) -- cycle;
+  \draw[lehrgang thick] (O) -- (D) -- (TR);
+  \draw[lehrgang thick] (D) -- (TL);
+
+  % Inscribed ellipses on all 3 visible faces
+  \coordinate (M2) at (0.5*\ax, 0.5*\s+0.5*\ay);
+  \begin{scope}[shift={(M2)}, cm={0.5*\ax, 0.5*\ay, 0, 0.5*\s, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+  \end{scope}
+
+  \coordinate (M1) at (0.5*\ax+0.5*\bx, \s+0.5*\ay+0.5*\by);
+  \begin{scope}[shift={(M1)}, cm={0.5*\ax, 0.5*\ay, 0.5*\bx, 0.5*\by, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+  \end{scope}
+
+  \coordinate (M3) at (0.5*\bx, 0.5*\s+0.5*\by);
+  \begin{scope}[shift={(M3)}, cm={0.5*\bx, 0.5*\by, 0, 0.5*\s, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+  \end{scope}
+
+  % Horizontal reference line and angles 7 deg and 42 deg
+  \draw[lehrgang line] (\ax-0.1, 0) -- (\bx+0.15, 0);
+  \draw[lehrgang dim] (173:2.25) arc (173:180:2.25);
+  \node[font=\scriptsize] at (-2.05, 0.14) {$7^\circ$};
+  \draw[lehrgang dim] (0:0.85) arc (0:42:0.85);
+  \node[font=\scriptsize] at (21:0.58) {$42^\circ$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Auf- und Grundriss eines langgestreckten Haufens (Prisma + zwei Halbkegel)
+  % Firstlaenge 4,5 m -> 3.0 cm, Radius 0,9 m -> 0.60 cm, Boeschungswinkel 60 Grad -> Hoehe = 0.60*tan(60) = 1.04 cm
+  \def\L{3.0}
+  \def\r{0.62}
+  \def\H{1.05}
+
+  % --- Aufriss (oben) ---
+  \begin{scope}[yshift=1.45cm]
+    \draw[lehrgang thick] (-\L/2-\r, 0) -- (\L/2+\r, 0) -- (\L/2, \H) -- (-\L/2, \H) -- cycle;
+    % Boeschungswinkel 60 Grad rechts
+    \draw[lehrgang dim] (\L/2+\r, 0) ++(180:0.62) arc (180:120:0.62);
+    \node[font=\scriptsize, rotate=75, fill=white, inner sep=0.5pt] at (\L/2+0.12, 0.52) {$60^\circ$};
+  \end{scope}
+
+  % --- Grundriss (unten) ---
+  % Stadion-Umriss (dick)
+  \draw[lehrgang thick]
+    (-\L/2, \r) -- (\L/2, \r) arc (90:-90:\r) -- (-\L/2, -\r) arc (270:90:\r);
+  % Firstlinie in der Mitte (dick)
+  \draw[lehrgang thick] (-\L/2, 0) -- (\L/2, 0);
+
+  % Waagerechte Mittellinie (Strichpunkt)
+  \draw[lehrgang dashdot] (-\L/2-\r-0.25, 0) -- (\L/2+\r+0.25, 0);
+
+  % Senkrechte Mittellinien (durchgehend vom Grundriss zum Aufriss)
+  \draw[lehrgang dashdot] (-\L/2, -\r-0.22) -- (-\L/2, 1.45+\H+0.25);
+  \draw[lehrgang dashdot] (\L/2, -\r-0.22) -- (\L/2, 1.45+\H+0.25);
+
+  % Mass 4,5 m zwischen Grund- und Aufriss
+  \draw[lehrgang dim] (-\L/2, 1.02) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$4{,}5\,\text{m}$} (\L/2, 1.02);
+
+  % Radius 0,9 m rechts am Halbkreis
+  \coordinate (Cr) at (\L/2, 0);
+  \draw[lehrgang line] (Cr) -- ($(Cr)+(28:\r)$);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] ($(Cr)+(28:\r+0.55)$) -- ($(Cr)+(28:\r)$);
+  \node[font=\scriptsize, rotate=28, above=1pt] at ($(Cr)+(28:\r+0.25)$) {$0{,}9\,\text{m}$};
+\end{tikzpicture}
+\end{document}

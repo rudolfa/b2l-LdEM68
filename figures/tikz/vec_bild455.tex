@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.1}
+  \def\yB{1.02}
+  \pgfmathsetmacro{\rx}{sqrt(\R*\R - \yB*\yB)}
+  \def\ry{0.60}
+
+  \coordinate (M) at (0,0);
+  \coordinate (Top) at (0,\R-0.2);
+  \coordinate (B) at (0,\yB);
+  \coordinate (P) at ({\rx*cos(60)},{\yB+\ry*sin(60)});
+
+  % Outer sphere
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Cap base ellipse
+  \draw[lehrgang thick] (-\rx,\yB) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,\yB) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Cone sides from M to ellipse rim
+  \draw[lehrgang thick] (M) -- ({-\rx*cos(22)},{\yB-\ry*sin(22)});
+  \draw[lehrgang thick] (M) -- ({\rx*cos(22)},{\yB-\ry*sin(22)});
+
+  % Vertical axis M to Top, radius r1 (B to P), radius r (M to P)
+  \draw[lehrgang line] (M) -- (Top);
+  \draw[lehrgang line] (B) -- (P) node[midway, below right, inner sep=1pt] {\scriptsize $r_1$};
+  \draw[lehrgang line] (M) -- (P) node[midway, right=2pt] {\scriptsize $r$};
+
+  % Right angle at B
+  \pic[draw, lehrgang line, angle radius=0.25cm] {angle=P--B--Top};
+  \fill ($(B)+(0.08,0.11)$) circle (0.5pt);
+
+  % Dimensions h and r-h on the left
+  \draw[lehrgang aux] (Top) -- (-0.65,\R-0.55);
+  \draw[lehrgang aux] (B) -- (-0.65,\yB-0.35);
+  \draw[lehrgang aux] (M) -- (-0.65,-0.35);
+
+  \draw[lehrgang dim] (-0.52,\R-0.48) -- (-0.52,\yB-0.28)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h$};
+  \draw[lehrgang dim] (-0.52,\yB-0.28) -- (-0.52,-0.28)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $r-h$};
+
+  % Points
+  \node[lehrgang closedpt] at (M) {};
+  \node[lehrgang closedpt] at (B) {};
+  \node[lehrgang closedpt] at (Top) {};
+  \node[lehrgang closedpt] at (P) {};
+\end{tikzpicture}
+\end{document}

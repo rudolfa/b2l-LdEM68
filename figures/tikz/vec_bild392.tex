@@ -1,0 +1,108 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Left: Cylinder with axial cutting plane
+  \def\rx{0.95}
+  \def\ry{0.42}
+  \def\H{2.15}
+
+  % Bottom ellipse
+  \draw[lehrgang aux] (\rx, 0) arc (0:180:\rx cm and \ry cm);
+  \draw[lehrgang thick] (-\rx, 0) arc (180:360:\rx cm and \ry cm);
+
+  % Top ellipse
+  \draw[lehrgang thick] (0, \H) ellipse (\rx cm and \ry cm);
+
+  % Outer vertical walls
+  \draw[lehrgang thick] (-\rx, 0) -- (-\rx, \H);
+  \draw[lehrgang thick] (\rx, 0) -- (\rx, \H);
+
+  % Cutting plane at distance r/2 toward front-right (angle -30 deg)
+  % Chord endpoints on ellipse: roughly angles -95 and 35
+  \coordinate (B1) at ({\rx*cos(-95)}, {\ry*sin(-95)});
+  \coordinate (B2) at ({\rx*cos(25)}, {\ry*sin(25)});
+  \coordinate (T1) at ({\rx*cos(-95)}, {\H + \ry*sin(-95)});
+  \coordinate (T2) at ({\rx*cos(25)}, {\H + \ry*sin(25)});
+
+  % Hatched section A
+  \fill[lehrgang hatch] (B1) -- (B2) -- (T2) -- (T1) -- cycle;
+  \draw[lehrgang thick] (B1) -- (B2) -- (T2) -- (T1) -- cycle;
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at ($0.5*(B1)+0.5*(T2)$) {$A$};
+
+  % Extended cutting plane outline
+  \coordinate (P1) at ($(B1)+(-0.35,-0.25)$);
+  \coordinate (P2) at ($(B2)+(0.35,0.25)$);
+  \coordinate (P3) at ($(T2)+(0.35,0.25)$);
+  \coordinate (P4) at ($(T1)+(-0.35,-0.25)$);
+  \draw[lehrgang line] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+
+  % Axis M
+  \coordinate (Mb) at (0, 0);
+  \coordinate (Mt) at (0, \H);
+  \draw[lehrgang line] (Mb) -- (Mt) node[midway, left=1pt, font=\scriptsize] {$h$};
+  \node[lehrgang openpt] at (Mb) {};
+  \node[lehrgang openpt] at (Mt) {};
+  \node[left=2pt, font=\scriptsize] at (Mb) {$M$};
+
+  % Top radius line perpendicular to cutting plane
+  \coordinate (Tm) at ($0.5*(T1)+0.5*(T2)$);
+  \coordinate (Te) at ({\rx*cos(-35)}, {\H + \ry*sin(-35)});
+  \draw[lehrgang line] (Mt) -- (Te);
+  \node[lehrgang openpt] at (Tm) {};
+  \node[lehrgang openpt] at (Te) {};
+
+  % Top dimensions 1/2 r and 1/2 r
+  \draw[lehrgang line] (Mt) -- ++(0.75, 0.55);
+  \draw[lehrgang line] (Tm) -- ++(0.75, 0.55);
+  \draw[lehrgang line] (Te) -- ++(0.75, 0.55);
+  \draw[lehrgang dim] ($(Mt)+(0.65,0.48)$) -- ($(Tm)+(0.65,0.48)$)
+    node[midway, above right=-1pt and 1pt, font=\scriptsize] {$\frac{1}{2}r$};
+  \draw[lehrgang dim] ($(Tm)+(0.65,0.48)$) -- ($(Te)+(0.65,0.48)$)
+    node[midway, below right=-1pt and 1pt, font=\scriptsize] {$\frac{1}{2}r$};
+
+  % Bottom dimensions h2, h1, a
+  \coordinate (Bl) at ({\rx*cos(145)}, {\ry*sin(145)});
+  \draw[lehrgang line] (Bl) -- ++(-0.75, -0.55);
+  \draw[lehrgang line] (B1) -- ++(-0.75, -0.55);
+  \draw[lehrgang line] (B2) -- ++(0.55, -0.35);
+  \draw[lehrgang dim] ($(Bl)+(-0.62,-0.46)$) -- ($(B1)+(-0.62,-0.46)$)
+    node[midway, below left=-1pt and 0pt, font=\scriptsize] {$h_2$};
+  \draw[lehrgang dim] ($(B1)+(0.32,-0.25)$) -- ($(B2)+(0.42,-0.27)$)
+    node[midway, below right=-1pt and 0pt, font=\scriptsize] {$a$};
+
+  % Right: Top view circle
+  \begin{scope}[xshift=3.15cm, yshift=1.15cm]
+    \def\R{0.85}
+    \draw[lehrgang thick] (0, 0) circle (\R);
+    \coordinate (cM) at (0, 0);
+    \coordinate (cA) at (\R, 0);
+    \coordinate (cB) at (60:\R);
+    \coordinate (cC) at (-60:\R);
+    \coordinate (cMid) at (\R/2, 0);
+
+    \draw[lehrgang line] (cM) -- (cA);
+    \draw[lehrgang line] (cB) -- (cC);
+    \draw[lehrgang line] (cM) -- (cB) -- (cA) -- (cC) -- cycle;
+
+    \node[lehrgang openpt] at (cM) {};
+    \node[lehrgang openpt] at (cA) {};
+    \node[lehrgang openpt] at (cB) {};
+    \node[lehrgang openpt] at (cC) {};
+    \node[lehrgang openpt] at (cMid) {};
+
+    \node[below left=0pt and 1pt, font=\scriptsize] at (cM) {$M$};
+    \node[right=2pt, font=\scriptsize] at (cA) {$A$};
+    \node[above=2pt, font=\scriptsize] at (cB) {$B$};
+    \node[below=2pt, font=\scriptsize] at (cC) {$C$};
+    \node[above left=-1pt and 0pt, font=\scriptsize] at ($0.5*(cM)+0.5*(cB)$) {$r$};
+    \node[font=\scriptsize] at (-0.42, 0.05) {$A_2$};
+    \node[font=\scriptsize] at (0.58, -0.22) {$A_1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

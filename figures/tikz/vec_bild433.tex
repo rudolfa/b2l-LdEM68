@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Bottom ellipse (r1 = 1.8, ry1 = 0.65)
+  \draw[lehrgang thick] (-1.8,0) arc[start angle=180, end angle=360, x radius=1.8, y radius=0.65];
+  \draw[lehrgang thick, densely dashed] (1.8,0) arc[start angle=0, end angle=180, x radius=1.8, y radius=0.65];
+
+  % Top ellipse (r2 = 1.05, ry2 = 0.42) at y = 2.6
+  \draw[lehrgang thick] (0,2.6) ellipse[x radius=1.05, y radius=0.42];
+
+  % Slant edges
+  \draw[lehrgang thick] (-1.8,0) -- (-1.05,2.6);
+  \draw[lehrgang thick] (1.8,0) -- (1.05,2.6);
+
+  % Vertical height h
+  \draw[lehrgang line] (0,0) -- (0,2.6);
+  \node[font=\footnotesize, right=2pt] at (0,1.35) {$h$};
+
+  % Radius arrows
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (0,0) -- (-0.82,-0.58);
+  \node[font=\footnotesize, above left=0pt and 1pt] at (-0.42,-0.30) {$r_1$};
+
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (0,2.6) -- (-0.48,2.23);
+  \node[font=\footnotesize, above left=0pt and 0pt] at (-0.22,2.42) {$r_2$};
+
+  % Centers
+  \node[lehrgang openpt] at (0,0) {};
+  \node[lehrgang openpt] at (0,2.6) {};
+
+  % Area labels
+  \node[font=\footnotesize] at (0.85,0.05) {$A_1$};
+  \node[font=\footnotesize] at (0.52,2.62) {$A_2$};
+\end{tikzpicture}
+\end{document}

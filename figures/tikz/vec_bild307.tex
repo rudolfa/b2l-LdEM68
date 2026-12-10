@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.05}
+  \def\ry{0.45}
+  \def\H{2.9}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (0,\H);
+  \coordinate (M3) at (0,1.45);
+
+  % Bottom ellipse
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Top ellipse
+  \draw[lehrgang thick] (M2) ellipse [x radius=\rx, y radius=\ry];
+
+  % Vertical generators
+  \draw[lehrgang thick] (-\rx,0) -- (-\rx,\H);
+  \draw[lehrgang thick] (\rx,0) -- (\rx,\H);
+
+  % Axis
+  \draw[lehrgang line] (M1) -- (M2);
+  \draw[lehrgang line] ($(M1)+(-0.22,0)$) -- ($(M1)+(0.22,0)$);
+  \draw[lehrgang line] ($(M2)+(-0.22,0)$) -- ($(M2)+(0.22,0)$);
+
+  % Oblique cutting plane (parallelogram)
+  \coordinate (P1) at (-1.85,1.15);
+  \coordinate (P2) at (-0.45,0.45);
+  \coordinate (P3) at (1.8,1.85);
+  \coordinate (P4) at (0.4,2.55);
+
+  \draw[lehrgang line] (P1) -- (P2) -- (P3) -- (P4);
+  % Back edge of plane: solid outside cylinder, dashed inside
+  \draw[lehrgang line] (P1) -- (-1.05,1.65);
+  \draw[lehrgang aux] (-1.05,1.65) -- (P4);
+
+  % Oblique section ellipse
+  \begin{scope}[shift={(M3)}, rotate=32]
+    \draw[lehrgang thick] (0,0) ellipse [x radius=1.24, y radius=0.58];
+    \draw[lehrgang line] (-1.24,0) -- (1.24,0);
+    \draw[lehrgang line] (0,-0.58) -- (0,0.58);
+  \end{scope}
+
+  % Open points
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (M3) {};
+\end{tikzpicture}
+\end{document}

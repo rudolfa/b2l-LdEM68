@@ -1,0 +1,74 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Spherical recess (R=50, depth=10, bore=15) scaled by 1/15
+  \def\R{3.33}
+  \def\hRec{0.67}
+  \def\rBore{0.50}
+  \def\Htot{1.45}
+  \def\Wblock{2.75}
+
+  % Center of sphere at (0, yC) such that arc passes through (+-rBore, -hRec)
+  \pgfmathsetmacro{\dyBore}{sqrt(\R*\R - \rBore*\rBore)}
+  \pgfmathsetmacro{\yC}{-\hRec + \dyBore}
+  \pgfmathsetmacro{\xTop}{sqrt(\R*\R - \yC*\yC)}
+  \pgfmathsetmacro{\angTopL}{180 + acos(\xTop/\R)}
+  \pgfmathsetmacro{\angBotL}{270 - asin(\rBore/\R)}
+  \pgfmathsetmacro{\angBotR}{270 + asin(\rBore/\R)}
+  \pgfmathsetmacro{\angTopR}{360 - acos(\xTop/\R)}
+
+  % Vertical dashdot axis
+  \draw[lehrgang dashdot] (0,-\Htot-0.45) -- (0,\yC+0.35);
+
+  % Center cross
+  \draw[lehrgang line] (-0.25,\yC) -- (0.25,\yC);
+
+  % Left hatched block with broken left edge
+  \draw[lehrgang thick, lehrgang hatch]
+    (-\Wblock,0) -- (-\xTop,0)
+    arc[start angle=\angTopL, end angle=\angBotL, radius=\R]
+    -- (-\rBore,-\Htot) -- (-\Wblock+0.15,-\Htot)
+    -- (-\Wblock+0.05,-0.95) -- (-\Wblock+0.22,-0.55) -- (-\Wblock,-0.25) -- cycle;
+
+  % Right hatched block with broken right edge
+  \draw[lehrgang thick, lehrgang hatch]
+    (\Wblock,0) -- (\xTop,0)
+    arc[start angle=\angTopR, end angle=\angBotR, radius=\R]
+    -- (\rBore,-\Htot) -- (\Wblock-0.25,-\Htot)
+    -- (\Wblock-0.12,-0.85) -- (\Wblock-0.22,-0.45) -- (\Wblock,-0.2) -- cycle;
+
+  % Top and bottom horizontal lines across recess and bore
+  \draw[lehrgang thick] (-\xTop,0) -- (\xTop,0);
+  \draw[lehrgang thick] (-\rBore,-\hRec) -- (\rBore,-\hRec);
+  \draw[lehrgang thick] (-\rBore,-\Htot) -- (\rBore,-\Htot);
+
+  % Radius 50 arrow
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (0,\yC) -- (-\xTop,0)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $50$};
+
+  % Depth 10 dimension on right
+  \draw[lehrgang aux] (\Wblock,0) -- (\Wblock+0.55,0);
+  \draw[lehrgang aux] (\rBore,-\hRec) -- (\Wblock+0.55,-\hRec);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (\Wblock+0.42,0.55) -- (\Wblock+0.42,0);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (\Wblock+0.42,-\hRec-0.55) -- (\Wblock+0.42,-\hRec);
+  \node[rotate=90] at (\Wblock+0.42,-0.5*\hRec) {\scriptsize $10$};
+
+  % Bore diameter 15^\varnothing at bottom
+  \draw[lehrgang aux] (-\rBore,-\Htot) -- (-\rBore,-\Htot-0.58);
+  \draw[lehrgang aux] (\rBore,-\Htot) -- (\rBore,-\Htot-0.58);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (-\rBore-0.5,-\Htot-0.45) -- (-\rBore,-\Htot-0.45);
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (\rBore+0.5,-\Htot-0.45) -- (\rBore,-\Htot-0.45);
+  \node at (0,-\Htot-0.45) {\scriptsize $15^\varnothing$};
+
+  % Label A with leader lines to spherical surface
+  \node (lblA) at (0.55,0.68) {\scriptsize $A$};
+  \draw[lehrgang line] (lblA.south west) -- (-1.18,-0.46);
+  \draw[lehrgang line] (lblA.south) -- (1.18,-0.46);
+\end{tikzpicture}
+\end{document}

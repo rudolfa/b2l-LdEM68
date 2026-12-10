@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.28]
+  % Lean-to roof (Pultdach)
+  % Width = 8 m, left wall height to lower roof = 13 m
+  % Angle with vertical = 60 deg -> roof slope = -1/tan(60) = -0.577
+  % Right wall height = 13 - 8 * 0.577 = 8.38 m
+  \def\W{8.0}
+  \def\H{13.0}
+  \pgfmathsetmacro{\Hr}{\H - \W*cot(60)}
+
+  % Ground line and soil hatching
+  \draw[lehrgang thick] (-2.2, 0) -- (\W+1.5, 0);
+  \fill[pattern=north east lines, pattern color=black!75] (-1.8, -0.8) rectangle (\W+1.2, 0);
+
+  % Walls
+  \draw[lehrgang thick] (0, 0) -- (0, \H+5.2);
+  \draw[lehrgang thick] (\W, 0) -- (\W, \Hr);
+
+  % Lower roof slab (thickness 0.45)
+  \draw[lehrgang thick, fill=white]
+    (0, \H) -- (\W+1.0, \Hr-0.58) -- (\W+1.22, \Hr-0.19) -- (0, \H+0.45) -- cycle;
+
+  % Upper roof overhang at top of left wall
+  \draw[lehrgang thick, fill=white]
+    (-4.0, \H+7.5) -- (1.0, \H+4.6) -- (1.22, \H+4.99) -- (-3.78, \H+7.89) -- cycle;
+
+  % Angle 60 deg
+  \draw[lehrgang dim] (0, \H-4.2) arc (-90:-30:4.2);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (2.2, \H-3.5) {$60^\circ$};
+
+  % Dimension 13 m (left)
+  \draw[lehrgang line] (0, \H) -- (-2.4, \H);
+  \draw[lehrgang dim] (-1.8, 0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$13\,\mathrm{m}$} (-1.8, \H);
+
+  % Dimension 8 m (bottom)
+  \draw[lehrgang line] (0, 0) -- (0, -2.5);
+  \draw[lehrgang line] (\W, 0) -- (\W, -2.5);
+  \draw[lehrgang dim] (0, -1.8) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$8\,\mathrm{m}$} (\W, -1.8);
+\end{tikzpicture}
+\end{document}

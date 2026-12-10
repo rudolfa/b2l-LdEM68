@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 1. Guldinsche Regel am Zylinder (Mantellinie h rotiert im Abstand r)
+  \def\rx{1.35}
+  \def\ry{0.55}
+  \def\H{2.6}
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-0.8) -- (0,\H+0.75);
+
+  % Deck- und Grundellipse
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang aux] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Aeussere Mantellinien
+  \draw[lehrgang thick] (-\rx,0) -- (-\rx,\H);
+  \draw[lehrgang thick] (\rx,0) -- (\rx,\H);
+
+  % Schwerpunktkreis (dashdot) bei y = H/2
+  \coordinate (M) at (0,0.5*\H);
+  \draw[lehrgang dashdot] (M) ellipse [x radius=\rx, y radius=\ry];
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, line width=0.65pt] (-0.95,0.5*\H+0.39) -- (-0.65,0.5*\H+0.48);
+
+  % Erzeugende Strecke h (sehr dick)
+  \coordinate (B0) at (0,0);
+  \coordinate (B1) at (0.95,-0.39);
+  \coordinate (T1) at (0.95,\H-0.39);
+  \coordinate (T0) at (0,\H);
+  \coordinate (S) at (0.95,0.5*\H-0.39);
+  \draw[line width=1.8pt] (B1) -- (T1);
+
+  % Radien zur Achse
+  \draw[lehrgang line] (T0) -- (T1);
+  \draw[lehrgang line] (M) -- (S) node[midway, above right=-1pt, font=\scriptsize] {$r_s$};
+  \draw[lehrgang line] (B0) -- (B1) node[midway, below left=-1pt, font=\scriptsize] {$r$};
+
+  % Rechter Winkel an der Achse bei M
+  \draw[lehrgang line] (0,0.5*\H-0.25) .. controls (0.12,0.5*\H-0.25) and (0.20,0.5*\H-0.18) .. (0.24,0.5*\H-0.10);
+  \fill (0.10,0.5*\H-0.14) circle (0.7pt);
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (T0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (B0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Beschriftungen
+  \node[font=\scriptsize, right=2pt] at (S) {$S$};
+  \node[font=\scriptsize, right=2pt] at (0.95,0.15) {$h$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.68,0.5*\H-0.28) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

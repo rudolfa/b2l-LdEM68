@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Bottom rectangle
+  \coordinate (B1) at (0.00,0.68);  % front-left
+  \coordinate (B2) at (1.08,0.00);  % front-bottom
+  \coordinate (B3) at (3.12,1.18);  % back-right
+  \coordinate (B4) at (2.04,1.86);  % back-left
+
+  % Top triangle (vertical back wall of height h)
+  \coordinate (T3) at (3.12,3.02);  % top back-right
+  \coordinate (T4) at (2.04,3.70);  % top back-left
+  \coordinate (T1) at (0.58,2.30);  % top front-left (above midpoint of B1--B2)
+
+  % Mid-section pentagon
+  \coordinate (M1) at ($(B1)!0.5!(T1)$);
+  \coordinate (M2) at ($(B2)!0.5!(T1)$);
+  \coordinate (M3) at ($(B2)!0.5!(T3)$);
+  \coordinate (M4) at ($(B3)!0.5!(T3)$);
+  \coordinate (M5) at ($(B4)!0.5!(T4)$);
+
+  % Border-hatched mid-section
+  \begin{scope}
+    \clip (M1) -- (M2) -- (M3) -- (M4) -- (M5) -- cycle;
+    \draw[pattern=vertical lines, pattern color=black!75, draw=none]
+      (M1) -- (M2) -- (M3) -- (M4) -- (M5) -- cycle;
+    \coordinate (MC) at (1.65,1.85);
+    \fill[white]
+      ($(M1)!0.20!(MC)$) -- ($(M2)!0.20!(MC)$) -- ($(M3)!0.20!(MC)$)
+      -- ($(M4)!0.20!(MC)$) -- ($(M5)!0.20!(MC)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (T4);
+  \draw[lehrgang aux] (B1) -- (T4);
+
+  % Mid-section outline
+  \draw[lehrgang line] (M1) -- (M2) -- (M3) -- (M4) -- (M5) -- cycle;
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (T1) -- (T4) -- (T3) -- cycle;
+  \draw[lehrgang thick] (B1) -- (T1) -- (B2);
+  \draw[lehrgang thick] (B2) -- (T3) -- (B3);
+
+  % Labels
+  \node[font=\footnotesize, below left] at ($(B1)!0.5!(B2)$) {$a$};
+  \node[font=\footnotesize, below right] at ($(B2)!0.5!(B3)$) {$b$};
+  \node[font=\footnotesize, right] at ($(B3)!0.65!(T3)$) {$h$};
+\end{tikzpicture}
+\end{document}

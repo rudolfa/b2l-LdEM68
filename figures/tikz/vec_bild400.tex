@@ -1,0 +1,93 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Lever / link plate: front view (left) and side view (right)
+  \def\Rone{0.92}
+  \def\Rtwo{0.58}
+  \def\rHole{0.48}
+  \def\S{2.15}
+  % External tangent angle: sin(theta) = (R1 - R2) / S
+  \pgfmathsetmacro{\th}{asin((\Rone-\Rtwo)/\S)} % ~9.1 deg
+
+  % Front view outer contour
+  \draw[lehrgang thick]
+    (\th:\Rone) arc (\th:-180-\th:\Rone)
+    -- ($(0,\S)+(180-\th:\Rtwo)$) arc (180-\th:\th:\Rtwo) -- cycle;
+
+  % Bottom hole
+  \draw[lehrgang thick] (0, 0) circle (\rHole);
+
+  % Centerlines
+  \draw[lehrgang dashdot] (0, -\Rone-0.2) -- (0, \S+\Rtwo+0.2);
+  \draw[lehrgang dashdot] (-\Rone-0.2, 0) -- (\Rone+0.35, 0);
+  \draw[lehrgang dashdot] (-\Rtwo-0.2, \S) -- (\Rone+0.35, \S);
+
+  % Radii to tangent points
+  \draw[lehrgang line] (0, 0) -- (\th:\Rone);
+  \draw[lehrgang line] (0, 0) -- (180-\th:\Rone);
+  \draw[lehrgang line] (0, \S) -- ($(0,\S)+(\th:\Rtwo)$);
+  \draw[lehrgang line] (0, \S) -- ($(0,\S)+(180-\th:\Rtwo)$);
+
+  % Right-angle marks at tangent points (r1 bottom and r2 top)
+  \draw[lehrgang line] (\th:\Rone-0.18) arc (180+\th:90+\th:0.18);
+  \fill (\th:\Rone-0.09) ++(135+\th:0.06) circle (0.6pt);
+  \draw[lehrgang line] (180-\th:\Rone-0.18) arc (-\th:90-\th:0.18);
+  \fill (180-\th:\Rone-0.09) ++(45-\th:0.06) circle (0.6pt);
+  % Right-angle marks at r2 top tangent points
+  \draw[lehrgang line] ($(0,\S)+(\th:\Rtwo-0.18)$) arc (180+\th:270+\th:0.18);
+  \fill ($(0,\S)+(\th:\Rtwo-0.09)$) ++(225+\th:0.06) circle (0.6pt);
+  \draw[lehrgang line] ($(0,\S)+(180-\th:\Rtwo-0.18)$) arc (-\th:-90-\th:0.18);
+  \fill ($(0,\S)+(180-\th:\Rtwo-0.09)$) ++(-45-\th:0.06) circle (0.6pt);
+
+  % Angle alpha
+  \draw[lehrgang dim] (\th:0.68) arc (\th:180-\th:0.68);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (110:0.68) {$\alpha$};
+
+  % Diameter d of bottom hole
+  \draw[lehrgang dim] (-130:\rHole) -- (50:\rHole)
+    node[pos=0.35, fill=white, inner sep=1pt, font=\scriptsize] {$d$};
+
+  % Radius r1 (bottom)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (0, 0) -- (-35:\Rone)
+    node[pos=0.72, below left=-2pt and 0pt, font=\scriptsize] {$r_1$};
+
+  % Radius r2 (top)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (0, \S) -- ($(0,\S)+(50:\Rtwo)$)
+    node[midway, right=1pt, font=\scriptsize] {$r_2$};
+
+  % Center distance s
+  \draw[lehrgang dim] (\Rone+0.25, 0) -- (\Rone+0.25, \S)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$s$};
+
+  % Side view (right)
+  \begin{scope}[xshift=1.65cm]
+    \def\B{0.34}
+    \draw[lehrgang thick] (0, -\Rone) rectangle (\B, \S+\Rtwo);
+
+    % Broken-out section around bottom hole
+    \fill[lehrgang hatch] (0, \rHole) -- (\B, \rHole) -- (\B, \rHole+0.22) -- (0.18, \rHole+0.18) -- (0, \rHole+0.24) -- cycle;
+    \fill[lehrgang hatch] (0, -\rHole) -- (\B, -\rHole) -- (\B, -\rHole-0.22) -- (0.15, -\rHole-0.18) -- (0, -\rHole-0.24) -- cycle;
+    \draw[lehrgang thick] (0, \rHole) -- (\B, \rHole);
+    \draw[lehrgang thick] (0, -\rHole) -- (\B, -\rHole);
+    \draw[lehrgang line] (0, \rHole+0.24) -- (0.18, \rHole+0.18) -- (\B, \rHole+0.22);
+    \draw[lehrgang line] (0, -\rHole-0.24) -- (0.15, -\rHole-0.18) -- (\B, -\rHole-0.22);
+
+    \draw[lehrgang dashdot] (-0.18, 0) -- (\B+0.18, 0);
+
+    % Thickness b dimension at top
+    \draw[lehrgang line] (0, \S+\Rtwo) -- (0, \S+\Rtwo+0.36);
+    \draw[lehrgang line] (\B, \S+\Rtwo) -- (\B, \S+\Rtwo+0.36);
+    \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (-0.38, \S+\Rtwo+0.24) -- (0, \S+\Rtwo+0.24);
+    \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (\B+0.38, \S+\Rtwo+0.24) -- (\B, \S+\Rtwo+0.24);
+    \node[font=\scriptsize] at (\B/2, \S+\Rtwo+0.24) {$b$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

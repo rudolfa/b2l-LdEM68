@@ -1,0 +1,84 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 1. Guldinsche Regel am Hohlzylinder (zwei Mantellinien bei r1 und r2)
+  \def\rxO{1.40}
+  \def\ryO{0.56}
+  \def\rxI{0.92}
+  \def\ryI{0.37}
+  \def\H{2.6}
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-0.8) -- (0,\H+1.25);
+
+  % Deckellipsen
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\rxO, y radius=\ryO];
+  \draw[lehrgang thick] (0,\H) ellipse [x radius=\rxI, y radius=\ryI];
+
+  % Grundellipsen
+  \draw[lehrgang thick] (-\rxO,0) arc[start angle=180, end angle=360, x radius=\rxO, y radius=\ryO];
+  \draw[lehrgang aux] (\rxO,0) arc[start angle=0, end angle=180, x radius=\rxO, y radius=\ryO];
+  \draw[lehrgang aux] (0,0) ellipse [x radius=\rxI, y radius=\ryI];
+
+  % Mantellinien
+  \draw[lehrgang thick] (-\rxO,0) -- (-\rxO,\H);
+  \draw[lehrgang thick] (\rxO,0) -- (\rxO,\H);
+  \draw[lehrgang aux] (-\rxI,0) -- (-\rxI,\H);
+  \draw[lehrgang aux] (\rxI,0) -- (\rxI,\H);
+
+  % Zwei erzeugende Mantellinien (sehr dick)
+  \coordinate (B2) at (0.59,-0.28);
+  \coordinate (B1) at (0.90,-0.43);
+  \coordinate (T1) at (0.90,\H-0.43);
+  \coordinate (T2) at (0.59,\H-0.28);
+  \draw[line width=1.6pt] (B2) -- (T2);
+  \draw[line width=1.6pt] (B1) -- (T1);
+  \draw[lehrgang line] (0,\H) -- (T1);
+  \draw[lehrgang line] (0,0) -- (B1);
+
+  % Schwerpunktkreise (dashdot)
+  \coordinate (M) at (0,0.5*\H);
+  \coordinate (S2) at (0.59,0.5*\H-0.28);
+  \coordinate (S1) at (0.90,0.5*\H-0.43);
+  \draw[lehrgang dashdot] (M) ellipse [x radius=\rxO, y radius=\ryO];
+  \draw[lehrgang dashdot] (M) ellipse [x radius=\rxI, y radius=\ryI];
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.6pt] (-0.75,0.5*\H+0.47) -- (-0.42,0.5*\H+0.53);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.6pt] (-0.55,0.5*\H+0.29) -- (-0.28,0.5*\H+0.35);
+
+  % Radien r_s1, r_s2
+  \draw[lehrgang line] (M) -- (S1);
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,\H) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (M) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S2) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S1) {};
+
+  % Bemassungen r1, r2 oben
+  \draw[lehrgang line] (T2) -- (0.59,\H+0.55);
+  \draw[lehrgang line] (T1) -- (0.90,\H+0.95);
+  \draw[lehrgang dim] (0,\H+0.45) -- (0.59,\H+0.18)
+    node[midway, sloped, above=-1pt, font=\scriptsize] {$r_2$};
+  \draw[lehrgang dim] (0,\H+1.05) -- (0.90,\H+0.62)
+    node[midway, sloped, above=-1pt, font=\scriptsize] {$r_1$};
+
+  % Bemassung h rechts
+  \draw[lehrgang line] (T1) -- (1.75,\H-0.85);
+  \draw[lehrgang line] (B1) -- (1.75,-0.85);
+  \draw[lehrgang dim] (1.62,-0.78) -- (1.62,\H-0.78)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$h$};
+
+  % Beschriftungen
+  \node[font=\scriptsize, above right=-1pt] at (S2) {$S_2$};
+  \node[font=\scriptsize, below right=-1pt] at (S1) {$S_1$};
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-0.42,0.5*\H+0.15) {$W = 2\pi r_{s2}$};
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (-0.95,0.5*\H-0.25) {$W = 2\pi r_{s1}$};
+\end{tikzpicture}
+\end{document}

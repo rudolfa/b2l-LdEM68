@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Circular cross-section (d1) with cruciform bore (d2, span 2a, arm width b = d2/2)
+  \def\Rone{1.35}
+  \def\Rtwo{0.68}
+  \def\a{1.00}
+  \def\bhalf{0.34} % b = d2/2 = Rtwo, so b/2 = Rtwo/2 = 0.34
+  % Angle where arm meets inner circle: sin(th) = bhalf / Rtwo = 0.5 => th = 30 deg
+  \pgfmathsetmacro{\xc}{sqrt(\Rtwo*\Rtwo - \bhalf*\bhalf)}
+
+  % Outer circle
+  \draw[lehrgang thick] (0, 0) circle (\Rone);
+
+  % Cruciform bore
+  \draw[lehrgang thick]
+    (\a, -\bhalf) -- (\a, \bhalf) -- (\xc, \bhalf)
+    arc (30:60:\Rtwo) -- (\bhalf, \a) -- (-\bhalf, \a) -- (-\bhalf, \xc)
+    arc (120:150:\Rtwo) -- (-\a, \bhalf) -- (-\a, -\bhalf) -- (-\xc, -\bhalf)
+    arc (210:240:\Rtwo) -- (-\bhalf, -\a) -- (\bhalf, -\a) -- (\bhalf, -\xc)
+    arc (300:330:\Rtwo) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\Rone-0.2, 0) -- (\Rone+0.2, 0);
+  \draw[lehrgang dashdot] (0, -\Rone-0.2) -- (0, \Rone+0.2);
+
+  % Diameter d1 (outer)
+  \draw[lehrgang dim] (142:\Rone) -- (-38:\Rone)
+    node[pos=0.35, fill=white, inner sep=1pt, font=\scriptsize] {$d_1$};
+
+  % Diameter d2 (inner)
+  \draw[lehrgang dim] (225:\Rtwo) -- (45:\Rtwo)
+    node[pos=0.32, fill=white, inner sep=1pt, font=\scriptsize] {$d_2$};
+
+  % Right dimensions: b = d2/2 and 2a
+  \draw[lehrgang line] (\a, \bhalf) -- (\Rone+0.35, \bhalf);
+  \draw[lehrgang line] (\a, -\bhalf) -- (\Rone+0.35, -\bhalf);
+  \draw[lehrgang dim] (\Rone+0.22, -\bhalf) -- (\Rone+0.22, \bhalf);
+  \node[above=2pt, font=\scriptsize] at (\Rone+0.22, \bhalf) {$b = \frac{d_2}{2}$};
+
+  \draw[lehrgang line] (\bhalf, \a) -- (\Rone+0.82, \a);
+  \draw[lehrgang line] (\bhalf, -\a) -- (\Rone+0.82, -\a);
+  \draw[lehrgang dim] (\Rone+0.70, -\a) -- (\Rone+0.70, \a)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$2a$};
+\end{tikzpicture}
+\end{document}

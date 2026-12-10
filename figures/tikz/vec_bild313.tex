@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.45}
+  \coordinate (M) at (0,0);
+  \coordinate (C) at (0,0.58);
+
+  % Sphere outline
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Cutting plane parallelogram
+  \coordinate (P1) at (-1.95,0.52);
+  \coordinate (P2) at (-0.12,-0.55);
+  \coordinate (P3) at (1.95,0.65);
+  \coordinate (P4) at (0.12,1.72);
+  \draw[lehrgang thick] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+
+  % Section circle (thick ellipse)
+  \draw[lehrgang thick, line width=1.3pt] (C) ellipse [x radius=1.28, y radius=0.6];
+
+  % Vertical axis from C to M
+  \draw[lehrgang line] (C) -- (M);
+  \draw[lehrgang line] ($(C)+(-0.16,0)$) -- ($(C)+(0.16,0)$);
+  \draw[lehrgang line] ($(M)+(-0.16,0)$) -- ($(M)+(0.16,0)$);
+  \node[lehrgang openpt] at (C) {};
+\end{tikzpicture}
+\end{document}

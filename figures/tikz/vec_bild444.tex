@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.11]
+  % Centerline
+  \draw[lehrgang dashdot] (-3,0) -- (33,0);
+
+  % Rivet contour: head x=0..6, dia 18->6; shaft x=6..30, dia 6
+  \draw[lehrgang thick] (0,9) -- (6,3) -- (30,3) -- (30,-3) -- (6,-3) -- (0,-9) -- cycle;
+  \draw[lehrgang thick] (6,3) -- (6,-3);
+
+  % Left diameter 18
+  \draw[lehrgang line] (0,9) -- (-7,9);
+  \draw[lehrgang line] (0,-9) -- (-7,-9);
+  \draw[lehrgang dim] (-5,-9) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$18\,\varnothing$} (-5,9);
+
+  % Right diameter 6 (external arrows)
+  \draw[lehrgang line] (30,3) -- (37,3);
+  \draw[lehrgang line] (30,-3) -- (37,-3);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (35,9.5) -- (35,3);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (35,-9.5) -- (35,-3);
+  \node[font=\scriptsize, rotate=90] at (35,0) {$6\,\varnothing$};
+
+  % Bottom length 6 (external arrows)
+  \draw[lehrgang line] (0,-9) -- (0,-19);
+  \draw[lehrgang line] (6,-3) -- (6,-14);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-6,-12) -- (0,-12);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (12,-12) -- (6,-12);
+  \node[font=\scriptsize] at (3,-12) {$6$};
+
+  % Bottom length 30
+  \draw[lehrgang line] (30,-3) -- (30,-19);
+  \draw[lehrgang dim] (0,-17) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$30$} (30,-17);
+\end{tikzpicture}
+\end{document}

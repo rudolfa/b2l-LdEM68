@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (S) at (1.5,4.1);
+  % Base triangle A1
+  \coordinate (A) at (0,1.75);
+  \coordinate (B) at (1.0,0);
+  \coordinate (C) at (3.55,0.65);
+
+  % Top triangle A2 (at t = 0.52 from S)
+  \coordinate (A2) at ($(S)!0.52!(A)$);
+  \coordinate (B2) at ($(S)!0.52!(B)$);
+  \coordinate (C2) at ($(S)!0.52!(C)$);
+
+  % Centers
+  \coordinate (M1) at (1.5,0.8);
+  \coordinate (M2) at (1.5,2.38);
+
+  % Hidden back edges
+  \draw[lehrgang thick, dashed] (A) -- (C);
+  \draw[lehrgang thick, dashed] (A2) -- (C2);
+
+  % Upper pyramid thin lines
+  \draw[lehrgang line] (A2) -- (S) (B2) -- (S) (C2) -- (S);
+
+  % Frustum visible thick edges
+  \draw[lehrgang thick] (A) -- (B) -- (C);
+  \draw[lehrgang thick] (A2) -- (B2) -- (C2);
+  \draw[lehrgang thick] (A) -- (A2) (B) -- (B2) (C) -- (C2);
+
+  % Vertical axis
+  \draw[lehrgang line] (S) -- (M2);
+  \draw[lehrgang aux] (M2) -- (1.5,2.0);
+  \draw[lehrgang line] (1.5,2.0) -- (M1);
+
+  \node[lehrgang openpt] at (S) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (M1) {};
+
+  % Dimension lines for x and h
+  \draw[lehrgang line] (S) -- ++(0.45,0);
+  \draw[lehrgang line] (M2) -- ++(0.45,0);
+  \draw[lehrgang line] (M1) -- ++(0.45,0);
+  \draw[lehrgang dim] ($(S)+(0.32,0)$) -- ($(M2)+(0.32,0)$) node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$x$};
+  \draw[lehrgang dim] ($(M2)+(0.32,0)$) -- ($(M1)+(0.32,0)$) node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+
+  % Labels A1, A2
+  \node[font=\footnotesize] at (0.72,1.15) {$A_1$};
+  \node[font=\footnotesize] at (1.12,2.45) {$A_2$};
+\end{tikzpicture}
+\end{document}

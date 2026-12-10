@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\Rx{1.15}
+  \def\Ry{0.48}
+  \def\rx{0.72}
+  \def\ry{0.30}
+  \def\H{2.15}
+
+  % Bottom outer ellipse: back dashed, front solid
+  \draw[lehrgang aux] (\Rx, 0) arc (0:180:\Rx cm and \Ry cm);
+  \draw[lehrgang thick] (-\Rx, 0) arc (180:360:\Rx cm and \Ry cm);
+
+  % Bottom inner ellipse: all dashed
+  \draw[lehrgang aux] (0, 0) ellipse (\rx cm and \ry cm);
+
+  % Inner vertical walls (dashed)
+  \draw[lehrgang aux] (-\rx, 0) -- (-\rx, \H);
+  \draw[lehrgang aux] (\rx, 0) -- (\rx, \H);
+
+  % Outer vertical walls (solid)
+  \draw[lehrgang thick] (-\Rx, 0) -- (-\Rx, \H);
+  \draw[lehrgang thick] (\Rx, 0) -- (\Rx, \H);
+
+  % Top ellipses (solid)
+  \draw[lehrgang thick] (0, \H) ellipse (\Rx cm and \Ry cm);
+  \draw[lehrgang thick] (0, \H) ellipse (\rx cm and \ry cm);
+
+  % Center axis
+  \draw[lehrgang line] (0, 0) -- (0, \H);
+  \node[lehrgang openpt] (Mb) at (0, 0) {};
+  \node[lehrgang openpt] (Mt) at (0, \H) {};
+
+  % Radii r1 (outer) and r2 (inner) on top face
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (Mt) -- ({\Rx*cos(42)}, {\H + \Ry*sin(42)})
+    node[midway, above left=-2pt and -1pt, font=\scriptsize] {$r_1$};
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (Mt) -- ({\rx*cos(-42)}, {\H + \ry*sin(-42)})
+    node[midway, below left=-2pt and -1pt, font=\scriptsize] {$r_2$};
+
+  % Height h dimension on right
+  \draw[lehrgang line] (Mt) -- (\Rx + 0.55, \H);
+  \draw[lehrgang line] (Mb) -- (\Rx + 0.55, 0);
+  \draw[lehrgang dim] (\Rx + 0.42, 0) -- (\Rx + 0.42, \H)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$h$};
+\end{tikzpicture}
+\end{document}

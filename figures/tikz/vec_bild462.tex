@@ -1,0 +1,117 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Left: 3D perspective of sphere in square hole
+  \def\R{1.75}
+  \def\yB{-0.95}
+  \pgfmathsetmacro{\rHole}{sqrt(\R*\R - \yB*\yB)}
+  \def\ryHole{0.58}
+
+  \coordinate (M) at (0,0);
+  \coordinate (B) at (0,\yB);
+  \coordinate (Top) at (0,\R);
+  \coordinate (Bot) at (0,-\R);
+
+  % Outer plate (rhombus in perspective)
+  \draw[lehrgang thick] (-2.6,\yB) -- (0,\yB-1.55) -- (2.6,\yB);
+  \draw[lehrgang aux] (-2.6,\yB) -- (0,\yB+1.55) -- (2.6,\yB);
+
+  % Inner square hole (rhombus)
+  \coordinate (S1) at (-1.9,\yB);
+  \coordinate (S2) at (0,\yB-1.12);
+  \coordinate (S3) at (1.9,\yB);
+  \coordinate (S4) at (0,\yB+1.12);
+  \draw[lehrgang thick] (S1) -- (S2) -- (S3);
+  \draw[lehrgang aux] (S3) -- (S4) -- (S1);
+
+  % Inscribed circle of square (ellipse)
+  \draw[lehrgang thick] (-\rHole,\yB) arc[start angle=180, end angle=360, x radius=\rHole, y radius=\ryHole];
+  \draw[lehrgang aux] (\rHole,\yB) arc[start angle=0, end angle=180, x radius=\rHole, y radius=\ryHole];
+
+  % Sphere outline
+  \draw[lehrgang thick] ({-\R*cos(32)},{-\R*sin(32)}) arc[start angle=212, end angle=-32, radius=\R];
+  \draw[lehrgang aux] ({-\R*cos(32)},{-\R*sin(32)}) arc[start angle=212, end angle=328, radius=\R];
+
+  % Midpoints of square sides (touching circle)
+  \coordinate (A) at ($0.5*(S1)+0.5*(S4)$);
+  \coordinate (A2) at ($0.5*(S2)+0.5*(S3)$);
+  \coordinate (A3) at ($0.5*(S1)+0.5*(S2)$);
+  \coordinate (A4) at ($0.5*(S3)+0.5*(S4)$);
+
+  \draw[lehrgang line] (A) -- (A2);
+  \draw[lehrgang line] (A3) -- (A4);
+  \draw[lehrgang line] (Bot) -- (Top);
+
+  % Right angle at B
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=M--B--A};
+  \fill ($(B)+(-0.08,0.08)$) circle (0.5pt);
+
+  % Dimensions in 3D view
+  \draw[lehrgang dim] ($(S1)+(-0.2,-0.15)$) -- ($(S2)+(-0.2,-0.15)$)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $a$};
+  \node[below left=1pt] at ($0.5*(A)+0.5*(B)$) {\scriptsize $\frac{a}{2}$};
+
+  \draw[lehrgang dim] (0.42,\yB) -- (0.42,\R)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h_2$};
+  \draw[lehrgang dim] (0.28,-\R) -- (0.28,\yB)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $h_1$};
+
+  \node[lehrgang openpt] at (M) {};
+  \node[right=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang openpt] at (B) {};
+  \node[below left=1pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (A) {};
+  \node[above left=1pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (Top) {};
+  \node[lehrgang openpt] at (Bot) {};
+
+  \node at (1.0,1.15) {\scriptsize $V_2$};
+  \node at (1.75,-1.75) {\scriptsize $V_1$};
+
+  % Right: 2D cross section
+  \begin{scope}[xshift=5.2cm]
+    \coordinate (M2) at (0,0);
+    \coordinate (B2) at (0,\yB);
+    \coordinate (L2) at (-\rHole,\yB);
+    \coordinate (R2) at (\rHole,\yB);
+    \coordinate (T2) at (0,\R);
+    \coordinate (Bot2) at (0,-\R);
+
+    \draw[lehrgang thick] (M2) circle (\R);
+    \draw[lehrgang dashdot] (0,-\R-0.25) -- (0,\R+0.25);
+    \draw[lehrgang thick] (L2) -- (R2);
+    \draw[lehrgang thick] (M2) -- (L2) node[midway, above left, inner sep=1pt] {\scriptsize $r$};
+
+    % Dimension a/2
+    \draw[lehrgang aux] (L2) -- (-\rHole,\yB-0.55);
+    \draw[lehrgang dim] (-\rHole,\yB-0.45) -- (0,\yB-0.45)
+      node[midway, fill=white, inner sep=1pt] {\scriptsize $\frac{a}{2}$};
+
+    % Right-side dimensions: h1, r, h2
+    \draw[lehrgang dim] (0.22,-\R) -- (0.22,\yB)
+      node[midway, fill=white, inner sep=0.5pt, rotate=90] {\scriptsize $h_1$};
+    \draw[lehrgang aux] (M2) -- (0.55,0);
+    \draw[lehrgang dim] (0.48,-\R) -- (0.48,0)
+      node[midway, fill=white, inner sep=0.5pt, rotate=90] {\scriptsize $r$};
+    \draw[lehrgang aux] (T2) -- (0.85,\R);
+    \draw[lehrgang dim] (0.72,\yB) -- (0.72,\R)
+      node[midway, fill=white, inner sep=0.5pt, rotate=90] {\scriptsize $h_2$};
+
+    % Labels V1, V2
+    \node at (1.65,1.25) {\scriptsize $V_1$};
+    \node at (1.55,-1.35) {\scriptsize $V_2$};
+
+    \node[lehrgang openpt] at (M2) {};
+    \node[lehrgang openpt] at (B2) {};
+    \node[lehrgang openpt] at (L2) {};
+    \node[lehrgang openpt] at (T2) {};
+    \node[lehrgang openpt] at (Bot2) {};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

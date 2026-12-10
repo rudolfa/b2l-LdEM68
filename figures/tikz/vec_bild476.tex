@@ -1,0 +1,62 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Messkolben: Kugel d=90 -> R=1.35, Boden bei -38 -> -1.14, Hals d=20 -> r=0.30, h=120 -> 3.60 ueber Boden (y=2.46)
+  \def\R{1.35}
+  \def\yBot{-1.14}
+  \def\xBot{0.723}  % sqrt(1.35^2 - 1.14^2)
+  \def\rH{0.30}
+  \def\yNeck{1.316} % sqrt(1.35^2 - 0.30^2)
+  \def\yLiq{2.25}
+  \def\yRim{3.15}
+
+  % Kugelbauch: Winkel unten asin(1.14/1.35)=57.61 -> -57.61 bis -122.39
+  % Winkel oben: acos(0.30/1.35)=77.16 -> 77.16 bis 102.84
+  \draw[lehrgang thick] (\xBot,\yBot) arc[start angle=-57.61, end angle=77.16, radius=\R];
+  \draw[lehrgang thick] (-\rH,\yNeck) arc[start angle=102.84, end angle=237.61, radius=\R];
+  \draw[lehrgang thick] (-\xBot,\yBot) -- (\xBot,\yBot);
+
+  % Hals und Rand
+  \draw[lehrgang thick] (-\rH,\yNeck) -- (\rH,\yNeck);
+  \draw[lehrgang thick] (-\rH,\yNeck) -- (-\rH,\yRim);
+  \draw[lehrgang thick] (\rH,\yNeck) -- (\rH,\yRim);
+  \draw[lehrgang thick] (-\rH-0.08,\yRim) -- (\rH+0.08,\yRim);
+
+  % Fluessigkeitsspiegel
+  \draw[lehrgang thick] (-\rH,\yLiq) -- (\rH,\yLiq);
+  \foreach \x in {-0.24,-0.12,0,0.12,0.24} {
+    \draw[lehrgang line] (\x,\yLiq) -- (\x-0.08,\yLiq-0.12);
+  }
+  \draw[lehrgang line] (-0.12,\yLiq) -- (-0.19,\yLiq+0.14) -- (-0.05,\yLiq+0.14) -- cycle;
+
+  % Mittellinien
+  \draw[lehrgang dashdot] (0,\yBot-0.3) -- (0,\yRim+0.35);
+  \draw[lehrgang dashdot] (-\R-0.25,0) -- (\R+0.25,0);
+
+  % Durchmesser 90
+  \draw[lehrgang dim] (-150:\R) -- (30:\R)
+    node[pos=0.32, sloped, fill=white, inner sep=1.5pt, font=\scriptsize] {$90$};
+
+  % Halsdurchmesser 20
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (-0.9,2.72) -- (-\rH,2.72);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0.9,2.72) -- (\rH,2.72);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (0,2.72) {$20^\varnothing$};
+
+  % Hoehe 38
+  \draw[lehrgang line] (\R+0.15,0) -- (1.85,0);
+  \draw[lehrgang line] (\xBot,\yBot) -- (2.35,\yBot);
+  \draw[lehrgang dim] (1.72,\yBot) -- (1.72,0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$38$};
+
+  % Hoehe h = 120
+  \draw[lehrgang line] (\rH,\yLiq) -- (2.35,\yLiq);
+  \draw[lehrgang dim] (2.2,\yBot) -- (2.2,\yLiq)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$h = 120$};
+\end{tikzpicture}
+\end{document}

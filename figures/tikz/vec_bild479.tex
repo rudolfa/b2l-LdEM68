@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Kugel (R = 48 -> 1.5) mit Doppelkegelstumpf / Sanduhr, Basisdurchmesser 70
+  \def\R{1.5}
+  \def\xT{1.1}  % halbe Basisbreite auf den Tangenten y = +-R
+  % Linien von (0, R) nach (+-xT, -R) und von (0, -R) nach (+-xT, R)
+  % Schnittpunkt der Linien bei y=0: x_m = xT/2 = 0.55
+  % Schnittpunkt der Linie y = R - (2R/xT)*x mit x^2 + y^2 = R^2:
+  % Sei k = 2R/xT = 3/1.1 = 2.7273 -> x^2 + (R - kx)^2 = R^2 -> (1+k^2)x^2 - 2kRx = 0 -> x_c = 2kR/(1+k^2)
+  % k = 2.7273, k^2 = 7.438, 1+k^2 = 8.438, 2kR = 8.1818 -> x_c = 0.9696, y_c = 1.5 - 2.6444 = -1.1444
+  % Winkel: atan2(1.1444, 0.9696) = 49.73 deg
+  \def\xC{0.9696}
+  \def\yC{1.1444}
+  \def\xM{0.55}
+
+  % Schraffierte Seitenbereiche
+  \fill[lehrgang hatch] (\xC,-\yC) arc[start angle=-49.73, end angle=49.73, radius=\R] -- (\xM,0) -- cycle;
+  \fill[lehrgang hatch] (-\xC,\yC) arc[start angle=130.27, end angle=229.73, radius=\R] -- (-\xM,0) -- cycle;
+
+  % Tangenten oben und unten
+  \draw[lehrgang line] (-1.5,\R) -- (1.7,\R);
+  \draw[lehrgang line] (-1.5,-\R) -- (1.7,-\R);
+
+  % Kreis
+  \draw[lehrgang thick] (0,0) circle (\R);
+
+  % Doppelkegel-Linien (duenn bis zu den Tangenten, dick innerhalb der Kugel)
+  \draw[lehrgang line] (-\xT,\R) -- (0,-\R) -- (\xT,\R);
+  \draw[lehrgang line] (-\xT,-\R) -- (0,\R) -- (\xT,-\R);
+
+  % Dicke Konturen der Kegelstumpfbegrenzung
+  \draw[lehrgang thick] (-\xC,\yC) -- (\xC,\yC);
+  \draw[lehrgang thick] (-\xC,-\yC) -- (\xC,-\yC);
+  \draw[lehrgang thick] (-\xM,0) -- (\xM,0);
+  \draw[lehrgang thick] (-\xC,\yC) -- (-\xM,0) -- (-\xC,-\yC);
+  \draw[lehrgang thick] (\xC,\yC) -- (\xM,0) -- (\xC,-\yC);
+
+  % Mittellinie
+  \draw[lehrgang dashdot] (0,-\R-0.25) -- (0,\R+0.25);
+
+  % Radius 48
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0,0) -- (22:\R);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (1.05,0.12) {$48$};
+
+  % Basisdurchmesser 70
+  \draw[lehrgang line] (-\xT,-\R) -- (-\xT,-\R-0.55);
+  \draw[lehrgang line] (\xT,-\R) -- (\xT,-\R-0.55);
+  \draw[lehrgang dim] (-\xT,-\R-0.4) -- (\xT,-\R-0.4)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$70^\varnothing$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.65]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-2.6) -- (0,3.6);
+
+  % Chimney outer walls: at y=0 (bottom of tank) r=1.0, at y=1.6 (top of tank) r=0.85
+  % Slope dr/dy = -0.15/1.6 = -0.09375
+  % From y=-2.2 (r=1.21) to y=3.3 (r=0.69)
+  \def\ybot{-2.2}
+  \def\ytop{3.3}
+
+  % Water tank: y=0 to y=1.6, outer radius R=2.2
+  % Fill water with dashed horizontal lines
+  \foreach \y in {0.15, 0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.50} {
+    \pgfmathsetmacro{\rch}{1.0 - 0.09375*\y}
+    \draw[lehrgang aux] (-2.18,\y) -- (-\rch-0.02,\y);
+    \draw[lehrgang aux] (\rch+0.02,\y) -- (2.18,\y);
+  }
+
+  % Chimney outer & inner walls
+  \draw[lehrgang thick] (-1.21,\ybot) -- (-0.69,\ytop);
+  \draw[lehrgang thick] (1.21,\ybot) -- (0.69,\ytop);
+  \draw[lehrgang line] (-1.03,\ybot) -- (-0.51,\ytop);
+  \draw[lehrgang line] (1.03,\ybot) -- (0.51,\ytop);
+
+  % Wavy break lines at top and bottom of chimney
+  \draw[lehrgang thick] (-0.69,\ytop) .. controls (-0.4,\ytop+0.12) and (-0.2,\ytop-0.12) .. (0,\ytop)
+    .. controls (0.2,\ytop+0.12) and (0.4,\ytop-0.1) .. (0.69,\ytop);
+  \draw[lehrgang thick] (-1.21,\ybot) .. controls (-0.7,\ybot-0.15) and (-0.3,\ybot+0.12) .. (0,\ybot-0.05)
+    .. controls (0.4,\ybot-0.15) and (0.8,\ybot+0.1) .. (1.21,\ybot);
+
+  % Tank walls
+  \draw[lehrgang thick] (-2.2,0) -- (-1.0,0);
+  \draw[lehrgang thick] (1.0,0) -- (2.2,0);
+  \draw[lehrgang thick] (-2.2,1.6) -- (-0.85,1.6);
+  \draw[lehrgang thick] (0.85,1.6) -- (2.2,1.6);
+  \draw[lehrgang thick] (-2.2,0) -- (-2.2,1.6);
+  \draw[lehrgang thick] (2.2,0) -- (2.2,1.6);
+
+  % Roof & bottom support struts
+  \draw[lehrgang thick] (-2.55,1.42) -- (-0.79,2.25);
+  \draw[lehrgang thick] (2.55,1.42) -- (0.79,2.25);
+  \draw[lehrgang thick] (-2.2,0) -- (-1.10,-1.05);
+  \draw[lehrgang thick] (2.2,0) -- (1.10,-1.05);
+
+  % Dimension 2.5 m (left)
+  \draw[lehrgang line] (-2.2,0) -- (-3.1,0);
+  \draw[lehrgang line] (-2.2,1.6) -- (-3.1,1.6);
+  \draw[lehrgang dim] (-2.85,0) -- node[fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$2,5\,\mathrm{m}$} (-2.85,1.6);
+
+  % Dimension 6 m dia (bottom)
+  \draw[lehrgang line] (-2.2,0) -- (-2.2,-1.65);
+  \draw[lehrgang line] (2.2,0) -- (2.2,-1.65);
+  \draw[lehrgang dim] (-2.2,-1.45) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$6\,\mathrm{m}\,\varnothing$} (2.2,-1.45);
+
+  % Dimension 2.7 m dia (top of tank, slanted extension lines)
+  \draw[lehrgang line] (-0.85,1.6) -- (-0.42,1.15);
+  \draw[lehrgang line] (0.85,1.6) -- (1.28,1.15);
+  \draw[lehrgang dim] (-0.50,1.23) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$2,7\,\mathrm{m}\,\varnothing$} (1.20,1.23);
+
+  % Dimension 3 m dia (bottom of tank, slanted extension lines)
+  \draw[lehrgang line] (-1.0,0) -- (-0.55,-0.48);
+  \draw[lehrgang line] (1.0,0) -- (1.45,-0.48);
+  \draw[lehrgang dim] (-0.63,-0.40) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$3\,\mathrm{m}\,\varnothing$} (1.37,-0.40);
+\end{tikzpicture}
+\end{document}

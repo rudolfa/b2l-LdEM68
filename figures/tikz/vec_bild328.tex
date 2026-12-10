@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(-0.85cm,0.32cm)},
+  y={(0.65cm,0.52cm)},
+  z={(0cm,1.0cm)}
+]
+  \def\a{2.2}
+  \coordinate (O) at (0,0,0);
+  \coordinate (L) at (\a,0,0);
+  \coordinate (R) at (0,\a,0);
+  \coordinate (B) at (\a,\a,0);
+  \coordinate (O1) at (0,0,\a);
+  \coordinate (L1) at (\a,0,\a);
+  \coordinate (R1) at (0,\a,\a);
+  \coordinate (B1) at (\a,\a,\a);
+
+  % Midpoints of bottom and top edges
+  \coordinate (M1) at (0.5*\a,0,0);
+  \coordinate (M2) at (0,0.5*\a,0);
+  \coordinate (M3) at (0.5*\a,\a,0);
+  \coordinate (M4) at (\a,0.5*\a,0);
+
+  \coordinate (N1) at (0.5*\a,0,\a);
+  \coordinate (N2) at (0,0.5*\a,\a);
+  \coordinate (N3) at (0.5*\a,\a,\a);
+  \coordinate (N4) at (\a,0.5*\a,\a);
+
+  % Hidden outer edges
+  \draw[lehrgang thick, dashed] (L) -- (B) -- (R);
+  \draw[lehrgang thick, dashed] (B) -- (B1);
+
+  % Inner prism hidden edges
+  \draw[lehrgang thick, dashed] (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+  \draw[lehrgang thick, dashed] (M1) -- (N1);
+  \draw[lehrgang thick, dashed] (M2) -- (N2);
+  \draw[lehrgang thick, dashed] (M3) -- (N3);
+  \draw[lehrgang thick, dashed] (M4) -- (N4);
+
+  % Inner prism top square (visible)
+  \draw[lehrgang thick] (N1) -- node[above, font=\footnotesize] {$b$} (N2) -- (N3) -- (N4) -- cycle;
+
+  % Outer visible edges
+  \draw[lehrgang thick] (O) -- node[below left, font=\footnotesize] {$a$} (L) -- (L1) -- (B1) -- (R1) -- node[right, font=\footnotesize] {$a$} (R) -- node[below right, font=\footnotesize] {$a$} (O);
+  \draw[lehrgang thick] (O) -- (O1) -- (L1);
+  \draw[lehrgang thick] (O1) -- (R1);
+
+  % Dimensions a/2 on back-left edge (L1--B1)
+  \draw[lehrgang line] (L1) -- ++(-0.55,0.22);
+  \draw[lehrgang line] (N4) -- ++(-0.55,0.22);
+  \draw[lehrgang line] (B1) -- ++(-0.55,0.22);
+  \draw[lehrgang dim] ($(L1)+(-0.38,0.15)$) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$\frac{a}{2}$} ($(N4)+(-0.38,0.15)$);
+  \draw[lehrgang dim] ($(N4)+(-0.38,0.15)$) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$\frac{a}{2}$} ($(B1)+(-0.38,0.15)$);
+
+  % Dimensions a/2 on back-right edge (B1--R1)
+  \draw[lehrgang line] (B1) -- ++(0.35,0.28);
+  \draw[lehrgang line] (N3) -- ++(0.35,0.28);
+  \draw[lehrgang line] (R1) -- ++(0.35,0.28);
+  \draw[lehrgang dim] ($(B1)+(0.26,0.21)$) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$\frac{a}{2}$} ($(N3)+(0.26,0.21)$);
+  \draw[lehrgang dim] ($(N3)+(0.26,0.21)$) -- node[fill=white, inner sep=0.5pt, font=\scriptsize] {$\frac{a}{2}$} ($(R1)+(0.26,0.21)$);
+\end{tikzpicture}
+\end{document}

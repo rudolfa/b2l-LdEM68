@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{0.9}
+  \def\ry{0.34}
+  \def\H{2.3}
+
+  % Left: Right circular cylinder
+  % Bottom ellipse: back dashed, front solid
+  \draw[lehrgang aux] (\rx, 0) arc (0:180:\rx cm and \ry cm);
+  \draw[lehrgang thick] (-\rx, 0) arc (180:360:\rx cm and \ry cm);
+
+  % Top ellipse
+  \draw[lehrgang thick] (0, \H) ellipse (\rx cm and \ry cm);
+
+  % Side contour lines
+  \draw[lehrgang thick] (-\rx, 0) -- (-\rx, \H);
+  \draw[lehrgang thick] (\rx, 0) -- (\rx, \H);
+
+  % Axis M1--M2
+  \coordinate (M1) at (0, 0);
+  \coordinate (M2) at (0, \H);
+  \draw[lehrgang line] (M1) -- (M2) node[midway, right=1pt, font=\scriptsize] {$h$};
+
+  % Generatrix s on front-left
+  \coordinate (P1) at ({-\rx*cos(50)}, {-\ry*sin(50)});
+  \coordinate (P2) at ({-\rx*cos(50)}, {\H-\ry*sin(50)});
+  \draw[lehrgang line] (P1) -- (P2) node[midway, left=1pt, font=\scriptsize] {$s$};
+  \draw[lehrgang line] (M1) -- (P1);
+  \draw[lehrgang line] (M2) -- (P2);
+
+  % Radius r on bottom ellipse
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (M1) -- ({\rx*cos(60)}, {-\ry*sin(60)})
+    node[midway, below=1pt, font=\scriptsize] {$r$};
+
+  % Open points
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (P1) {};
+  \node[lehrgang openpt] at (P2) {};
+
+  \node[above right=0pt and 1pt, font=\scriptsize] at (M1) {$M_1$};
+  \node[right=2pt, font=\scriptsize] at (M2) {$M_2$};
+
+  % Right: Unrolled lateral surface (Mantelflaeche)
+  \begin{scope}[xshift=1.65cm]
+    \draw[lehrgang thick] (0, 0) rectangle (4.6, \H);
+    \node[right=3pt, font=\scriptsize] at (0, \H/2) {$h = s$};
+    \node[above=3pt, font=\scriptsize] at (2.3, 0) {$U = 2\pi r$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

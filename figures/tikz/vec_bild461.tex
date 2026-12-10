@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.95}
+  \pgfmathsetmacro{\yCh}{\R/2}
+  \pgfmathsetmacro{\xCh}{sqrt(\R*\R - \yCh*\yCh)}
+
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (\xCh,\yCh);
+  \coordinate (B) at (0,\yCh);
+  \coordinate (AL) at (-\xCh,\yCh);
+  \coordinate (AR) at (\xCh,-\yCh);
+  \coordinate (ABL) at (-\xCh,-\yCh);
+
+  % Hatched left and right circular sectors
+  \fill[pattern=north west lines, pattern color=black!75]
+    (M) -- (A) arc[start angle=30, end angle=-30, radius=\R] -- cycle;
+  \fill[pattern=north west lines, pattern color=black!75]
+    (M) -- (AL) arc[start angle=150, end angle=210, radius=\R] -- cycle;
+
+  % Circle
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Vertical dashdot axis
+  \draw[lehrgang dashdot] (0,-\R-0.25) -- (0,\R+0.25);
+
+  % Chords and diagonal lines through M
+  \draw[lehrgang thick] (AL) -- (A);
+  \draw[lehrgang thick] (ABL) -- (AR);
+  \draw[lehrgang thick] (AL) -- (AR);
+  \draw[lehrgang thick] (ABL) -- (A);
+
+  % Radius arrow r
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (M) -- ({\R*cos(232)},{\R*sin(232)})
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+  % Right-side dimension r (height between chords)
+  \def\dx{\R+0.45}
+  \draw[lehrgang aux] (A) -- (\dx+0.1,\yCh);
+  \draw[lehrgang aux] (AR) -- (\dx+0.1,-\yCh);
+  \draw[lehrgang dim] (\dx,-\yCh) -- (\dx,\yCh)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $r$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[above right=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang openpt] at (B) {};
+  \node[above right=1pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (A) {};
+  \node[above right=1pt] at (A) {\scriptsize $A$};
+\end{tikzpicture}
+\end{document}

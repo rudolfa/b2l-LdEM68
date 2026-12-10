@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Oblique parallelepiped tilted to the left
+  % Bottom face: C (front-left), D (front-right), E (back-right), F (back-left)
+  \coordinate (C) at (0, 0);
+  \coordinate (D) at (1.85, -0.35);
+  \coordinate (E) at (2.75, 0.45);
+  \coordinate (F) at (0.90, 0.80);
+
+  % Shift vector to top face (tilted up-left): (-1.40, 3.15)
+  \coordinate (S) at (-1.40, 3.15);
+  \coordinate (C1) at ($(C)+(S)$); % front-left top
+  \coordinate (B)  at ($(D)+(S)$); % front-right top -> wait: in bild348, A is back-left top, B is front-right top?
+  % Let's check bild348 carefully:
+  % Top face: left-most vertex is front-left (C1), top-most vertex is A (back-left),
+  % right-most vertex is back-right (E1), front-most vertex is B (front-right).
+  % Let's verify: C is at bottom-front-left. Edge C--C1 is the leftmost slanted edge!
+  % And A is at back-left top, B is at front-right top.
+  % Then triangle A-B-C is the diagonal cut plane!
+  \coordinate (A)  at ($(F)+(S)$);
+  \coordinate (E1) at ($(E)+(S)$);
+
+  % Visible bottom edges
+  \draw[lehrgang thick] (C) -- (D) -- (E);
+  % Hidden bottom edges
+  \draw[lehrgang aux, line width=0.65pt] (C) -- (F) -- (E);
+  % Bottom diagonal C--E
+  \draw[lehrgang line] (C) -- (E);
+
+  % Slanted lateral edges
+  \draw[lehrgang thick] (C) -- (C1);
+  \draw[lehrgang thick] (D) -- (B);
+  \draw[lehrgang thick] (E) -- (E1);
+  \draw[lehrgang aux, line width=0.65pt] (F) -- (A);
+
+  % Top face
+  \draw[lehrgang thick] (C1) -- (B) -- (E1) -- (A) -- cycle;
+
+  % Cut triangle ABC (hatched lightly)
+  \fill[pattern=horizontal lines, pattern color=black!45] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Vertical altitude h from AB to C
+  \coordinate (Htop) at ($(A)!0.38!(B)$);
+  \draw[lehrgang line] (C) -- (Htop);
+  \draw[fill=white, line width=0.55pt] (Htop) circle (1.3pt);
+  \node[right, font=\footnotesize] at ($(C)!0.70!(Htop)$) {$h$};
+
+  % Right angle 90 deg between h (vertical) and bottom diagonal C--E
+  \draw[lehrgang dim] ($(C)+(90:1.05)$) arc (90:10:1.05);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (0.68, 0.72) {$90^\circ$};
+
+  % Labels
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[right, font=\footnotesize] at (B) {$B$};
+  \node[below, font=\footnotesize] at (C) {$C$};
+  \node[font=\footnotesize] at (-0.95, 2.75) {$V_2$};
+  \node[font=\footnotesize] at (1.55, 2.35) {$V_1$};
+  \node[below right, font=\footnotesize] at ($(D)!0.5!(E)$) {$a$};
+\end{tikzpicture}
+\end{document}

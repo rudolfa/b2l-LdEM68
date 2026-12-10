@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Kugel (d=36 -> R=0.9) und Schaft (d=16 -> r=0.4), Hoehe 65 -> 3.25
+  \def\R{0.9}
+  \def\rS{0.4}
+  \def\yC{3.25}
+  % Schnittpunkt Schaft mit Kugel: y = yC - sqrt(R^2 - rS^2) = 3.25 - 0.8062 = 2.4438
+  % Winkel: asin(0.4/0.9) = 26.388 deg -> von -63.612 bis 243.612
+  \draw[lehrgang thick] (-\rS,0) -- (\rS,0) -- (\rS,2.4438) -- (-\rS,2.4438) -- cycle;
+  \draw[lehrgang thick] (\rS,2.4438) arc[start angle=-63.612, end angle=243.612, radius=\R];
+
+  % Mittellinien
+  \draw[lehrgang dashdot] (0,-0.3) -- (0,\yC+\R+0.25);
+  \draw[lehrgang dashdot] (-\R-0.25,\yC) -- (\R+0.25,\yC);
+
+  % Durchmesser 36
+  \draw[lehrgang dim] ($(0,\yC)+(-135:\R)$) -- ($(0,\yC)+(45:\R)$)
+    node[midway, sloped, above, inner sep=1pt, fill=white, font=\scriptsize] {$36$};
+
+  % Hoehe 65
+  \draw[lehrgang line] (\R+0.15,\yC) -- (1.6,\yC);
+  \draw[lehrgang line] (\rS,0) -- (1.6,0);
+  \draw[lehrgang dim] (1.45,0) -- (1.45,\yC)
+    node[midway, fill=white, inner sep=2pt, rotate=90, font=\scriptsize] {$65$};
+
+  % Schaftdurchmesser 16
+  \draw[lehrgang line] (-\rS,0) -- (-\rS,-0.65);
+  \draw[lehrgang line] (\rS,0) -- (\rS,-0.65);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (-1.0,-0.5) -- (-\rS,-0.5);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (1.0,-0.5) -- (\rS,-0.5);
+  \node[font=\scriptsize] at (0,-0.5) {$16^\varnothing$};
+\end{tikzpicture}
+\end{document}

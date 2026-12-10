@@ -1,0 +1,81 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rx{1.2}
+  \def\ry{0.48}
+  \def\H{2.6}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M3) at (0,1.45);
+  \coordinate (M2) at (0,\H);
+  % Point A on bottom ellipse at angle -55 deg
+  \coordinate (A) at ({\rx*cos(-55)},{\ry*sin(-55)});
+  \coordinate (B) at ({\rx*cos(-55)},{\H+\ry*sin(-55)});
+  \coordinate (P3) at ({\rx*cos(-55)},{1.45+\ry*sin(-55)});
+
+  % Bottom ellipse
+  \draw[lehrgang thick] (-\rx,0) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] (\rx,0) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Middle ellipse (Normalschnitt)
+  \draw[lehrgang thick] (-\rx,1.45) arc[start angle=180, end angle=360, x radius=\rx, y radius=\ry];
+  \draw[lehrgang thick, dashed] (\rx,1.45) arc[start angle=0, end angle=180, x radius=\rx, y radius=\ry];
+
+  % Top ellipse
+  \draw[lehrgang thick] (M2) ellipse [x radius=\rx, y radius=\ry];
+
+  % Vertical generators
+  \draw[lehrgang thick] (-\rx,0) -- (-\rx,\H);
+  \draw[lehrgang thick] (\rx,0) -- (\rx,\H);
+
+  % Axial half-section M1-A-B-M2 with inner border hatching
+  \begin{scope}
+    \clip (M1) -- (A) -- (B) -- (M2) -- cycle;
+    \draw[lehrgang hatch, draw=none] (M1) -- (A) -- (B) -- (M2) -- cycle;
+    \fill[white] ($(M1)+(0.12,0.06)$) -- ($(A)+(-0.12,0.18)$) -- ($(B)+(-0.12,-0.08)$) -- ($(M2)+(0.12,-0.18)$) -- cycle;
+  \end{scope}
+  \draw[lehrgang thick] (M1) -- (A) -- (B) -- (M2) -- cycle;
+  \draw[lehrgang line] (M3) -- (P3);
+
+  % Right angle at M3
+  \draw[lehrgang line] ($(M3)+(0,-0.22)$) arc[start angle=-90, end angle=-30, radius=0.22];
+  \fill ($(M3)+(0.07,-0.12)$) circle (0.6pt);
+
+  % Axis extension and rotation arrow at top
+  \draw[lehrgang line] (M2) -- (0,\H+0.78);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.1mm]}]
+    (0.12,\H+0.73) arc[start angle=40, end angle=-240, x radius=0.2, y radius=0.09];
+
+  % Open points
+  \draw[lehrgang line] ($(M2)+(-0.2,0)$) -- ($(M2)+(0.2,0)$);
+  \draw[lehrgang line] ($(M1)+(-0.18,0)$) -- ($(M1)+(0.15,0)$);
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M3) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (B) {};
+
+  % Labels
+  \node[font=\footnotesize, left=2pt] at (M1) {$M_1$};
+  \node[font=\footnotesize, left=2pt] at (M3) {$M_3$};
+  \node[font=\footnotesize, left=2pt] at (M2) {$M_2$};
+  \node[font=\footnotesize, below=2pt] at (A) {$A$};
+  \node[font=\footnotesize, above=2pt] at (B) {$B$};
+
+  % Normalschnitt pointer
+  \node[font=\footnotesize, anchor=west] (NS) at (1.25,2.2) {Normalschnitt};
+  \draw[lehrgang line] (1.42,2.05) -- (0.9,1.55);
+
+  % Dimension h
+  \draw[lehrgang line] (B) -- ++(0.9,-0.45);
+  \draw[lehrgang line] (A) -- ++(0.9,-0.45);
+  \draw[lehrgang dim] ($(B)+(0.78,-0.39)$) -- ($(A)+(0.78,-0.39)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85]
+  % Massstab: 100 -> 0.5 cm
+  % Mittelstueck: oben 590 (2.95), unten 650 (3.25), Hoehe d = 120 (0.60 -> 0.85 fuer bessere Lesbarkeit)
+  \def\d{0.85}
+  \def\xTop{1.35}
+  \def\xBot{1.62}
+  % Neigung der Seitenteile: 30 Grad
+  \def\ang{30}
+  \def\Lbot{1.55} % 320
+
+  \coordinate (TL) at (-\xTop, \d/2);
+  \coordinate (TR) at (\xTop, \d/2);
+  \coordinate (BL) at (-\xBot, -\d/2);
+  \coordinate (BR) at (\xBot, -\d/2);
+
+  % Rechter Schenkel
+  \coordinate (Rbot) at ($(BR)+(\ang:\Lbot)$);
+  \coordinate (Rtop) at ($(Rbot)+(\ang+90:\d)$);
+  % Linker Schenkel (symmetrisch)
+  \coordinate (Lbot) at ($(BL)+(180-\ang:\Lbot)$);
+  \coordinate (Ltop) at ($(Lbot)+(90-\ang:\d)$);
+
+  % Umriss (dick)
+  \draw[lehrgang thick] (TL) -- (TR) -- (BR) -- (BL) -- cycle;
+  \draw[lehrgang thick] (TR) -- (Rtop) -- (Rbot) -- (BR);
+  \draw[lehrgang thick] (TL) -- (Ltop) -- (Lbot) -- (BL);
+
+  % Mittellinien (Strichpunkt)
+  \coordinate (ML) at ($(TL)!0.5!(BL)$);
+  \coordinate (MR) at ($(TR)!0.5!(BR)$);
+  \draw[lehrgang dashdot] ($(ML)+(-0.25,0)$) -- ($(MR)+(0.25,0)$);
+  \draw[lehrgang dashdot] ($(MR)+(\ang:-0.2)$) -- ($(MR)+(\ang:\Lbot+0.25)$);
+  \draw[lehrgang dashdot] ($(ML)+(180-\ang:-0.2)$) -- ($(ML)+(180-\ang:\Lbot+0.25)$);
+
+  % Mass 590 oben
+  \draw[lehrgang line] (TL) -- (-\xTop, \d/2+0.65);
+  \draw[lehrgang line] (TR) -- (\xTop, \d/2+0.65);
+  \draw[lehrgang dim] (-\xTop, \d/2+0.5) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$590$} (\xTop, \d/2+0.5);
+
+  % Mass 650 unten
+  \draw[lehrgang line] (BL) -- (-\xBot, -\d/2-0.65);
+  \draw[lehrgang line] (BR) -- (\xBot, -\d/2-0.65);
+  \draw[lehrgang dim] (-\xBot, -\d/2-0.5) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$650$} (\xBot, -\d/2-0.5);
+
+  % Mass 320 am rechten Schenkel unten
+  \coordinate (BRext) at ($(BR)+(\ang-90:0.55)$);
+  \coordinate (Rbotext) at ($(Rbot)+(\ang-90:0.55)$);
+  \draw[lehrgang line] (BR) -- ($(BR)+(\ang-90:0.68)$);
+  \draw[lehrgang line] (Rbot) -- ($(Rbot)+(\ang-90:0.68)$);
+  \draw[lehrgang dim] (BRext) -- node[fill=white, inner sep=1pt, font=\footnotesize, sloped] {$320$} (Rbotext);
+
+  % Mass 120 Durchmesser am rechten Ende
+  \coordinate (D1) at ($(Rbot)+(\ang:0.42)$);
+  \coordinate (D2) at ($(Rtop)+(\ang:0.42)$);
+  \draw[lehrgang line] (Rbot) -- ($(Rbot)+(\ang:0.55)$);
+  \draw[lehrgang line] (Rtop) -- ($(Rtop)+(\ang:0.55)$);
+  \draw[lehrgang dim] (D1) -- node[fill=white, inner sep=1pt, font=\scriptsize, sloped] {$120\,\varnothing$} (D2);
+\end{tikzpicture}
+\end{document}

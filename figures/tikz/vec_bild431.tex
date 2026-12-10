@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Vertical rotation axis
+  \draw[lehrgang dashdot] (0,-2.0) -- (0,3.2);
+  % Rotation arrow at top
+  \draw[lehrgang line, -{Stealth[length=2.2mm, width=1.2mm]}]
+    (-0.32,2.95) arc[start angle=145, end angle=385, x radius=0.52, y radius=0.22];
+
+  % Point A on axis
+  \coordinate (A) at (0,0);
+  \coordinate (Ptop) at (60:2.5);   % 30 deg from vertical = 60 deg from +x
+  \coordinate (Pbot) at (240:1.3);
+
+  % Main tilted segment
+  \draw[lehrgang thick] (Pbot) -- (Ptop);
+  \node[lehrgang closedpt] at (A) {};
+  \node[font=\footnotesize, above left=2pt and 1pt of A] {$A$};
+
+  % Angle 30 deg between vertical axis and upper segment
+  \draw[lehrgang dim] (0,1.25) arc[start angle=90, end angle=60, radius=1.25];
+  \node[font=\scriptsize] at (74:0.95) {$30^\circ$};
+
+  % Dimension b (upper right side)
+  \coordinate (b1) at ($(A) + (-30:0.65)$);
+  \coordinate (b2) at ($(Ptop) + (-30:0.65)$);
+  \draw[lehrgang line] (A) -- ($(A) + (-30:0.78)$);
+  \draw[lehrgang line] (Ptop) -- ($(Ptop) + (-30:0.78)$);
+  \draw[lehrgang dim] (b1) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$b$} (b2);
+
+  % Dimension a (lower left side)
+  \coordinate (a1) at ($(A) + (150:0.65)$);
+  \coordinate (a2) at ($(Pbot) + (150:0.65)$);
+  \draw[lehrgang line] (A) -- ($(A) + (150:0.78)$);
+  \draw[lehrgang line] (Pbot) -- ($(Pbot) + (150:0.78)$);
+  \draw[lehrgang dim] (a1) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$a$} (a2);
+\end{tikzpicture}
+\end{document}

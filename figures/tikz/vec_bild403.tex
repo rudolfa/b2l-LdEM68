@@ -1,0 +1,96 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 3D claw coupling (Klauenkupplung):
+  % Outer ellipse: Rx=1.50, Ry=0.72; Inner ellipse: rx=1.10, ry=0.52
+  % Total height H=2.10 (70), claw depth d=0.75 (25), base height h0=1.35
+  \def\Rx{1.50} \def\Ry{0.72}
+  \def\rx{1.10} \def\ry{0.52}
+  \def\H{2.10}  \def\hd{1.35}
+
+  % Helper coordinates on ellipses at angles 0, 60, 120, 180, 240, 300 deg
+  % Claws occupy: [60,120] (back), [180,240] (front-left), [300,360] (front-right)
+  % Gaps occupy:  [0,60] (back-right), [120,180] (back-left), [240,300] (front)
+
+  % Bottom outer arc (180 to 360)
+  \draw[lehrgang thick] (-\Rx,0) arc (180:360:\Rx cm and \Ry cm);
+  % Left & right outer vertical contours
+  \draw[lehrgang thick] (-\Rx,0) -- (-\Rx,\H);
+  \draw[lehrgang thick] (\Rx,0) -- (\Rx,\H);
+
+  % Top faces of the 3 claws at y = \H
+  % Claw 1 (back: 60..120)
+  \draw[lehrgang thick]
+    ({\Rx*cos(60)},{\H+\Ry*sin(60)}) arc (60:120:\Rx cm and \Ry cm)
+    -- ({\rx*cos(120)},{\H+\ry*sin(120)}) arc (120:60:\rx cm and \ry cm) -- cycle;
+  % Claw 2 (front-left: 180..240)
+  \draw[lehrgang thick]
+    ({\Rx*cos(180)},{\H+\Ry*sin(180)}) arc (180:240:\Rx cm and \Ry cm)
+    -- ({\rx*cos(240)},{\H+\ry*sin(240)}) arc (240:180:\rx cm and \ry cm) -- cycle;
+  % Claw 3 (front-right: 300..360)
+  \draw[lehrgang thick]
+    ({\Rx*cos(300)},{\H+\Ry*sin(300)}) arc (300:360:\Rx cm and \Ry cm)
+    -- ({\rx*cos(360)},{\H+\ry*sin(360)}) arc (360:300:\rx cm and \ry cm) -- cycle;
+
+  % Vertical claw walls down to y = \hd
+  \foreach \a in {60,120,240,300} {
+    \draw[lehrgang thick] ({\Rx*cos(\a)},{\H+\Ry*sin(\a)}) -- ({\Rx*cos(\a)},{\hd+\Ry*sin(\a)});
+    \draw[lehrgang thick] ({\rx*cos(\a)},{\H+\ry*sin(\a)}) -- ({\rx*cos(\a)},{\hd+\ry*sin(\a)});
+  }
+
+  % Gap bottom floors at y = \hd
+  % Front gap (240..300)
+  \draw[lehrgang thick]
+    ({\Rx*cos(240)},{\hd+\Ry*sin(240)}) arc (240:300:\Rx cm and \Ry cm)
+    -- ({\rx*cos(300)},{\hd+\ry*sin(300)}) arc (300:240:\rx cm and \ry cm) -- cycle;
+  % Back-left gap (120..180)
+  \draw[lehrgang thick]
+    ({\Rx*cos(120)},{\hd+\Ry*sin(120)}) arc (120:170:\Rx cm and \Ry cm);
+  \draw[lehrgang thick]
+    ({\rx*cos(120)},{\hd+\ry*sin(120)}) arc (120:180:\rx cm and \ry cm);
+  % Back-right gap (0..60)
+  \draw[lehrgang thick]
+    ({\Rx*cos(10)},{\hd+\Ry*sin(10)}) arc (10:60:\Rx cm and \Ry cm);
+  \draw[lehrgang thick]
+    ({\rx*cos(0)},{\hd+\ry*sin(0)}) arc (0:60:\rx cm and \ry cm);
+
+  % Centerline
+  \draw[lehrgang dashdot] (0,0.4) -- (0,\H+0.95);
+
+  % Diameter 80 (outer) and 65 (inner)
+  \draw[lehrgang dim] ({\Rx*cos(150)},{\H+\Ry*sin(150)}) -- ({\Rx*cos(-30)},{\H+\Ry*sin(-30)})
+    node[pos=0.35, fill=white, inner sep=1pt, font=\scriptsize, rotate=-15] {$80$};
+  \draw[lehrgang dim] ({\rx*cos(115)},{\H+\ry*sin(115)}) -- ({\rx*cos(-65)},{\H+\ry*sin(-65)})
+    node[pos=0.68, fill=white, inner sep=1pt, font=\scriptsize, rotate=-42] {$65$};
+
+  % Angle 60 deg (back claw) & 60 deg (back-right gap)
+  \draw[lehrgang line] (0,\H) -- ({\Rx*cos(120)*1.38},{\H+\Ry*sin(120)*1.65});
+  \draw[lehrgang line] (0,\H) -- ({\Rx*cos(60)*1.38},{\H+\Ry*sin(60)*1.65});
+  \draw[lehrgang line] (0,\H) -- ({\Rx*cos(0)*1.35},{\H+\Ry*sin(0)*1.35});
+  \draw[lehrgang dim] ({\Rx*cos(120)*1.22},{\H+\Ry*sin(120)*1.45})
+    arc (118:62:1.55cm and 0.95cm)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$60^\circ$};
+  \draw[lehrgang dim] ({\Rx*cos(60)*1.22},{\H+\Ry*sin(60)*1.45})
+    arc (62:5:1.55cm and 0.95cm)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$60^\circ$};
+
+  % Height 70 (left)
+  \draw[lehrgang dim] (-0.95,-0.52) -- (-0.95,\H-0.52)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize, rotate=90] {$70$};
+
+  % Depth 25 (right front claw)
+  \draw[lehrgang line] ({\Rx*cos(300)},{\H+\Ry*sin(300)}) -- ++(0.45,-0.22);
+  \draw[lehrgang line] ({\Rx*cos(300)},{\hd+\Ry*sin(300)}) -- ++(0.45,-0.22);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, lehrgang line]
+    ({\Rx*cos(300)+0.35},{\H+\Ry*sin(300)+0.25}) -- ({\Rx*cos(300)+0.35},{\H+\Ry*sin(300)-0.17});
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, lehrgang line]
+    ({\Rx*cos(300)+0.35},{\hd+\Ry*sin(300)-0.55}) -- ({\Rx*cos(300)+0.35},{\hd+\Ry*sin(300)-0.17});
+  \node[font=\scriptsize, rotate=90] at ({\Rx*cos(300)+0.35},{\hd+0.38+\Ry*sin(300)-0.17}) {$25$};
+\end{tikzpicture}
+\end{document}

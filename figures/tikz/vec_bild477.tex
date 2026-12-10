@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Abgerundeter Kegel: R = 43.2 cm -> 1.0, Hoehe Zentrum bis Grundflaeche = 90 cm -> 2.1
+  \def\R{1.0}
+  \def\H{2.1}
+  % Beruehrpunkte bei 30 deg und 150 deg (Winkel darunter 240 deg)
+  % Tangente bei 30 deg: x*cos(30) + y*sin(30) = R -> x = (R - y*0.5)/0.8660
+  % Bei y = -2.1: x = (1.0 + 1.05)/0.8660 = 2.367
+  \coordinate (O) at (0,0);
+  \coordinate (T1) at (30:\R);
+  \coordinate (T2) at (150:\R);
+  \coordinate (B1) at (2.367,-\H);
+  \coordinate (B2) at (-2.367,-\H);
+
+  % Umriss
+  \draw[lehrgang thick] (B2) -- (T2) arc[start angle=150, end angle=30, radius=\R] -- (B1) -- cycle;
+
+  % Radien zu den Beruehrpunkten
+  \draw[lehrgang line] (O) -- (T1);
+  \draw[lehrgang line] (O) -- (T2);
+
+  % Rechte Winkel bei T1 und T2
+  \draw[lehrgang line] ($(T1)+(-150:0.28)$) arc[start angle=-150, end angle=-60, radius=0.28];
+  \fill ($(T1)+(-105:0.15)$) circle (0.7pt);
+  \draw[lehrgang line] ($(T2)+(-30:0.28)$) arc[start angle=-30, end angle=-120, radius=0.28];
+  \fill ($(T2)+(-75:0.15)$) circle (0.7pt);
+
+  % Winkelbogen 240 deg
+  \draw[lehrgang dim] (150:0.55) arc[start angle=150, end angle=390, radius=0.55];
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (0,-0.55) {$240^\circ$};
+
+  % Radius-Pfeil 43,2 cm
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (O) -- (55:\R)
+    node[pos=0.6, sloped, above, inner sep=1pt, font=\scriptsize] {$43,2\,\mathrm{cm}$};
+
+  % Mittellinien
+  \draw[lehrgang dashdot] (0,-\H-0.3) -- (0,\R+0.3);
+  \draw[lehrgang dashdot] (-0.3,0) -- (2.75,0);
+
+  % Hoehe 90 cm
+  \draw[lehrgang line] (B1) -- (2.75,-\H);
+  \draw[lehrgang dim] (2.6,-\H) -- (2.6,0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\scriptsize] {$90\,\mathrm{cm}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.90]
+  % Bottom regular hexagon A1
+  \coordinate (B1) at (0.00,0.88);  % left
+  \coordinate (B2) at (1.35,0.00);  % front-left
+  \coordinate (B3) at (3.12,0.00);  % front-right
+  \coordinate (B4) at (3.78,0.88);  % right
+  \coordinate (B5) at (2.43,1.76);  % back-right
+  \coordinate (B6) at (0.68,1.76);  % back-left
+
+  % Top edge b (from back apex T1 to front-right apex T2)
+  \coordinate (T1) at (2.43,5.05);
+  \coordinate (T2) at (3.08,3.45);
+
+  % Mid-section octagon
+  \coordinate (A) at ($(B1)!0.5!(T1)$);
+  \coordinate (D) at ($(B6)!0.5!(T1)$);
+  \coordinate (C) at ($(B5)!0.5!(T1)$);
+  \coordinate (B) at ($(B4)!0.5!(T1)$);
+  \coordinate (G) at ($(B4)!0.5!(T2)$);
+  \coordinate (K) at ($(B3)!0.5!(T2)$);
+  \coordinate (L) at ($(B2)!0.5!(T2)$);
+  \coordinate (F) at ($(B1)!0.5!(T2)$);
+
+  % Border-hatched mid-section
+  \begin{scope}
+    \clip (A) -- (D) -- (C) -- (B) -- (G) -- (K) -- (L) -- (F) -- cycle;
+    \draw[pattern=north east lines, pattern color=black!75, draw=none]
+      (A) -- (D) -- (C) -- (B) -- (G) -- (K) -- (L) -- (F) -- cycle;
+    \coordinate (MC) at (2.15,2.55);
+    \fill[white]
+      ($(A)!0.18!(MC)$) -- ($(D)!0.18!(MC)$) -- ($(C)!0.18!(MC)$) -- ($(B)!0.18!(MC)$)
+      -- ($(G)!0.18!(MC)$) -- ($(K)!0.18!(MC)$) -- ($(L)!0.18!(MC)$) -- ($(F)!0.18!(MC)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B6) -- (B5) -- (B4);
+  \draw[lehrgang aux] (B6) -- (T1);
+  \draw[lehrgang aux] (B5) -- (T1);
+
+  % Base diagonal d
+  \draw[lehrgang line] (B1) -- (B4);
+
+  % Mid-section outline, chords AB, FG, altitude DH
+  \draw[lehrgang line] (A) -- (D) -- (C) -- (B) -- (G) -- (K) -- (L) -- (F) -- cycle;
+  \draw[lehrgang line] (A) -- (B);
+  \draw[lehrgang line] (F) -- (G);
+  \coordinate (H) at (1.76,2.965);
+  \draw[lehrgang line] (D) -- (H);
+  \draw[lehrgang line] ($(H)+(-0.20,0)$) arc (180:115:0.20);
+  \fill ($(H)+(-0.08,0.08)$) circle (0.6pt);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3) -- (B4);
+  \draw[lehrgang thick] (T1) -- (T2);
+  \draw[lehrgang thick] (B1) -- (T1) -- (B4);
+  \draw[lehrgang thick] (B1) -- (T2);
+  \draw[lehrgang thick] (B2) -- (T2);
+  \draw[lehrgang thick] (B3) -- (T2);
+  \draw[lehrgang thick] (B4) -- (T2);
+
+  % Labels
+  \node[font=\footnotesize, below left] at ($(B1)!0.5!(B2)$) {$a$};
+  \node[font=\footnotesize, above] at (1.15,0.92) {$d$};
+  \node[font=\footnotesize, right] at ($(T1)!0.45!(T2)$) {$b$};
+  \node[font=\footnotesize] at (2.25,0.42) {$A_1$};
+  \node[font=\footnotesize] at (1.75,2.62) {$A_m$};
+  \node[font=\scriptsize, left] at (A) {$A$};
+  \node[font=\scriptsize, above] at (D) {$D$};
+  \node[font=\scriptsize, above right] at (C) {$C$};
+  \node[font=\scriptsize, right] at (B) {$B$};
+  \node[font=\scriptsize, right] at (G) {$G$};
+  \node[font=\scriptsize, right] at (K) {$K$};
+  \node[font=\scriptsize, below left] at (L) {$L$};
+  \node[font=\scriptsize, left] at (F) {$F$};
+  \node[font=\scriptsize, above right] at (H) {$H$};
+\end{tikzpicture}
+\end{document}

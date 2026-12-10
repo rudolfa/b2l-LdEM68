@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.45}
+  \coordinate (M) at (0,0);
+  \coordinate (C1) at (0,-0.25);
+  \coordinate (C2) at (0,0.82);
+
+  % Sphere outline
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Lower cutting plane (front parts visible outside sphere)
+  \coordinate (L1) at (-2.25,-0.28);
+  \coordinate (L2) at (-0.25,-1.55);
+  \coordinate (L3) at (2.15,-0.12);
+  \draw[lehrgang thick] (L1) -- (L2) -- (-0.1,-1.45);
+  \draw[lehrgang thick] (0.08,-1.35) -- (1.18,-0.68);
+  \draw[lehrgang thick] (1.38,-0.56) -- (L3) -- (1.42,0.28);
+  \draw[lehrgang thick] (L1) -- (-1.45,0.16);
+
+  % Lower section ellipse (front solid, back dashed)
+  \draw[lehrgang thick, line width=1.2pt] (-1.42,-0.25) arc[start angle=180, end angle=360, x radius=1.42, y radius=0.62];
+  \draw[lehrgang thick, line width=1.2pt, dashed] (1.42,-0.25) arc[start angle=0, end angle=180, x radius=1.42, y radius=0.62];
+
+  % Upper cutting plane
+  \coordinate (U1) at (-1.7,0.82);
+  \coordinate (U2) at (-0.12,-0.15);
+  \coordinate (U3) at (1.65,0.85);
+  \coordinate (U4) at (0.08,1.82);
+  \draw[lehrgang thick] (U1) -- (U2) -- (U3) -- (U4) -- cycle;
+
+  % Upper section ellipse (fully solid)
+  \draw[lehrgang thick, line width=1.2pt] (C2) ellipse [x radius=1.15, y radius=0.52];
+
+  % Vertical axis connecting C1, M, C2
+  \draw[lehrgang line] (C1) -- (C2);
+  \draw[lehrgang line] ($(C2)+(-0.18,0)$) -- ($(C2)+(0.18,0)$);
+  \draw[lehrgang line] ($(M)+(-0.18,0)$) -- ($(M)+(0.18,0)$);
+  \draw[lehrgang line] ($(C1)+(-0.18,0)$) -- ($(C1)+(0.18,0)$);
+  \node[lehrgang openpt] at (C2) {};
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (C1) {};
+\end{tikzpicture}
+\end{document}

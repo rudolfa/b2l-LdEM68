@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.032]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-32) -- (0,136);
+
+  % Solid frustum: y=0..110, bottom dia 48 (-24..24), top dia 32 (-16..16)
+  \draw[lehrgang thick] (-24,0) -- (24,0) -- (16,110) -- (-16,110) -- cycle;
+
+  % Dash-dot cylinder of dia 25 (-12.5..12.5), length l (from y=-22 to y=128)
+  \draw[lehrgang dashdot] (-12.5,-22) rectangle (12.5,128);
+
+  % Top diameter 32
+  \draw[lehrgang line] (-16,110) -- (-16,125);
+  \draw[lehrgang line] (16,110) -- (16,125);
+  \draw[lehrgang dim] (-16,119) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$32\,\varnothing$} (16,119);
+
+  % Bottom diameter 48
+  \draw[lehrgang line] (-24,0) -- (-24,-15);
+  \draw[lehrgang line] (24,0) -- (24,-15);
+  \draw[lehrgang dim] (-24,-10) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$48\,\varnothing$} (24,-10);
+
+  % Bottom diameter 25
+  \draw[lehrgang line] (-12.5,-22) -- (-12.5,-36);
+  \draw[lehrgang line] (12.5,-22) -- (12.5,-36);
+  \draw[lehrgang dim] (-12.5,-30) -- node[fill=white, inner sep=0.8pt, font=\scriptsize] {$25\,\varnothing$} (12.5,-30);
+
+  % Right height dimensions: 110 and l
+  \draw[lehrgang line] (24,0) -- (38,0);
+  \draw[lehrgang line] (16,110) -- (38,110);
+  \draw[lehrgang dim] (33,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$110$} (33,110);
+
+  \draw[lehrgang line] (12.5,-22) -- (50,-22);
+  \draw[lehrgang line] (12.5,128) -- (50,128);
+  \draw[lehrgang dim] (45,-22) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$l$} (45,128);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 1. Guldinsche Regel: Rotation einer Kurve l um eine Achse (Glockenform)
+  % Drehachse
+  \draw[lehrgang thick] (0,-2.05) -- (0,2.15);
+
+  % Obere Ellipse (y = 1.45, rx = 0.65, ry = 0.30)
+  \draw[lehrgang thick] (0,1.45) ellipse [x radius=0.65, y radius=0.30];
+
+  % Untere Ellipse (y = -1.15, rx = 1.75, ry = 0.65)
+  \draw[lehrgang thick] (-1.75,-1.15) arc[start angle=180, end angle=360, x radius=1.75, y radius=0.65];
+  \draw[lehrgang aux] (1.75,-1.15) arc[start angle=0, end angle=180, x radius=1.75, y radius=0.65];
+
+  % Glockenkontur links und rechts
+  \draw[lehrgang thick] (-0.62,1.55) .. controls (-1.05,1.25) and (-0.95,0.45) .. (-1.20,-0.15)
+    .. controls (-1.35,-0.55) and (-1.65,-0.85) .. (-1.75,-1.15);
+  \draw[lehrgang thick] (0.62,1.55) .. controls (1.05,1.25) and (0.95,0.45) .. (1.20,-0.15)
+    .. controls (1.35,-0.55) and (1.65,-0.85) .. (1.75,-1.15);
+
+  % Schwerpunktkreis (dashdot) bei y = 0.10, rx = 1.12, ry = 0.45
+  \draw[lehrgang dashdot] (0,0.10) ellipse [x radius=1.12, y radius=0.45];
+
+  % Erzeugende Kurve l (sehr dick)
+  \coordinate (T) at (0.45,1.22);
+  \coordinate (S) at (0.72,-0.25);
+  \coordinate (B) at (1.05,-1.65);
+  \draw[line width=1.6pt] (T) .. controls (0.85,0.65) and (0.80,0.10) .. (S)
+    .. controls (0.62,-0.75) and (0.78,-1.25) .. (B);
+
+  % Radien zur Achse
+  \draw[lehrgang line] (0,1.45) -- (T);
+  \draw[lehrgang line] (0,0.10) -- (S) node[midway, above right=-1pt, font=\scriptsize] {$r_s$};
+  \draw[lehrgang line] (0,-1.15) -- (B);
+
+  % Achsenpunkte und Schwerpunkt S
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,1.45) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,0.10) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,-1.15) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Beschriftungen
+  \node[font=\scriptsize, below right=0pt] at (S) {$S$};
+  \node[font=\scriptsize, below right=0pt] at (B) {$l$};
+  \node[font=\scriptsize] at (-0.52,0.78) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

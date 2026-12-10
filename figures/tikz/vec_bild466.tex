@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.0}
+  \def\rOne{1.1}
+  \pgfmathsetmacro{\hOne}{sqrt(\R*\R - \rOne*\rOne)}
+
+  \coordinate (M) at (0,0);
+  \coordinate (Top) at (0,\R);
+  \coordinate (Bot) at (0,-\R);
+  \coordinate (B) at (0,\hOne);
+  \coordinate (A) at (-\rOne,\hOne);
+
+  % Circle
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Vertical diameter
+  \draw[lehrgang thick] (Bot) -- (Top);
+
+  % Inscribed dashed rectangle
+  \draw[lehrgang aux, line width=0.8pt] (-\rOne,-\hOne) rectangle (\rOne,\hOne);
+
+  % Segment MA
+  \draw[lehrgang thick] (M) -- (A);
+
+  % Radius arrow r
+  \draw[lehrgang line, -{Stealth[length=2.2mm,width=1.2mm]}] (M) -- ({\R*cos(22)},{\R*sin(22)})
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r$};
+
+  % Dimension r1
+  \draw[lehrgang dim] (0,\hOne-0.25) -- (\rOne,\hOne-0.25)
+    node[midway, fill=white, inner sep=1pt] {\scriptsize $r_1$};
+
+  % Dimension h1 and h2 on left of vertical axis
+  \draw[lehrgang aux] (M) -- (-0.35,0);
+  \draw[lehrgang dim] (-0.25,0) -- (-0.25,\hOne)
+    node[midway, fill=white, inner sep=0.5pt, rotate=90] {\scriptsize $h_1$};
+
+  \draw[lehrgang line, -{Stealth[length=2mm,width=1.1mm]}] (-0.25,\R+0.4) -- (-0.25,\R);
+  \node[left=1pt, rotate=90, anchor=south] at (-0.25,0.5*\hOne+0.5*\R) {\scriptsize $h_2$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[below right=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang openpt] at (A) {};
+  \node[above left=1pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[above right=1pt] at (B) {\scriptsize $B$};
+  \node[lehrgang openpt] at (Top) {};
+\end{tikzpicture}
+\end{document}

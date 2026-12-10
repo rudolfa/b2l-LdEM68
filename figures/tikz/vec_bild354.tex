@@ -1,0 +1,72 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0, line join=round, line cap=round]
+  % Cube with corner tetrahedron S-ABC
+  % Front-left bottom: C=(0, 0.55)
+  % Front-right bottom: P=(1.85, 0)
+  % Back-right bottom: Q=(2.85, 0.85)
+  % Back-left bottom: R=(1.00, 1.40)
+  \coordinate (C) at (0, 0.55);
+  \coordinate (P) at (1.85, 0.0);
+  \coordinate (Q) at (2.85, 0.85);
+  \coordinate (R) at (1.00, 1.40);
+
+  \pgfmathsetmacro{\H}{1.85}
+  \coordinate (S)  at ($(C)+(0,\H)$);
+  \coordinate (B)  at ($(P)+(0,\H)$);
+  \coordinate (Q1) at ($(Q)+(0,\H)$);
+  \coordinate (A)  at ($(R)+(0,\H)$);
+
+  % Cube edges
+  \draw[lehrgang thick] (C) -- (P) -- (Q) -- (Q1) -- (B) -- (P);
+  \draw[lehrgang thick] (C) -- (S) -- (B) (S) -- (A) -- (Q1);
+  \draw[lehrgang aux, line width=0.65pt] (C) -- (R) -- (Q) (R) -- (A);
+
+  % Tetrahedron edges AC, BC, AB
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (A);
+
+  % Top face diagonals -> center F
+  \coordinate (F) at ($(A)!0.5!(B)$);
+  \draw[lehrgang line] (S) -- (Q1);
+
+  % Line CF and altitude SD onto CF (D is 1/3 along Q--S? Actually in cube, space diagonal S--Q intersects triangle ABC at centroid D)
+  \coordinate (D) at ($(F)!0.333!(C)$);
+  \draw[lehrgang line] (C) -- (F);
+  \draw[lehrgang line] (S) -- (Q); % space diagonal passes through D!
+
+  % Hatched triangle SFD
+  \fill[pattern=north west lines, pattern color=black!65] (S) -- (F) -- (D) -- cycle;
+  \draw[lehrgang thick] (S) -- (F) -- (D) -- cycle;
+
+  % Open circle at F and D
+  \draw[fill=white, line width=0.55pt] (F) circle (1.3pt);
+  \draw[fill=white, line width=0.55pt] (D) circle (1.3pt);
+
+  % Right-angle arc at D between DS and DC
+  \draw[lehrgang line] ($(D)+(150:0.25)$) arc (150:235:0.25);
+  \fill ($(D)+(192:0.12)$) circle (0.55pt);
+
+  % Dimension h parallel to SD
+  \draw[lehrgang line] (S) -- ++(-125:0.42);
+  \draw[lehrgang line] (D) -- ++(-125:0.42);
+  \draw[lehrgang dim] ($(S)+(-125:0.32)$) -- ($(D)+(-125:0.32)$)
+    node[midway, fill=white, inner sep=0.8pt, font=\footnotesize] {$h$};
+
+  % Labels
+  \node[above, font=\footnotesize] at (A) {$A$};
+  \node[left, font=\footnotesize]  at (S) {$S$};
+  \node[right, font=\footnotesize] at (B) {$B$};
+  \node[below left, font=\footnotesize] at (C) {$C$};
+  \node[above right, font=\footnotesize] at (F) {$F$};
+  \node[below, font=\footnotesize] at ($(D)+(0.05,-0.12)$) {$D$};
+  \node[above, font=\footnotesize] at ($(S)!0.42!(F)$) {$m$};
+  \node[below right, font=\footnotesize] at ($(C)!0.48!(B)$) {$b$};
+  \node[below, font=\footnotesize] at ($(C)!0.45!(P)$) {$a$};
+\end{tikzpicture}
+\end{document}

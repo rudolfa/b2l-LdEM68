@@ -1,0 +1,85 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95, line join=round, line cap=round]
+  % Regular square frustum with hatched diagonal triangle ACH
+  % Bottom square A1: A (left), P (front), Q (right), R (back)
+  \coordinate (A) at (0, 0.65);
+  \coordinate (P) at (2.15, 0.0);
+  \coordinate (Q) at (3.35, 1.00);
+  \coordinate (R) at (1.20, 1.65);
+  \coordinate (B) at (1.675, 0.825); % base center
+
+  % Top square A2 (scale 0.5 around B, shifted up by 3.05)
+  \pgfmathsetmacro{\sc}{0.5}
+  \pgfmathsetmacro{\H}{3.05}
+  \coordinate (G)  at ($(B)+(0,\H)$);
+  \coordinate (D)  at ($(G)+\sc*(A)-\sc*(B)$);
+  \coordinate (P2) at ($(G)+\sc*(P)-\sc*(B)$);
+  \coordinate (H)  at ($(G)+\sc*(Q)-\sc*(B)$);
+  \coordinate (R2) at ($(G)+\sc*(R)-\sc*(B)$);
+
+  % Projection of H onto base diagonal AQ -> C
+  \coordinate (C)  at ($(B)+\sc*(Q)-\sc*(B)$);
+
+  % Base edges
+  \draw[lehrgang thick] (A) -- (P) -- (Q);
+  \draw[lehrgang aux, line width=0.65pt] (A) -- (R) -- (Q);
+
+  % Base diagonal AQ
+  \draw[lehrgang line] (A) -- (Q);
+
+  % Hatched right triangle ACH
+  \fill[pattern=north west lines, pattern color=black!65] (A) -- (C) -- (H) -- cycle;
+  \draw[lehrgang thick] (A) -- (H);
+  \draw[lehrgang line] (H) -- (C);
+
+  % Lateral edges
+  \draw[lehrgang thick] (A) -- (D) (P) -- (P2) (Q) -- (H);
+  \draw[lehrgang aux, line width=0.65pt] (R) -- (R2);
+
+  % Top square and its diagonal DH
+  \draw[lehrgang thick] (D) -- (P2) -- (H) -- (R2) -- cycle;
+  \draw[lehrgang line] (D) -- (H);
+
+  % Vertical axis BG
+  \draw[lehrgang line] (B) -- (G);
+  \draw[fill=white, line width=0.55pt] (B) circle (1.3pt);
+  \draw[fill=white, line width=0.55pt] (G) circle (1.3pt);
+
+  % Right-angle symbols at G and C
+  \draw[lehrgang line] ($(G)+(-90:0.24)$) arc (-90:6:0.24);
+  \fill ($(G)+(-42:0.12)$) circle (0.55pt);
+  \draw[lehrgang line] ($(C)+(90:0.26)$) arc (90:6:0.26);
+  \fill ($(C)+(48:0.13)$) circle (0.55pt);
+
+  % Dimension a on bottom right
+  \draw[lehrgang line] (P) -- ++(0.45, -0.15);
+  \draw[lehrgang line] (Q) -- ++(0.45, -0.15);
+  \draw[lehrgang dim] ($(P)+(0.35, -0.12)$) -- ($(Q)+(0.35, -0.12)$)
+    node[midway, below right, font=\footnotesize] {$a$};
+
+  % Dimension a/2 on top right
+  \draw[lehrgang line] (R2) -- ++(0.32, 0.28);
+  \draw[lehrgang line] (H) -- ++(0.32, 0.28);
+  \draw[lehrgang dim] ($(R2)+(0.24, 0.21)$) -- ($(H)+(0.24, 0.21)$)
+    node[midway, above right, font=\scriptsize] {$\frac{a}{2}$};
+
+  % Labels
+  \node[left, font=\footnotesize]  at (A) {$A$};
+  \node[below, font=\footnotesize] at (B) {$B$};
+  \node[below, font=\footnotesize] at (C) {$C$};
+  \node[left, font=\footnotesize]  at (D) {$D$};
+  \node[above, font=\footnotesize] at (G) {$G$};
+  \node[right, font=\footnotesize] at (H) {$H$};
+  \node[above left, font=\footnotesize] at ($(A)!0.42!(H)$) {$d$};
+  \node[right, font=\footnotesize] at ($(C)!0.45!(H)$) {$h$};
+  \node[font=\footnotesize] at (1.35, 0.45) {$A_1$};
+  \node[font=\scriptsize]   at (1.28, 3.98) {$A_2$};
+\end{tikzpicture}
+\end{document}

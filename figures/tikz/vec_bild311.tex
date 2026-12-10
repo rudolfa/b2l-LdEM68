@@ -1,0 +1,71 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\Rx{1.3}
+  \def\Ry{0.48}
+  \def\rx{0.82}
+  \def\ry{0.31}
+  \def\H{2.6}
+
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (0,\H);
+  \coordinate (A) at ({\Rx*cos(-52)},{\Ry*sin(-52)});
+  \coordinate (B) at ({\rx*cos(-52)},{\H+\ry*sin(-52)});
+
+  % Bottom ellipse
+  \draw[lehrgang thick] (-\Rx,0) arc[start angle=180, end angle=360, x radius=\Rx, y radius=\Ry];
+  \draw[lehrgang thick, dashed] (\Rx,0) arc[start angle=0, end angle=180, x radius=\Rx, y radius=\Ry];
+
+  % Top ellipse
+  \draw[lehrgang thick] (M2) ellipse [x radius=\rx, y radius=\ry];
+
+  % Slant generators
+  \draw[lehrgang thick] (-\Rx,0.05) -- (-\rx,\H+0.03);
+  \draw[lehrgang thick] (\Rx,0.05) -- (\rx,\H+0.03);
+
+  % Axial trapezoid M1-A-B-M2 with inner border hatching
+  \begin{scope}
+    \clip (M1) -- (A) -- (B) -- (M2) -- cycle;
+    \draw[lehrgang hatch, draw=none] (M1) -- (A) -- (B) -- (M2) -- cycle;
+    \fill[white] ($(M1)+(0.12,0.06)$) -- ($(A)+(-0.14,0.16)$) -- ($(B)+(-0.12,-0.08)$) -- ($(M2)+(0.12,-0.16)$) -- cycle;
+  \end{scope}
+  \draw[lehrgang thick] (M1) -- (A) -- (B) -- (M2) -- cycle;
+
+  % Right angle at M1
+  \draw[lehrgang line] ($(M1)+(0,0.24)$) arc[start angle=90, end angle=-26, radius=0.24];
+  \fill ($(M1)+(0.08,0.07)$) circle (0.6pt);
+
+  % Axis extension and rotation arrow
+  \draw[lehrgang line] (M2) -- (0,\H+0.8);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.1mm]}]
+    (0.14,\H+0.74) arc[start angle=35, end angle=-245, x radius=0.22, y radius=0.09];
+
+  % Ticks and open points
+  \draw[lehrgang line] ($(M1)+(-0.18,0)$) -- (M1);
+  \draw[lehrgang line] ($(M2)+(-0.18,0)$) -- ($(M2)+(0.18,0)$);
+  \node[lehrgang openpt] at (M1) {};
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (B) {};
+
+  % Labels
+  \node[font=\footnotesize, left=4pt] at (M1) {$M_1$};
+  \node[font=\footnotesize, left=4pt] at (M2) {$M_2$};
+  \node[font=\footnotesize, below=2pt] at (A) {$A$};
+  \node[font=\footnotesize, right=2pt] at (B) {$B$};
+  \node[font=\footnotesize, below left=-1pt and 1pt] at ($(M1)!0.48!(A)$) {$r_1$};
+  \node[font=\footnotesize, above right=-1pt and 0pt] at ($(M2)!0.45!(B)$) {$r_2$};
+
+  % Dimension h
+  \draw[lehrgang line] (B) -- ++(1.15,-0.65);
+  \draw[lehrgang line] (A) -- ++(0.9,-0.52);
+  \draw[lehrgang dim] ($(B)+(1.0,-0.56)$) -- ($(A)+(0.75,-0.43)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

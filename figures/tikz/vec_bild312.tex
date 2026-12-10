@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.45}
+  \coordinate (M) at (0,0);
+  \coordinate (N) at (0,1.12);
+  \coordinate (S) at (0,-1.12);
+
+  % Outer sphere circle
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Tilted generating semicircle (projected as half-ellipse)
+  \begin{scope}
+    \clip (S) -- (N) .. controls (0.95,0.45) and (1.35,-0.65) .. (0.65,-1.28)
+      .. controls (0.35,-1.35) and (0.12,-1.18) .. (S) -- cycle;
+    \draw[lehrgang hatch, draw=none] (-0.1,-1.5) rectangle (1.5,1.3);
+    \fill[white] (0.13,-1.05) -- (0.13,0.92) .. controls (0.85,0.35) and (1.18,-0.58) .. (0.58,-1.14)
+      .. controls (0.35,-1.2) and (0.2,-1.08) .. (0.13,-1.05) -- cycle;
+  \end{scope}
+  \draw[lehrgang thick] (S) -- (N) .. controls (0.95,0.45) and (1.35,-0.65) .. (0.65,-1.28)
+    .. controls (0.35,-1.35) and (0.12,-1.18) .. (S);
+
+  % Axis extension and rotation arrow at top
+  \draw[lehrgang line] (N) -- (0,\R+0.55);
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.1mm]}]
+    (0.14,\R+0.48) arc[start angle=35, end angle=-245, x radius=0.22, y radius=0.09];
+
+  % Radius arrow r
+  \draw[lehrgang line, -{Stealth[length=2.2mm, width=1.2mm]}] (M) -- (0.98,-0.58)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$r$};
+
+  % Open points
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (N) {};
+  \node[lehrgang openpt] at (S) {};
+
+  \node[font=\footnotesize, left=3pt] at (M) {$M$};
+\end{tikzpicture}
+\end{document}

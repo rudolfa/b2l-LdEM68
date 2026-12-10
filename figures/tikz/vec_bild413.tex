@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Massstab: 80 -> 2.6 cm, 25 -> 0.8125 cm (halbe Werte: 1.3 und 0.406)
+  \def\H{1.3}
+  \def\r{0.42}
+
+  % Kreuz-Umriss (dick)
+  \draw[lehrgang thick]
+    (-\r, \H) -- (\r, \H) -- (\r, \r) -- (\H, \r) -- (\H, -\r) --
+    (\r, -\r) -- (\r, -\H) -- (-\r, -\H) -- (-\r, -\r) -- (-\H, -\r) --
+    (-\H, \r) -- (-\r, \r) -- cycle;
+
+  % Durchdringungs-Gehrungslinien (45 Grad)
+  \draw[lehrgang thick] (-\r, -\r) -- (\r, \r);
+  \draw[lehrgang thick] (-\r, \r) -- (\r, -\r);
+
+  % Mittellinien (Strichpunkt)
+  \draw[lehrgang dashdot] (-\H-0.3, 0) -- (\H+0.3, 0);
+  \draw[lehrgang dashdot] (0, -\H-0.3) -- (0, \H+0.3);
+
+  % Mass 80 oben
+  \draw[lehrgang line] (-\H, \r) -- (-\H, \H+0.55);
+  \draw[lehrgang line] (\H, \r) -- (\H, \H+0.55);
+  \draw[lehrgang dim] (-\H, \H+0.42) -- node[fill=white, inner sep=1pt, font=\footnotesize] {$80$} (\H, \H+0.42);
+
+  % Mass 80 rechts
+  \draw[lehrgang line] (\r, \H) -- (\H+0.55, \H);
+  \draw[lehrgang line] (\r, -\H) -- (\H+0.55, -\H);
+  \draw[lehrgang dim] (\H+0.42, -\H) -- node[fill=white, inner sep=1pt, font=\footnotesize, rotate=90] {$80$} (\H+0.42, \H);
+
+  % Mass 25 Durchmesser unten
+  \draw[lehrgang line] (-\r, -\H) -- (-\r, -\H-0.55);
+  \draw[lehrgang line] (\r, -\H) -- (\r, -\H-0.55);
+  \draw[lehrgang dim] (-\r, -\H-0.42) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$25\,\varnothing$} (\r, -\H-0.42);
+\end{tikzpicture}
+\end{document}

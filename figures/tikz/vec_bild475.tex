@@ -1,0 +1,102 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Kugelbehaelter: R = 4.0 m -> 1.6 cm (1 m = 0.4 cm)
+  \def\R{1.6}
+  \def\yTop{1.24}   % 3.1 m
+  \def\xTop{1.011}  % sqrt(1.6^2 - 1.24^2)
+  \def\yNeck{-1.44} % -3.6 m
+  \def\xNeck{0.697} % sqrt(1.6^2 - 1.44^2)
+  \def\yCyl{-2.00}  % -5.0 m
+  \def\yBot{-2.32}  % -5.8 m
+  \def\xBot{0.35}
+
+  % Kugelkreis zwischen oberer Sehne (50.8 deg .. 129.2 deg) und unterer Sehne (-64.16 deg .. -115.84 deg)
+  \draw[lehrgang thick] (\xNeck,\yNeck) arc[start angle=-64.16, end angle=50.8, radius=\R];
+  \draw[lehrgang thick] (-\xTop,\yTop) arc[start angle=129.2, end angle=244.16, radius=\R];
+
+  % Obere Sehne und flachere Kuppel (R=7.0 m -> 2.8 cm)
+  \draw[lehrgang thick] (-\xTop,\yTop) -- (\xTop,\yTop);
+  % Bogen durch (-xTop, yTop) und (xTop, yTop) mit R=2.8:
+  % Mittelpunkt bei y = yTop - sqrt(2.8^2 - 1.011^2) = 1.24 - 2.611 = -1.371
+  % Winkel: asin(1.011/2.8) = 21.17 deg -> 68.83 bis 111.17
+  \draw[lehrgang thick] (\xTop,\yTop) arc[start angle=68.83, end angle=111.17, radius=2.8];
+
+  % Unterer Zylinder und Kegelstumpf
+  \draw[lehrgang thick] (-\xNeck,\yNeck) -- (\xNeck,\yNeck) -- (\xNeck,\yCyl) -- (-\xNeck,\yCyl) -- cycle;
+  \draw[lehrgang thick] (-\xNeck,\yCyl) -- (-\xBot,\yBot) -- (\xBot,\yBot) -- (\xNeck,\yCyl);
+
+  % Mauerwerk links und rechts
+  \draw[lehrgang thick] (-2.0,-3.1) -- (-2.0,-0.8) -- (-1.38,-0.8) -- (-0.98,-1.25) -- (-0.98,-3.1);
+  \draw[lehrgang thick] (2.0,-3.1) -- (2.0,-0.8) -- (1.38,-0.8) -- (0.98,-1.25) -- (0.98,-3.1);
+  % Schraffur an Mauerraendern
+  \begin{scope}
+    \clip (-2.0,-3.1) rectangle (-1.82,-0.8);
+    \fill[lehrgang hatch] (-2.0,-3.1) rectangle (-1.82,-0.8);
+  \end{scope}
+  \begin{scope}
+    \clip (-2.0,-0.98) rectangle (-1.38,-0.8);
+    \fill[lehrgang hatch] (-2.0,-0.98) rectangle (-1.38,-0.8);
+  \end{scope}
+  \begin{scope}
+    \clip (-1.16,-3.1) rectangle (-0.98,-1.25);
+    \fill[lehrgang hatch] (-1.16,-3.1) rectangle (-0.98,-1.25);
+  \end{scope}
+  \begin{scope}
+    \clip (1.82,-3.1) rectangle (2.0,-0.8);
+    \fill[lehrgang hatch] (1.82,-3.1) rectangle (2.0,-0.8);
+  \end{scope}
+  \begin{scope}
+    \clip (1.38,-0.98) rectangle (2.0,-0.8);
+    \fill[lehrgang hatch] (1.38,-0.98) rectangle (2.0,-0.8);
+  \end{scope}
+  \begin{scope}
+    \clip (0.98,-3.1) rectangle (1.16,-1.25);
+    \fill[lehrgang hatch] (0.98,-3.1) rectangle (1.16,-1.25);
+  \end{scope}
+
+  % Mittellinien
+  \draw[lehrgang dashdot] (0,-2.6) -- (0,1.65);
+  \draw[lehrgang dashdot] (-1.8,0) -- (1.8,0);
+
+  % Bemassungen
+  % R = 4,0 m
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0,0) -- (32:\R)
+    node[midway, sloped, fill=white, inner sep=1pt, font=\scriptsize] {$4,0\,\mathrm{m}$};
+
+  % R = 7,0 m
+  \draw[lehrgang line] (-0.15,-0.55) -- (0.15,-0.55);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0,-0.55) -- (-0.42,1.40)
+    node[midway, sloped, fill=white, inner sep=1pt, font=\scriptsize] {$7,0\,\mathrm{m}$};
+
+  % 3,1 m
+  \draw[lehrgang dim] (0.32,0) -- (0.32,\yTop)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$3,1\,\mathrm{m}$};
+
+  % 3,6 m
+  \draw[lehrgang dim] (0.32,0) -- (0.32,\yNeck)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$3,6\,\mathrm{m}$};
+
+  % 5,0 m
+  \draw[lehrgang line] (\xNeck,\yCyl) -- (0.92,\yCyl);
+  \draw[lehrgang dim] (0.82,0) -- (0.82,\yCyl)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\scriptsize] {$5,0\,\mathrm{m}$};
+
+  % 0,8 m
+  \draw[lehrgang line] (\xBot,\yBot) -- (0.92,\yBot);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.45pt] (0.82,\yBot-0.35) -- (0.82,\yBot);
+  \node[font=\scriptsize, rotate=90] at (0.82,-2.16) {$0,8\,\mathrm{m}$};
+
+  % 0,4 m Durchmesser
+  \draw[lehrgang line] (-\xBot,\yBot) -- (-\xBot,-2.85);
+  \draw[lehrgang line] (\xBot,\yBot) -- (\xBot,-2.85);
+  \draw[lehrgang dim] (-\xBot,-2.72) -- (\xBot,-2.72)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$0,4\,\mathrm{m}^\varnothing$};
+\end{tikzpicture}
+\end{document}

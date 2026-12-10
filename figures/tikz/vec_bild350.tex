@@ -1,0 +1,93 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85, line join=round, line cap=round]
+  % Parallel planes: E1 (y=0), E2 (y=1.65), Top plane (y=2.85)
+  \pgfmathsetmacro{\yTwo}{1.65}
+  \pgfmathsetmacro{\yTop}{2.85}
+
+  % Plane E1 (bottom)
+  \draw[lehrgang line] (0,0) -- (1.8,-1.1) -- (6.8,1.7) -- (5.0,2.8);
+  \draw[lehrgang line] (0,0) -- (0.95,0.55);
+  \node[font=\footnotesize] at (1.30,-0.45) {$E_1$};
+
+  % Pyramid 1 (triangular base A1 on E1, apex S1 on top plane)
+  \coordinate (P1) at (0.90, 0.20);
+  \coordinate (P2) at (2.05, -0.65);
+  \coordinate (P3) at (3.00, 0.60);
+  \coordinate (S1) at (1.95, \yTop+0.05);
+
+  % Base A1
+  \draw[lehrgang thick] (P1) -- (P2) -- (P3);
+  \draw[lehrgang aux, line width=0.65pt] (P1) -- (P3);
+  \node[font=\footnotesize] at (2.25, 0.10) {$A_1$};
+
+  % Edges of Pyramid 1
+  \draw[lehrgang thick] (P1) -- (S1);
+  \draw[lehrgang thick] (P2) -- (S1);
+  \draw[lehrgang thick] (P3) -- (S1);
+
+  % Cross-section A1' on E2 (t = 0.58 from base to apex)
+  \pgfmathsetmacro{\tCut}{0.58}
+  \coordinate (P1c) at ($(P1)!\tCut!(S1)$);
+  \coordinate (P2c) at ($(P2)!\tCut!(S1)$);
+  \coordinate (P3c) at ($(P3)!\tCut!(S1)$);
+  \draw[lehrgang thick] (P1c) -- (P2c) -- (P3c);
+  \draw[lehrgang aux] (P1c) -- (P3c);
+  \node[font=\scriptsize] at (2.15, 1.85) {$A_1'$};
+
+  % Pyramid 2 (quadrilateral base A2 on E1, apex S2 on top plane)
+  \coordinate (Q1) at (3.20, 1.35);
+  \coordinate (Q2) at (3.55, 0.65);
+  \coordinate (Q3) at (4.75, 0.80);
+  \coordinate (Q4) at (5.15, 1.95);
+  \coordinate (S2) at (4.70, \yTop+1.55);
+
+  % Base A2
+  \draw[lehrgang thick] (Q1) -- (Q2) -- (Q3) -- (Q4);
+  \draw[lehrgang aux, line width=0.65pt] (Q1) -- (Q4);
+  \node[font=\footnotesize] at (4.15, 1.18) {$A_2$};
+
+  % Edges of Pyramid 2
+  \draw[lehrgang thick] (Q1) -- (S2);
+  \draw[lehrgang thick] (Q2) -- (S2);
+  \draw[lehrgang thick] (Q3) -- (S2);
+  \draw[lehrgang thick] (Q4) -- (S2);
+
+  % Cross-section A2' on E2
+  \coordinate (Q1c) at ($(Q1)!\tCut!(S2)$);
+  \coordinate (Q2c) at ($(Q2)!\tCut!(S2)$);
+  \coordinate (Q3c) at ($(Q3)!\tCut!(S2)$);
+  \coordinate (Q4c) at ($(Q4)!\tCut!(S2)$);
+  \draw[lehrgang thick] (Q1c) -- (Q2c) -- (Q3c) -- (Q4c);
+  \draw[lehrgang aux] (Q1c) -- (Q4c);
+  \node[font=\scriptsize] at (4.55, 3.25) {$A_2'$};
+
+  % Plane E2 (middle)
+  \draw[lehrgang line] (0,\yTwo) -- (1.8,\yTwo-1.1) -- (6.8,\yTwo+1.7) -- (5.0,\yTwo+2.8);
+  \node[font=\footnotesize] at (5.75, \yTwo+1.55) {$E_2$};
+
+  % Top plane
+  \draw[lehrgang line] (0,\yTop) -- (1.8,\yTop-1.1) -- (6.8,\yTop+1.7) -- (5.0,\yTop+2.8) -- cycle;
+
+  % Heights h and h1 on left
+  \coordinate (Hbot) at (0.60, -0.22);
+  \coordinate (Htop) at (0.60, \yTop-0.22);
+  \draw[lehrgang line] (Hbot) -- (Htop);
+  \draw[fill=white, line width=0.55pt] (Hbot) circle (1.3pt);
+  \draw[fill=white, line width=0.55pt] (Htop) circle (1.3pt);
+  \node[left, font=\footnotesize] at (0.58, 1.45) {$h$};
+
+  \coordinate (H1bot) at (0.90, \yTwo-0.28);
+  \coordinate (H1top) at (0.90, \yTop-0.08);
+  \draw[lehrgang line] (H1bot) -- (H1top);
+  \draw[fill=white, line width=0.55pt] (H1bot) circle (1.3pt);
+  \draw[fill=white, line width=0.55pt] (H1top) circle (1.3pt);
+  \node[right, font=\footnotesize] at (0.90, 1.75) {$h_1$};
+\end{tikzpicture}
+\end{document}

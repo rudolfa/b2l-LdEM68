@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.015]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-25) -- (0,320);
+
+  % Main contour:
+  % Bottom y=0: dia 80 (-40..40)
+  % y=200: dia 110 (-55..55)
+  % y=250: dia 72 (-36..36)
+  % y=300: dia 72 (-36..36)
+  \draw[lehrgang thick] (-40,0) -- (40,0) -- (55,200) -- (36,250) -- (36,300)
+                        -- (-36,300) -- (-36,250) -- (-55,200) -- cycle;
+  \draw[lehrgang thick] (-55,200) -- (55,200);
+  \draw[lehrgang thick] (-36,250) -- (36,250);
+
+  % Diameter 72 (top)
+  \draw[lehrgang line] (-36,300) -- (-36,338);
+  \draw[lehrgang line] (36,300) -- (36,338);
+  \draw[lehrgang dim] (-36,326) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$72\,\varnothing$} (36,326);
+
+  % Diameter 110 (inside)
+  \draw[lehrgang line] (-55,200) -- (-55,112);
+  \draw[lehrgang line] (55,200) -- (55,112);
+  \draw[lehrgang dim] (-55,125) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$110\,\varnothing$} (55,125);
+
+  % Diameter 80 (bottom)
+  \draw[lehrgang line] (-40,0) -- (-40,-38);
+  \draw[lehrgang line] (40,0) -- (40,-38);
+  \draw[lehrgang dim] (-40,-26) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$80\,\varnothing$} (40,-26);
+
+  % Vertical dimensions on right: 200, 250, 300
+  \draw[lehrgang line] (40,0) -- (125,0);
+  \draw[lehrgang line] (55,200) -- (80,200);
+  \draw[lehrgang line] (36,250) -- (100,250);
+  \draw[lehrgang line] (36,300) -- (125,300);
+
+  \draw[lehrgang dim] (72,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$200$} (72,200);
+  \draw[lehrgang dim] (93,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$250$} (93,250);
+  \draw[lehrgang dim] (115,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$300$} (115,300);
+\end{tikzpicture}
+\end{document}

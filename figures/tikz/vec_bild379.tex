@@ -1,0 +1,86 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.88]
+  % Left: 3D view of twisted rectangular prismatoid
+  % Top rectangle (a x b)
+  \coordinate (T1) at (0.00,2.35);  % front-left
+  \coordinate (T2) at (0.68,1.95);  % front-bottom
+  \coordinate (T3) at (2.78,3.05);  % back-right
+  \coordinate (T4) at (2.10,3.45);  % back-left
+
+  % Bottom rectangle (c x d, rotated 90 deg)
+  \coordinate (B1) at (0.35,0.92);  % front-left
+  \coordinate (B2) at (1.88,0.00);  % front-bottom
+  \coordinate (B3) at (2.42,0.32);  % back-right
+  \coordinate (B4) at (0.89,1.24);  % back-left
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (T4);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- (T4) -- cycle;
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (T1) -- (B1);
+  \draw[lehrgang thick] (T2) -- (B2);
+  \draw[lehrgang thick] (T3) -- (B3);
+
+  % Height h with open circles and dim arrows
+  \coordinate (Htop) at (1.38,2.70);
+  \coordinate (Hbot) at (1.38,0.62);
+  \draw[lehrgang dim] (Hbot) -- (Htop)
+    node[midway, fill=white, inner sep=1pt, rotate=90, font=\footnotesize] {$h$};
+  \node[lehrgang openpt] at (Hbot) {};
+  \node[lehrgang openpt] at (Htop) {};
+
+  % Top dimensions: b (along T1--T4) and a (along T4--T3)
+  \draw[line width=0.45pt] (T1) -- ++(-0.35,0.22);
+  \draw[line width=0.45pt] (T4) -- ++(-0.35,0.22);
+  \draw[lehrgang dim] ($(T1)+(-0.26,0.16)$) -- ($(T4)+(-0.26,0.16)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$b$};
+
+  \draw[line width=0.45pt] (T4) -- ++(0.32,0.18);
+  \draw[line width=0.45pt] (T3) -- ++(0.32,0.18);
+  \draw[lehrgang dim] ($(T4)+(0.24,0.14)$) -- ($(T3)+(0.24,0.14)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$a$};
+
+  % Bottom dimensions: c (along B1--B2) and d (along B2--B3)
+  \draw[line width=0.45pt] (B1) -- ++(-0.32,-0.18);
+  \draw[line width=0.45pt] (B2) -- ++(-0.32,-0.18);
+  \draw[lehrgang dim] ($(B1)+(-0.24,-0.14)$) -- ($(B2)+(-0.24,-0.14)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$c$};
+
+  \draw[line width=0.45pt] (B2) -- ++(0.32,-0.18);
+  \draw[line width=0.45pt] (B3) -- ++(0.32,-0.18);
+  \draw[lehrgang dim] ($(B2)+(0.24,-0.14)$) -- ($(B3)+(0.24,-0.14)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$d$};
+
+  % Right: Plan view (orthographic projection)
+  \begin{scope}[shift={(3.85,1.45)}]
+    % Horizontal rectangle (width b = 1.90, height a = 0.90)
+    \draw[lehrgang line] (-0.95,-0.45) rectangle (0.95,0.45);
+    % Vertical rectangle (width d = 0.80, height c = 1.65), dashed inside
+    \draw[lehrgang line] (-0.40,0.82) -- (0.40,0.82);
+    \draw[lehrgang line] (-0.40,-0.82) -- (0.40,-0.82);
+    \draw[lehrgang aux] (-0.40,-0.82) -- (-0.40,0.82);
+    \draw[lehrgang aux] (0.40,-0.82) -- (0.40,0.82);
+    % Connecting diagonals
+    \draw[lehrgang line] (-0.95,0.45) -- (-0.40,0.82);
+    \draw[lehrgang line] (0.95,0.45) -- (0.40,0.82);
+    \draw[lehrgang line] (-0.95,-0.45) -- (-0.40,-0.82);
+    \draw[lehrgang line] (0.95,-0.45) -- (0.40,-0.82);
+
+    % Labels
+    \node[font=\footnotesize, left] at (-0.95,0) {$a$};
+    \node[font=\footnotesize, above] at (0,0.82) {$d$};
+    \node[font=\footnotesize, right] at (0.40,0) {$c$};
+    \node[font=\footnotesize, below] at (0,-0.45) {$b$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

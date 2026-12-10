@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[
+  x={(-0.78cm,0.45cm)},
+  y={(0.78cm,0.45cm)},
+  z={(0cm,0.9cm)},
+  scale=0.95
+]
+  % I-beam: flange width W=2.4 (along x), length L=2.65 (along y), total height H=1.92 (along z)
+  % Flange thickness tf=0.15, web thickness tw=0.22 (slightly exaggerated for visual clarity)
+  \def\W{2.4}
+  \def\L{2.65}
+  \def\H{1.92}
+  \def\tf{0.15}
+  \def\tw{0.26}
+  \pgfmathsetmacro{\wL}{0.5*\W + 0.5*\tw}
+  \pgfmathsetmacro{\wR}{0.5*\W - 0.5*\tw}
+
+  % Front I-profile (y = 0)
+  \draw[lehrgang thick]
+    (0,0,0) -- (\W,0,0) -- (\W,0,\tf) -- (\wL,0,\tf) -- (\wL,0,\H-\tf)
+    -- (\W,0,\H-\tf) -- (\W,0,\H) -- (0,0,\H) -- (0,0,\H-\tf)
+    -- (\wR,0,\H-\tf) -- (\wR,0,\tf) -- (0,0,\tf) -- cycle;
+
+  % Top face of upper flange
+  \draw[lehrgang thick] (0,0,\H) -- (0,\L,\H) -- (\W,\L,\H) -- (\W,0,\H);
+  % Right side of upper flange
+  \draw[lehrgang thick] (0,0,\H-\tf) -- (0,\L,\H-\tf) -- (0,\L,\H);
+  % Bottom flange right side and top surface
+  \draw[lehrgang thick] (0,0,0) -- (0,\L,0) -- (0,\L,\tf) -- (0,0,\tf);
+  \draw[lehrgang thick] (0,\L,\tf) -- (\wR,\L,\tf) -- (\wR,0,\tf);
+  % Web right side
+  \draw[lehrgang thick] (\wR,\L,\tf) -- (\wR,\L,\H-\tf);
+  % Left inner flange top edge (visible recess)
+  \draw[lehrgang thick] (\W,0,\tf) -- (\W,0.85,\tf);
+
+  % Dimension 800 (bottom-left front flange width)
+  \draw[lehrgang line] (0,0,0) -- (0,-0.8,0);
+  \draw[lehrgang line] (\W,0,0) -- (\W,-0.8,0);
+  \draw[lehrgang dim] (0,-0.6,0) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$800$} (\W,-0.6,0);
+
+  % Dimension 885 (top-left depth)
+  \draw[lehrgang line] (\W,0,\H) -- (\W+0.7,0,\H);
+  \draw[lehrgang line] (\W,\L,\H) -- (\W+0.7,\L,\H);
+  \draw[lehrgang dim] (\W+0.5,0,\H) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$885$} (\W+0.5,\L,\H);
+
+  % Dimension 590 (web height on left)
+  \draw[lehrgang line] (\W,0,\tf) -- (\W+0.6,0,\tf);
+  \draw[lehrgang line] (\W,0,\H-\tf) -- (\W+0.6,0,\H-\tf);
+  \draw[lehrgang dim] (\W+0.42,0,\tf) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$590$} (\W+0.42,0,\H-\tf);
+
+  % Dimension 640 (total height on right)
+  \draw[lehrgang line] (0,\L,0) -- (-0.65,\L,0);
+  \draw[lehrgang line] (0,\L,\H) -- (-0.65,\L,\H);
+  \draw[lehrgang dim] (-0.48,\L,0) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$640$} (-0.48,\L,\H);
+
+  % Dimension 20 (web thickness on front)
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (\wL+0.55,0,0.55*\H) -- (\wL,0,0.55*\H);
+  \draw[-{Stealth[length=2mm,width=1.1mm]}, line width=0.45pt] (\wR-0.55,0,0.55*\H) -- (\wR,0,0.55*\H);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0.5*\W,0,0.55*\H) {$20$};
+\end{tikzpicture}
+\end{document}

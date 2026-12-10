@@ -1,0 +1,78 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.92]
+  % Bottom rhombus A1
+  \coordinate (L)  at (0.00,1.02);  % left
+  \coordinate (F)  at (2.15,0.00);  % front
+  \coordinate (R)  at (3.78,1.02);  % right
+  \coordinate (Bk) at (1.63,2.04);  % back
+
+  % Top edge c
+  \coordinate (T1) at (1.92,4.45);
+  \coordinate (T2) at (2.82,4.45);
+
+  % Mid-section hexagon A-G-H-B-D-C
+  \coordinate (A) at ($(L)!0.5!(T1)$);
+  \coordinate (G) at ($(Bk)!0.5!(T1)$);
+  \coordinate (H) at ($(Bk)!0.5!(T2)$);
+  \coordinate (B) at ($(R)!0.5!(T2)$);
+  \coordinate (D) at ($(F)!0.5!(T2)$);
+  \coordinate (C) at ($(F)!0.5!(T1)$);
+
+  % Border-hatched mid-section
+  \begin{scope}
+    \clip (A) -- (G) -- (H) -- (B) -- (D) -- (C) -- cycle;
+    \draw[pattern=north east lines, pattern color=black!75, draw=none]
+      (A) -- (G) -- (H) -- (B) -- (D) -- (C) -- cycle;
+    \coordinate (MC) at (2.10,2.75);
+    \fill[white]
+      ($(A)!0.22!(MC)$) -- ($(G)!0.22!(MC)$) -- ($(H)!0.22!(MC)$) -- ($(B)!0.22!(MC)$) -- ($(D)!0.22!(MC)$) -- ($(C)!0.22!(MC)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (L) -- (Bk) -- (R);
+  \draw[lehrgang aux] (Bk) -- (T1);
+  \draw[lehrgang aux] (Bk) -- (T2);
+
+  % Base diagonals a and b with right-angle mark
+  \draw[lehrgang line] (L) -- (R);
+  \draw[lehrgang line] (F) -- (Bk);
+  \coordinate (Obase) at (1.89,1.02);
+  \draw[lehrgang line] ($(Obase)+(-0.24,0)$) arc (180:105:0.24);
+  \fill ($(Obase)+(-0.10,0.09)$) circle (0.6pt);
+
+  % Mid-section outline and diagonals
+  \draw[lehrgang line] (A) -- (G) -- (H) -- (B) -- (D) -- (C) -- cycle;
+  \draw[lehrgang line] (A) -- (B);
+  \draw[lehrgang line] (H) -- (D);
+  \coordinate (Omid) at (2.35,2.735);
+  \draw[lehrgang line] ($(Omid)+(-0.20,0)$) arc (180:105:0.20);
+  \fill ($(Omid)+(-0.08,0.08)$) circle (0.6pt);
+
+  % Visible thick edges
+  \draw[lehrgang thick] (L) -- (F) -- (R);
+  \draw[lehrgang thick] (T1) -- (T2);
+  \draw[lehrgang thick] (L) -- (T1) -- (F);
+  \draw[lehrgang thick] (R) -- (T2) -- (F);
+
+  % Labels
+  \node[font=\footnotesize, above] at ($(T1)!0.5!(T2)$) {$c$};
+  \node[font=\footnotesize, left] at (A) {$A$};
+  \node[font=\footnotesize, right] at (B) {$B$};
+  \node[font=\footnotesize, above left] at (G) {$G$};
+  \node[font=\footnotesize, above right] at (H) {$H$};
+  \node[font=\footnotesize, below left] at (C) {$C$};
+  \node[font=\footnotesize, below right] at (D) {$D$};
+  \node[font=\footnotesize] at (1.60,2.92) {$A_m$};
+  \node[font=\footnotesize] at (2.52,2.90) {$f$};
+  \node[font=\footnotesize] at (1.12,1.15) {$a$};
+  \node[font=\footnotesize] at (1.58,1.58) {$b$};
+  \node[font=\footnotesize] at (2.68,0.72) {$A_1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,63 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Bottom rectangle
+  \coordinate (B1) at (0.00,0.68);  % front-left
+  \coordinate (B2) at (1.55,0.00);  % front-bottom
+  \coordinate (B3) at (3.62,1.25);  % front-right
+  \coordinate (B4) at (2.07,1.93);  % back
+
+  % Top ridge
+  \coordinate (R1) at (0.82,2.38);  % front ridge end
+  \coordinate (R2) at (2.82,3.55);  % back ridge end
+
+  % Mid-section Am
+  \coordinate (M1) at ($(B1)!0.5!(R1)$);
+  \coordinate (M2) at ($(B2)!0.5!(R1)$);
+  \coordinate (M3) at ($(B3)!0.5!(R2)$);
+  \coordinate (M4) at ($(B4)!0.5!(R2)$);
+
+  % Border-hatched mid-section
+  \begin{scope}
+    \clip (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+    \draw[pattern=north east lines, pattern color=black!75, draw=none]
+      (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+    \fill[white]
+      ($(M1)!0.22!(M3)$) -- ($(M2)!0.22!(M4)$) -- ($(M3)!0.22!(M1)$) -- ($(M4)!0.22!(M2)$) -- cycle;
+  \end{scope}
+
+  % Hidden edges
+  \draw[lehrgang aux] (B1) -- (B4) -- (B3);
+  \draw[lehrgang aux] (B4) -- (R2);
+
+  % Mid-section outline
+  \draw[lehrgang line] (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+
+  % Visible thick edges
+  \draw[lehrgang thick] (B1) -- (B2) -- (B3);
+  \draw[lehrgang thick] (B1) -- (R1) -- (B2);
+  \draw[lehrgang thick] (B3) -- (R2);
+  \draw[lehrgang thick] (R1) -- (R2);
+
+  % Height h
+  \coordinate (Htop) at ($(R1)!0.48!(R2)$);
+  \coordinate (Hbot) at (1.78,0.96);
+  \draw[lehrgang line] (Hbot) -- (Htop);
+  \node[lehrgang openpt] at (Hbot) {};
+  \node[font=\footnotesize] at (1.96,2.72) {$h$};
+
+  % Labels
+  \node[font=\footnotesize] at (0.62,0.18) {$a$};
+  \node[font=\footnotesize] at (2.80,0.52) {$b$};
+  \node[font=\footnotesize] at (1.20,2.82) {$c$};
+  \node[font=\footnotesize] at (0.58,1.25) {$x$};
+  \node[font=\footnotesize] at (2.10,1.52) {$y$};
+  \node[font=\footnotesize] at (1.50,1.92) {$A_m$};
+\end{tikzpicture}
+\end{document}

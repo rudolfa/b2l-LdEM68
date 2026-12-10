@@ -1,0 +1,116 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.15]
+  % Dimetric cube: front-left edge angle 7 deg, right edge angle 42 deg, foreshortening 1 : 0.5 : 1
+  \def\s{2.4}
+  \pgfmathsetmacro{\ax}{-\s*cos(7)}
+  \pgfmathsetmacro{\ay}{\s*sin(7)}
+  \pgfmathsetmacro{\bx}{0.5*\s*cos(42)}
+  \pgfmathsetmacro{\by}{0.5*\s*sin(42)}
+
+  \coordinate (O) at (0, 0); % front bottom
+  \coordinate (L) at (\ax, \ay); % left bottom
+  \coordinate (R) at (\bx, \by); % right bottom
+  \coordinate (D) at (0, \s); % front top
+  \coordinate (TL) at (\ax, \s+\ay); % left top
+  \coordinate (TR) at (\bx, \s+\by); % right top
+  \coordinate (T) at (\ax+\bx, \s+\ay+\by); % back top
+
+  % Cube edges
+  \draw[lehrgang thick] (O) -- (R) -- (TR) -- (T) -- (TL) -- (L) -- cycle;
+  \draw[lehrgang thick] (O) -- (D) -- (TR);
+  \draw[lehrgang thick] (D) -- (TL);
+
+  % Front face E2 (parallelogram O-L-TL-D)
+  \coordinate (M2) at (0.5*\ax, 0.5*\s+0.5*\ay);
+  \draw[lehrgang line] (L) -- (D);
+  \draw[lehrgang line] (O) -- (TL);
+  \draw[lehrgang line] ($(L)!0.5!(TL)$) -- ($(O)!0.5!(D)$);
+  \draw[lehrgang line] ($(L)!0.5!(O)$) -- ($(TL)!0.5!(D)$);
+  % Exact inscribed ellipse on front face via cm transform
+  \begin{scope}[shift={(M2)}, cm={0.5*\ax, 0.5*\ay, 0, 0.5*\s, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+    \coordinate (Apt) at (0.707, -0.707);
+    \coordinate (Bpt) at (-0.707, 0.707);
+    \coordinate (Cpt) at (0.707, 0.707);
+    \coordinate (Dpt) at (-0.707, -0.707);
+  \end{scope}
+  \node[lehrgang openpt] at (M2) {};
+  \node[lehrgang openpt] at (Apt) {}; \node[font=\scriptsize, right=2pt] at (Apt) {$A$};
+  \node[lehrgang openpt] at (Bpt) {}; \node[font=\scriptsize, below=2pt] at (Bpt) {$B$};
+  \node[lehrgang openpt] at (Cpt) {}; \node[font=\scriptsize, below=2pt] at (Cpt) {$C$};
+  \node[lehrgang openpt] at (Dpt) {}; \node[font=\scriptsize, above=2pt] at (Dpt) {$D$};
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M2)+(-0.22,0.45)$) {$E_2$};
+
+  % Top face E1 (parallelogram D-TL-T-TR)
+  \coordinate (M1) at (0.5*\ax+0.5*\bx, \s+0.5*\ay+0.5*\by);
+  \draw[lehrgang line] ($(D)!0.5!(TR)$) -- ($(TL)!0.5!(T)$);
+  \draw[lehrgang line] ($(D)!0.5!(TL)$) -- ($(TR)!0.5!(T)$);
+  \draw[lehrgang line] ($(M1)+(-1.6,0)$) -- ($(M1)+(1.6,0)$);
+  \begin{scope}[shift={(M1)}, cm={0.5*\ax, 0.5*\ay, 0.5*\bx, 0.5*\by, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+  \end{scope}
+  \coordinate (Fpt) at ($(M1)+(0, 0.44)$);
+  \coordinate (Ept) at ($(M1)+(0, -0.44)$);
+  \coordinate (Gpt) at ($(M1)+(-1.21, 0)$);
+  \coordinate (Hpt) at ($(M1)+(1.21, 0)$);
+  \draw[lehrgang line] (Ept) -- (Fpt);
+  \node[lehrgang openpt] at (Fpt) {}; \node[font=\scriptsize, below right=0pt] at (Fpt) {$F$};
+  \node[lehrgang openpt] at (Ept) {}; \node[font=\scriptsize, above right=0pt] at (Ept) {$E$};
+  \node[lehrgang openpt] at (Gpt) {}; \node[font=\scriptsize, below left=0pt] at (Gpt) {$G$};
+  \node[lehrgang openpt] at (Hpt) {}; \node[font=\scriptsize, above=1pt] at (Hpt) {$H$};
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M1)+(-0.45,-0.18)$) {$E_1$};
+  \node[font=\scriptsize] at ($(M1)+(-0.62,0.22)$) {$\alpha$};
+
+  % Right face E3 (parallelogram O-R-TR-D)
+  \coordinate (M3) at (0.5*\bx, 0.5*\s+0.5*\by);
+  \draw[lehrgang line] ($(O)!0.5!(D)$) -- ($(R)!0.5!(TR)$);
+  \draw[lehrgang line] ($(O)!0.5!(R)$) -- ($(D)!0.5!(TR)$);
+  \begin{scope}[shift={(M3)}, cm={0.5*\bx, 0.5*\by, 0, 0.5*\s, (0,0)}]
+    \draw[lehrgang thick] (0,0) circle [radius=1];
+  \end{scope}
+  % Major/minor axes of E3 (tilted ~7 deg from vertical)
+  \draw[lehrgang line] ($(M3)+(83:1.85)$) -- ($(M3)+(-97:1.85)$);
+  \draw[lehrgang line] ($(M3)+(83:1.85)$) ++(-0.22,0) -- ($(M3)+(83:1.85)$) ++(0.22,0);
+  \draw[lehrgang line] ($(M3)+(90:1.95)$) -- ($(M3)+(90:0.4)$);
+  \draw[lehrgang line] ($(M3)+(-7:0.45)$) -- ($(M3)+(173:0.45)$);
+  \coordinate (Kpt) at ($(M3)+(173:0.42)$);
+  \coordinate (Lpt) at ($(M3)+(-7:0.42)$);
+  \coordinate (Mpt) at ($(M3)+(-97:1.22)$);
+  \coordinate (Npt) at ($(M3)+(83:1.22)$);
+  \node[lehrgang openpt] at (Kpt) {}; \node[font=\scriptsize, above right=0pt] at (Kpt) {$K$};
+  \node[lehrgang openpt] at (Lpt) {}; \node[font=\scriptsize, right=1pt] at (Lpt) {$L$};
+  \node[lehrgang openpt] at (Mpt) {}; \node[font=\scriptsize, left=1pt] at (Mpt) {$M$};
+  \node[lehrgang openpt] at (Npt) {}; \node[font=\scriptsize, right=1pt] at (Npt) {$N$};
+  \node[font=\footnotesize, fill=white, inner sep=0.5pt] at ($(M3)+(0.18,0.48)$) {$E_3$};
+  \node[font=\scriptsize] at ($(M3)+(86.5:1.92)$) {$\alpha$};
+
+  % Horizontal reference line at O and angles
+  \draw[lehrgang line] (-1.5, 0) -- (1.3, 0);
+  \draw[lehrgang dim] (173:1.1) arc (173:180:1.1);
+  \node[font=\scriptsize, below] at (-1.15, 0) {$\alpha$};
+  \draw[lehrgang dim] (131.4:0.85) arc (131.4:180:0.85);
+  \node[font=\scriptsize, below] at (-0.62, -0.02) {$48^\circ 35'$};
+  \draw[lehrgang dim] (0:0.6) arc (0:42:0.6);
+  \node[font=\scriptsize] at (20:0.42) {$\beta$};
+  \draw[lehrgang dim] (0:1.05) arc (0:83:1.05);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (32:1.05) {$83^\circ$};
+
+  % Dimensions a, b, c
+  \draw[lehrgang line] (L) -- ++(0, -1.2);
+  \draw[lehrgang line] (O) -- ++(0, -1.05);
+  \draw[lehrgang line] (R) -- ++(0, -1.05);
+  \draw[lehrgang dim] ($(L)+(0,-0.95)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$a$} ($(O)+(0,-0.95)$);
+  \draw[lehrgang dim] ($(O)+(0,-0.95)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$b$} ($(R)+(0,-0.95)$);
+
+  \draw[lehrgang line] (R) -- ++(0.6, 0.54);
+  \draw[lehrgang line] (TR) -- ++(0.6, 0.54);
+  \draw[lehrgang dim] ($(R)+(0.48,0.43)$) -- node[fill=white, inner sep=1.5pt, font=\footnotesize] {$c$} ($(TR)+(0.48,0.43)$);
+\end{tikzpicture}
+\end{document}

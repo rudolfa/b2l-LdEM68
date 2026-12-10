@@ -1,0 +1,87 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 3-centered arch tunnel (Korbbogen) with wall thickness 0.2 m, r1 = 2.2 m, transition at 30 deg
+  % Let inner half-span = 1.65 (so r1 = 2.2 scaled: 1 unit = 0.75 m -> r1_in = 2.93?
+  % Better: let's match the visual proportions cleanly:
+  % Left inner base at (-1.55, 0), right inner base at (1.55, 0)
+  % Center M2 on y-axis at (0, 0.72), angle 30 deg from horizontal -> lines from M2 at 30 deg and 150 deg
+  % Wait: in a basket-handle arch with transition at 30 deg:
+  % Center of right lower arc is at (-1.55, 0), radius r1 = 3.10 (to right base at (1.55,0))!
+  % At 30 deg from (-1.55, 0): transition point P_R = (-1.55 + 3.10*cos30, 3.10*sin30) = (1.135, 1.55)
+  % Wait: M2 is on the y-axis along the line from (-1.55, 0) at 30 deg:
+  % y_M2 = 1.55 * tan(30) = 0.895!
+  % Distance from (-1.55, 0) to M2 is 1.55 / cos(30) = 1.790.
+  % So r2 = r1 - 1.790 = 3.10 - 1.790 = 1.310!
+  % Let's check! That is EXACTLY the classical 30-degree basket-handle arch!
+  \def\s{1.45} % inner half-span
+  \pgfmathsetmacro{\rone}{2*\s}              % 2.90
+  \pgfmathsetmacro{\ym}{\s*tan(30)}          % 0.837
+  \pgfmathsetmacro{\rtwo}{\rone - \s/cos(30)}% 1.226
+  \def\t{0.34} % wall thickness 0.2 m
+
+  \coordinate (BL) at (-\s, 0);
+  \coordinate (BR) at (\s, 0);
+  \coordinate (M2) at (0, \ym);
+
+  % Hatched arch wall
+  \fill[lehrgang hatch]
+    (\s, 0)
+    arc (0:30:\rone)
+    arc (30:150:\rtwo)
+    arc (150:180:\rone)
+    -- (-\s-\t, 0)
+    arc (180:150:\rone+\t)
+    arc (150:30:\rtwo+\t)
+    arc (30:0:\rone+\t) -- cycle;
+
+  \draw[lehrgang thick]
+    (\s, 0)
+    arc (0:30:\rone)
+    arc (30:150:\rtwo)
+    arc (150:180:\rone)
+    -- (-\s-\t, 0)
+    arc (180:150:\rone+\t)
+    arc (150:30:\rtwo+\t)
+    arc (30:0:\rone+\t) -- cycle;
+
+  % Base line
+  \draw[lehrgang line] (-\s, 0) -- (\s, 0);
+
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0, -0.15) -- (0, \ym+\rtwo+\t+0.35);
+
+  % Transition radial lines
+  \draw[lehrgang line] (BL) -- ($(M2)+(30:\rtwo+\t)$);
+  \draw[lehrgang line] (BR) -- ($(M2)+(150:\rtwo+\t)$);
+
+  % Open points at BL and M2
+  \node[lehrgang openpt] at (BL) {};
+  \node[lehrgang openpt] at (M2) {};
+
+  % Radius r1 = 2,2 m
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (BL) -- ($(BL)+(14:\rone)$)
+    node[pos=0.68, fill=white, inner sep=1pt, font=\scriptsize] {$r_1 = 2{,}2\,\text{m}$};
+
+  % Radius r2
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (M2) -- ($(M2)+(48:\rtwo)$)
+    node[pos=0.45, fill=white, inner sep=1pt, font=\scriptsize] {$r_2$};
+
+  % Wall thickness 0,2 m along 48 deg
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    ($(M2)+(48:\rtwo+\t+0.42)$) -- ($(M2)+(48:\rtwo+\t)$);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at ($(M2)+(48:\rtwo+0.5*\t)$) {$0{,}2\,\text{m}$};
+
+  % Angle 30 deg at bottom right
+  \draw[lehrgang dim] ($(BR)+(180:0.65)$) arc (180:150:0.65);
+  \node[left=1pt, font=\scriptsize] at ($(BR)+(165:0.65)$) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

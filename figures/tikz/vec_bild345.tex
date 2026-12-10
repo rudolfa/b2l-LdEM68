@@ -1,0 +1,76 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.62, line join=round, line cap=round]
+  % Profile dimensions (scaled by 1/10):
+  % Total width 8.5 -> x in [-4.25, 4.25]
+  % Bottom recess width 5.0 -> x in [-2.5, 2.5], height 0.8 -> y in [0, 0.8]
+  % Upper body width 6.0 -> x in [-3.0, 3.0], total height 2.0 -> y in [0, 2.0]
+  % Top groove: bottom width 3.0 -> x in [-1.5, 1.5], depth 0.6 -> y = 1.4
+  % Angle 120 deg with horizontal floor -> 60 deg from horizontal -> dx = 0.6 / tan(60) = 0.3464
+  \pgfmathsetmacro{\dx}{0.6/sqrt(3)}
+
+  % Hatched profile
+  \draw[lehrgang thick, lehrgang hatch]
+    (-4.25, 0) -- (-2.5, 0) -- (-2.5, 0.8) -- (2.5, 0.8) -- (2.5, 0) -- (4.25, 0)
+    -- (4.25, 0.8) -- (3.0, 0.8) -- (3.0, 2.0) -- ({1.5+\dx}, 2.0)
+    -- (1.5, 1.4) -- (-1.5, 1.4) -- ({-1.5-\dx}, 2.0) -- (-3.0, 2.0)
+    -- (-3.0, 0.8) -- (-4.25, 0.8) -- cycle;
+
+  % Vertical symmetry axis
+  \draw[lehrgang dashdot] (0, -1.6) -- (0, 2.65);
+
+  % Top dimension 60
+  \draw[lehrgang line] (-3.0, 2.0) -- (-3.0, 3.25);
+  \draw[lehrgang line] (3.0, 2.0) -- (3.0, 3.25);
+  \draw[lehrgang dim] (-3.0, 3.0) -- (3.0, 3.0)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$60$};
+
+  % Inner groove width 30
+  \draw[lehrgang line] (-1.5, 1.4) -- (-1.5, 0.75);
+  \draw[lehrgang line] (1.5, 1.4) -- (1.5, 0.75);
+  \draw[lehrgang dim] (-1.5, 0.95) -- (1.5, 0.95)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$30$};
+
+  % Angle 120 deg
+  \draw[lehrgang line] (-1.5, 1.4) -- ++(120:1.55);
+  \draw[lehrgang dim] (-1.5, 1.4) ++(0:1.25) arc (0:120:1.25);
+  \node[fill=white, inner sep=0.5pt, font=\scriptsize] at (-0.95, 2.25) {$120^\circ$};
+
+  % Right dimensions: 6, 8, 20
+  \draw[lehrgang line] (3.0, 2.0) -- (6.2, 2.0);
+  \draw[lehrgang line] (1.5, 1.4) -- (4.7, 1.4);
+  \draw[lehrgang line] (4.25, 0.8) -- (5.5, 0.8);
+  \draw[lehrgang line] (4.25, 0.0) -- (6.2, 0.0);
+
+  % 20
+  \draw[lehrgang dim] (5.95, 0.0) -- (5.95, 2.0)
+    node[midway, fill=white, inner sep=1.5pt, rotate=90, font=\footnotesize] {$20$};
+
+  % 6 (arrows from outside)
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (4.45, 2.6) -- (4.45, 2.0);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (4.45, 0.8) -- (4.45, 1.4);
+  \node[font=\footnotesize, rotate=90] at (4.45, 1.7) {$6$};
+
+  % 8 (arrows from outside)
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (5.25, 1.4) -- (5.25, 0.8);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (5.25, -0.6) -- (5.25, 0.0);
+  \node[font=\footnotesize, rotate=90] at (5.25, 0.4) {$8$};
+
+  % Bottom dimensions: 50 and 85
+  \draw[lehrgang line] (-2.5, 0.0) -- (-2.5, -0.95);
+  \draw[lehrgang line] (2.5, 0.0) -- (2.5, -0.95);
+  \draw[lehrgang dim] (-2.5, -0.70) -- (2.5, -0.70)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$50$};
+
+  \draw[lehrgang line] (-4.25, 0.0) -- (-4.25, -1.55);
+  \draw[lehrgang line] (4.25, 0.0) -- (4.25, -1.55);
+  \draw[lehrgang dim] (-4.25, -1.30) -- (4.25, -1.30)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$85$};
+\end{tikzpicture}
+\end{document}

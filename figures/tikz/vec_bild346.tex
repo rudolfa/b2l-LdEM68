@@ -1,0 +1,114 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.85, line join=round, line cap=round]
+  % Parallel planes E1 (y=0), E3 (y=2.2), E2 (y=2.55), E4 (y=3.4)
+  % Plane parallelogram corners offset:
+  % P0=(0,0), P1=(1.8,-1.1), P2=(6.8,1.5), P3=(5.0,2.6)
+  \newcommand{\drawplane}[2]{% y-shift, label
+    \draw[lehrgang line] (0,#1) -- (1.8,#1-1.1) -- (6.8,#1+1.5) -- (5.0,#1+2.6) -- cycle;
+  }
+
+  % Plane E1 (bottom)
+  \draw[lehrgang line] (0,0) -- (1.8,-1.1) -- (6.8,1.5) -- (5.0,2.6);
+  \draw[lehrgang line] (0,0) -- (1.1,0.57); % partial back edge
+  \node[font=\footnotesize] at (1.05,-0.45) {$E_1$};
+
+  % Solid I (vertical triangular prism)
+  % Base triangle A1 on E1
+  \coordinate (I1) at (1.1, 0.15);
+  \coordinate (I2) at (1.95, -0.55);
+  \coordinate (I3) at (2.9, 0.35);
+  \pgfmathsetmacro{\H}{3.4}
+  \pgfmathsetmacro{\yThree}{2.15}
+  \pgfmathsetmacro{\yTwo}{2.45}
+
+  % Base A1
+  \draw[lehrgang thick] (I1) -- (I2) -- (I3);
+  \draw[lehrgang aux, line width=0.65pt] (I1) -- (I3);
+  \node[font=\footnotesize] at (1.65, -0.10) {$A_1$};
+
+  % Vertical edges of Solid I
+  \draw[lehrgang thick] (I1) -- ++(0,\H);
+  \draw[lehrgang thick] (I2) -- ++(0,\H);
+  \draw[lehrgang thick] (I3) -- ++(0,\H);
+
+  % Top triangle of Solid I on E4
+  \draw[lehrgang thick] ($(I1)+(0,\H)$) -- ($(I2)+(0,\H)$) -- ($(I3)+(0,\H)$) -- cycle;
+
+  % Cross-section on E3 and E2 for Solid I
+  \draw[lehrgang thick] ($(I1)+(0,\yThree)$) -- ($(I2)+(0,\yThree)$) -- ($(I3)+(0,\yThree)$);
+  \draw[lehrgang aux] ($(I1)+(0,\yThree)$) -- ($(I3)+(0,\yThree)$);
+  \draw[lehrgang thick] ($(I1)+(0,\yTwo)$) -- ($(I2)+(0,\yTwo)$) -- ($(I3)+(0,\yTwo)$);
+  \draw[lehrgang aux] ($(I1)+(0,\yTwo)$) -- ($(I3)+(0,\yTwo)$);
+  \node[font=\scriptsize] at (2.15, 2.38) {$A_1'$};
+  \node[font=\scriptsize] at (2.55, 1.90) {$\Delta V_1$};
+  \node[font=\footnotesize] at (2.65, 0.85) {$I$};
+
+  % Solid II (oblique quadrilateral prism)
+  % Base A2 on E1
+  \coordinate (J1) at (3.4, 0.65);
+  \coordinate (J2) at (5.4, 1.05);
+  \coordinate (J3) at (4.4, 1.50);
+  \coordinate (J4) at (3.75, 1.45);
+  % Shift vector for oblique edges: (0.45, H)
+  \pgfmathsetmacro{\sx}{0.45}
+
+  % Base A2
+  \draw[lehrgang thick] (J1) -- (J2);
+  \draw[lehrgang aux, line width=0.65pt] (J2) -- (J3) -- (J4) -- (J1);
+  \node[font=\footnotesize] at (4.0, 1.05) {$A_2$};
+
+  % Oblique edges of Solid II
+  \draw[lehrgang thick] (J1) -- ++(\sx, \H);
+  \draw[lehrgang thick] (J2) -- ++(\sx, \H);
+  \draw[lehrgang aux, line width=0.65pt] (J3) -- ++(\sx, \H);
+  \draw[lehrgang aux, line width=0.65pt] (J4) -- ++(\sx, \H);
+
+  % Top face of Solid II on E4
+  \draw[lehrgang thick] ($(J1)+(\sx,\H)$) -- ($(J2)+(\sx,\H)$) -- ($(J3)+(\sx,\H)$) -- ($(J4)+(\sx,\H)$) -- cycle;
+
+  % Cross-sections on E3 and E2 for Solid II
+  \pgfmathsetmacro{\tThree}{\yThree/\H}
+  \pgfmathsetmacro{\tTwo}{\yTwo/\H}
+  \draw[lehrgang thick] ($(J1)+(\tThree*\sx,\yThree)$) -- ($(J2)+(\tThree*\sx,\yThree)$);
+  \draw[lehrgang aux] ($(J2)+(\tThree*\sx,\yThree)$) -- ($(J3)+(\tThree*\sx,\yThree)$) -- ($(J4)+(\tThree*\sx,\yThree)$) -- ($(J1)+(\tThree*\sx,\yThree)$);
+  \draw[lehrgang thick] ($(J1)+(\tTwo*\sx,\yTwo)$) -- ($(J2)+(\tTwo*\sx,\yTwo)$);
+  \draw[lehrgang aux] ($(J2)+(\tTwo*\sx,\yTwo)$) -- ($(J3)+(\tTwo*\sx,\yTwo)$) -- ($(J4)+(\tTwo*\sx,\yTwo)$) -- ($(J1)+(\tTwo*\sx,\yTwo)$);
+  \node[font=\scriptsize] at (4.35, 3.65) {$A_2'$};
+  \node[font=\scriptsize] at (4.25, 2.90) {$\Delta V_2$};
+  \node[font=\footnotesize] at (5.25, 2.05) {$II$};
+
+  % Plane E3
+  \draw[lehrgang line] (0,\yThree) -- (1.8,\yThree-1.1) -- (6.8,\yThree+1.5);
+  \node[font=\footnotesize] at (6.2, \yThree+1.25) {$E_3$};
+
+  % Plane E2
+  \draw[lehrgang line] (0,\yTwo) -- (1.8,\yTwo-1.1) -- (6.8,\yTwo+1.5) -- (5.0,\yTwo+2.6);
+  \node[font=\footnotesize] at (6.2, \yTwo+1.45) {$E_2$};
+
+  % Plane E4 (top)
+  \draw[lehrgang line] (0,\H) -- (1.8,\H-1.1) -- (6.8,\H+1.5) -- (5.0,\H+2.6) -- cycle;
+  \node[font=\footnotesize] at (5.0, \H+2.15) {$E_4$};
+
+  % Height h on left
+  \coordinate (Hbot) at (0.55, -0.15);
+  \coordinate (Htop) at (0.55, \H-0.15);
+  \draw[lehrgang line] (Hbot) -- (Htop);
+  \draw[fill=white, line width=0.55pt] (Hbot) circle (1.4pt);
+  \draw[fill=white, line width=0.55pt] (Htop) circle (1.4pt);
+  \node[right, font=\footnotesize] at (0.55, 1.35) {$h$};
+
+  % Delta h on far left
+  \draw[lehrgang line] (0, \yThree) -- (-0.65, \yThree+0.35);
+  \draw[lehrgang line] (0, \yTwo) -- (-0.65, \yTwo+0.35);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-0.40, \yTwo+0.72) -- (-0.40, \yTwo+0.22);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (-0.40, \yThree-0.28) -- (-0.40, \yThree+0.22);
+  \node[left, font=\scriptsize] at (-0.42, 2.50) {$\Delta h$};
+\end{tikzpicture}
+\end{document}

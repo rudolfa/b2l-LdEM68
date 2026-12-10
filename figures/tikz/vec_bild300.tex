@@ -1,0 +1,93 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % 1. Regelmäßige gerade Pyramide
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (0,0.25);
+    \coordinate (B) at (2.05,0);
+    \coordinate (C) at (2.85,0.75);
+    \coordinate (D) at (0.8,1.0);
+    \coordinate (M) at (1.425,0.5);
+    \coordinate (S) at (1.425,3.2);
+
+    % Inscribed ellipse in base
+    \draw[lehrgang line] (M) ellipse [x radius=1.08, y radius=0.38];
+    % Diameters
+    \draw[lehrgang line] (0.4,0.625) -- (2.45,0.375);
+    \draw[lehrgang line] (1.025,0.125) -- (1.825,0.875);
+
+    % Hidden edges
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (S);
+    % Visible edges
+    \draw[lehrgang thick] (A) -- (B) -- (C);
+    \draw[lehrgang thick] (A) -- (S) (B) -- (S) (C) -- (S);
+
+    % Height h
+    \draw[lehrgang line] (M) -- (S) node[midway, left, font=\footnotesize] {$h$};
+    \node[lehrgang openpt] at (M) {};
+    % Right angle at M
+    \draw[lehrgang line] ($(M)+(0,0.22)$) arc[start angle=90, end angle=173, radius=0.22];
+    \fill ($(M)+(-0.1,0.1)$) circle (0.6pt);
+
+    \node[align=center, font=\footnotesize] at (1.4,-0.55) {Regelmäßige gerade\\Pyramide};
+  \end{scope}
+
+  % 2. Regelmäßige schiefe Pyramide
+  \begin{scope}[shift={(3.25,0)}]
+    \coordinate (A) at (0,0.25);
+    \coordinate (B) at (2.05,0);
+    \coordinate (C) at (2.85,0.75);
+    \coordinate (D) at (0.8,1.0);
+    \coordinate (M) at (1.425,0.5);
+    \coordinate (F) at (1.85,0.448);
+    \coordinate (S) at (1.85,3.25);
+
+    % Inscribed ellipse in base
+    \draw[lehrgang line] (M) ellipse [x radius=1.08, y radius=0.38];
+    % Diameters
+    \draw[lehrgang line] (0.4,0.625) -- (2.45,0.375);
+    \draw[lehrgang line] (1.025,0.125) -- (1.825,0.875);
+
+    % Hidden edges
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (S);
+    % Visible edges
+    \draw[lehrgang thick] (A) -- (B) -- (C);
+    \draw[lehrgang thick] (A) -- (S) (B) -- (S) (C) -- (S);
+
+    % Height h
+    \draw[lehrgang line] (F) -- (S) node[midway, left, font=\footnotesize] {$h$};
+    \node[lehrgang openpt] at (M) {};
+    \node[lehrgang openpt] at (F) {};
+    % Right angle at F
+    \draw[lehrgang line] ($(F)+(0,0.22)$) arc[start angle=90, end angle=173, radius=0.22];
+    \fill ($(F)+(-0.1,0.1)$) circle (0.6pt);
+
+    \node[align=center, font=\footnotesize] at (1.4,-0.55) {Regelmäßige schiefe\\Pyramide};
+  \end{scope}
+
+  % 3. Unregelmäßige Pyramide
+  \begin{scope}[shift={(6.6,0)}]
+    \coordinate (P1) at (0,0.45);
+    \coordinate (P2) at (1.35,-0.1);
+    \coordinate (P3) at (2.7,0.45);
+    \coordinate (P4) at (1.95,0.9);
+    \coordinate (P5) at (0.95,1.0);
+    \coordinate (S) at (1.35,3.35);
+
+    % Hidden edges
+    \draw[lehrgang aux] (P1) -- (P5) -- (P4) -- (P3);
+    \draw[lehrgang aux] (P5) -- (S) (P4) -- (S);
+    % Visible edges
+    \draw[lehrgang thick] (P1) -- (P2) -- (P3);
+    \draw[lehrgang thick] (P1) -- (S) (P2) -- (S) (P3) -- (S);
+
+    \node[align=center, font=\footnotesize] at (1.35,-0.55) {Unregelmäßige\\Pyramide};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

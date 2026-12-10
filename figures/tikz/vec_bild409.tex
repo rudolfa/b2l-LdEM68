@@ -1,0 +1,65 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Oblique circular cylinder inclined at 45 deg in two-view projection
+  % Base diameter 2R = 1.90 (R=0.95), height h = 1.15, shift m = 1.15 (45 deg)
+  \def\R{0.95}
+  \def\h{1.15}
+  \def\m{1.15}
+
+  % === Front view (Aufriss) ===
+  \draw[lehrgang thick] (-\R,0) -- (\R,0) -- (\m+\R,\h) -- (\m-\R,\h) -- cycle;
+  % Cylinder axis at 45 deg (dash-dot)
+  \draw[lehrgang dashdot] (-0.25,-0.25) -- (\m+0.25,\h+0.25);
+
+  % Normal cross-section from top-left (\m-\R, \h) to bottom-right (\R, 0)
+  % Note: (\m-\R,\h) = (0.20, 1.15), (\R, 0) = (0.95, 0) — perpendicular to 45 deg!
+  \coordinate (TL) at (\m-\R,\h);
+  \coordinate (BR) at (\R,0);
+  \coordinate (Mid) at (0.575, 0.575);
+  \draw[lehrgang thick] (TL) -- (BR);
+
+  % Right-angle mark at Mid
+  \draw[lehrgang line] ($(Mid)+(0.14,0.14)$) .. controls ($(Mid)+(0.0,0.22)$) .. ($(Mid)+(-0.14,0.14)$);
+  \fill ($(Mid)+(0.0,0.12)$) circle (0.6pt);
+
+  % Dimension b (half of normal section)
+  \draw[lehrgang dim] ($(Mid)+(0.16,0.16)$) -- ($(BR)+(0.16,0.16)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize, rotate=-45] {$b$};
+
+  % Angle 45 deg at bottom-right
+  \draw[lehrgang line] (0.52,0) arc (180:135:0.43);
+  \node[font=\scriptsize] at (0.42,0.18) {$45^\circ$};
+
+  % === Top view (Grundriss, centered at y = -1.75) ===
+  \def\yc{-1.75}
+  % Horizontal centerline
+  \draw[lehrgang dashdot] (-\R-0.25,\yc) -- (\m+\R+0.25,\yc);
+  % Vertical centerlines
+  \draw[lehrgang dashdot] (0,\yc-\R-0.20) -- (0,\yc+\R+0.20);
+  \draw[lehrgang dashdot] (0.575,\yc-\R-0.20) -- (0.575,\yc+\R+0.20);
+  \draw[lehrgang dashdot] (\m,\yc-\R-0.20) -- (\m,\yc+\R+0.20);
+
+  % Top & bottom tangent lines
+  \draw[lehrgang thick] (0,\yc+\R) -- (\m,\yc+\R);
+  \draw[lehrgang thick] (0,\yc-\R) -- (\m,\yc-\R);
+
+  % Base circle at (0, yc): left half solid, right half dashed
+  \draw[lehrgang thick] (0,\yc+\R) arc (90:270:\R);
+  \draw[lehrgang aux, line width=0.75pt] (0,\yc-\R) arc (-90:90:\R);
+
+  % Normal-section ellipse at (0.575, yc): semi-axes (0.375, R) — exactly tangent to
+  % left edge of top circle (x=0.20) and right edge of base circle (x=0.95)!
+  \draw[lehrgang thick] (0.575,\yc+\R) arc (90:270:0.375cm and \R cm);
+  \draw[lehrgang aux, line width=0.75pt] (0.575,\yc-\R) arc (-90:90:0.375cm and \R cm);
+
+  % Top circle at (m, yc): fully visible (solid)
+  \draw[lehrgang thick] (\m,\yc) circle (\R);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % 1. Guldinsche Regel an der Kugel (Halbkreisbogen rotiert um Durchmesser)
+  \def\R{1.65}
+  \def\yP{1.35} % Perspektivische Pole
+
+  % Kugelkreis
+  \draw[lehrgang thick] (0,0) circle (\R);
+
+  % Drehachse
+  \draw[lehrgang thick] (0,-\R-0.35) -- (0,\R+0.35);
+
+  % Erzeugender Halbkreisbogen (sehr dick)
+  \draw[line width=1.8pt] (0,\yP) .. controls (1.15,0.45) and (1.38,-0.85) .. (0.88,-1.32)
+    .. controls (0.62,-1.52) and (0.28,-1.45) .. (0,-\yP);
+
+  % Schwerpunkt S und Schwerpunktkreis (dashdot Ellipse)
+  \coordinate (S) at (0.72,-0.50);
+  \draw[lehrgang dashdot] (0,0) ellipse [x radius=1.18, y radius=0.60];
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.6pt] (-0.95,0.35) -- (-0.65,0.50);
+
+  % Radius r (nach links oben) und r_s (zu S)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, line width=0.55pt] (0,0) -- (130:\R)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$r$};
+  \draw[lehrgang line] (0,0) -- (S) node[midway, above right=-1pt, font=\scriptsize] {$r_s$};
+
+  % Offene Punkte
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,\yP) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,0) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (0,-\yP) {};
+  \node[lehrgang openpt, inner sep=1.1pt] at (S) {};
+
+  % Beschriftungen
+  \node[font=\scriptsize, below right=-1pt] at (S) {$S$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (-0.65,-0.62) {$W = 2\pi r_s$};
+\end{tikzpicture}
+\end{document}

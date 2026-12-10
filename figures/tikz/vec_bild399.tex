@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.024]
+  % S-hook made of round wire diameter 8
+  % Straight vertical shaft along x = 0 (inner edge) to x = -8 (outer edge), y = 0 to y = 112
+  % Top hook center at (-17, 112): inner radius 13, outer radius 21, from 0 deg to 240 deg
+  % Bottom hook center at (37, 0): inner radius 37, outer radius 45, from 180 deg to 390 deg (30 deg past horizontal)
+
+  \def\w{8}
+  \def\rt{13}
+  \def\rb{37}
+  \def\H{112}
+
+  \coordinate (Ct) at (-\rt-\w/2, \H);
+  \coordinate (Cb) at (\rb+\w/2, 0);
+
+  % Draw wire as thick path using double or two arcs + lines
+  % Inner and outer contours
+  % Shaft inner (right) x = \w/2, outer (left) x = -\w/2
+  \draw[lehrgang thick]
+    (\w/2, \H) -- (\w/2, 0)
+    arc (180:390:\rb)
+    arc (210:30:\w/2)
+    arc (390:180:\rb+\w)
+    -- (-\w/2, \H)
+    arc (0:240:\rt)
+    arc (60:240:\w/2)
+    arc (240:0:\rt+\w) -- cycle;
+
+  % Centerlines
+  \draw[lehrgang dashdot] (-\rt-\w-16, \H) -- (30, \H);
+  \draw[lehrgang dashdot] (-\w-12, 0) -- (\rb+\w+24, 0);
+  \draw[lehrgang dashdot] (Cb) -- ++(0, -14);
+  \draw[lehrgang dashdot] (Cb) -- ++(0, 14);
+  \draw[lehrgang dashdot] (Ct) -- ++(0, -12);
+
+  % Dimension 112 (vertical distance between centers)
+  \draw[lehrgang dim] (22, 0) -- (22, \H)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$112$};
+
+  % Wire diameter 8
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (-26, 56) -- (-\w/2, 56);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (20, 56) -- (\w/2, 56);
+  \node[above right=-1pt and 1pt, font=\scriptsize] at (\w/2, 56) {$8^{\varnothing}$};
+
+  % Top hook radius 13 and angle 60 deg
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (Ct) -- ($(Ct)+(125:\rt)$)
+    node[midway, right=1pt, font=\scriptsize] {$13$};
+  \draw[lehrgang line] (Ct) -- ($(Ct)+(240:\rt+\w+14)$);
+  \draw[lehrgang dim] ($(Ct)+(180:\rt+\w+10)$) arc (180:240:\rt+\w+10);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at ($(Ct)+(210:\rt+\w+10)$) {$60^\circ$};
+
+  % Bottom hook radius 37 and angle 30 deg
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line]
+    (Cb) -- ($(Cb)+(-45:\rb)$)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$37$};
+  \draw[lehrgang line] (Cb) -- ($(Cb)+(30:\rb+\w+18)$);
+  \draw[lehrgang dim] ($(Cb)+(0:\rb+\w+14)$) arc (0:30:\rb+\w+14);
+  \node[right=1pt, font=\scriptsize] at ($(Cb)+(15:\rb+\w+14)$) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

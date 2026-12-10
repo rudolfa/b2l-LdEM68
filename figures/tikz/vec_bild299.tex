@@ -1,0 +1,137 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % 1. Unregelmäßiges gerades Prisma
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (B1) at (0,0.45);
+    \coordinate (B2) at (0.55,0);
+    \coordinate (B3) at (1.2,0);
+    \coordinate (B4) at (1.95,0.55);
+    \coordinate (B5) at (1.4,0.9);
+    \coordinate (T1) at (0,2.55);
+    \coordinate (T2) at (0.55,2.1);
+    \coordinate (T3) at (1.2,2.1);
+    \coordinate (T4) at (1.95,2.65);
+    \coordinate (T5) at (1.4,3.0);
+
+    % Hidden edges
+    \draw[lehrgang aux] (B1) -- (B5) -- (B4);
+    \draw[lehrgang aux] (B5) -- (T5);
+    % Visible edges
+    \draw[lehrgang thick] (B1) -- (B2) -- (B3) -- (B4);
+    \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- (T4) -- (T5) -- cycle;
+    \draw[lehrgang thick] (B1) -- (T1) (B2) -- (T2) (B3) -- (T3) (B4) -- (T4);
+
+    % Height h
+    \coordinate (Hb) at (0.95,0.42);
+    \coordinate (Ht) at (0.95,2.52);
+    \draw[lehrgang line] (Hb) -- (Ht) node[midway, left, font=\footnotesize] {$h$};
+    \draw[lehrgang line] ($(Hb)+(-0.2,-0.2)$) -- ($(Hb)+(0.2,0.2)$);
+    \draw[lehrgang line] ($(Ht)+(-0.2,-0.2)$) -- ($(Ht)+(0.2,0.2)$);
+    \node[lehrgang openpt] at (Hb) {};
+    \node[lehrgang openpt] at (Ht) {};
+    % Right angle at Hb
+    \draw[lehrgang line] ($(Hb)+(0,0.22)$) arc[start angle=90, end angle=45, radius=0.22];
+    \fill ($(Hb)+(0.07,0.13)$) circle (0.6pt);
+    % Right angles at bottom corners
+    \draw[lehrgang line] ($(B2)+(0,0.22)$) arc[start angle=90, end angle=140, radius=0.22];
+    \fill ($(B2)+(-0.08,0.12)$) circle (0.6pt);
+    \draw[lehrgang line] ($(B3)+(0,0.22)$) arc[start angle=90, end angle=35, radius=0.22];
+    \fill ($(B3)+(0.08,0.12)$) circle (0.6pt);
+    \draw[lehrgang line] ($(B4)+(0,0.22)$) arc[start angle=90, end angle=215, radius=0.22];
+    \fill ($(B4)+(-0.09,0.08)$) circle (0.6pt);
+
+    \node[align=center, font=\footnotesize] at (1.0,-0.55) {Unregelmäßiges\\gerades Prisma};
+  \end{scope}
+
+  % 2. Regelmäßiges schiefes Prisma
+  \begin{scope}[shift={(2.7,0)}]
+    \coordinate (B1) at (0.35,0.6);
+    \coordinate (B2) at (1.85,0.15);
+    \coordinate (B3) at (1.3,1.15);
+    \coordinate (T1) at (-0.15,2.35);
+    \coordinate (T2) at (1.35,1.9);
+    \coordinate (T3) at (0.8,2.9);
+
+    % Hidden edges
+    \draw[lehrgang aux] (B1) -- (B3) -- (B2);
+    \draw[lehrgang aux] (B3) -- (T3);
+    % Visible edges
+    \draw[lehrgang thick] (B1) -- (B2);
+    \draw[lehrgang thick] (T1) -- (T2) -- (T3) -- cycle;
+    \draw[lehrgang thick] (B1) -- (T1) (B2) -- (T2);
+
+    % 60 degree angle marks on top face
+    \draw[lehrgang line] ($(T1)+(0.32,-0.1)$) arc[start angle=-17, end angle=30, radius=0.34];
+    \node[font=\tiny] at ($(T1)+(0.28,0.03)$) {$60^\circ$};
+    \draw[lehrgang line] ($(T2)+(-0.34,0.1)$) arc[start angle=163, end angle=118, radius=0.35];
+    \node[font=\tiny] at ($(T2)+(-0.28,0.22)$) {$60^\circ$};
+    \draw[lehrgang line] ($(T3)+(-0.25,-0.15)$) arc[start angle=211, end angle=299, radius=0.3];
+    \node[font=\tiny] at ($(T3)+(-0.03,-0.22)$) {$60^\circ$};
+
+    % Height h
+    \coordinate (Ht) at (0.45,2.45);
+    \coordinate (Hb) at (0.45,0.85);
+    \draw[lehrgang line] (Hb) -- (Ht) node[midway, right, font=\footnotesize] {$h$};
+    \draw[lehrgang line] ($(Ht)+(-0.2,0.12)$) -- ($(Ht)+(0.25,-0.15)$);
+    \draw[lehrgang line] ($(Hb)+(-0.15,0.09)$) -- ($(Hb)+(0.4,-0.24)$);
+    \node[lehrgang openpt] at (Hb) {};
+    \node[lehrgang openpt] at (Ht) {};
+    % Right angle at Hb
+    \draw[lehrgang line] ($(Hb)+(0,0.22)$) arc[start angle=90, end angle=150, radius=0.22];
+    \fill ($(Hb)+(-0.08,0.11)$) circle (0.6pt);
+
+    \node[align=center, font=\footnotesize] at (0.9,-0.55) {Regelmäßiges\\schiefes Prisma};
+  \end{scope}
+
+  % 3. Würfel
+  \begin{scope}[shift={(5.05,0.45)}]
+    \coordinate (A) at (0,0.5);
+    \coordinate (B) at (1.2,0.35);
+    \coordinate (C) at (1.7,0.8);
+    \coordinate (D) at (0.5,0.95);
+    \coordinate (A1) at (0,1.7);
+    \coordinate (B1) at (1.2,1.55);
+    \coordinate (C1) at (1.7,2.0);
+    \coordinate (D1) at (0.5,2.15);
+
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (D1);
+    \draw[lehrgang thick] (A) -- (B) -- (C) -- (C1) -- (B1) -- (A1) -- cycle;
+    \draw[lehrgang thick] (B) -- (B1) (A1) -- (D1) -- (C1);
+
+    \node[font=\footnotesize] at (0.55,0.2) {$a$};
+    \node[font=\footnotesize] at (1.6,0.48) {$a$};
+    \node[font=\footnotesize] at (1.88,1.45) {$a$};
+
+    \node[font=\footnotesize] at (0.85,-1.0) {Würfel};
+  \end{scope}
+
+  % 4. Rechtkant
+  \begin{scope}[shift={(7.2,0.4)}]
+    \coordinate (A) at (0,0.45);
+    \coordinate (B) at (1.7,0.25);
+    \coordinate (C) at (2.25,0.75);
+    \coordinate (D) at (0.55,0.95);
+    \coordinate (A1) at (0,1.65);
+    \coordinate (B1) at (1.7,1.45);
+    \coordinate (C1) at (2.25,1.95);
+    \coordinate (D1) at (0.55,2.15);
+
+    \draw[lehrgang aux] (A) -- (D) -- (C) (D) -- (D1);
+    \draw[lehrgang thick] (A) -- (B) -- (C) -- (C1) -- (B1) -- (A1) -- cycle;
+    \draw[lehrgang thick] (B) -- (B1) (A1) -- (D1) -- (C1);
+
+    \node[font=\footnotesize] at (0.75,0.12) {$a$};
+    \node[font=\footnotesize] at (2.1,0.42) {$b$};
+    \node[font=\footnotesize] at (2.43,1.35) {$c$};
+
+    \node[font=\footnotesize] at (1.1,-0.95) {Rechtkant};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

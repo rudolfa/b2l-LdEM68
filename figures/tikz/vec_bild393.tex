@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.068]
+  % Flanged hollow cylinder cross-section
+  % Outer flange diam = 35 (x = +-17.5), barrel diam = 25 (x = +-12.5), bore diam = 16 (x = +-8)
+  % Total height = 40 (y = 0..40), between flanges = 30 (y = 5..35)
+
+  % Left hatched wall
+  \fill[lehrgang hatch]
+    (-17.5, 0) -- (-8, 0) -- (-8, 40) -- (-17.5, 40) -- (-17.5, 35) -- (-12.5, 35) -- (-12.5, 5) -- (-17.5, 5) -- cycle;
+  \draw[lehrgang thick]
+    (-17.5, 0) -- (-8, 0) -- (-8, 40) -- (-17.5, 40) -- (-17.5, 35) -- (-12.5, 35) -- (-12.5, 5) -- (-17.5, 5) -- cycle;
+
+  % Right hatched wall
+  \fill[lehrgang hatch]
+    (17.5, 0) -- (8, 0) -- (8, 40) -- (17.5, 40) -- (17.5, 35) -- (12.5, 35) -- (12.5, 5) -- (17.5, 5) -- cycle;
+  \draw[lehrgang thick]
+    (17.5, 0) -- (8, 0) -- (8, 40) -- (17.5, 40) -- (17.5, 35) -- (12.5, 35) -- (12.5, 5) -- (17.5, 5) -- cycle;
+
+  % Top and bottom bore edges
+  \draw[lehrgang thick] (-8, 0) -- (8, 0);
+  \draw[lehrgang thick] (-8, 40) -- (8, 40);
+
+  % Center axis
+  \draw[lehrgang dashdot] (0, -4) -- (0, 44);
+
+  % Top diameter dimensions: 16, 25, 35
+  \draw[lehrgang line] (-8, 40) -- (-8, 49);
+  \draw[lehrgang line] (8, 40) -- (8, 49);
+  \draw[lehrgang dim] (-8, 46) -- (8, 46)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$16^{\varnothing}$};
+
+  \draw[lehrgang line] (-12.5, 35) -- (-12.5, 56);
+  \draw[lehrgang line] (12.5, 35) -- (12.5, 56);
+  \draw[lehrgang dim] (-12.5, 53) -- (12.5, 53)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$25^{\varnothing}$};
+
+  \draw[lehrgang line] (-17.5, 40) -- (-17.5, 63);
+  \draw[lehrgang line] (17.5, 40) -- (17.5, 63);
+  \draw[lehrgang dim] (-17.5, 60) -- (17.5, 60)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$35^{\varnothing}$};
+
+  % Right height dimensions: 30 and 40
+  \draw[lehrgang line] (17.5, 5) -- (24, 5);
+  \draw[lehrgang line] (17.5, 35) -- (24, 35);
+  \draw[lehrgang dim] (22, 5) -- (22, 35)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$30$};
+
+  \draw[lehrgang line] (17.5, 0) -- (30, 0);
+  \draw[lehrgang line] (17.5, 40) -- (30, 40);
+  \draw[lehrgang dim] (28, 0) -- (28, 40)
+    node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$40$};
+\end{tikzpicture}
+\end{document}

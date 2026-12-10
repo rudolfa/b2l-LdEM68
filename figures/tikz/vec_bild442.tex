@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.19]
+  % Scale: 18 m -> 18 units, R_out = 6, R_in = 2, H = 3 (let's exaggerate H slightly or keep true? True 3 vs 6 is nice, let's use H=4.5 visually or true 3? In scan H is ~0.75 of R_out, so 4.2 looks very faithful)
+  \def\L{18}
+  \def\Rout{4.5}
+  \def\Rin{1.5}
+  \def\H{4.2}
+
+  % Vertical dash-dot centerlines connecting front and top views
+  \draw[lehrgang dashdot] (0,-5.5) -- (0,15.5);
+  \draw[lehrgang dashdot] (\L,-5.5) -- (\L,15.5);
+
+  % --- TOP: Front view (Aufriss) ---
+  \begin{scope}[shift={(0,9.5)}]
+    \draw[lehrgang thick] (-\Rout,0) -- (\L+\Rout,0) -- (\L+\Rin,\H) -- (-\Rin,\H) -- cycle;
+    % Height dimension 3 m (right)
+    \draw[lehrgang line] (\L+\Rin,\H) -- (\L+\Rout+2.5,\H);
+    \draw[lehrgang line] (\L+\Rout,0) -- (\L+\Rout+2.5,0);
+    \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (\L+\Rout+1.6,\H+2.6) -- (\L+\Rout+1.6,\H);
+    \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (\L+\Rout+1.6,-2.6) -- (\L+\Rout+1.6,0);
+    \node[font=\scriptsize, rotate=90] at (\L+\Rout+1.6,0.5*\H) {$3\,\mathrm{m}$};
+  \end{scope}
+
+  % Length 18 m between views
+  \draw[lehrgang dim] (0,6.8) -- node[fill=white, inner sep=1.5pt, font=\scriptsize] {$18\,\mathrm{m}$} (\L,6.8);
+
+  % --- BOTTOM: Top view (Grundriss) ---
+  % Horizontal dash-dot centerline
+  \draw[lehrgang dashdot] (-\Rout-1.5,0) -- (\L+\Rout+1.5,0);
+
+  % Outer stadium
+  \draw[lehrgang thick] (0,\Rout) -- (\L,\Rout)
+    arc[start angle=90, end angle=-90, radius=\Rout]
+    -- (0,-\Rout)
+    arc[start angle=270, end angle=90, radius=\Rout];
+
+  % Inner stadium
+  \draw[lehrgang thick] (0,\Rin) -- (\L,\Rin)
+    arc[start angle=90, end angle=-90, radius=\Rin]
+    -- (0,-\Rin)
+    arc[start angle=270, end angle=90, radius=\Rin];
+
+  % Radius 2 m (inner left)
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (-6.5,-3.6) -- (210:\Rin);
+  \draw[lehrgang line] (0,0) -- (210:\Rin);
+  \node[font=\scriptsize, above left=-2pt and -2pt] at (-4.8,-2.7) {$2\,\mathrm{m}$};
+
+  % Radius 6 m (outer right)
+  \draw[lehrgang line, -{Stealth[length=1.8mm, width=1.0mm]}] (\L,0) -- ++(32:\Rout);
+  \draw[lehrgang line] (\L,0) ++(32:\Rout) -- ++(32:2.2);
+  \node[font=\scriptsize, right=1pt] at ($(\L,0)+(32:\Rout+0.6)$) {$6\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

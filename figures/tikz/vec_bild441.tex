@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.024]
+  % Vertical centerline
+  \draw[lehrgang dashdot] (0,-12) -- (0,145);
+
+  % Outer: bottom dia 92 (-46..46), top dia 110 (-55..55), H=130
+  % Inner: bottom dia 82 (-41..41), top dia 100 (-50..50)
+  % Left wall hatched
+  \fill[pattern=north west lines, pattern color=black!80]
+    (-46,0) -- (-55,130) -- (-50,130) -- (-41,0) -- cycle;
+  % Right wall hatched
+  \fill[pattern=north west lines, pattern color=black!80]
+    (41,0) -- (50,130) -- (55,130) -- (46,0) -- cycle;
+
+  % Outlines
+  \draw[lehrgang thick] (-46,0) -- (-55,130) -- (55,130) -- (46,0) -- cycle;
+  \draw[lehrgang thick] (-41,0) -- (-50,130);
+  \draw[lehrgang thick] (41,0) -- (50,130);
+
+  % Top dimensions: 100 and 110
+  \draw[lehrgang line] (-50,130) -- (-50,152);
+  \draw[lehrgang line] (50,130) -- (50,152);
+  \draw[lehrgang dim] (-50,145) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$100\,\varnothing$} (50,145);
+
+  \draw[lehrgang line] (-55,130) -- (-55,172);
+  \draw[lehrgang line] (55,130) -- (55,172);
+  \draw[lehrgang dim] (-55,165) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$110\,\varnothing$} (55,165);
+
+  % Bottom dimensions: 82 and 92
+  \draw[lehrgang line] (-41,0) -- (-41,-22);
+  \draw[lehrgang line] (41,0) -- (41,-22);
+  \draw[lehrgang dim] (-41,-15) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$82\,\varnothing$} (41,-15);
+
+  \draw[lehrgang line] (-46,0) -- (-46,-42);
+  \draw[lehrgang line] (46,0) -- (46,-42);
+  \draw[lehrgang dim] (-46,-35) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$92\,\varnothing$} (46,-35);
+
+  % Right height dimension: 130
+  \draw[lehrgang line] (55,130) -- (78,130);
+  \draw[lehrgang line] (46,0) -- (78,0);
+  \draw[lehrgang dim] (70,0) -- node[fill=white, inner sep=1.5pt, font=\scriptsize, rotate=90] {$130$} (70,130);
+\end{tikzpicture}
+\end{document}

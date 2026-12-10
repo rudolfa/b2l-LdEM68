@@ -1,0 +1,74 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.0}
+  \def\hHalf{0.92}
+  \def\ryOut{0.62}
+  \pgfmathsetmacro{\rIn}{sqrt(\R*\R - \hHalf*\hHalf)}
+  \pgfmathsetmacro{\ryIn}{\rIn*\ryOut/\R}
+
+  \coordinate (M) at (0,0);
+  \coordinate (TopC) at (0,\hHalf);
+  \coordinate (BotC) at (0,-\hHalf);
+  \coordinate (B) at (0,\R-0.25);
+
+  % Outer cylinder
+  \draw[lehrgang thick] (-\R,-\hHalf) arc[start angle=180, end angle=360, x radius=\R, y radius=\ryOut];
+  \draw[lehrgang aux] (\R,-\hHalf) arc[start angle=0, end angle=180, x radius=\R, y radius=\ryOut];
+  \draw[lehrgang thick] (-\R,-\hHalf) -- (-\R,\hHalf);
+  \draw[lehrgang thick] (\R,-\hHalf) -- (\R,\hHalf);
+  \draw[lehrgang thick] (0,\hHalf) ellipse [x radius=\R, y radius=\ryOut];
+
+  % Sphere outline
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Inner ellipses at +l/2 and -l/2
+  \draw[lehrgang thick] (-\rIn,\hHalf) arc[start angle=180, end angle=360, x radius=\rIn, y radius=\ryIn];
+  \draw[lehrgang aux] (\rIn,\hHalf) arc[start angle=0, end angle=180, x radius=\rIn, y radius=\ryIn];
+  \draw[lehrgang thick] (-\rIn,-\hHalf) arc[start angle=180, end angle=360, x radius=\rIn, y radius=\ryIn];
+  \draw[lehrgang aux] (\rIn,-\hHalf) arc[start angle=0, end angle=180, x radius=\rIn, y radius=\ryIn];
+
+  % Vertical axis
+  \draw[lehrgang line] (BotC) -- (B);
+
+  % Point A on top inner ellipse and radii r1, r2, and AB = r
+  \coordinate (A) at ({\rIn*cos(225)},{\hHalf+\ryIn*sin(225)});
+  \coordinate (A2) at ({\rIn*cos(225)},{-\hHalf+\ryIn*sin(225)});
+
+  \draw[lehrgang line] (TopC) -- (A) node[midway, below right, inner sep=1pt] {\scriptsize $r_1$};
+  \draw[lehrgang line] (B) -- (A) node[midway, above left, inner sep=1pt] {\scriptsize $r$};
+  \draw[lehrgang line] (BotC) -- (A2) node[midway, below right, inner sep=1pt] {\scriptsize $r_2$};
+
+  % Right angles at TopC and BotC
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=B--TopC--A};
+  \fill ($(TopC)+(-0.08,0.08)$) circle (0.5pt);
+  \pic[draw, lehrgang line, angle radius=0.22cm] {angle=M--BotC--A2};
+  \fill ($(BotC)+(-0.08,0.08)$) circle (0.5pt);
+
+  % Dimensions l/2 and l/2
+  \draw[lehrgang aux] (TopC) -- (0.62,\hHalf+0.32);
+  \draw[lehrgang aux] (M) -- (0.62,0.32);
+  \draw[lehrgang aux] (BotC) -- (0.62,-\hHalf+0.32);
+
+  \draw[lehrgang dim] (0.52,\hHalf+0.27) -- (0.52,0.27)
+    node[midway, fill=white, inner sep=0.5pt] {\scriptsize $\frac{l}{2}$};
+  \draw[lehrgang dim] (0.52,0.27) -- (0.52,-\hHalf+0.27)
+    node[midway, fill=white, inner sep=0.5pt] {\scriptsize $\frac{l}{2}$};
+
+  % Points and labels
+  \node[lehrgang closedpt] at (M) {};
+  \node[below left=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang closedpt] at (TopC) {};
+  \node[lehrgang closedpt] at (BotC) {};
+  \node[lehrgang closedpt] at (B) {};
+  \node[above=2pt] at (B) {\scriptsize $B$};
+  \node[lehrgang closedpt] at (A) {};
+  \node[above left=1pt] at (A) {\scriptsize $A$};
+\end{tikzpicture}
+\end{document}

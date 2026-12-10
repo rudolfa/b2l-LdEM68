@@ -1,0 +1,57 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Vaulted channel cross-section
+  % Center at (0,0), inner arch radius R1 = 2.0, outer arch radius R2 = 2.65
+  % Radial lines at 60 deg and 120 deg from horizontal
+  \def\Rin{2.0}
+  \def\Rout{2.65}
+  \pgfmathsetmacro{\xh}{\Rin*cos(60)}
+  \pgfmathsetmacro{\yh}{\Rin*sin(60)}
+
+  % Hatched vault arch
+  \fill[lehrgang hatch]
+    (60:\Rin) arc (60:120:\Rin) -- (120:\Rout) arc (120:60:\Rout) -- cycle;
+  \draw[lehrgang thick]
+    (60:\Rin) arc (60:120:\Rin) -- (120:\Rout) arc (120:60:\Rout) -- cycle;
+
+  % Channel walls and floor
+  \draw[lehrgang thick] (-\xh, \yh) -- (-\xh, 0) -- (\xh, 0) -- (\xh, \yh);
+
+  % Ground surface lines
+  \draw[lehrgang thick] (120:\Rout) -- ++(-0.55, 0);
+  \draw[lehrgang thick] (60:\Rout) -- ++(0.55, 0);
+
+  % Earth/ground hatching around channel
+  \fill[pattern=north west lines, pattern color=black!55]
+    (-\xh-0.25, -0.22) -- (\xh+0.25, -0.22) -- (\xh+0.25, \yh) -- (60:\Rout) -- ++(0.55, 0) -- ++(0, -0.22) -- (\xh+0.25, \yh-0.1) -- (\xh, \yh) -- (\xh, 0) -- (-\xh, 0) -- (-\xh, \yh) -- (-\xh-0.25, \yh-0.1) -- ($(120:\Rout)+(-0.55,-0.22)$) -- ($(120:\Rout)+(-0.55,0)$) -- (120:\Rout) -- (-\xh, \yh) -- (-\xh-0.25, \yh) -- cycle;
+  % Clean outer walls again
+  \draw[lehrgang thick] (-\xh, \yh) -- (-\xh, 0) -- (\xh, 0) -- (\xh, \yh);
+
+  % Centerlines and radial lines
+  \draw[lehrgang dashdot] (0, -0.1) -- (0, \Rout + 0.25);
+  \draw[lehrgang dashdot] (0, 0) -- (120:\Rout + 0.18);
+  \draw[lehrgang dashdot] (0, 0) -- (60:\Rout + 0.18);
+
+  % Angle 60 deg
+  \draw[lehrgang dim] (180:0.78) arc (180:120:0.78);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (150:0.78) {$60^\circ$};
+
+  % Dimension 600 (left)
+  \draw[lehrgang line] (-\xh, 0) -- (-\xh - 0.65, 0);
+  \draw[lehrgang line] (-\xh, \yh) -- (-\xh - 0.65, \yh);
+  \draw[lehrgang dim] (-\xh - 0.50, 0) -- (-\xh - 0.50, \yh)
+    node[midway, fill=white, inner sep=1.5pt, font=\scriptsize] {$600$};
+
+  % Dimension 300 (arch thickness along 105 deg)
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (105:\Rout + 0.45) -- (105:\Rout);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (105:\Rin - 0.45) -- (105:\Rin);
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (105:{0.5*(\Rin+\Rout)}) {$300$};
+\end{tikzpicture}
+\end{document}

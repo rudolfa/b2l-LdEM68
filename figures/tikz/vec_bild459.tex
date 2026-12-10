@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.95}
+  \pgfmathsetmacro{\yTop}{\R/3}
+  \pgfmathsetmacro{\yBot}{-\R/3}
+  \pgfmathsetmacro{\xCh}{sqrt(\R*\R - \yTop*\yTop)}
+
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-\xCh,\yBot);
+  \coordinate (B) at (0,\yBot);
+
+  % Circle
+  \draw[lehrgang thick] (M) circle (\R);
+
+  % Vertical dashdot axis
+  \draw[lehrgang dashdot] (0,-\R-0.2) -- (0,\R+0.2);
+
+  % Horizontal chords
+  \draw[lehrgang thick] (-\xCh,\yTop) -- (\xCh,\yTop);
+  \draw[lehrgang thick] (-\xCh,\yBot) -- (\xCh,\yBot);
+
+  % Radius r = MA
+  \draw[lehrgang thick] (M) -- (A) node[midway, above left, inner sep=1pt] {\scriptsize $r$};
+  \node[below=2pt] at ($0.5*(A)+0.5*(B)$) {\scriptsize $r_1$};
+
+  % Right-side dimensions: three equal parts of (2/3)r
+  \def\dx{\R+0.55}
+  \draw[lehrgang aux] (0,\R) -- (\dx+0.12,\R);
+  \draw[lehrgang aux] (\xCh,\yTop) -- (\dx+0.12,\yTop);
+  \draw[lehrgang aux] (\xCh,\yBot) -- (\dx+0.12,\yBot);
+  \draw[lehrgang aux] (0,-\R) -- (\dx+0.12,-\R);
+
+  \draw[lehrgang dim] (\dx,\R) -- (\dx,\yTop)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $\frac{2}{3}r$};
+  \draw[lehrgang dim] (\dx,\yTop) -- (\dx,\yBot)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $\frac{2}{3}r$};
+  \draw[lehrgang dim] (\dx,\yBot) -- (\dx,-\R)
+    node[midway, fill=white, inner sep=1pt, rotate=90] {\scriptsize $\frac{2}{3}r$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[above right=1pt] at (M) {\scriptsize $M$};
+  \node[lehrgang openpt] at (A) {};
+  \node[below left=1pt] at (A) {\scriptsize $A$};
+  \node[lehrgang openpt] at (B) {};
+  \node[below right=1pt] at (B) {\scriptsize $B$};
+\end{tikzpicture}
+\end{document}

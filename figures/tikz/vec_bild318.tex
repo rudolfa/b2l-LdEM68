@@ -1,0 +1,55 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Axes and outer frame
+  \draw[lehrgang thick] (-2.1,0) -- (2.9,0);
+  \draw[lehrgang thick] (0,-2.35) -- (0,2.9);
+
+  % Outer boundaries of E1, E2, E3
+  \draw[lehrgang thick] (-2.1,-2.35) -- (-2.1,2.9) -- (2.9,2.9) -- (2.9,0);
+  \draw[lehrgang thick] (-2.1,-2.35) -- (0,-2.35);
+
+  % Rectangles: b=0.55, h=1.2, d=1.0
+  % A1 in top-left: x in [-1.75, -1.2], y in [1.15, 2.35]
+  \draw[lehrgang thick, line width=1.2pt] (-1.75,1.15) rectangle (-1.2,2.35);
+  \node[font=\footnotesize] at (-1.475,1.75) {$A_1$};
+
+  % A2 in top-right: x in [1.15, 2.15], y in [1.15, 2.35]
+  \draw[lehrgang thick, line width=1.2pt] (1.15,1.15) rectangle (2.15,2.35);
+  \node[font=\footnotesize] at (1.65,1.75) {$A_2$};
+
+  % A3 in bottom-left: x in [-1.75, -1.2], y in [-2.15, -1.15]
+  \draw[lehrgang thick, line width=1.2pt] (-1.75,-2.15) rectangle (-1.2,-1.15);
+  \node[font=\footnotesize] at (-1.475,-1.65) {$A_3$};
+
+  % Projection lines
+  \draw[lehrgang line] (-1.2,2.35) -- (1.15,2.35);
+  \draw[lehrgang line] (-1.2,1.15) -- (1.15,1.15);
+  \draw[lehrgang line] (-1.75,1.15) -- (-1.75,-1.15);
+  \draw[lehrgang line] (-1.2,1.15) -- (-1.2,-1.15);
+  \draw[lehrgang line] (-1.2,-1.15) -- (0,-1.15);
+  \draw[lehrgang line] (-1.2,-2.15) -- (0,-2.15);
+  \draw[lehrgang line] (1.15,1.15) -- (1.15,0);
+  \draw[lehrgang line] (2.15,1.15) -- (2.15,0);
+
+  % Quarter-circle transfer arcs in bottom-right
+  \draw[lehrgang line] (0,-1.15) arc[start angle=-90, end angle=0, radius=1.15];
+  \draw[lehrgang line] (0,-2.15) arc[start angle=-90, end angle=0, radius=2.15];
+
+  % Origin open point
+  \node[lehrgang openpt] at (0,0) {};
+
+  % Dimensions h, b, d
+  \draw[lehrgang dim] (-0.65,1.15) -- (-0.65,2.35) node[midway, left=1pt, font=\footnotesize] {$h$};
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-2.05,-0.55) -- (-1.75,-0.55);
+  \draw[lehrgang line, -{Stealth[length=2.0mm, width=1.1mm]}] (-0.9,-0.55) -- (-1.2,-0.55);
+  \draw[lehrgang line] (-1.75,-0.55) -- (-1.2,-0.55) node[midway, above=1pt, font=\footnotesize] {$b$};
+  \draw[lehrgang dim] (-0.65,-2.15) -- (-0.65,-1.15) node[midway, left=1pt, font=\footnotesize] {$d$};
+\end{tikzpicture}
+\end{document}
