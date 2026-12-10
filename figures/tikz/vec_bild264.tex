@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\a{3.2}
+  \pgfmathsetmacro{\h}{\a*sqrt(3)/2}
+
+  % Linkes rechtwinkliges Dreieck durchgezogen
+  \draw[lehrgang thick] (0,0) -- (\a/2,0) -- (\a/2,\h) -- cycle;
+  % Rechte Haelfte gestrichelt
+  \draw[dashed, line width=0.8pt] (\a/2,0) -- (\a,0) -- (\a/2,\h);
+
+  % Winkelboegen
+  \draw[lehrgang dim] (0.55,0) arc (0:60:0.55);
+  \draw[lehrgang dim] (\a/2,\h-0.65) arc (-90:-120:0.65);
+
+  % Beschriftungen
+  \node[font=\footnotesize, above left=1pt] at (\a/4,\h/2) {$a$};
+  \node[font=\footnotesize, below=2pt] at (\a/4,0) {$\dfrac{a}{2}$};
+  \node[font=\footnotesize, right=2pt] at (\a/2,\h/2-0.1) {$\dfrac{a}{2}\sqrt{3}$};
+
+  \node[font=\scriptsize] at (0.72,0.28) {$60^\circ$};
+  \node[font=\scriptsize] at (\a/2-0.25,\h-0.95) {$30^\circ$};
+\end{tikzpicture}
+\end{document}

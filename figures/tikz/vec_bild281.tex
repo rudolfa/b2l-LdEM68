@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (C) at (0, 0);
+  \coordinate (A) at (3.4, 0);
+  \coordinate (B) at (0, 2.05);
+
+  % Triangle
+  \draw[lehrgang thick] (C) -- (A) -- (B) -- cycle;
+
+  % Right-angle mark at C with label gamma
+  \pic[draw=black, line width=0.55pt, angle radius=4.2mm] {angle = A--C--B};
+  \fill ($ (C) + (45:2.2mm) $) circle (0.65pt);
+  \node[font=\footnotesize] at (0.52, 0.25) {$\gamma$};
+
+  % Angle alpha at A (atan2(2.05, -3.4) = 148.91 deg)
+  \draw[lehrgang line] ($ (A) + (148.91:0.82) $) arc (148.91:180:0.82);
+  \node[font=\footnotesize] at (2.36, 0.26) {$\alpha$};
+
+  % Angle beta at B (atan2(-2.05, 3.4) = -31.09 deg -> 328.91 deg; from 270 to 328.91)
+  \draw[lehrgang line] ($ (B) + (270:0.55) $) arc (270:328.91:0.55);
+  \node[font=\footnotesize] at (0.42, 1.38) {$\beta$};
+
+  % Vertex labels
+  \node[below left, font=\footnotesize] at (C) {$C$};
+  \node[right, font=\footnotesize] at (A) {$A$};
+  \node[above, font=\footnotesize] at (B) {$B$};
+
+  % Side labels
+  \node[left, font=\footnotesize] at (-0.06, 1.02) {$a$};
+  \node[below, font=\footnotesize] at (1.70, -0.05) {$b$};
+  \node[above right, font=\footnotesize] at (1.78, 1.02) {$c$};
+\end{tikzpicture}
+\end{document}

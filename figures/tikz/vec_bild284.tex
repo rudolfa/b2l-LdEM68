@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (C) at (0,0);
+  \coordinate (A) at (4.0,0);
+  \coordinate (B) at (2.6,2.5);
+  \coordinate (H) at (2.6,0);
+
+  \draw[lehrgang thick] (C) -- (A) -- (B) -- cycle;
+  \draw[lehrgang aux] (B) -- (H);
+
+  % Angle gamma
+  \draw[lehrgang line] (0.75,0) arc (0:43.88:0.75);
+  \node[font=\footnotesize] at (0.98,0.28) {$\gamma$};
+
+  % Labels
+  \node[below left=1pt, font=\footnotesize] at (C) {$C$};
+  \node[below right=1pt, font=\footnotesize] at (A) {$A$};
+  \node[above=1pt, font=\footnotesize] at (B) {$B$};
+  \node[below=2pt, font=\footnotesize] at (2.0,0) {$b$};
+  \node[above left=1pt, font=\footnotesize] at ($(C)!0.52!(B)$) {$a$};
+  \node[left=2pt, font=\footnotesize] at ($(H)!0.42!(B)$) {$h_b$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.6, 0);
+  \coordinate (C) at (2.45, 2.35);
+  \coordinate (D) at (2.45, 0);
+
+  % Triangle
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Dashed altitude h_c
+  \draw[lehrgang aux] (C) -- (D);
+
+  % Right-angle mark at D (between D-B and D-C)
+  \pic[draw=black, line width=0.5pt, angle radius=3.5mm] {angle = B--D--C};
+  \fill ($ (D) + (45:1.9mm) $) circle (0.65pt);
+
+  % Angle alpha at A (atan2(2.35, 2.45) = 43.81 deg)
+  \draw[lehrgang line] (0.62, 0) arc (0:43.81:0.62);
+  \node[font=\footnotesize] at (0.82, 0.25) {$\alpha$};
+
+  % Angle beta at B (atan2(2.35, -1.15) = 116.07 deg)
+  \draw[lehrgang line] ($ (B) + (116.07:0.52) $) arc (116.07:180:0.52);
+  \node[font=\footnotesize] at (2.98, 0.25) {$\beta$};
+
+  % Vertex labels
+  \node[below left, font=\footnotesize] at (A) {$A$};
+  \node[below right, font=\footnotesize] at (B) {$B$};
+  \node[above, font=\footnotesize] at (C) {$C$};
+  \node[below, font=\footnotesize] at (D) {$D$};
+
+  % Side and altitude labels
+  \node[above left, font=\footnotesize] at (1.15, 1.12) {$b$};
+  \node[above right, font=\footnotesize] at (3.08, 1.12) {$a$};
+  \node[below, font=\footnotesize] at (1.82, -0.04) {$c$};
+  \node[left, font=\footnotesize] at (2.42, 0.95) {$h_c$};
+\end{tikzpicture}
+\end{document}

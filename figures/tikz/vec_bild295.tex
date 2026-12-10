@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Horizontal mirror / ground line
+  \draw[lehrgang thick] (-0.5,0) -- (3.6,0);
+
+  \coordinate (L0) at (0.2,0);
+  \coordinate (L) at (0.2,1.1);
+  \coordinate (R) at (1.15,0);
+  \coordinate (P0) at (3.0,0);
+  \coordinate (P) at (3.0,2.35);
+
+  % Verticals and direct line LP
+  \draw[lehrgang line] (L0) -- node[left=2pt, font=\footnotesize] {$l$} (L);
+  \draw[lehrgang line] (P0) -- node[right=2pt, font=\footnotesize] {$p$} (P);
+  \draw[lehrgang line] (L) -- (P);
+
+  % Reflected dashed rays
+  \draw[lehrgang aux] (L) -- (R) -- (P);
+
+  % Angle phi at R: RL angle is 180 - atan(1.1/0.95) = 130.82 deg
+  \draw[lehrgang line] ($(R)+(-0.55,0)$) arc (180:130.82:0.55);
+  \node[font=\footnotesize] at ($(R)+(-0.74,0.28)$) {$\varphi$};
+
+  % Points L (filled) and P (open)
+  \node[lehrgang closedpt, inner sep=2.2pt] at (L) {};
+  \node[lehrgang openpt, inner sep=1.6pt] at (P) {};
+
+  % Point labels
+  \node[above left=2pt, font=\footnotesize] at (L) {$L$};
+  \node[right=3pt, font=\footnotesize] at (P) {$P$};
+\end{tikzpicture}
+\end{document}

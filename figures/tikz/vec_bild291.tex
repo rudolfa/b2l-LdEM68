@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0,0.35);
+  \coordinate (B) at (4.4,0);
+  \coordinate (C) at (4.4,2.4);
+  \coordinate (D) at (0.45,1.95);
+
+  % Solid bases a and l
+  \draw[lehrgang thick] (A) -- node[below=2pt, font=\footnotesize] {$a$} (B);
+  \draw[lehrgang thick] (D) -- node[above=2pt, font=\footnotesize] {$l$} (C);
+
+  % Dashed sides and diagonals
+  \draw[lehrgang aux] (A) -- node[left=2pt, font=\footnotesize] {$x$} (D);
+  \draw[lehrgang aux] (B) -- (C);
+  \draw[lehrgang aux] (A) -- node[above=2pt, pos=0.55, font=\footnotesize] {$y$} (C);
+  \draw[lehrgang aux] (B) -- (D);
+
+  % Angles at A: AB is -4.55 deg, AC is 24.98 deg, AD is 74.29 deg
+  \draw[lehrgang line] ($(A)+(-4.55:0.48)$) arc (-4.55:74.29:0.48);
+  \node[font=\footnotesize] at ($(A)+(50:0.72)$) {$\alpha_1$};
+  \draw[lehrgang line] ($(A)+(-4.55:0.82)$) arc (-4.55:24.98:0.82);
+  \node[font=\footnotesize] at ($(A)+(10:1.08)$) {$\alpha_2$};
+
+  % Angles at B: BC is 90 deg, BD is 153.72 deg, BA is 175.45 deg
+  \draw[lehrgang line] ($(B)+(153.72:0.82)$) arc (153.72:175.45:0.82);
+  \node[font=\footnotesize] at ($(B)+(165:1.12)$) {$\beta_1$};
+  \draw[lehrgang line] ($(B)+(90:0.46)$) arc (90:175.45:0.46);
+  \node[font=\footnotesize] at ($(B)+(122:0.68)$) {$\beta_2$};
+
+  % Angle delta at D: DA is -105.71 deg, DB is -26.28 deg
+  \draw[lehrgang line] ($(D)+(-105.71:0.42)$) arc (-105.71:-26.28:0.42);
+  \node[font=\footnotesize] at ($(D)+(-66:0.65)$) {$\delta$};
+
+  % Angle gamma at C: CA is -155.02 deg, CB is -90 deg
+  \draw[lehrgang line] ($(C)+(-155.02:0.45)$) arc (-155.02:-90:0.45);
+  \node[font=\footnotesize] at ($(C)+(-122:0.68)$) {$\gamma$};
+
+  % Vertex labels
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[right=2pt, font=\footnotesize] at (C) {$C$};
+  \node[above=1pt, font=\footnotesize] at (D) {$D$};
+\end{tikzpicture}
+\end{document}

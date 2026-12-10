@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.2, 0);
+  \coordinate (C) at (1.6, 3.6);
+  \coordinate (M) at (1.6, 0);
+  % Foot of altitude from A onto BC:
+  % BC vector = (1.6, -3.6), |BC|^2 = 2.56 + 12.96 = 15.52
+  % t = ((A-C).(B-C))/|BC|^2 = ((-1.6,-3.6).(1.6,-3.6))/15.52 = (-2.56+12.96)/15.52 = 10.40/15.52 = 0.6701
+  \coordinate (H) at ($(C)!0.6701!(B)$);
+
+  % Triangle
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Dashed altitudes
+  \draw[lehrgang aux] (C) -- (M);
+  \draw[lehrgang aux] (A) -- (H);
+
+  % Right-angle mark at H (between A-H and H-C)
+  \pic[draw=black, line width=0.45pt, angle radius=3.0mm] {angle = C--H--A};
+  \fill ($ (H) + (157:1.7mm) $) circle (0.6pt);
+
+  % Apex angle gamma
+  % Left leg angle from C: atan2(-3.6, -1.6) = -113.96 deg (246.04 deg)
+  % Right leg angle from C: atan2(-3.6, 1.6) = -66.04 deg (293.96 deg)
+  \draw[lehrgang dim] ($ (C) + (246.04:0.52) $) arc (246.04:293.96:0.52);
+  \node[font=\footnotesize] at (1.6, 2.86) {$\gamma$};
+
+  % Base dimension g
+  \draw[lehrgang line] (0, -0.22) -- (0, -0.58);
+  \draw[lehrgang line] (3.2, -0.22) -- (3.2, -0.58);
+  \draw[lehrgang dim] (0, -0.40) -- (3.2, -0.40)
+    node[midway, fill=white, inner sep=2pt, font=\footnotesize] {$g$};
+
+  % Labels
+  \node[right, font=\footnotesize] at (1.63, 1.65) {$h$};
+  \node[above left, font=\footnotesize] at (1.18, 0.55) {$h_s$};
+  \node[right, font=\footnotesize] at ($ (H) + (0.04, 0.08) $) {$s$};
+\end{tikzpicture}
+\end{document}

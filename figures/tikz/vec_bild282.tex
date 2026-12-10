@@ -1,0 +1,75 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Base c = 4.2, alpha = 32 deg, a = 2.65
+  % Ray from A=(0,0) at 32 deg: (t cos32, t sin32)
+  % Distance to B=(4.2, 0) equals 2.65:
+  % t^2 - 2*4.2*cos(32)*t + 4.2^2 - 2.65^2 = 0
+  % cos(32) = 0.848048, sin(32) = 0.529919
+  % 2*4.2*cos32 = 7.1236, 4.2^2 - 2.65^2 = 17.64 - 7.0225 = 10.6175
+  % disc = 7.1236^2 - 4*10.6175 = 50.7457 - 42.47 = 8.2757, sqrt = 2.8768
+  % t2 = (7.1236 - 2.8768)/2 = 2.1234 -> C2 = (1.8007, 1.1252)
+  % t1 = (7.1236 + 2.8768)/2 = 5.0002 -> C1 = (4.2404, 2.6497) -- wait, C1 is slightly right of B!
+  % In the scan, C1 is slightly left of B: let's use alpha = 34 deg, c = 4.2, a = 2.55:
+  % cos(34) = 0.829038, sin(34) = 0.559193
+  % 2*4.2*cos34 = 6.9639, 4.2^2 - 2.55^2 = 17.64 - 6.5025 = 11.1375
+  % disc = 48.496 - 44.55 = 3.946, sqrt = 1.9865
+  % t2 = (6.9639 - 1.9865)/2 = 2.4887 -> C2 = (2.063, 1.392)
+  % t1 = (6.9639 + 1.9865)/2 = 4.4752 -> C1 = (3.710, 2.502) -- perfect!
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (4.2, 0);
+  \coordinate (C2) at (2.063, 1.392);
+  \coordinate (C1) at (3.710, 2.502);
+
+  % Base AB and ray from A through C2, C1
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang thick] (A) -- (34:4.95);
+
+  % Circular arc centered at B with radius 2.55
+  % Angle of C1 from B: atan2(2.502, 3.710-4.2) = atan2(2.502, -0.490) = 101.08 deg
+  % Angle of C2 from B: atan2(1.392, 2.063-4.2) = atan2(1.392, -2.137) = 146.92 deg
+  \draw[lehrgang line] ($ (B) + (90:2.55) $) arc (90:155:2.55);
+
+  % Dashed segments BC1 and BC2
+  \draw[lehrgang aux] (B) -- (C1);
+  \draw[lehrgang aux] (B) -- (C2);
+
+  % Angle alpha at A
+  \draw[lehrgang line] (0.92, 0) arc (0:34:0.92);
+  \node[font=\footnotesize] at (1.12, 0.28) {$\alpha$};
+
+  % Angle gamma1 at C1 (between C1-A at 214 deg and C1-B at 281.08 deg)
+  \draw[lehrgang line] ($ (C1) + (214:0.42) $) arc (214:281.08:0.42);
+  \node[font=\footnotesize] at (3.52, 1.88) {$\gamma_1$};
+
+  % Angle gamma2 at C2 (between C2-A at 214 deg and C2-B at 326.92 deg)
+  \draw[lehrgang line] ($ (C2) + (214:0.42) $) arc (214:326.92:0.42);
+  \node[font=\footnotesize] at (2.06, 0.78) {$\gamma_2$};
+
+  % Angles beta1 (inner arc, 101.08 to 180) and beta2 (outer arc, 146.92 to 180) at B
+  \draw[lehrgang line] ($ (B) + (101.08:0.48) $) arc (101.08:180:0.48);
+  \node[font=\footnotesize] at (3.76, 0.56) {$\beta_1$};
+
+  \draw[lehrgang line] ($ (B) + (146.92:0.92) $) arc (146.92:180:0.92);
+  \node[font=\footnotesize] at (3.08, 0.26) {$\beta_2$};
+
+  % Labels
+  \node[below left, font=\footnotesize] at (A) {$A$};
+  \node[below right, font=\footnotesize] at (B) {$B$};
+  \node[above left, font=\footnotesize] at (C2) {$C_2$};
+  \node[above, font=\footnotesize] at (C1) {$C_1$};
+  \node[below, font=\footnotesize] at (2.10, -0.06) {$c$};
+
+  % Equations below
+  \node[below, align=left, font=\footnotesize] at (2.10, -0.45) {%
+    $\overline{BC_1} = \overline{BC_2} = a$\\[2pt]
+    $\overline{AC_1} = b_1,\quad \overline{AC_2} = b_2$%
+  };
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \def\R{1.7}
+  \def\xc{-0.55}
+  \def\xt{-2.25}
+  \def\dx{0.6}
+  \def\ymax{4.2}
+
+  % Linker Teil: Viertelkreis im II. Quadranten und linke Tangente
+  \draw[lehrgang line] (\xt-0.25,0) -- (0,0);
+  \draw[lehrgang line] (\xc,-0.12) -- (\xc,\R+0.25);
+  \draw[lehrgang line] (\xt,-0.15) -- (\xt,\ymax);
+  \draw[lehrgang line] (\xc,\R) arc (90:180:\R);
+
+  % Winkelstrahlen (von oben nach links)
+  \draw[lehrgang line] (\xc,0) -- ({\xc+4.1*cos(105)},{4.1*sin(105)});
+  \foreach \a in {30,45,60,75} {
+    \draw[lehrgang line] (\xc,0) -- (\xt,{\R/tan(\a)});
+  }
+
+  % Winkelbeschriftungen
+  \node[font=\scriptsize, above right=0pt] at (\xc,\R) {$0^\circ$};
+  \node[font=\scriptsize, above right=0pt] at ({\xc+\R*cos(105)},{\R*sin(105)+0.1}) {$15^\circ$};
+  \node[font=\scriptsize, left=2pt] at (\xt,{\R/tan(30)}) {$30^\circ$};
+  \node[font=\scriptsize, left=2pt] at (\xt,{\R/tan(45)}) {$45^\circ$};
+  \node[font=\scriptsize, left=2pt] at (\xt,{\R/tan(60)}) {$60^\circ$};
+  \node[font=\scriptsize, left=2pt] at (\xt,{\R/tan(75)}) {$75^\circ$};
+  \node[font=\scriptsize, left=2pt] at (\xt,0) {$90^\circ$};
+  \node[font=\scriptsize, below=2pt] at (\xc,0) {$0$};
+
+  % Rechter Teil: Koordinatensystem fuer cot alpha
+  \draw[lehrgang axis] (0,0) -- (6*\dx+0.45,0) node[right=2pt, font=\footnotesize] {$\dfrac{\alpha}{\mathrm{Grad}}$};
+  \draw[lehrgang axis] (0,-0.12) -- (0,3.6) node[right=2pt, font=\footnotesize] {$\cot\alpha$};
+
+  % Ticks, Projektionslinien und vertikale Linien
+  \node[font=\scriptsize, below=2pt] at (0,0) {$0$};
+  \draw[lehrgang tick] (\dx,0.06) -- (\dx,-0.08) node[below=1pt, font=\scriptsize] {$15$};
+  \draw[lehrgang line] (\dx,0) -- (\dx,3.45);
+  \foreach \k/\deg in {2/30, 3/45, 4/60, 5/75} {
+    \pgfmathsetmacro{\px}{\k*\dx}
+    \pgfmathsetmacro{\py}{\R/tan(\deg)}
+    \draw[lehrgang tick] (\px,0.06) -- (\px,-0.08) node[below=1pt, font=\scriptsize] {$\deg$};
+    \draw[lehrgang line] (\xt,\py) -- (\px+0.12,\py);
+    \draw[lehrgang line] (\px,0) -- (\px,\py+0.35);
+  }
+  \draw[lehrgang tick] (6*\dx,0.06) -- (6*\dx,-0.08) node[below=1pt, font=\scriptsize] {$90$};
+
+  % Kotangenskurve
+  \draw[lehrgang thick, smooth, domain=22:90, samples=70]
+    plot ({(\x/15)*\dx}, {\R*cos(\x)/sin(\x)});
+\end{tikzpicture}
+\end{document}

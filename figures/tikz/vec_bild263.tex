@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\a{2.8}
+
+  % Halbes Quadrat (Dreieck) durchgezogen
+  \draw[lehrgang thick] (0,\a) -- (0,0) -- (\a,0) -- cycle;
+  % Ergaenzung zum Quadrat gestrichelt
+  \draw[dashed, line width=0.8pt] (0,\a) -- (\a,\a) -- (\a,0);
+
+  % Winkelbogen 45 Grad
+  \draw[lehrgang dim] (\a-0.65,0) arc (180:135:0.65);
+
+  % Beschriftungen
+  \node[font=\footnotesize, left=2pt] at (0,\a/2) {$a$};
+  \node[font=\footnotesize, above right=1pt] at (\a/2,\a/2) {$a\sqrt{2}$};
+  \node[font=\scriptsize] at (\a-0.95,0.28) {$45^\circ$};
+\end{tikzpicture}
+\end{document}

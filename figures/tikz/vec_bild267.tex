@@ -1,0 +1,63 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\w{2.0}
+  \def\ya{0.15}
+  \def\yp{-0.45}
+  \pgfmathsetmacro{\dy}{\ya-\yp}
+  \def\fx{2.45}
+  \pgfmathsetmacro{\fy}{\yp - \fx*\dy/\w}
+  \pgfmathsetmacro{\gy}{\yp - 2*\fx*\dy/\w}
+  \pgfmathsetmacro{\ang}{atan(\dy/\w)}
+
+  % Waende links und rechts mit Schraffur
+  \draw[lehrgang thick] (-\w,-0.32) -- (-\w,0.52);
+  \foreach \y in {-0.28,-0.16,-0.04,0.08,0.20,0.32,0.44} {
+    \draw[lehrgang line] (-\w,\y) -- (-\w-0.16,\y-0.08);
+  }
+  \draw[lehrgang thick] (\w,-0.32) -- (\w,0.52);
+  \foreach \y in {-0.28,-0.16,-0.04,0.08,0.20,0.32,0.44} {
+    \draw[lehrgang line] (\w,\y) -- (\w+0.16,\y+0.08);
+  }
+
+  % Masslinie d
+  \draw[lehrgang tick] (-\w,0.62) -- (-\w,0.96);
+  \draw[lehrgang tick] (\w,0.62) -- (\w,0.96);
+  \draw[lehrgang dim] (-\w,0.79) -- node[above=1pt, font=\footnotesize] {$d$} (\w,0.79);
+
+  % Gestrichelte Hilfslinien
+  \draw[lehrgang aux] (-\w,\ya) -- (\w,\ya);
+  \draw[lehrgang aux] (0,\ya) -- (0,\yp);
+  \draw[lehrgang aux] (-\fx,\fy) -- (\fx,\fy);
+  \draw[lehrgang aux] (-\fx,\fy) -- (0,\gy) -- (\fx,\fy);
+
+  % Seile und Kraftvektoren F
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (-\w,\ya) -- (\fx,\fy);
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (\w,\ya) -- (-\fx,\fy);
+
+  % Lampe am Aufhaengepunkt
+  \draw[lehrgang thick] (0,\yp) -- (0,\yp-0.12);
+  \draw[lehrgang thick, fill=white] (-0.14,\yp-0.22) arc (180:0:0.14 and 0.1) -- cycle;
+  \draw[lehrgang thick] (-0.07,\yp-0.22) arc (180:360:0.07 and 0.08);
+
+  % Gewichtskraft G
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (0,\yp-0.30) -- (0,\gy);
+
+  % Winkelboegen gamma
+  \draw[lehrgang line] (-\w+0.85,\ya) arc (0:-\ang:0.85);
+  \draw[lehrgang line] (-\fx+0.95,\fy) arc (0:\ang:0.95);
+
+  % Beschriftungen
+  \node[font=\footnotesize] at (-\w+1.05,\ya-0.16) {$\gamma$};
+  \node[font=\footnotesize] at (-\fx+1.15,\fy+0.16) {$\gamma$};
+  \node[font=\footnotesize, above left=0pt] at (-\fx+0.15,\fy+0.2) {$F$};
+  \node[font=\footnotesize, above right=0pt] at (\fx-0.15,\fy+0.2) {$F$};
+  \node[font=\footnotesize, right=2pt] at (0,\gy+0.28) {$G$};
+\end{tikzpicture}
+\end{document}

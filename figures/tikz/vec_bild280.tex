@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.6, 0);
+  \coordinate (C) at (2.42, 1.98);
+
+  % Base AB
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Rays from A through C and from B through C with arrowheads
+  \draw[lehrgang ray, line width=1.0pt] (A) -- ($(A)!1.28!(C)$);
+  \draw[lehrgang ray, line width=1.0pt] (B) -- ($(B)!1.28!(C)$);
+
+  % Angles:
+  % A->C: atan2(1.98, 2.42) = 39.29 deg
+  % B->C: atan2(1.98, -1.18) = 120.79 deg
+  \draw[lehrgang line] (0.68, 0) arc (0:39.29:0.68);
+  \node[font=\footnotesize] at (0.86, 0.24) {$\alpha$};
+
+  \draw[lehrgang line] ($ (B) + (120.79:0.55) $) arc (120.79:180:0.55);
+  \node[font=\footnotesize] at (2.88, 0.24) {$\beta$};
+
+  % Angle gamma at C (from 219.29 to 300.79)
+  \draw[lehrgang line] ($ (C) + (219.29:0.42) $) arc (219.29:300.79:0.42);
+  \node[font=\footnotesize] at (2.34, 1.38) {$\gamma$};
+
+  % Labels
+  \node[below left, font=\footnotesize] at (A) {$A$};
+  \node[below right, font=\footnotesize] at (B) {$B$};
+  \node[right, font=\footnotesize] at ($ (C) + (0.18, 0.02) $) {$C$};
+  \node[above left, font=\footnotesize] at (1.18, 1.02) {$b$};
+  \node[above right, font=\footnotesize] at (3.02, 1.02) {$a$};
+  \node[below, font=\footnotesize] at (1.80, -0.05) {$c$};
+\end{tikzpicture}
+\end{document}

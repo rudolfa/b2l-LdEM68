@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.7}
+  \def\ang{38}
+
+  \coordinate (M) at (0,0);
+  \coordinate (B) at (\R,0);
+  \coordinate (F) at (0,\R);
+  \coordinate (C) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (A) at ({\R*cos(\ang)},0);
+  \coordinate (D) at (\R,{\R*tan(\ang)});
+  \coordinate (E) at ({\R/tan(\ang)},\R);
+
+  % Achsen
+  \draw[lehrgang line] (-0.35,0) -- (3.55,0);
+  \draw[lehrgang line] (0,-0.35) -- (0,3.15);
+
+  % Viertelkreis
+  \draw[lehrgang line] (-6:\R) arc (-6:104:\R);
+
+  % Tangenten in F und B, Lot CA, Strahl ME
+  \draw[lehrgang thick] (F) -- (E);
+  \draw[lehrgang thick] (B) -- (D);
+  \draw[lehrgang thick] (A) -- (C);
+  \draw[lehrgang thick] (M) -- ($(E)+(\ang:0.45)$);
+
+  % Beschriftungen
+  \node[font=\footnotesize, below right=1pt] at (M) {$M$};
+  \node[font=\footnotesize, below=2pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, above left=-3pt and 3pt] at (C) {$C$};
+  \node[font=\footnotesize, above left=0pt] at (D) {$D$};
+  \node[font=\footnotesize, above left=0pt] at (E) {$E$};
+  \node[font=\footnotesize, above right=0pt] at (F) {$F$};
+
+  \node[font=\footnotesize] at (17:0.65) {$\alpha$};
+  \node[font=\footnotesize] at ($(E)+(198:0.65)$) {$\alpha$};
+\end{tikzpicture}
+\end{document}

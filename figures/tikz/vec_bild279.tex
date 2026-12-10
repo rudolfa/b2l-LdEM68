@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (D) at (0, 0);
+  \coordinate (A) at (1.55, 0);
+  \coordinate (B) at (3.95, 0);
+  \coordinate (C) at (0, 2.15);
+
+  % Triangle ABC
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Dashed altitude CD and extension DA
+  \draw[lehrgang aux] (C) -- (D) -- (A);
+
+  % Right-angle mark at D
+  \pic[draw=black, line width=0.5pt, angle radius=3.5mm] {angle = A--D--C};
+  \fill ($ (D) + (45:1.9mm) $) circle (0.65pt);
+
+  % Angle AC from A: atan2(2.15, -1.55) = 125.79 deg
+  % Exterior angle phi at A (between DA and AC: 125.79 to 180)
+  \draw[lehrgang line] ($ (A) + (125.79:0.55) $) arc (125.79:180:0.55);
+  \node[font=\footnotesize] at (0.85, 0.22) {$\varphi$};
+
+  % Interior obtuse angle alpha at A (0 to 125.79)
+  \draw[lehrgang line] ($ (A) + (0:0.42) $) arc (0:125.79:0.42);
+  \node[font=\footnotesize] at (1.75, 0.56) {$\alpha$};
+
+  % Angle beta at B (atan2(2.15, -3.95) = 151.44 deg)
+  \draw[lehrgang line] ($ (B) + (151.44:0.80) $) arc (151.44:180:0.80);
+  \node[font=\footnotesize] at (2.96, 0.22) {$\beta$};
+
+  % Vertex labels
+  \node[below, font=\footnotesize] at (D) {$D$};
+  \node[below, font=\footnotesize] at (A) {$A$};
+  \node[right, font=\footnotesize] at (B) {$B$};
+  \node[above, font=\footnotesize] at (C) {$C$};
+
+  % Side and altitude labels
+  \node[left, font=\footnotesize] at (0, 1.15) {$h_c$};
+  \node[left, font=\footnotesize] at (0.72, 1.05) {$b$};
+  \node[above right, font=\footnotesize] at (2.05, 1.08) {$a$};
+  \node[below, font=\footnotesize] at (2.80, -0.04) {$c$};
+\end{tikzpicture}
+\end{document}

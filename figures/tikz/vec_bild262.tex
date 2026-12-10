@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\W{3.6}
+  \def\H{2.1}
+  \def\al{22}
+  \pgfmathsetmacro{\xa}{(\al/90)*\W}
+  \pgfmathsetmacro{\xb}{((90-\al)/90)*\W}
+  \pgfmathsetmacro{\ya}{\H*sin(\al)}
+
+  % Achsen
+  \draw[lehrgang axis] (-0.2,0) -- (\W+0.55,0) node[right=2pt, font=\footnotesize] {$\dfrac{\alpha}{\mathrm{Grad}}$};
+  \draw[lehrgang axis] (0,-0.2) -- (0,\H+0.45) node[left=2pt, font=\footnotesize] {$y$};
+
+  % Begrenzung bei 90 Grad
+  \draw[lehrgang line] (\W,0) -- (\W,\H);
+
+  % Kurven y = sin alpha und y = cos alpha
+  \draw[lehrgang thick, smooth, domain=0:90, samples=60]
+    plot ({(\x/90)*\W}, {\H*sin(\x)});
+  \draw[lehrgang thick, smooth, domain=0:90, samples=60]
+    plot ({(\x/90)*\W}, {\H*cos(\x)});
+
+  % Hilfslinien fuer alpha und 90 - alpha
+  \draw[lehrgang line] (\xa,0) -- (\xa,\ya);
+  \draw[lehrgang line] (\xb,0) -- (\xb,\ya);
+  \draw[lehrgang aux] (\xa,\ya) -- (\xb,\ya);
+
+  % Beschriftungen
+  \node[font=\scriptsize, below right=1pt] at (0,0) {$0$};
+  \node[font=\scriptsize, below=2pt] at (\xa,0) {$\alpha$};
+  \node[font=\scriptsize, below=2pt] at (\xb,0) {$90-\alpha$};
+  \node[font=\scriptsize, below=2pt] at (\W,0) {$90$};
+
+  \node[font=\scriptsize, rotate=-20] at (1.0,2.12) {$y = \cos\alpha$};
+  \node[font=\scriptsize, rotate=20] at (2.55,2.12) {$y = \sin\alpha$};
+\end{tikzpicture}
+\end{document}

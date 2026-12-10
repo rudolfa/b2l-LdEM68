@@ -1,0 +1,84 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Pulley parameters: R=1.45, r=0.72, d=3.8
+  % sin(phi) = (R - r)/d = 0.73/3.8 = 0.1921 -> phi = 11.08 deg
+  \def\R{1.45}
+  \def\r{0.72}
+  \def\d{3.8}
+  \def\ang{11.08}
+
+  \coordinate (O1) at (0, 0);
+  \coordinate (O2) at (\d, 0);
+
+  % Tangency points
+  \coordinate (T1u) at ({90-\ang}:\R);
+  \coordinate (T2u) at ($ (O2) + ({90-\ang}:\r) $);
+  \coordinate (T1d) at ({-90+\ang}:\R);
+  \coordinate (T2d) at ($ (O2) + ({-90+\ang}:\r) $);
+
+  % Parallel belt projection points on left radii
+  \coordinate (P1u) at ({90-\ang}:{\R-\r});
+  \coordinate (P1d) at ({-90+\ang}:{\R-\r});
+
+  % Circles
+  \draw[lehrgang line] (O1) circle (\R);
+  \draw[lehrgang line] (O2) circle (\r);
+
+  % Belt tangents
+  \draw[lehrgang thick] (T1u) -- (T2u);
+  \draw[lehrgang thick] (T1d) -- (T2d);
+
+  % Centerline
+  \draw[lehrgang aux] (O1) -- (O2);
+
+  % Vertical reference lines
+  \draw[lehrgang line] (0, -\R) -- (0, 2.35);
+  \draw[lehrgang line] (\d, -\r) -- (\d, 2.35);
+
+  % Radii with arrows
+  \draw[-{Stealth[length=2.4mm, width=1.2mm]}, lehrgang line] (O1) -- (T1u);
+  \draw[-{Stealth[length=2.2mm, width=1.1mm]}, lehrgang line] (O2) -- (T2u);
+
+  % Lower dashed radii
+  \draw[lehrgang aux] (O1) -- (T1d);
+  \draw[lehrgang aux] (O2) -- (T2d);
+
+  % Extended upper radii for angle phi markers
+  \draw[lehrgang line] (T1u) -- ({90-\ang}:{\R+0.42});
+  \draw[lehrgang line] (T2u) -- ($ (O2) + ({90-\ang}:{\r+0.55}) $);
+
+  % Parallel lines from O2 to P1u and P1d
+  \draw[lehrgang line] (O2) -- (P1u);
+  \draw[lehrgang line] (O2) -- (P1d);
+
+  % Distance d dimension line
+  \draw[lehrgang dim] (0, 2.15) -- (\d, 2.15)
+    node[midway, fill=white, inner sep=2pt, font=\footnotesize] {$d$};
+
+  % Angle phi at O2 (between centerline and O2-P1u)
+  \draw[lehrgang line] ($ (O2) + (180:1.65) $) arc (180:{180-\ang}:1.65);
+  \node[font=\footnotesize] at (1.95, 0.16) {$\varphi$};
+
+  % Angle phi at top of left circle (inward arrows)
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (-0.38, 1.68) -- (0, 1.68);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (0.68, 1.62) -- (0.33, 1.68);
+  \node[font=\footnotesize] at (0.17, 1.78) {$\varphi$};
+
+  % Angle phi at top of right circle (inward arrows)
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (\d-0.36, 1.08) -- (\d, 1.08);
+  \draw[-{Stealth[length=1.6mm, width=0.9mm]}, line width=0.45pt] (\d+0.56, 1.01) -- (\d+0.21, 1.08);
+  \node[font=\footnotesize] at (\d+0.18, 1.32) {$\varphi$};
+
+  % Labels R, r, l
+  \node[left, font=\footnotesize] at (0.04, 0.65) {$R$};
+  \node[right, font=\footnotesize] at (\d+0.06, 0.25) {$r$};
+  \node[above, font=\footnotesize] at (1.92, 0.36) {$l$};
+\end{tikzpicture}
+\end{document}

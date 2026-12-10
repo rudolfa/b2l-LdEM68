@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\W{4.5}
+  \def\H{1.42}
+  \pgfmathsetmacro{\ang}{atan(\H/\W)}
+  \def\Glen{2.45}
+
+  % Schiefe Ebene
+  \draw[lehrgang thick] (0,0) -- (\W,0) -- (\W,\H) -- cycle;
+
+  % Schraffierter Koerper auf der schiefen Ebene
+  \begin{scope}[shift={(2.05,{2.05*tan(\ang)})}, rotate=\ang]
+    \draw[lehrgang thick, lehrgang hatch] (0,0) rectangle (0.95,0.48);
+    \coordinate (M) at (0.475,0.24);
+  \end{scope}
+
+  % Kraefteparallelogramm: G, F_H, F_N
+  \coordinate (Gtip) at ($(M)+(0,-\Glen)$);
+  \coordinate (FHtip) at ($(M)+({-\Glen*sin(\ang)*cos(\ang)},{-\Glen*sin(\ang)*sin(\ang)})$);
+  \coordinate (FNtip) at ($(M)+({\Glen*cos(\ang)*sin(\ang)},{-\Glen*cos(\ang)*cos(\ang)})$);
+
+  \draw[lehrgang aux] (FHtip) -- (Gtip) -- (FNtip);
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (M) -- (Gtip);
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (M) -- (FHtip);
+  \draw[lehrgang thick, -{Stealth[length=2.8mm, width=1.6mm]}] (M) -- (FNtip);
+
+  % Winkelboegen alpha
+  \draw[lehrgang line] (0.85,0) arc (0:\ang:0.85);
+  \draw[lehrgang line] ($(M)+(0,-0.85)$) arc (-90:{-90+\ang}:0.85);
+
+  % Beschriftungen
+  \node[font=\footnotesize] at (1.12,0.18) {$\alpha$};
+  \node[font=\footnotesize] at ($(M)+(0.16,-1.05)$) {$\alpha$};
+  \node[font=\footnotesize, above left=0pt] at (FHtip) {$F_H$};
+  \node[font=\footnotesize, left=2pt] at (Gtip) {$G$};
+  \node[font=\footnotesize, right=2pt] at (FNtip) {$F_N$};
+\end{tikzpicture}
+\end{document}

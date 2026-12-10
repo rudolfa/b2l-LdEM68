@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (P)  at (0,0);
+  \coordinate (Ap) at (1.55,1.85);
+  \coordinate (A)  at (1.55,2.55);
+  \coordinate (Bp) at (4.15,1.85);
+  \coordinate (B)  at (4.15,2.95);
+
+  % Ground triangle and vertical poles
+  \draw[lehrgang thick] (P) -- (Ap) -- (Bp) -- cycle;
+  \draw[lehrgang thick] (Ap) -- (A);
+  \draw[lehrgang thick] (Bp) -- node[right=2pt, font=\footnotesize] {$x$} (B);
+
+  % Elevated sightlines
+  \draw[lehrgang line] (P) -- (A);
+  \draw[lehrgang line] (P) -- (B);
+
+  % Angles at P:
+  % PA: atan(2.55/1.55) = 58.71 deg
+  % PAp: atan(1.85/1.55) = 50.04 deg
+  % PB: atan(2.95/4.15) = 35.41 deg
+  % PBp: atan(1.85/4.15) = 24.03 deg
+  \draw[lehrgang line] (50.04:0.85) arc (50.04:58.71:0.85);
+  \node[font=\footnotesize] at (58:1.10) {$\alpha$};
+
+  \draw[lehrgang line] (24.03:0.65) arc (24.03:50.04:0.65);
+  \node[font=\footnotesize] at (18:0.75) {$\gamma$};
+
+  \draw[lehrgang line] (24.03:1.05) arc (24.03:35.41:1.05);
+  \node[font=\footnotesize] at (22:1.25) {$\beta$};
+
+  % Angle delta at Bp: BpAp is 180 deg, BpP is 204.03 deg
+  \draw[lehrgang line] ($(Bp)+(180:0.85)$) arc (180:204.03:0.85);
+  \node[font=\footnotesize] at ($(Bp)+(192:1.12)$) {$\delta$};
+
+  % Vertex labels
+  \node[below left=1pt, font=\footnotesize] at (P) {$P$};
+  \node[above=1pt, font=\footnotesize] at (A) {$A$};
+  \node[left=1pt, font=\footnotesize] at (Ap) {$A'$};
+  \node[right=2pt, font=\footnotesize] at (B) {$B$};
+  \node[right=2pt, font=\footnotesize] at (Bp) {$B'$};
+\end{tikzpicture}
+\end{document}

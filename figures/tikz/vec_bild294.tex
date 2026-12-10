@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (P1) at (-122:1.85);
+  \coordinate (P2) at (-90:2.55);
+  \coordinate (P3) at (-32:2.75);
+
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (P1);
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (P2);
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (P3);
+
+  % Angles delta and epsilon
+  \draw[lehrgang line] (-122:0.65) arc (-122:-90:0.65);
+  \node[font=\footnotesize] at (-106:0.90) {$\delta$};
+
+  \draw[lehrgang line] (-90:0.55) arc (-90:-32:0.55);
+  \node[font=\footnotesize] at (-60:0.80) {$\varepsilon$};
+
+  % Labels
+  \node[below=1pt, font=\footnotesize] at (P1) {$F_1$};
+  \node[right=2pt, font=\footnotesize] at ($(P2)+(0,0.12)$) {$F_2$};
+  \node[below=1pt, font=\footnotesize] at (P3) {$F_3$};
+\end{tikzpicture}
+\end{document}

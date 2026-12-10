@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.65}
+  \def\r{1.05}
+
+  % Outer circle with gaps at 90 (beta), 210 (gamma), -30 (alpha)
+  \draw[lehrgang thick] (102:\R) arc (102:198:\R);
+  \draw[lehrgang thick] (222:\R) arc (222:318:\R);
+  \draw[lehrgang thick] (342:\R) arc (342:438:\R);
+
+  % Inner circle with gaps at 150 (a), 270 (b), 30 (c)
+  \draw[lehrgang thick] (44:\r) arc (44:136:\r);
+  \draw[lehrgang thick] (164:\r) arc (164:256:\r);
+  \draw[lehrgang thick] (284:\r) arc (284:376:\r);
+
+  % Outer labels
+  \node[font=\footnotesize] at (90:\R) {$\beta$};
+  \node[font=\footnotesize] at (210:\R) {$\gamma$};
+  \node[font=\footnotesize] at (-30:\R) {$\alpha$};
+
+  % Inner labels
+  \node[font=\footnotesize] at (150:\r) {$a$};
+  \node[font=\footnotesize] at (270:\r) {$b$};
+  \node[font=\footnotesize] at (30:\r) {$c$};
+
+  % Counter-clockwise curved arrow inside bottom
+  \draw[-{Stealth[length=2.4mm, width=1.2mm]}, line width=0.65pt]
+    (240:0.72) arc (240:300:0.72);
+\end{tikzpicture}
+\end{document}

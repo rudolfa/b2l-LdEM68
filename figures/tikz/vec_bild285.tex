@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (H) at (0,0);
+  \coordinate (C) at (1.3,0);
+  \coordinate (A) at (3.7,0);
+  \coordinate (B) at (0,2.2);
+
+  \draw[lehrgang thick] (C) -- (A) -- (B) -- cycle;
+  \draw[lehrgang aux] (B) -- (H) -- (C);
+
+  % Exterior angle phi and obtuse angle gamma
+  \draw[lehrgang line] ($(C)+(-0.55,0)$) arc (180:120.58:0.55);
+  \node[font=\footnotesize] at ($(C)+(-0.72,0.28)$) {$\varphi$};
+
+  \draw[lehrgang line] ($(C)+(0.42,0)$) arc (0:120.58:0.42);
+  \node[font=\footnotesize] at ($(C)+(0.52,0.34)$) {$\gamma$};
+
+  % Labels
+  \node[below=2pt, font=\footnotesize] at (C) {$C$};
+  \node[below right=1pt, font=\footnotesize] at (A) {$A$};
+  \node[above=1pt, font=\footnotesize] at (B) {$B$};
+  \node[below=2pt, font=\footnotesize] at ($(C)!0.5!(A)$) {$b$};
+  \node[left=2pt, font=\footnotesize] at ($(C)!0.45!(B)$) {$a$};
+  \node[left=2pt, font=\footnotesize] at ($(H)!0.48!(B)$) {$h_b$};
+\end{tikzpicture}
+\end{document}

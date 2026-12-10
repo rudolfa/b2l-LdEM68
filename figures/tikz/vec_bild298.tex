@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.4,0);
+  \coordinate (C) at (2.6,1.85);
+  \coordinate (P) at (2.6,2.85);
+
+  % Edges
+  \draw[lehrgang thick] (A) -- node[below=2pt, font=\footnotesize] {$l$} (B);
+  \draw[lehrgang thick] (A) -- node[below right=1pt, font=\footnotesize] {$x$} (C);
+  \draw[lehrgang thick] (B) -- node[below left=1pt, font=\footnotesize] {$y$} (C);
+  \draw[lehrgang thick] (C) -- node[left=2pt, font=\footnotesize] {$h$} (P);
+  \draw[lehrgang thick] (A) -- (P) -- (B);
+
+  % Angles at A: AC is atan(1.85/2.6) = 35.43 deg, AP is atan(2.85/2.6) = 47.63 deg
+  \draw[lehrgang line] (0.55,0) arc (0:35.43:0.55);
+  \node[font=\footnotesize] at (0.76,0.20) {$\gamma$};
+
+  \draw[lehrgang line] (35.43:1.05) arc (35.43:47.63:1.05);
+  \node[font=\footnotesize] at (41.5:1.28) {$\alpha$};
+
+  % Angles at B: BC is 180 - atan(1.85/1.8) = 134.22 deg, BP is 180 - atan(2.85/1.8) = 122.28 deg
+  \draw[lehrgang line] ($(B)+(134.22:0.55)$) arc (134.22:180:0.55);
+  \node[font=\footnotesize] at ($(B)+(157:0.78)$) {$\delta$};
+
+  \draw[lehrgang line] ($(B)+(122.28:1.05)$) arc (122.28:134.22:1.05);
+  \node[font=\footnotesize] at ($(B)+(128:1.28)$) {$\beta$};
+
+  % Vertex labels
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (B) {$B$};
+  \node[below=2pt, font=\footnotesize] at (C) {$C$};
+  \node[above=1pt, font=\footnotesize] at (P) {$P$};
+\end{tikzpicture}
+\end{document}

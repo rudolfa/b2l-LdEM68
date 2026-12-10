@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\ang{32}
+  \def\ra{2.7}
+  \def\rb{3.8}
+  \def\rc{4.9}
+
+  % Schenkel des Winkels alpha
+  \draw[lehrgang thick] (0,0) -- (5.3,0);
+  \draw[lehrgang thick] (0,0) -- (\ang:5.4);
+
+  % Kreisboegen b1, b2, b3
+  \draw[lehrgang line] (\ra,0) arc (0:\ang:\ra);
+  \draw[lehrgang line] (\rb,0) arc (0:\ang:\rb);
+  \draw[lehrgang line] (\rc,0) arc (0:\ang:\rc);
+
+  % Winkel- und Bogenbeschriftungen
+  \node[font=\footnotesize] at (13:0.85) {$\alpha$};
+  \node[font=\footnotesize, right=1pt] at (14:\ra) {$b_1$};
+  \node[font=\footnotesize, right=1pt] at (14:\rb) {$b_2$};
+  \node[font=\footnotesize, right=1pt] at (14:\rc) {$b_3$};
+
+  % Masshilfslinien und Masspfeile fuer r1, r2, r3
+  \draw[lehrgang tick] (0,-0.18) -- (0,-1.48);
+  \draw[lehrgang tick] (\ra,-0.18) -- (\ra,-0.68);
+  \draw[lehrgang tick] (\rb,-0.18) -- (\rb,-1.08);
+  \draw[lehrgang tick] (\rc,-0.18) -- (\rc,-1.48);
+
+  \draw[lehrgang dim] (0,-0.48) -- node[above=-1pt, font=\footnotesize] {$r_1$} (\ra,-0.48);
+  \draw[lehrgang dim] (0,-0.88) -- node[above=-1pt, font=\footnotesize] {$r_2$} (\rb,-0.88);
+  \draw[lehrgang dim] (0,-1.28) -- node[above=-1pt, font=\footnotesize] {$r_3$} (\rc,-1.28);
+
+  % Formelzeile
+  \node[font=\footnotesize] at (2.45,-2.05)
+    {$\dfrac{b_1}{r_1} = \dfrac{b_2}{r_2} = \dfrac{b_3}{r_3} = \overset{\frown}{\alpha} = \operatorname{arc}\alpha$};
+\end{tikzpicture}
+\end{document}

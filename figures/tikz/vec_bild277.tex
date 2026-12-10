@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=0.032, yscale=0.95]
+  % Axes
+  \draw[lehrgang axis] (-12, 0) -- (212, 0)
+    node[right, font=\footnotesize] {$\dfrac{\alpha}{\text{Grad}}$};
+  \draw[lehrgang axis] (0, -2.55) -- (0, 2.95)
+    node[below right, font=\footnotesize] {$\cot\alpha$};
+
+  % Y-axis ticks +1, -1
+  \draw[lehrgang tick] (-3, 1) -- (0, 1) node[left, font=\footnotesize] {$+1$};
+  \draw[lehrgang tick] (-3, -1) -- (0, -1) node[left, font=\footnotesize] {$-1$};
+  \node[below left, font=\footnotesize] at (-1, -0.06) {$0$};
+
+  % Positive ordinate lines (15..75)
+  \draw[line width=0.5pt] (15, 0) -- (15, 2.35);
+  \draw[lehrgang tick] (15, 0) -- (15, -0.07)
+    node[below, font=\scriptsize] {$15$};
+  \foreach \ang in {30,45,60,75} {
+    \draw[line width=0.5pt] (\ang, 0) -- (\ang, {cot(\ang)});
+    \draw[lehrgang tick] (\ang, 0) -- (\ang, -0.07)
+      node[below, font=\scriptsize] {$\ang$};
+  }
+  \draw[lehrgang tick] (90, 0) -- (90, -0.07)
+    node[below, font=\scriptsize] {$90$};
+
+  % 105 tick labeled above axis to avoid curve collision
+  \draw[lehrgang tick] (105, 0) -- (105, -0.07);
+  \node[above, font=\scriptsize] at (105, 0.04) {$105$};
+
+  % Negative ordinate lines (120..180)
+  \foreach \ang in {120,135,150,165,180} {
+    \draw[lehrgang tick] (\ang, 0) -- (\ang, -0.07)
+      node[below, font=\scriptsize] {$\ang$};
+  }
+  \foreach \ang in {120,135,150} {
+    \draw[line width=0.5pt] (\ang, -0.40) -- (\ang, {cot(\ang)});
+  }
+  \draw[line width=0.5pt] (165, -0.40) -- (165, -2.35);
+  \draw[line width=0.5pt] (180, -0.40) -- (180, -2.35);
+
+  % Cotangent curve clipped to [-2.35, 2.35]
+  \draw[lehrgang thick, smooth, domain=23.05:156.95, samples=90]
+    plot (\x, {cot(\x)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (1.85, 0);
+  \coordinate (F) at (4.35, 0);
+  \coordinate (S) at (4.35, 2.65);
+
+  % Ground line
+  \draw[lehrgang thick] (-0.15, 0) -- (5.0, 0);
+
+  % Tower outline
+  \draw[lehrgang thick] (4.02, 0) -- (4.02, 2.0) -- (S) -- (4.68, 2.0) -- (4.68, 0);
+  \draw[lehrgang aux] (4.02, 2.0) -- (4.68, 2.0);
+  \draw[lehrgang aux] (S) -- (F);
+
+  % Sight lines
+  \draw[lehrgang line] (A) -- (S);
+  \draw[lehrgang line] (B) -- (S);
+
+  % Angle alpha at A (atan2(2.65, 4.35) = 31.35 deg)
+  \draw[lehrgang dim] (0.68, 0) arc (0:31.35:0.68);
+  \node[font=\footnotesize] at (0.88, 0.22) {$\alpha$};
+
+  % Angle beta at B (atan2(2.65, 2.50) = 46.67 deg)
+  \draw[lehrgang dim] (1.85+0.58, 0) arc (0:46.67:0.58);
+  \node[font=\footnotesize] at (2.66, 0.28) {$\beta$};
+
+  % Labels
+  \node[below, font=\footnotesize] at (A) {$A$};
+  \node[below, font=\footnotesize] at (B) {$B$};
+  \node[below, font=\footnotesize] at (F) {$F$};
+  \node[right, font=\footnotesize] at (4.37, 1.15) {$h$};
+\end{tikzpicture}
+\end{document}

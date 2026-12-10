@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.8,0);
+  \coordinate (C) at (1.5,2.4);
+  \coordinate (D) at (1.5,0);
+
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang aux] (C) -- (D);
+
+  % Angle alpha
+  \draw[lehrgang line] (0.6,0) arc (0:58:0.6);
+  \node[font=\footnotesize] at (0.78,0.32) {$\alpha$};
+
+  % Extension and dimension lines
+  \draw[lehrgang line] (A) -- (0,-0.85);
+  \draw[lehrgang line] (D) -- (1.5,-0.52);
+  \draw[lehrgang line] (B) -- (3.8,-0.85);
+
+  \draw[lehrgang dim] (0,-0.40) -- node[above=0.5pt, font=\footnotesize] {$q$} (1.5,-0.40);
+  \draw[lehrgang dim] (0,-0.75) -- node[above=0.5pt, font=\footnotesize] {$c$} (3.8,-0.75);
+
+  % Labels
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (B) {$B$};
+  \node[above=1pt, font=\footnotesize] at (C) {$C$};
+  \node[below right=0.5pt, font=\footnotesize] at (D) {$D$};
+  \node[left=2pt, font=\footnotesize] at ($(A)!0.5!(C)$) {$b$};
+  \node[above right=1pt, font=\footnotesize] at ($(B)!0.5!(C)$) {$a$};
+  \node[right=2pt, font=\footnotesize] at ($(D)!0.42!(C)$) {$h_c$};
+\end{tikzpicture}
+\end{document}

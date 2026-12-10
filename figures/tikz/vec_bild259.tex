@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \def\R{2.4}
+  \def\xc{-0.65}
+  \def\dx{0.65}
+
+  % Linker Teil: Viertelkreis im II. Quadranten
+  \draw[lehrgang line] (\xc-\R-0.25,0) -- (0,0);
+  \draw[lehrgang line] (\xc,-0.25) -- (\xc,\R+0.35);
+  \draw[lehrgang line] (\xc,\R) arc (90:185:\R);
+
+  % Winkelstrahlen (0..90 Grad von oben nach links)
+  \foreach \a in {15,30,45,60,75} {
+    \draw[lehrgang line] (\xc,0) -- ({\xc+(\R+0.12)*cos(90+\a)},{(\R+0.12)*sin(90+\a)});
+  }
+  \node[font=\scriptsize, above left=0pt] at (\xc,\R+0.02) {$0^\circ$};
+  \node[font=\scriptsize, above=2pt] at ({\xc+\R*cos(105)},{\R*sin(105)}) {$15^\circ$};
+  \node[font=\scriptsize, above left=0pt] at ({\xc+\R*cos(120)},{\R*sin(120)}) {$30^\circ$};
+  \node[font=\scriptsize, above left=0pt] at ({\xc+\R*cos(135)},{\R*sin(135)}) {$45^\circ$};
+  \node[font=\scriptsize, left=2pt] at ({\xc+\R*cos(150)},{\R*sin(150)+0.06}) {$60^\circ$};
+  \node[font=\scriptsize, left=2pt] at ({\xc+\R*cos(165)},{\R*sin(165)+0.04}) {$75^\circ$};
+  \node[font=\scriptsize, left=3pt] at (\xc-\R,0) {$90^\circ$};
+
+  % Rechter Teil: Koordinatensystem fuer cos alpha
+  \draw[lehrgang axis] (0,0) -- (6*\dx+0.45,0) node[right=2pt, font=\footnotesize] {$\dfrac{\alpha}{\mathrm{Grad}}$};
+  \draw[lehrgang axis] (0,-0.15) -- (0,\R+0.5) node[right=2pt, font=\footnotesize] {$\cos\alpha$};
+
+  % Projektionslinien, Ticks und vertikale Linien
+  \node[font=\scriptsize, below=2pt] at (0.08,0) {$0$};
+  \draw[lehrgang line] (\xc,\R) -- (0,\R);
+  \foreach \k/\deg in {1/15, 2/30, 3/45, 4/60, 5/75} {
+    \pgfmathsetmacro{\px}{\k*\dx}
+    \pgfmathsetmacro{\py}{\R*cos(\deg)}
+    \draw[lehrgang tick] (\px,0.06) -- (\px,-0.08) node[below=1pt, font=\scriptsize] {$\deg$};
+    \draw[lehrgang line] ({\xc-\R*sin(\deg)},\py) -- (\px+0.12,\py);
+    \draw[lehrgang line] (\px,0) -- (\px,\py+0.12);
+  }
+  \draw[lehrgang tick] (6*\dx,0.06) -- (6*\dx,-0.08) node[below=1pt, font=\scriptsize] {$90$};
+
+  % Kosinuskurve
+  \draw[lehrgang thick, smooth, domain=0:90, samples=60]
+    plot ({(\x/15)*\dx}, {\R*cos(\x)});
+\end{tikzpicture}
+\end{document}

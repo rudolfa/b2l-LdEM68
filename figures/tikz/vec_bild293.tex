@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (3.2,0);
+  \coordinate (P1) at (3.2,1.55);
+  \coordinate (P2) at (3.2,2.25);
+
+  % Base and vertical wall
+  \draw[lehrgang thick] (O) -- (B) -- (3.2,2.75);
+
+  % Sightlines
+  \draw[lehrgang line] (O) -- (P1);
+  \draw[lehrgang line] (O) -- (P2);
+
+  % Angles beta (lower) and alpha (upper)
+  % P1 angle = atan(1.55/3.2) = 25.84 deg; P2 angle = atan(2.25/3.2) = 35.11 deg
+  \draw[lehrgang line] (0.65,0) arc (0:25.84:0.65);
+  \node[font=\footnotesize] at (0.82,0.16) {$\beta$};
+
+  \draw[lehrgang line] (1.15,0) arc (0:35.11:1.15);
+  \node[font=\footnotesize] at (1.36,0.34) {$\alpha$};
+
+  % Dimension e below
+  \draw[lehrgang line] (0,-0.12) -- (0,-0.45);
+  \draw[lehrgang line] (3.2,-0.12) -- (3.2,-0.45);
+  \draw[lehrgang dim] (0,-0.30) -- node[fill=white, inner sep=2pt, font=\footnotesize] {$e$} (3.2,-0.30);
+
+  % Dimensions h and x on right
+  \draw[lehrgang line] (3.2,0) -- (3.72,0);
+  \draw[lehrgang line] (3.2,1.55) -- (4.12,1.55);
+  \draw[lehrgang line] (3.2,2.25) -- (4.12,2.25);
+
+  \draw[lehrgang dim] (3.55,0) -- node[right=1pt, font=\footnotesize] {$h$} (3.55,2.25);
+  \draw[lehrgang dim] (3.95,1.55) -- node[right=1pt, font=\footnotesize] {$x$} (3.95,2.25);
+\end{tikzpicture}
+\end{document}

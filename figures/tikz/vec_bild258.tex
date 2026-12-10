@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \def\R{2.4}
+  \def\xc{-2.7}
+  \def\dx{0.65}
+
+  % Linker Teil: Einheitskreis-Viertel
+  \draw[lehrgang line] (\xc-0.4,0) -- (0,0);
+  \draw[lehrgang line] (\xc,-0.15) -- (\xc,\R+0.25);
+  \draw[lehrgang line] (\xc+\R,0) arc (0:90:\R);
+
+  % Masspfeil 1 links
+  \draw[lehrgang tick] (\xc-0.65,0) -- (\xc-0.15,0);
+  \draw[lehrgang tick] (\xc-0.65,\R) -- (\xc-0.15,\R);
+  \draw[lehrgang dim] (\xc-0.45,0) -- node[left=1pt, font=\footnotesize] {$1$} (\xc-0.45,\R);
+
+  % Winkelstrahlen 15..75 Grad
+  \foreach \a in {15,30,45,60,75} {
+    \draw[lehrgang line] (\xc,0) -- ({\xc+(\R+0.12)*cos(\a)},{(\R+0.12)*sin(\a)});
+  }
+  \node[font=\scriptsize] at ({\xc+\R+0.12},0.16) {$0^\circ$};
+  \node[font=\scriptsize, right=1pt] at ({\xc+\R*cos(15)},{\R*sin(15)+0.15}) {$15^\circ$};
+  \node[font=\scriptsize, above right=0pt] at ({\xc+\R*cos(30)},{\R*sin(30)}) {$30^\circ$};
+  \node[font=\scriptsize, above right=0pt] at ({\xc+\R*cos(45)},{\R*sin(45)}) {$45^\circ$};
+  \node[font=\scriptsize, right=2pt] at ({\xc+\R*cos(60)},{\R*sin(60)+0.05}) {$60^\circ$};
+  \node[font=\scriptsize, above=1pt] at ({\xc+\R*cos(75)+0.08},{\R*sin(75)+0.05}) {$75^\circ$};
+  \node[font=\scriptsize, above right=0pt] at (\xc,\R) {$90^\circ$};
+
+  % Rechter Teil: Koordinatensystem fuer sin alpha
+  \draw[lehrgang axis] (0,0) -- (6*\dx+0.45,0) node[right=2pt, font=\footnotesize] {$\dfrac{\alpha}{\mathrm{Grad}}$};
+  \draw[lehrgang axis] (0,-0.15) -- (0,\R+0.45) node[right=2pt, font=\footnotesize] {$\sin\alpha$};
+
+  % Ticks und vertikale Linien
+  \node[font=\scriptsize, below=2pt] at (0.08,0) {$0$};
+  \foreach \k/\deg in {1/15, 2/30, 3/45, 4/60, 5/75, 6/90} {
+    \pgfmathsetmacro{\px}{\k*\dx}
+    \pgfmathsetmacro{\py}{\R*sin(\deg)}
+    \draw[lehrgang tick] (\px,0.06) -- (\px,-0.08) node[below=1pt, font=\scriptsize] {$\deg$};
+    \draw[lehrgang line] (\px,0) -- (\px,\py+0.12);
+    \draw[lehrgang line] (\px-0.12,\py) -- (\px+0.12,\py);
+  }
+
+  % Waagerechte Projektionslinien wie im Scan (15, 75, 90 Grad)
+  \draw[lehrgang line] ({\xc+\R*cos(15)},{\R*sin(15)}) -- (\dx,{\R*sin(15)});
+  \draw[lehrgang line] ({\xc+\R*cos(75)},{\R*sin(75)}) -- (5*\dx,{\R*sin(75)});
+  \draw[lehrgang line] (\xc,\R) -- (6*\dx+0.15,\R);
+
+  % Sinuskurve
+  \draw[lehrgang thick, smooth, domain=0:90, samples=60]
+    plot ({(\x/15)*\dx}, {\R*sin(\x)});
+\end{tikzpicture}
+\end{document}

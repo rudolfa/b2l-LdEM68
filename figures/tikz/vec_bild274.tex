@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=0.032, yscale=1.55]
+  % Axes
+  \draw[lehrgang axis] (-12, 0) -- (212, 0)
+    node[right, font=\footnotesize] {$\dfrac{\alpha}{\text{Grad}}$};
+  \draw[lehrgang axis] (0, -0.55) -- (0, 1.38)
+    node[below right, font=\footnotesize] {$\sin\alpha$};
+
+  % Y-axis tick +1
+  \draw[lehrgang tick] (-3, 1) -- (0, 1) node[left, font=\footnotesize] {$+1$};
+  \node[below left, font=\footnotesize] at (-1, -0.04) {$0$};
+
+  % X-axis ticks and vertical ordinate lines
+  \foreach \ang in {15,30,45,60,75,90,105,120,135,150,165} {
+    \draw[line width=0.5pt] (\ang, 0) -- (\ang, {sin(\ang)});
+    \draw[lehrgang tick] (\ang, 0) -- (\ang, -0.05)
+      node[below, font=\scriptsize] {$\ang$};
+  }
+  \draw[lehrgang tick] (180, 0) -- (180, -0.05)
+    node[below, font=\scriptsize] {$180$};
+
+  % Sine curve
+  \draw[lehrgang thick, smooth, domain=0:180, samples=91]
+    plot (\x, {sin(\x)});
+\end{tikzpicture}
+\end{document}

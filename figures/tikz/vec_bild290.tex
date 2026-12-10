@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0,2.2);
+  \coordinate (P1) at (-0.25,0.85);
+  \coordinate (P2) at (3.25,1.15);
+  \coordinate (PR) at (3.0,-0.20);
+
+  % Force vectors
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (P1);
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (P2);
+  \draw[-{Stealth[length=3.0mm, width=1.6mm]}, line width=0.95pt] (O) -- (PR);
+
+  % Dashed parallelogram sides
+  \draw[lehrgang aux] (P1) -- (PR) -- (P2);
+
+  % Angles at O: F1 is at -100.5 deg, FR is at -38.7 deg, F2 is at -17.9 deg
+  \draw[lehrgang line] ($(O)+(-100.5:0.42)$) arc (-100.5:-17.9:0.42);
+  \node[font=\footnotesize] at ($(O)+(-72:0.65)$) {$\varphi$};
+
+  \draw[lehrgang line] ($(O)+(-38.7:0.95)$) arc (-38.7:-17.9:0.95);
+  \node[font=\footnotesize] at ($(O)+(-28:1.18)$) {$\varepsilon$};
+
+  % Angle gamma at P2: -F2 is at 162.1 deg, (F1) is at -100.5 deg (= 259.5 deg)
+  \draw[lehrgang line] ($(P2)+(162.1:0.45)$) arc (162.1:259.5:0.45);
+  \node[font=\footnotesize] at ($(P2)+(210:0.68)$) {$\gamma$};
+
+  % Labels
+  \node[left=2pt, font=\footnotesize] at ($(O)!0.48!(P1)$) {$F_1$};
+  \node[above=2pt, font=\footnotesize] at ($(O)!0.55!(P2)$) {$F_2$};
+  \node[above right=1pt, font=\footnotesize] at ($(O)!0.58!(PR)$) {$F_R$};
+  \node[right=3pt, font=\footnotesize] at ($(P2)!0.5!(PR)$) {$(F_1)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[xscale=0.032, yscale=1.35]
+  % Axes
+  \draw[lehrgang axis] (-12, 0) -- (212, 0)
+    node[right, font=\footnotesize] {$\dfrac{\alpha}{\text{Grad}}$};
+  \draw[lehrgang axis] (0, -1.15) -- (0, 1.48)
+    node[below right, font=\footnotesize] {$\cos\alpha$};
+
+  % Y-axis tick +1
+  \draw[lehrgang tick] (-3, 1) -- (0, 1) node[left, font=\footnotesize] {$+1$};
+  \node[below left, font=\footnotesize] at (-1, -0.04) {$0$};
+
+  % Positive ordinate lines (15..75)
+  \foreach \ang in {15,30,45,60,75} {
+    \draw[line width=0.5pt] (\ang, 0) -- (\ang, {cos(\ang)});
+    \draw[lehrgang tick] (\ang, 0) -- (\ang, -0.05)
+      node[below, font=\scriptsize] {$\ang$};
+  }
+  % 90 deg tick
+  \draw[lehrgang tick] (90, 0) -- (90, -0.05)
+    node[below, font=\scriptsize] {$90$};
+
+  % Negative ordinate lines (105..180), starting below tick labels
+  \foreach \ang in {105,120,135,150,165,180} {
+    \draw[lehrgang tick] (\ang, 0) -- (\ang, -0.05)
+      node[below, font=\scriptsize] {$\ang$};
+  }
+  \foreach \ang in {120,135,150,165,180} {
+    \draw[line width=0.5pt] (\ang, -0.30) -- (\ang, {cos(\ang)});
+  }
+
+  % Cosine curve
+  \draw[lehrgang thick, smooth, domain=0:180, samples=91]
+    plot (\x, {cos(\x)});
+\end{tikzpicture}
+\end{document}

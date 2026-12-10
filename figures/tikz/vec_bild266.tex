@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\ang{33}
+  \def\lx{2.6}
+  \pgfmathsetmacro{\hy}{\lx*tan(\ang)}
+
+  % Waagerechte und schraege Gerade
+  \draw[lehrgang thick] (-0.25,0) -- (3.5,0);
+  \draw[lehrgang thick] (0,0) -- (3.3,{3.3*tan(\ang)});
+  % Hoehe h
+  \draw[lehrgang thick] (\lx,0) -- (\lx,\hy);
+
+  % Masslinie l
+  \draw[lehrgang tick] (0,-0.15) -- (0,-0.62);
+  \draw[lehrgang tick] (\lx,-0.15) -- (\lx,-0.62);
+  \draw[lehrgang dim] (0,-0.38) -- node[fill=white, inner sep=2pt, font=\footnotesize] {$l$} (\lx,-0.38);
+
+  % Beschriftungen
+  \node[font=\footnotesize] at (0.65,0.2) {$\alpha$};
+  \node[font=\footnotesize, right=2pt] at (\lx,\hy/2) {$h$};
+\end{tikzpicture}
+\end{document}
