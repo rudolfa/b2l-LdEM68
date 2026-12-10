@@ -1,0 +1,36 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (-1.75, 0);
+  \coordinate (B) at (1.75, 0);
+
+  % Dashed segment AB
+  \draw[lehrgang aux] (A) -- (B);
+
+  % Perpendicular bisector
+  \draw[lehrgang line] (0, -1.45) -- (0, 1.45);
+
+  % Equal distance arrows from A and B to points on bisector
+  \draw[lehrgang axis] (A) -- (0, 1.05);
+  \draw[lehrgang axis] (B) -- (0, 1.05);
+
+  \draw[lehrgang axis] (A) -- (0, 0.52);
+  \draw[lehrgang axis] (B) -- (0, 0.52);
+
+  \draw[lehrgang axis] (A) -- (0, -1.05);
+  \draw[lehrgang axis] (B) -- (0, -1.05);
+
+  % Open points A and B
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (B) {};
+
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

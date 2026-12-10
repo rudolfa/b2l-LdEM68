@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Grundlinie
+  \draw[lehrgang thick] (-2.0,0) -- (2.0,0);
+
+  % Aeusserer Spitzbogen (R = 4.0)
+  \draw[lehrgang thick] (-2.0,0) arc (180:120:4.0);
+  \draw[lehrgang thick] (2.0,0) arc (0:60:4.0);
+
+  % Zwei untere Spitzboegen (r1 = 2.0)
+  \draw[lehrgang thick] (-2.0,0) arc (180:120:2.0);
+  \draw[lehrgang thick] (0,0) arc (0:60:2.0);
+  \draw[lehrgang thick] (0,0) arc (180:120:2.0);
+  \draw[lehrgang thick] (2.0,0) arc (0:60:2.0);
+
+  % Eingeschriebener Kreis oben (r2 = 1.0, h1 = sqrt(5) = 2.2361)
+  \coordinate (M) at (0,2.2361);
+  \draw[lehrgang thick] (M) circle (1.0);
+
+  % Hoehenlinien
+  \draw[lehrgang line] (0,0) -- (M);
+  \draw[lehrgang line] (-1.0,0) -- (-1.0,1.7321);
+
+  % Masslinie h1
+  \draw[lehrgang line] (M) -- (-0.52,2.2361);
+  \draw[lehrgang dim] (-0.42,0) -- node[fill=white, inner sep=1.5pt, rotate=90] {$h_1$} (-0.42,2.2361);
+
+  % Masslinie h2
+  \draw[lehrgang line] (-1.0,1.7321) -- (-1.52,1.7321);
+  \draw[lehrgang dim] (-1.40,0) -- node[fill=white, inner sep=1.5pt, rotate=90] {$h_2$} (-1.40,1.7321);
+
+  % Radienpfeile r1 und r2
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, lehrgang line] (0,0) -- (34:2.0);
+  \node[fill=white, inner sep=1.2pt] at (34:1.05) {$r_1$};
+
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (M) -- ++(32:1.0);
+  \node[fill=white, inner sep=1pt] at ($(M)+(32:0.52)$) {$r_2$};
+
+  % Offene Kreise
+  \node[lehrgang openpt] at (-2.0,0) {};
+  \node[lehrgang openpt] at (0,0) {};
+  \node[lehrgang openpt] at (2.0,0) {};
+  \node[lehrgang openpt] at (M) {};
+\end{tikzpicture}
+\end{document}

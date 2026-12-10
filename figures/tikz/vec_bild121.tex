@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Boden und Wand
+  \fill[lehrgang hatch] (-2.0,-0.28) rectangle (2.2,0);
+  \fill[lehrgang hatch] (1.8,0) rectangle (2.05,3.0);
+  \draw[lehrgang thick] (-2.0,0) -- (2.2,0);
+  \draw[lehrgang thick] (1.8,0) -- (1.8,3.0);
+
+  % Leiter
+  \draw[lehrgang thick] (0.4,0) -- (1.8,2.5);
+  \node[above left=1pt] at ($(0.4,0)!0.52!(1.8,2.5)$) {$l$};
+
+  % Masslinie d
+  \draw[lehrgang line] (0.4,-0.38) -- (0.4,-0.75);
+  \draw[lehrgang line] (1.8,-0.38) -- (1.8,-0.75);
+  \draw[lehrgang dim] (0.4,-0.58) -- node[fill=white, inner sep=2pt] {$d$} (1.8,-0.58);
+
+  % Masslinie h
+  \draw[lehrgang line] (2.25,0) -- (2.65,0);
+  \draw[lehrgang line] (2.25,2.5) -- (2.65,2.5);
+  \draw[lehrgang dim] (2.48,0) -- node[fill=white, inner sep=2pt] {$h$} (2.48,2.5);
+\end{tikzpicture}
+\end{document}

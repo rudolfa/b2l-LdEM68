@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.8}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (210:\R);
+  \coordinate (B) at (-30:\R);
+  \coordinate (C) at (55:\R);
+
+  % Circumcircle
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Triangle ABC
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Midpoints
+  \coordinate (Ma) at ($(B)!0.5!(C)$);
+  \coordinate (Mb) at ($(A)!0.5!(C)$);
+  \coordinate (Mc) at ($(A)!0.5!(B)$);
+
+  % Perpendicular bisectors
+  \draw[lehrgang line] (Ma) -- ($(Ma)!1.42!(M)$);
+  \draw[lehrgang line] (Mb) -- ($(Mb)!2.25!(M)$);
+  \draw[lehrgang line] (Mc) -- ($(Mc)!1.38!(M)$);
+
+  % Vertex labels
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, above right=1pt] at (C) {$C$};
+
+  % Center and bisector labels
+  \node[font=\footnotesize, below right=1pt and 3pt] at (M) {$M$};
+  \node[font=\footnotesize, below=1pt] at ($(Ma)!1.28!(M)$) {$m_a$};
+  \node[font=\footnotesize, right=2pt] at ($(Mb)!2.15!(M)$) {$m_b$};
+  \node[font=\footnotesize, above right=-1pt and 1pt] at ($(Mc)!1.28!(M)$) {$m_c$};
+\end{tikzpicture}
+\end{document}

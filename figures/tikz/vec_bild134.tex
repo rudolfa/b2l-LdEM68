@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Werkstueck mit V-Nut
+  \draw[lehrgang thick] (-2.2,0) -- (2.2,0) -- (2.2,2.15) -- (1.1,2.15) -- (1.1,1.90) -- (0,1.42) -- (-1.1,1.90) -- (-1.1,2.15) -- (-2.2,2.15) -- cycle;
+
+  % Symmetrieachse
+  \draw[lehrgang dashdot] (0,0.35) -- (0,2.85);
+
+  % Masslinie 20 (oben)
+  \draw[lehrgang line] (-1.1,2.15) -- (-1.1,2.72);
+  \draw[lehrgang line] (1.1,2.15) -- (1.1,2.72);
+  \draw[lehrgang dim] (-1.1,2.56) -- node[fill=white, inner sep=2pt] {$20$} (1.1,2.56);
+
+  % Masslinie 11 (schraeg an der linken Flanke)
+  \draw[lehrgang line] (-1.1,1.90) -- ++(-0.18,-0.42);
+  \draw[lehrgang line] (0,1.42) -- ++(-0.18,-0.42);
+  \draw[lehrgang dim] ($(-1.1,1.90)+(-0.14,-0.32)$) -- node[fill=white, inner sep=1pt, rotate=-23.5] {$11$} ($(0,1.42)+(-0.14,-0.32)$);
+
+  % Masslinie h (rechts)
+  \draw[lehrgang line] (1.1,1.90) -- (1.88,1.90);
+  \draw[lehrgang line] (0,1.42) -- (1.88,1.42);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.72,2.45) -- (1.72,1.90);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.72,0.88) -- (1.72,1.42);
+  \node[rotate=90] at (1.72,1.66) {$h$};
+\end{tikzpicture}
+\end{document}

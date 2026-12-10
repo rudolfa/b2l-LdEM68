@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.05}
+  \def\H{2.6}
+  \def\W{3.0}
+  \def\t{0.2}
+
+  % Stippled circle
+  \fill[pattern=dots, pattern color=black!65] (\R,\R) circle (\R);
+
+  % Vertically hatched 45-degree triangle
+  \fill[pattern=vertical lines, pattern color=black!85] (0,0) -- (0,\H) -- (\H,\H) -- cycle;
+  \draw[lehrgang thick] (0,0) -- (0,\H) -- (\H,\H) -- cycle;
+
+  % Circle outline and center
+  \draw[lehrgang thick] (\R,\R) circle (\R);
+  \node[lehrgang closedpt] at (\R,\R) {};
+
+  % L-shaped outer frame (vertical and horizontal bars)
+  \draw[lehrgang thick, fill=white] (-\t,-\t) -- (\W,-\t) -- (\W,0) -- (0,0) -- (0,\H+\t) -- (-\t,\H+\t) -- cycle;
+  % Hatch ticks on vertical bar
+  \foreach \y in {-0.1,0.0,...,2.7} {
+    \draw[line width=0.45pt] (-\t,\y) -- (0,\y);
+  }
+  % Hatch ticks on horizontal bar
+  \foreach \x in {0.0,0.1,...,2.9} {
+    \draw[line width=0.45pt] (\x,-\t) -- (\x,0);
+  }
+\end{tikzpicture}
+\end{document}

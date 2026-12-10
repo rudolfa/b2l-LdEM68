@@ -1,0 +1,47 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Three-centered arch (Korbbogen)
+  \def\d{0.75} % half of BC, also depth of M below BC
+  \def\rsmall{1.35} % radius of side arcs (centered at B and C)
+  \pgfmathsetmacro{\Rbig}{\rsmall + \d*sqrt(2)} % radius of top arc (centered at M)
+
+  \coordinate (M) at (0,-\d);
+  \coordinate (B) at (-\d,0);
+  \coordinate (C) at (\d,0);
+  \coordinate (A) at (-\d-\rsmall,0);
+  \coordinate (D) at (\d+\rsmall,0);
+  \coordinate (G) at ($(B)+(135:\rsmall)$);
+  \coordinate (E) at ($(C)+(45:\rsmall)$);
+
+  % Baseline AD
+  \draw[lehrgang thick] (A) -- (D);
+
+  % Construction rays MG and ME
+  \draw[lehrgang line] (M) -- (G);
+  \draw[lehrgang line] (M) -- (E);
+
+  % Three arcs forming the arch
+  \draw[lehrgang thick] (A) arc (180:135:\rsmall);
+  \draw[lehrgang thick] (G) arc (135:45:\Rbig);
+  \draw[lehrgang thick] (E) arc (45:0:\rsmall);
+
+  % Right-angle mark at M
+  \pic[draw, line width=0.45pt, angle radius=7pt, angle eccentricity=0.55, "$\cdot$"] {angle=C--M--B};
+
+  % Labels
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below left=1pt and 1pt, font=\footnotesize] at (B) {$B$};
+  \node[below right=1pt and 1pt, font=\footnotesize] at (C) {$C$};
+  \node[below=2pt, font=\footnotesize] at (D) {$D$};
+  \node[below=2pt, font=\footnotesize] at (M) {$M$};
+  \node[above left=1pt and 1pt, font=\footnotesize] at (G) {$G$};
+  \node[above right=1pt and 1pt, font=\footnotesize] at (E) {$E$};
+\end{tikzpicture}
+\end{document}

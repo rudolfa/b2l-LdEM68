@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Given parallel lines g and h
+  \draw[lehrgang thick] (-1.8, 0.95) -- (1.8, 0.95);
+  \draw[lehrgang thick] (-1.8, -0.95) -- (1.8, -0.95);
+  \node[left=2pt, font=\footnotesize] at (-1.8, 0.95) {$g$};
+  \node[left=2pt, font=\footnotesize] at (-1.8, -0.95) {$h$};
+
+  % Midline locus
+  \draw[lehrgang line] (-1.8, 0) -- (1.8, 0);
+
+  % Equal distance arrows
+  \draw[lehrgang dim] (0, 0) -- (0, 0.95);
+  \draw[lehrgang dim] (0, 0) -- (0, -0.95);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Gegebene Strecken
+  \node[anchor=west, font=\footnotesize\itshape] at (-0.1, 2.75) {geg.:};
+
+  % Strecke a = 1.4
+  \coordinate (a1) at (0.65, 2.75);
+  \coordinate (a2) at (2.05, 2.75);
+  \draw[lehrgang thick] (a1) -- (a2);
+  \draw[lehrgang thick] ($(a1)+(0,-0.09)$) -- ($(a1)+(0,0.09)$);
+  \draw[lehrgang thick] ($(a2)+(0,-0.09)$) -- ($(a2)+(0,0.09)$);
+  \node[above=1pt, font=\footnotesize] at ($(a1)!0.5!(a2)$) {$a$};
+
+  % Strecke b = 2.5
+  \coordinate (b1) at (2.4, 2.75);
+  \coordinate (b2) at (4.9, 2.75);
+  \draw[lehrgang thick] (b1) -- (b2);
+  \draw[lehrgang thick] ($(b1)+(0,-0.09)$) -- ($(b1)+(0,0.09)$);
+  \draw[lehrgang thick] ($(b2)+(0,-0.09)$) -- ($(b2)+(0,0.09)$);
+  \node[above=1pt, font=\footnotesize] at ($(b1)!0.5!(b2)$) {$b$};
+
+  % Strecke c = 1.65
+  \coordinate (c1) at (0.65, 2.25);
+  \coordinate (c2) at (2.30, 2.25);
+  \draw[lehrgang thick] (c1) -- (c2);
+  \draw[lehrgang thick] ($(c1)+(0,-0.09)$) -- ($(c1)+(0,0.09)$);
+  \draw[lehrgang thick] ($(c2)+(0,-0.09)$) -- ($(c2)+(0,0.09)$);
+  \node[above=1pt, font=\footnotesize] at ($(c1)!0.5!(c2)$) {$c$};
+
+  % Konstruktion der vierten Proportionalen
+  \coordinate (S) at (0.7, 0);
+  \coordinate (A) at ($(S)+(1.4, 0)$);
+  \coordinate (B) at ($(S)+(2.5, 0)$);
+  \coordinate (C) at ($(S)+(20:1.65)$);
+  % x = b*c/a = 2.5 * 1.65 / 1.4 = 2.946
+  \coordinate (X) at ($(S)+(20:2.946)$);
+
+  % Zwei Strahlen von S
+  \draw[lehrgang thick] ($(S)+(-0.3,0)$) -- ($(S)+(3.9, 0)$);
+  \draw[lehrgang thick] (S) -- ($(S)+(20:3.95)$);
+
+  % Parallelen AC und BX
+  \draw[lehrgang line] ($(A)!-0.12!(C)$) -- ($(C)!-0.12!(A)$);
+  \draw[lehrgang line] ($(B)!-0.10!(X)$) -- ($(X)!-0.45!(B)$);
+
+  % Masslinien fuer a, b, c
+  \draw[lehrgang dim] ($(S)+(0,-0.22)$) -- ($(A)+(0,-0.22)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$a$};
+  \draw[lehrgang dim] ($(S)+(0,-0.52)$) -- ($(B)+(0,-0.52)$)
+    node[pos=0.35, fill=white, inner sep=1pt, font=\footnotesize] {$b$};
+  \draw[lehrgang dim] ($(S)+(110:0.22)$) -- ($(C)+(110:0.22)$)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$c$};
+
+  % Punktbeschriftungen
+  \node[left=3pt, font=\footnotesize] at (S) {$S$};
+  \node[below=10pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=2pt, font=\footnotesize] at (B) {$B$};
+  \node[above left=2pt, font=\footnotesize] at (C) {$C$};
+  \node[above left=2pt, font=\footnotesize] at (X) {$x$};
+\end{tikzpicture}
+\end{document}

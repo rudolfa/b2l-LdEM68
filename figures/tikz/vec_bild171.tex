@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.2,0);
+  \coordinate (D) at (1.9,2.1);
+  \coordinate (C) at (5.1,2.1);
+  \coordinate (E) at (1.9,0);
+  \coordinate (F) at (5.1,0);
+
+  % Hatched parallelogram
+  \fill[pattern=north west lines, pattern color=black!75] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+  % Extension of base and altitudes
+  \draw[lehrgang line] (B) -- (F);
+  \draw[lehrgang aux] (D) -- (E);
+  \draw[lehrgang aux] (C) -- (F);
+
+  % Vertex labels
+  \node[below left=1pt and 0pt, font=\footnotesize] at (A) {$A$};
+  \node[below=1pt, font=\footnotesize] at (E) {$E$};
+  \node[below=1pt, font=\footnotesize] at (B) {$B$};
+  \node[below=1pt, font=\footnotesize] at (F) {$F$};
+  \node[above=1pt, font=\footnotesize] at (D) {$D$};
+  \node[above=1pt, font=\footnotesize] at (C) {$C$};
+
+  % Height dimension h
+  \draw[lehrgang tick] (-0.55,0) -- (-0.25,0);
+  \draw[lehrgang tick] (-0.55,2.1) -- (-0.25,2.1);
+  \draw[lehrgang dim] (-0.4,0) -- (-0.4,2.1) node[midway, right=2pt, font=\footnotesize] {$h$};
+
+  % Base dimension g
+  \draw[lehrgang tick] (0,-0.55) -- (0,-0.85);
+  \draw[lehrgang tick] (3.2,-0.55) -- (3.2,-0.85);
+  \draw[lehrgang dim] (0,-0.7) -- (3.2,-0.7) node[midway, below=2pt, font=\footnotesize] {$g$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Given segments at top
+  \node[anchor=east, font=\footnotesize\itshape] at (-0.15,2.2) {geg.:};
+  % b (length 0.85)
+  \draw[lehrgang thick] (0,2.35) -- (0.85,2.35);
+  \draw[lehrgang line] (0,2.27) -- (0,2.43) (0.85,2.27) -- (0.85,2.43);
+  \node[above=1pt, font=\footnotesize] at (0.425,2.35) {$b$};
+  % a (length 1.45)
+  \draw[lehrgang thick] (1.45,2.35) -- (2.90,2.35);
+  \draw[lehrgang line] (1.45,2.27) -- (1.45,2.43) (2.90,2.27) -- (2.90,2.43);
+  \node[above=1pt, font=\footnotesize] at (2.175,2.35) {$a$};
+  % c (length 3.25)
+  \draw[lehrgang thick] (0,1.90) -- (3.25,1.90);
+  \draw[lehrgang line] (0,1.82) -- (0,1.98) (3.25,1.82) -- (3.25,1.98);
+  \node[above=1pt, font=\footnotesize] at (1.625,1.90) {$c$};
+
+  % Main construction: A=(0,0), B=(3.25,0), r2=b=0.85, r1=a=1.45
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.25,0);
+  \draw[lehrgang thick] (A) -- (B) node[midway, below=2pt, font=\footnotesize] {$c$};
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+
+  % Left circle around A with radius r2 = b
+  \draw[lehrgang line] (A) circle (0.85);
+  \draw[lehrgang line] (A) -- ++(48:0.85);
+  \node[font=\scriptsize] at (-0.12,0.40) {$r_2\!=\!b$};
+
+  % Right circle around B with radius r1 = a
+  \draw[lehrgang line] (B) circle (1.45);
+  \draw[lehrgang line] (B) -- ++(136:1.45);
+  \node[font=\scriptsize] at (2.95,0.82) {$r_1\!=\!a$};
+\end{tikzpicture}
+\end{document}

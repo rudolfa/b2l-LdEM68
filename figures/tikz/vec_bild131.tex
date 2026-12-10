@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Vorderseite (rechtwinkliges Trapez in Schraegbild)
+  \coordinate (A) at (0,0);
+  \coordinate (D) at (0,1.55);
+  \coordinate (B) at (2.15,0.92);
+  \coordinate (C) at (2.85,2.75);
+
+  % Rueckseite (verschoben um (-1.05, 0.62))
+  \coordinate (A2) at (-1.05,0.62);
+  \coordinate (D2) at (-1.05,2.17);
+  \coordinate (B2) at (1.10,1.54);
+  \coordinate (C2) at (1.80,3.37);
+
+  % Sichtbare Kanten
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[lehrgang thick] (A) -- (A2) -- (D2) -- (D);
+  \draw[lehrgang thick] (D2) -- (C2) -- (C);
+
+  % Sichtbarer Teil der hinteren schraegen Kante C2--B2 bis zum Schnitt mit D--C
+  \coordinate (S) at (intersection of D--C and C2--B2);
+  \draw[lehrgang thick] (C2) -- (S);
+
+  % Rechter Winkel bei D
+  \pic[draw, angle radius=0.32cm, lehrgang line] {angle=A--D--C};
+  \fill ($(D)+(-32:0.17cm)$) circle (0.7pt);
+
+  % Masslinie h
+  \draw[lehrgang line] (A) -- (-0.75,-0.32);
+  \draw[lehrgang line] (D) -- (-0.75,1.23);
+  \draw[lehrgang dim] (-0.55,-0.23) -- node[fill=white, inner sep=1.5pt, rotate=90] {$h$} (-0.55,1.32);
+
+  % Beschriftungen
+  \node[below right=1pt] at ($(A)!0.5!(B)$) {$g_1$};
+  \node[above left=1pt] at ($(D2)!0.48!(C2)$) {$g_2$};
+  \node[right=2pt] at ($(B)!0.55!(C)$) {$a$};
+\end{tikzpicture}
+\end{document}

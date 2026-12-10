@@ -1,0 +1,87 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Drehpunkt (Gelenk) bei (0, 0)
+  \coordinate (O) at (0, 0);
+
+  % Werkstueck der Dicke d zwischen den Tastspitzen oben (y = 0.65 .. 1.05, x = -0.15 .. 0.15)
+  \draw[lehrgang thick] (-0.15, 0.65) rectangle (0.15, 1.05);
+
+  % Tasterbacken oberhalb des Gelenks
+  % Linke Backe
+  \draw[lehrgang thick, rounded corners=1.5pt]
+    (-0.15, 0.72) -- (-0.28, 0.80) -- (-0.42, 0.72) -- (-0.42, 0.32) -- (-0.18, 0.28) -- (-0.12, 0.14);
+  \draw[lehrgang thick, rounded corners=1.5pt]
+    (-0.15, 0.65) -- (-0.28, 0.62) -- (-0.28, 0.42) -- (-0.06, 0.40) -- (-0.04, 0.16);
+
+  % Rechte Backe
+  \draw[lehrgang thick, rounded corners=1.5pt]
+    (0.15, 0.72) -- (0.28, 0.80) -- (0.42, 0.72) -- (0.42, 0.32) -- (0.18, 0.28) -- (0.12, 0.14);
+  \draw[lehrgang thick, rounded corners=1.5pt]
+    (0.15, 0.65) -- (0.28, 0.62) -- (0.28, 0.42) -- (0.06, 0.40) -- (0.04, 0.16);
+
+  % Gelenk bei O
+  \draw[lehrgang thick, fill=white] (O) circle (0.17);
+  \draw[lehrgang line] (O) circle (0.09);
+  \draw[lehrgang dashdot] (-0.35, 0) -- (0.35, 0);
+
+  % Langer linker Schenkel mit Skalensektor (Radius R_in = 3.25, R_out = 3.65)
+  % Linker Schenkel bei Winkel -103 Grad, rechter Schenkel bei -81 Grad
+  \draw[lehrgang thick] (-0.14, -0.10) -- (-106:3.65);
+  \draw[lehrgang thick] (-0.02, -0.16) -- (-102:3.25);
+
+  % Rechter Schenkel (Zeiger) bei -81 Grad
+  \draw[lehrgang thick] (0.06, -0.16) -- (-81:3.38);
+  \draw[lehrgang thick] (-0.06, -0.15) -- (-81:3.38);
+
+  % Skalensektor (Bogen von -106 bis -65 Grad)
+  \draw[lehrgang thick] (-102:3.25) arc (-102:-65:3.25) -- (-65:3.65) arc (-65:-106:3.65);
+
+  % Teilstriche 0 bis 6 auf dem Bogen (von -102 bis -81 Grad, Schritt 3.5 Grad)
+  \foreach \k in {0,...,6} {
+    \pgfmathsetmacro{\ang}{-102 + \k * 3.5}
+    \draw[lehrgang line] (\ang:3.25) -- (\ang:3.38);
+    \node[font=\scriptsize] at (\ang:3.51) {\k};
+  }
+
+  % Kleine Kreise bei 0 und 6
+  \coordinate (P0) at (-102:3.38);
+  \coordinate (P6) at (-81:3.38);
+  \node[lehrgang openpt, inner sep=0.9pt] at (P0) {};
+  \node[lehrgang openpt, inner sep=0.9pt] at (P6) {};
+
+  % Masslinie d oben
+  \draw[lehrgang line] (-0.15, 1.05) -- (-0.15, 1.32);
+  \draw[lehrgang line] ( 0.15, 1.05) -- ( 0.15, 1.32);
+  \draw[-{Stealth[length=1.8mm,width=1.0mm]}, line width=0.45pt] (-0.65, 1.22) -- (-0.15, 1.22);
+  \draw[-{Stealth[length=1.8mm,width=1.0mm]}, line width=0.45pt] ( 0.65, 1.22) -- ( 0.15, 1.22);
+  \node[font=\footnotesize] at (0, 1.24) {$d$};
+
+  % Masslinien b und a rechts (parallel zum rechten Schenkel bei -81 Grad, Normalrichtung 9 Grad)
+  \coordinate (Jtop) at (0.15, 0.72);
+  \coordinate (B1) at ($(Jtop)+(9:0.95)$);
+  \coordinate (B0) at ($(O)+(9:1.10)$);
+  \coordinate (A1) at ($(P6)+(9:1.10)$);
+
+  \draw[lehrgang line] (Jtop) -- ($(B1)+(9:0.15)$);
+  \draw[lehrgang line] (O) -- ($(B0)+(9:0.15)$);
+  \draw[lehrgang line] (P6) -- ($(A1)+(9:0.15)$);
+
+  \draw[lehrgang dim] (B1) -- (B0)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$b$};
+  \draw[lehrgang dim] (B0) -- (A1)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$a$};
+
+  % Masslinie h unten
+  \draw[lehrgang line] (P0) -- ($(P0)+(0,-0.65)$);
+  \draw[lehrgang line] (P6) -- ($(P6)+(0,-0.65)$);
+  \draw[lehrgang dim] ($(P0)+(0,-0.52)$) -- ($(P6)+(0,-0.52)$)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$h$};
+\end{tikzpicture}
+\end{document}

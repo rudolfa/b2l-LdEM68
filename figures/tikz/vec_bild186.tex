@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Reuleaux triangle with side length s = 3.2
+  \def\s{3.2}
+  \pgfmathsetmacro{\h}{\s*sqrt(3)/2}
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (\s,0);
+  \coordinate (A) at (\s/2,\h);
+
+  % Hatched bottom circular segment (between chord BC and arc BC centered at A)
+  \fill[lehrgang hatch] (B) -- (C) arc (-60:-120:\s) -- cycle;
+
+  % Three arcs of the Reuleaux triangle
+  \draw[lehrgang thick]
+    (B) arc (-120:-60:\s)
+        arc (0:60:\s)
+        arc (120:180:\s) -- cycle;
+
+  % Inner dashed equilateral triangle
+  \draw[lehrgang aux] (A) -- (B) -- (C) -- cycle;
+
+  % Labels
+  \node[above=2pt, font=\footnotesize] at (A) {$A$};
+  \node[left=2pt, font=\footnotesize] at (B) {$B$};
+  \node[right=2pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \draw[lehrgang thick] (-2.1, 0.8) -- (2.1, -0.8);
+  \draw[lehrgang thick] (-2.1, -0.8) -- (2.1, 0.8);
+
+  \node[font=\footnotesize] at (-0.75, 0) {$\alpha_1$};
+  \node[font=\footnotesize] at (0.75, 0) {$\alpha_2$};
+  \node[font=\footnotesize] at (0, 0.42) {$\beta_2$};
+  \node[font=\footnotesize] at (0, -0.42) {$\beta_1$};
+\end{tikzpicture}
+\end{document}

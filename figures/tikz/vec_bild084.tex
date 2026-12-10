@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (2.5,1.85);
+
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Vertices
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, above=1.5pt] at (C) {$C$};
+
+  % Sides
+  \node[font=\footnotesize, below=2pt] at ($(A)!0.5!(B)$) {$c$};
+  \node[font=\footnotesize, right=3pt] at ($(B)!0.5!(C)$) {$a$};
+  \node[font=\footnotesize, above left=2pt] at ($(A)!0.48!(C)$) {$b$};
+
+  % Interior angles
+  \node[font=\footnotesize] at (0.62, 0.22) {$\alpha$};
+  \node[font=\footnotesize] at (3.12, 0.25) {$\beta$};
+  \node[font=\footnotesize] at (2.42, 1.48) {$\gamma$};
+\end{tikzpicture}
+\end{document}

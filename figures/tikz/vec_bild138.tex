@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Cutter center at (0,0), radius R = 1.45
+  \def\R{1.45}
+  % Dash-dot axes
+  \draw[lehrgang dashdot] (-1.75,0) -- (1.75,0);
+  \draw[lehrgang dashdot] (0,-1.70) -- (0,1.75);
+
+  % Main circular outline of milling cutter (from -5 deg to 255 deg)
+  \draw[lehrgang thick] (0,0) ++(-8:\R) arc (-8:255:\R);
+  % Cutter teeth in lower-right quadrant
+  \draw[lehrgang thick]
+    (255:\R) -- (-0.42,-1.35) -- (0,-1.28) -- (0,-\R)
+    -- (0.45,-1.25) -- (0.52,-1.36) -- (0.82,-1.02) -- (0.94,-1.12)
+    -- (1.14,-0.65) -- (1.28,-0.74) -- (1.30,-0.22) -- (-8:\R);
+
+  % Diameter dimension 164
+  \draw[lehrgang dim] (202:\R) -- (22:\R)
+    node[pos=0.32, fill=white, inner sep=1pt, font=\scriptsize, rotate=22] {$164$};
+
+  % Workpiece below/right
+  \coordinate (W0) at (0,-\R);          % bottom-left cut corner
+  \coordinate (W1) at (0.95,-1.12);     % top cut entry on cutter
+  \draw[lehrgang thick] (0,-2.65) -- (W0);
+  \draw[lehrgang thick] (W1) -- (2.85,-1.12);
+  % Irregular break line on workpiece right/bottom
+  \draw[lehrgang line] (2.85,-1.12)
+    .. controls (2.75,-1.65) and (2.45,-2.15) .. (1.85,-2.45)
+    .. controls (1.25,-2.68) and (0.55,-2.58) .. (0,-2.65);
+
+  % Helper lines for depth 12 and cut-in length a
+  \draw[lehrgang line] (W0) -- (1.75,-\R);
+  \draw[lehrgang line] (W1) -- (0.95,-2.30);
+
+  % Dimension a
+  \draw[lehrgang dim] (0,-2.12) -- (0.95,-2.12)
+    node[midway, fill=white, inner sep=1.2pt, font=\footnotesize] {$a$};
+
+  % Dimension 12 (vertical, arrows from outside)
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (1.60,-0.62) -- (1.60,-1.12);
+  \draw[-{Stealth[length=1.8mm, width=1.0mm]}, line width=0.45pt] (1.60,-1.95) -- (1.60,-\R);
+  \node[font=\scriptsize, rotate=90] at (1.60,-1.28) {$12$};
+\end{tikzpicture}
+\end{document}

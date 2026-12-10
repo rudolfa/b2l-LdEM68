@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Rechtwinkliges Trapez: unten 3,4 m, oben 1,9 m, schraeg 3,1 m -> h = 2,7129 m
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.4,0);
+  \coordinate (C) at (1.9,2.7129);
+  \coordinate (D) at (0,2.7129);
+
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[lehrgang thick] (D) -- (B);
+
+  % Rechter Winkel bei A
+  \pic[draw, angle radius=0.32cm, lehrgang line] {angle=B--A--D};
+  \fill ($(A)+(45:0.17cm)$) circle (0.7pt);
+
+  % Offener Kreis bei B
+  \node[lehrgang openpt] at (B) {};
+
+  % Masslinie 1,9 m (oben)
+  \draw[lehrgang line] (D) -- (0,3.22);
+  \draw[lehrgang line] (C) -- (1.9,3.22);
+  \draw[lehrgang dim] (0,3.08) -- node[fill=white, inner sep=2pt] {$1,9\,\mathrm{m}$} (1.9,3.08);
+
+  % Masslinie 3,4 m (unten)
+  \draw[lehrgang line] (A) -- (0,-0.58);
+  \draw[lehrgang line] (B) -- (3.4,-0.58);
+  \draw[lehrgang dim] (0,-0.44) -- node[fill=white, inner sep=2pt] {$3,4\,\mathrm{m}$} (3.4,-0.44);
+
+  % Masslinie 3,1 m (rechts parallel zu B--C)
+  \draw[lehrgang line] (C) -- ++(0.45,0.25);
+  \draw[lehrgang line] (B) -- ++(0.45,0.25);
+  \draw[lehrgang dim] ($(C)+(0.35,0.19)$) -- node[fill=white, inner sep=1.5pt, rotate=-61] {$3,1\,\mathrm{m}$} ($(B)+(0.35,0.19)$);
+\end{tikzpicture}
+\end{document}

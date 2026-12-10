@@ -1,0 +1,69 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Equilateral triangle ABC with side 4.0
+  \def\S{4.0}
+  \def\rc{0.42} % rounding radius
+  \pgfmathsetmacro{\H}{\S*sqrt(3)/2}
+  % Offset of inner centers from outer vertices along angle bisectors: rc / sin(30) = 2*rc
+  \pgfmathsetmacro{\dx}{\rc*sqrt(3)}
+
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\S,0);
+  \coordinate (C) at (\S/2,\H);
+
+  % Inner triangle DEF (centers of corner arcs)
+  \coordinate (D) at (\dx,\rc);
+  \coordinate (E) at (\S-\dx,\rc);
+  \coordinate (F) at (\S/2,\H-2*\rc);
+
+  % Tangent points
+  \coordinate (P) at (\dx,0);
+  \coordinate (Q) at (\S-\dx,0);
+  \coordinate (P2) at ($(D)+(150:\rc)$);
+  \coordinate (Q2) at ($(E)+(30:\rc)$);
+  \coordinate (F1) at ($(F)+(150:\rc)$);
+  \coordinate (F2) at ($(F)+(30:\rc)$);
+
+  % Hatched corner spandrels
+  \fill[lehrgang hatch] (A) -- (P) arc (-90:-210:\rc) -- cycle;
+  \fill[lehrgang hatch] (B) -- (Q2) arc (30:-90:\rc) -- cycle;
+  \fill[lehrgang hatch] (C) -- (F1) arc (150:30:\rc) -- cycle;
+
+  % Outer triangle ABC
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Corner rounding arcs
+  \draw[lehrgang line] (P) arc (-90:-210:\rc);
+  \draw[lehrgang line] (Q2) arc (30:-90:\rc);
+  \draw[lehrgang line] (F1) arc (150:30:\rc);
+
+  % Dashed inner triangle DEF and radii
+  \draw[lehrgang aux] (D) -- (E) -- (F) -- cycle;
+  \draw[lehrgang aux] (D) -- (P);
+  \draw[lehrgang aux] (D) -- (P2);
+  \draw[lehrgang aux] (E) -- (Q);
+  \draw[lehrgang aux] (E) -- (Q2);
+  \draw[lehrgang aux] (F) -- (F1);
+  \draw[lehrgang aux] (F) -- (F2);
+
+  % Right-angle mark at P
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=B--P--D};
+
+  % Labels
+  \node[below left=1pt and 1pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt and 1pt, font=\footnotesize] at (B) {$B$};
+  \node[above=2pt, font=\footnotesize] at (C) {$C$};
+  \node[below=2pt, font=\footnotesize] at (P) {$P$};
+  \node[below=2pt, font=\footnotesize] at (Q) {$Q$};
+  \node[above right=1pt and 3pt, font=\footnotesize] at (D) {$D$};
+  \node[above left=1pt and 3pt, font=\footnotesize] at (E) {$E$};
+  \node[below=4pt, font=\footnotesize] at (F) {$F$};
+\end{tikzpicture}
+\end{document}

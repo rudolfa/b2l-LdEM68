@@ -1,0 +1,61 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\r{0.95}
+  \coordinate (M) at (0,0);
+  \coordinate (T) at (0, -\r);
+  \coordinate (S) at (150:\r);
+  \coordinate (R) at (48:\r);
+
+  % Exact vertices A, B, C from tangent lines at T, S, R
+  \coordinate (A) at (-1.645, -\r);
+  \coordinate (B) at (2.475, -\r);
+  \coordinate (C) at (-0.237, 1.491);
+
+  % Incircle
+  \draw[lehrgang line] (M) circle (\r);
+
+  % Triangle ABC
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Angle bisectors through M
+  \draw[lehrgang line] (A) -- ($(A)!1.28!(M)$);
+  \draw[lehrgang line] (B) -- ($(B)!1.25!(M)$);
+  \draw[lehrgang line] (C) -- ($(C)!1.32!(M)$);
+
+  % Dashed perpendicular radii to tangency points
+  \draw[lehrgang aux] (M) -- (R);
+  \draw[lehrgang aux] (M) -- (S);
+  \draw[lehrgang aux] (M) -- (T);
+
+  % Right angle marks at T, S, R
+  \draw[lehrgang line] ($(T)+(0,0.16)$) arc (90:0:0.16);
+  \fill ($(T)+(0.06,0.06)$) circle (0.55pt);
+
+  \draw[lehrgang line] ($(S)+(-30:0.16)$) arc (-30:-120:0.16);
+  \fill ($(S)+(-75:0.08)$) circle (0.55pt);
+
+  \draw[lehrgang line] ($(R)+(138:0.16)$) arc (138:228:0.16);
+  \fill ($(R)+(183:0.08)$) circle (0.55pt);
+
+  % Vertex & tangency labels
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, above=1.5pt] at (C) {$C$};
+  \node[font=\footnotesize, above right=1pt] at (R) {$R$};
+  \node[font=\footnotesize, left=2pt] at (S) {$S$};
+  \node[font=\footnotesize, below=2pt] at (T) {$T$};
+  \node[font=\footnotesize, below left=1pt and 1pt] at (M) {$M$};
+
+  % Bisector labels
+  \node[font=\scriptsize] at (0.52, 0.08) {$w_\alpha$};
+  \node[font=\scriptsize] at (-0.54, -0.02) {$w_\beta$};
+  \node[font=\scriptsize] at (0.28, -0.45) {$w_\gamma$};
+\end{tikzpicture}
+\end{document}

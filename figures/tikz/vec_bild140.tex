@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Kugel: Zentrum (0,0), Radius R = 1.25
+  % Oberflaeche bei y = -0.65, Schnittpunkte bei x = +-1.0677
+  \begin{scope}
+    \clip (-2.25,-1.65) rectangle (2.25,-0.65);
+    \fill[lehrgang hatch] (-2.25,-1.65) rectangle (2.25,-0.65);
+    \fill[white] (0,0) circle (1.25);
+  \end{scope}
+
+  % Oberflaechenlinien links und rechts
+  \draw[lehrgang thick] (-2.25,-0.65) -- (-1.0677,-0.65);
+  \draw[lehrgang thick] (1.0677,-0.65) -- (2.25,-0.65);
+
+  % Kugelkreis
+  \draw[lehrgang thick] (0,0) circle (1.25);
+
+  % Achsen (Strichpunkt)
+  \draw[lehrgang dashdot] (-1.60,0) -- (1.60,0);
+  \draw[lehrgang dashdot] (0,1.60) -- (0,-1.55);
+
+  % Durchmesser d
+  \draw[lehrgang dim] (202:1.25) -- node[fill=white, inner sep=1.5pt, pos=0.32] {$d$} (22:1.25);
+
+  % Masslinie d1 (unten)
+  \draw[lehrgang line] (-1.0677,-0.65) -- (-1.0677,-2.05);
+  \draw[lehrgang line] (1.0677,-0.65) -- (1.0677,-2.05);
+  \draw[lehrgang dim] (-1.0677,-1.90) -- node[fill=white, inner sep=1.5pt] {$d_1$} (1.0677,-1.90);
+
+  % Masslinie h (rechts)
+  \draw[lehrgang line] (0,-1.25) -- (1.95,-1.25);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.75,-0.12) -- (1.75,-0.65);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.75,-1.75) -- (1.75,-1.25);
+  \node[fill=white, inner sep=1pt, rotate=90] at (1.75,-0.95) {$h$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.6}
+  \coordinate (A) at (-158:\R);
+  \coordinate (B) at (-22:\R);
+  \coordinate (P1) at (154:\R);
+  \coordinate (P2) at (108:\R);
+  \coordinate (P3) at (64:\R);
+  \coordinate (P4) at (38:\R);
+  \coordinate (P5) at (12:\R);
+
+  % Arc and chord
+  \draw[lehrgang line] (-22:\R) arc (-22:202:\R);
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Inscribed triangles and double-arc angle marks
+  \foreach \P in {P1,P2,P3,P4,P5} {
+    \draw[lehrgang line] (A) -- (\P) -- (B);
+    \pic[draw, line width=0.45pt, angle radius=2.6mm] {angle = A--\P--B};
+    \pic[draw, line width=0.45pt, angle radius=3.3mm] {angle = A--\P--B};
+  }
+
+  % Curved arrow outside arc
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, lehrgang line]
+    (142:\R+0.22) arc (142:118:\R+0.22);
+
+  % Labels
+  \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (P1) {$P_1$};
+  \node[font=\footnotesize, anchor=south, inner sep=2pt] at (P2) {$P_2$};
+  \node[font=\footnotesize, anchor=south west, inner sep=2pt] at (P3) {$P_3$};
+  \node[font=\footnotesize, anchor=west, inner sep=2pt] at (P4) {$P_4$};
+  \node[font=\footnotesize, anchor=west, inner sep=2pt] at (P5) {$P_5$};
+\end{tikzpicture}
+\end{document}

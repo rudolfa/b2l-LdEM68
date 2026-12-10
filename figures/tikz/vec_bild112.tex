@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Streckungszentrum S
+  \coordinate (S) at (0, 3.6);
+
+  % Grosses Dreieck ABC
+  \coordinate (A) at (-1.85, 0.85);
+  \coordinate (B) at (-0.12, 0.0);
+  \coordinate (C) at (1.35, 1.15);
+
+  % Kleines zentrisch gestrecktes Dreieck A'B'C' (Faktor k = 0.48)
+  \coordinate (Ap) at ($(S)!0.48!(A)$);
+  \coordinate (Bp) at ($(S)!0.48!(B)$);
+  \coordinate (Cp) at ($(S)!0.48!(C)$);
+
+  % Strahlen von S durch A, B (durchgezogen) und C (gestrichelt)
+  \draw[lehrgang thick] (S) -- ($(S)!1.10!(A)$);
+  \draw[lehrgang thick] (S) -- ($(S)!1.08!(B)$);
+  \draw[lehrgang aux, line width=0.8pt] (S) -- ($(S)!1.15!(C)$);
+
+  % Beide Dreiecke
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (Ap) -- (Bp) -- (Cp) -- cycle;
+
+  % Beschriftungen
+  \node[above left=1pt, font=\footnotesize] at (S) {$S$};
+  \node[left=2pt, font=\footnotesize] at (Ap) {$A'$};
+  \node[right=2pt, font=\footnotesize] at (Bp) {$B'$};
+  \node[right=2pt, font=\footnotesize] at (Cp) {$C'$};
+  \node[above left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[right=2pt, font=\footnotesize] at (B) {$B$};
+  \node[right=2pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

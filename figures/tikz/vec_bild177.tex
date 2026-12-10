@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0.7,-0.85);
+  \coordinate (C) at (2.2,-0.5);
+  \coordinate (D) at (3.5,-1.55);
+  \coordinate (E) at (4.2,0);
+  \coordinate (F) at (3.4,1.6);
+  \coordinate (G) at (0.85,1.15);
+
+  % Feet of perpendiculars on AE (y=0)
+  \coordinate (HG) at (0.85,0);
+  \coordinate (HB) at (0.7,0);
+  \coordinate (HC) at (2.2,0);
+  \coordinate (HF) at (3.4,0);
+  \coordinate (HD) at (3.5,0);
+
+  % Outer polygon
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- (G) -- cycle;
+
+  % Horizontal diagonal AE and altitudes
+  \draw[lehrgang aux] (A) -- (E);
+  \draw[lehrgang aux] (G) -- (HG);
+  \draw[lehrgang aux] (B) -- (HB);
+  \draw[lehrgang aux] (C) -- (HC);
+  \draw[lehrgang aux] (F) -- (HF);
+  \draw[lehrgang aux] (D) -- (HD);
+
+  % Right-angle marks
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=E--HG--G};
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=A--HB--B};
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=A--HC--C};
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=E--HF--F};
+  \pic[draw, line width=0.45pt, angle radius=6pt, angle eccentricity=0.55, "$\cdot$"] {angle=A--HD--D};
+
+  % Vertex labels
+  \node[left=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[below=2pt, font=\footnotesize] at (C) {$C$};
+  \node[below=2pt, font=\footnotesize] at (D) {$D$};
+  \node[right=2pt, font=\footnotesize] at (E) {$E$};
+  \node[above=2pt, font=\footnotesize] at (F) {$F$};
+  \node[above=2pt, font=\footnotesize] at (G) {$G$};
+\end{tikzpicture}
+\end{document}

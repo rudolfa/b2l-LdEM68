@@ -1,0 +1,60 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Gegebene Stuecke
+  \node[anchor=west, font=\footnotesize\itshape] at (-0.1, 3.65) {geg.:};
+
+  % Winkel alpha (~48 Grad)
+  \coordinate (AL) at (0.0, 2.75);
+  \draw[lehrgang thick] (AL) -- ++(1.9, 0);
+  \draw[lehrgang thick] (AL) -- ++(48:1.4);
+  \draw[lehrgang dim] (AL) ++(0:0.52) arc (0:48:0.52);
+  \node[font=\footnotesize] at ($(AL)+(24:0.34)$) {$\alpha$};
+
+  % Strecke a (laenger, oben)
+  \coordinate (A1) at (1.25, 3.75);
+  \coordinate (A2) at (3.75, 3.75);
+  \draw[lehrgang thick] (A1) -- (A2);
+  \draw[lehrgang thick] ($(A1)+(0,-0.1)$) -- ($(A1)+(0,0.1)$);
+  \draw[lehrgang thick] ($(A2)+(0,-0.1)$) -- ($(A2)+(0,0.1)$);
+  \node[above=1pt, font=\footnotesize] at ($(A1)!0.5!(A2)$) {$a$};
+
+  % Strecke c (kuerzer, darunter)
+  \coordinate (C1) at (1.75, 3.25);
+  \coordinate (C2) at (3.75, 3.25);
+  \draw[lehrgang thick] (C1) -- (C2);
+  \draw[lehrgang thick] ($(C1)+(0,-0.1)$) -- ($(C1)+(0,0.1)$);
+  \draw[lehrgang thick] ($(C2)+(0,-0.1)$) -- ($(C2)+(0,0.1)$);
+  \node[above=1pt, font=\footnotesize] at ($(C1)!0.5!(C2)$) {$c$};
+
+  % Konstruktion des Dreiecks ABC (c = 2.0, a = 2.5, alpha = 48 Grad)
+  \coordinate (A) at (0.45, 0);
+  \coordinate (B) at (2.45, 0);
+  \path[name path=rayA] (A) -- ++(48:4.0);
+  \path[name path=arcB] (B) ++(60:2.5) arc (60:155:2.5);
+  \path[name intersections={of=rayA and arcB, by=C}];
+
+  % Schraffur
+  \fill[pattern=horizontal lines, pattern color=black!85] (A) -- (B) -- (C) -- cycle;
+
+  % Kreisbogen um B mit Radius a
+  \draw[lehrgang line] (B) ++(62:2.5) arc (62:152:2.5);
+
+  % Dreiecksseiten und Strahl von A
+  \draw[lehrgang thick] (A) -- (B) -- (C);
+  \draw[lehrgang ray] (A) -- ($(A)!1.22!(C)$);
+
+  % Beschriftungen
+  \node[fill=white, inner sep=0.8pt, font=\footnotesize] at ($(A)+(22:0.48)$) {$\alpha$};
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[above left=1pt, font=\footnotesize] at (C) {$C$};
+  \node[right=2pt, font=\footnotesize] at ($(B)!0.5!(C)$) {$a$};
+\end{tikzpicture}
+\end{document}

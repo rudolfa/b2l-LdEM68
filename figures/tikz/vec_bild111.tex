@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Dreieck ABC
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (4.0, 0);
+  \coordinate (C) at (2.5, 2.75);
+
+  % Seitenmitten D (auf AC), E (auf BC), F (auf AB)
+  \coordinate (D) at ($(A)!0.5!(C)$);
+  \coordinate (E) at ($(B)!0.5!(C)$);
+  \coordinate (F) at ($(A)!0.5!(B)$);
+
+  % Schwerpunkt S
+  \coordinate (S) at ($(A)!0.6667!(E)$);
+
+  % Dreiecksumriss
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Seitenhalbierende s_a (AE) und s_b (BD) durchgezogen, s_c (CF) und Mittellinie DE gestrichelt
+  \draw[lehrgang line] (A) -- (E);
+  \draw[lehrgang line] (B) -- (D);
+  \draw[lehrgang aux] (C) -- (F);
+  \draw[lehrgang aux] (D) -- (E);
+
+  % Schwerpunkt markieren
+  \fill (S) circle (1.2pt);
+
+  % Beschriftungen
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (B) {$B$};
+  \node[above=2pt, font=\footnotesize] at (C) {$C$};
+  \node[left=2pt, font=\footnotesize] at (D) {$D$};
+  \node[right=2pt, font=\footnotesize] at (E) {$E$};
+  \node[below=2pt, font=\footnotesize] at (F) {$F$};
+  \node[right=4pt, font=\footnotesize] at (S) {$S$};
+
+  \node[below=2pt, font=\footnotesize] at ($(A)!0.58!(S)$) {$s_a$};
+  \node[below=2pt, font=\footnotesize] at ($(B)!0.55!(S)$) {$s_b$};
+  \node[right=2pt, font=\footnotesize] at ($(C)!0.38!(S)$) {$s_c$};
+\end{tikzpicture}
+\end{document}

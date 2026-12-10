@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % S = (0,0), T = (3.4,0), M = (3.4,1.15), circle radius r = 1.15
+  \coordinate (S) at (0,0);
+  \coordinate (T) at (3.4,0);
+  \coordinate (M) at (3.4,1.15);
+  \def\r{1.15}
+  \def\a{2.78}
+
+  % Given text top-left
+  \node[anchor=west, align=left, font=\scriptsize] at (0.05,2.55)
+    {$\textit{geg.:}\ \overline{ST} = b$\\$\phantom{\textit{geg.:}\ }\overline{SA} = \overline{SA_1} = a$};
+
+  % Tangent ST and perpendicular at T
+  \draw[lehrgang thick] (S) -- (T);
+  \draw[lehrgang thick] (T) -- (3.4,2.65);
+  \node[below=2pt, font=\footnotesize] at (S) {$S$};
+  \node[below=2pt, font=\footnotesize] at (T) {$T$};
+  \node[right=2pt, font=\footnotesize] at (M) {$M$};
+
+  % Circle around M through T
+  \draw[lehrgang thick, name path=circM] (M) circle (\r);
+
+  % Arc around S with radius a
+  \draw[lehrgang line, name path=arcS] (S) ++(-8:\a) arc (-8:36:\a);
+
+  % Intersections A (upper) and A1 (lower)
+  \path[name intersections={of=circM and arcS, by={A,A1}}];
+  \fill (A) circle (1.2pt);
+  \fill (A1) circle (1.2pt);
+  \node[left=2pt, font=\footnotesize] at (A) {$A$};
+  \node[anchor=south east, xshift=-5pt, yshift=-3pt, font=\footnotesize] at (A1) {$A_1$};
+
+  % Secant S-A-B (solid)
+  \path[name path=lineAB] (S) -- ($(S)!1.95!(A)$);
+  \path[name intersections={of=circM and lineAB, sort by=lineAB, by={Achk,B}}];
+  \draw[lehrgang thick] (S) -- ($(S)!1.15!(B)$);
+  \node[above=2pt, font=\footnotesize] at (B) {$B$};
+
+  % Secant S-A1-B1 (dashed)
+  \path[name path=lineA1B1] (S) -- ($(S)!2.05!(A1)$);
+  \path[name intersections={of=circM and lineA1B1, sort by=lineA1B1, by={A1chk,B1}}];
+  \draw[lehrgang aux, line width=0.7pt] (S) -- ($(S)!1.14!(B1)$);
+  \node[below right=1pt, font=\footnotesize] at (B1) {$B_1$};
+\end{tikzpicture}
+\end{document}

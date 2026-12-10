@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\rhoR{2.5}
+  \def\ang{25} % half central angle
+  \pgfmathsetmacro{\sx}{\rhoR*tan(\ang)}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-\sx,-\rhoR);
+  \coordinate (B) at (\sx,-\rhoR);
+  \coordinate (H) at (0,-\rhoR);
+
+  % Circular arc tangent to AB at H
+  \draw[lehrgang line] ({-90-\ang-16}:\rhoR) arc ({-90-\ang-16}:{-90+\ang+16}:\rhoR);
+
+  % Triangle and altitude
+  \draw[lehrgang thick] (M) -- (A) -- (B) -- cycle;
+  \draw[lehrgang line] (M) -- (H);
+
+  % Labels rho and s
+  \node[right=2pt, font=\footnotesize] at ($(M)!0.55!(H)$) {$\rho$};
+  \node[below=3pt, font=\footnotesize] at (H) {$s$};
+\end{tikzpicture}
+\end{document}

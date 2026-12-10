@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Aeusserer Halbkreis (r1 = 2.5)
+  \draw[lehrgang thick] (-2.5,0) -- (2.5,0);
+  \draw[lehrgang thick] (2.5,0) arc (0:180:2.5);
+
+  % Zwei grosse Kreise (r2 = 1.0355)
+  \coordinate (L) at (-1.0355,1.0355);
+  \coordinate (R) at (1.0355,1.0355);
+  \draw[lehrgang thick] (L) circle (1.0355);
+  \draw[lehrgang thick] (R) circle (1.0355);
+
+  % Oberer Kreis (r3 = 0.4289) und unterer Kreis (r4 = 0.2589)
+  \coordinate (T) at (0,2.0711);
+  \coordinate (B) at (0,0.2589);
+  \draw[lehrgang thick] (T) circle (0.4289);
+  \draw[lehrgang thick] (B) circle (0.2589);
+
+  % Radienpfeile
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, lehrgang line] (0,0) -- (18:2.5);
+  \node[fill=white, inner sep=1pt] at (18:1.45) {$r_1$};
+
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (L) -- ++(196:1.0355);
+  \node[fill=white, inner sep=1pt] at ($(L)+(196:0.52)$) {$r_2$};
+
+  \draw[{Stealth[length=2.0mm, width=1.1mm]}-, lehrgang line] ($(T)+(12:0.4289)$) -- ++(12:0.52);
+  \node[right=1pt, font=\scriptsize] at ($(T)+(12:0.05)$) {$r_3$};
+
+  \draw[{Stealth[length=2.0mm, width=1.1mm]}-, lehrgang line] ($(B)+(48:0.2589)$) -- ++(48:0.55) node[above right=-2pt, font=\scriptsize] {$r_4$};
+
+  % Mittelpunkte
+  \node[lehrgang openpt] at (0,0) {};
+  \node[lehrgang openpt] at (L) {};
+  \node[lehrgang openpt] at (R) {};
+  \node[lehrgang openpt] at (T) {};
+  \node[lehrgang openpt] at (B) {};
+\end{tikzpicture}
+\end{document}

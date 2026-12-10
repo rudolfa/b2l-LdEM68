@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.05}
+  \def\d{2.8}
+  \pgfmathsetmacro{\ang}{acos(\R/\d)}
+  \coordinate (M) at (0,0);
+  \coordinate (P) at (\d,0);
+  \coordinate (N) at (\d/2,0);
+  \coordinate (T1) at (\ang:\R);
+  \coordinate (T2) at (-\ang:\R);
+
+  % Circles
+  \draw[lehrgang line] (M) circle (\R);
+  \draw[lehrgang line] (N) circle (\d/2);
+
+  % Horizontal dashed axis
+  \draw[lehrgang aux] (-\R-0.2,0) -- (\d+0.25,0);
+
+  % Tangents from P through T1 and T2
+  \draw[lehrgang thick] (P) -- ($(P)!1.32!(T1)$);
+  \draw[lehrgang thick] (P) -- ($(P)!1.32!(T2)$);
+
+  % Points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang closedpt] at (N) {};
+  \node[lehrgang openpt] at (P) {};
+  \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (M) {$M$};
+  \node[font=\footnotesize, anchor=south, inner sep=3pt] at (N) {$N$};
+  \node[font=\footnotesize, anchor=south west, inner sep=2pt] at (P) {$P$};
+  \node[font=\footnotesize, anchor=south, inner sep=3pt] at (T1) {$T_1$};
+  \node[font=\footnotesize, anchor=north, inner sep=3pt] at (T2) {$T_2$};
+\end{tikzpicture}
+\end{document}

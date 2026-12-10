@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (-1.8, 0);
+  \coordinate (B) at (1.8, 0);
+  \coordinate (M) at (0, 0);
+  \coordinate (S2) at (0, 1.04);
+  \coordinate (S1) at (0, 2.46);
+
+  % Base segment AB
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Lower compass arcs (radius 2.08, intersection at ~30 deg)
+  \draw[lehrgang line] ($(A)+(5:2.08)$) arc[start angle=5, end angle=38, radius=2.08];
+  \draw[lehrgang line] ($(B)+(142:2.08)$) arc[start angle=142, end angle=175, radius=2.08];
+
+  % Upper compass arcs (radius 3.05, intersection at ~53.8 deg)
+  \draw[lehrgang line] ($(A)+(35:3.05)$) arc[start angle=35, end angle=62, radius=3.05];
+  \draw[lehrgang line] ($(B)+(118:3.05)$) arc[start angle=118, end angle=145, radius=3.05];
+
+  % Perpendicular bisector
+  \draw[lehrgang line] (0, -0.6) -- (0, 2.85);
+
+  % Labels
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[below right=1pt, font=\footnotesize] at (M) {$M$};
+  \node[right=4pt, font=\footnotesize] at (S1) {$S_1$};
+  \node[right=4pt, font=\footnotesize] at (S2) {$S_2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{2.4}
+  \def\ang{40} % half central angle
+  \coordinate (M) at (0,0);
+  \coordinate (A) at ({-90-\ang}:\R);
+  \coordinate (B) at ({-90+\ang}:\R);
+  \coordinate (Smid) at (0,{-\R*cos(\ang)});
+  \coordinate (Bmid) at (0,-\R);
+
+  % Circular arc extending slightly beyond A and B
+  \draw[lehrgang line] ({-90-\ang-7}:\R) arc ({-90-\ang-7}:{-90+\ang+7}:\R);
+
+  % Two radii
+  \draw[lehrgang thick] (A) -- (M) -- (B);
+
+  % Dashed chord s and sagitta h
+  \draw[lehrgang aux] (A) -- (B);
+  \draw[lehrgang aux] (Smid) -- (Bmid);
+
+  % Labels
+  \node[below=5pt, font=\footnotesize] at (M) {$\varphi$};
+  \node[above right=1pt and 2pt, font=\footnotesize] at ($(M)!0.48!(B)$) {$r$};
+  \node[above=1pt, font=\footnotesize] at (Smid) {$s$};
+  \node[right=2pt, font=\footnotesize] at ($(Smid)!0.5!(Bmid)$) {$h$};
+
+  % Curved dimension arc b below
+  \def\Rb{2.75}
+  \draw[lehrgang tick] ({-90-\ang}:\Rb-0.12) -- ({-90-\ang}:\Rb+0.12);
+  \draw[lehrgang tick] ({-90+\ang}:\Rb-0.12) -- ({-90+\ang}:\Rb+0.12);
+  \draw[lehrgang line] ({-90-\ang}:\Rb) arc ({-90-\ang}:-96:\Rb);
+  \draw[lehrgang line] (-84:\Rb) arc (-84:{-90+\ang}:\Rb);
+  \node[font=\footnotesize] at (-90:\Rb) {$b$};
+\end{tikzpicture}
+\end{document}

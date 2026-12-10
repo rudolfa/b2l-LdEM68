@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Two parallel lines slightly tilted
+  \coordinate (L1a) at (-1.6, 1.55);
+  \coordinate (L1b) at (2.2, 1.95);
+  \coordinate (L2a) at (-1.2, -0.15);
+  \coordinate (L2b) at (2.6, 0.25);
+
+  \draw[lehrgang thick] (L1a) -- (L1b);
+  \draw[lehrgang thick] (L2a) -- (L2b);
+
+  % Transversal
+  \coordinate (Ta) at (-0.45, 2.6);
+  \coordinate (Tb) at (1.15, -0.6);
+  \draw[lehrgang thick] (Ta) -- (Tb);
+
+  % Intersections
+  \path[name path=l1] (L1a) -- (L1b);
+  \path[name path=l2] (L2a) -- (L2b);
+  \path[name path=t]  (Ta) -- (Tb);
+  \path[name intersections={of=l1 and t, by=I1}];
+  \path[name intersections={of=l2 and t, by=I2}];
+
+  % Angle labels at I1
+  \node[font=\footnotesize] at ($(I1)+(0.28,0.28)$) {$\alpha$};
+  \node[font=\footnotesize] at ($(I1)+(-0.36,0.20)$) {$\beta$};
+  \node[font=\footnotesize] at ($(I1)+(-0.22,-0.32)$) {$\gamma$};
+  \node[font=\footnotesize] at ($(I1)+(0.36,-0.22)$) {$\delta$};
+
+  % Angle labels at I2
+  \node[font=\footnotesize] at ($(I2)+(0.32,0.28)$) {$\alpha'$};
+  \node[font=\footnotesize] at ($(I2)+(-0.42,0.20)$) {$\beta'$};
+  \node[font=\footnotesize] at ($(I2)+(-0.22,-0.34)$) {$\gamma'$};
+  \node[font=\footnotesize] at ($(I2)+(0.42,-0.22)$) {$\delta'$};
+\end{tikzpicture}
+\end{document}

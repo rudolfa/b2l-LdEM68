@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (P) at (0, 1.9);
+  \coordinate (A) at (-1.55, 0);
+  \coordinate (B) at (1.55, 0);
+  \coordinate (C) at (0, -1.18);
+
+  % Line g
+  \draw[lehrgang thick] (-2.1, 0) -- (2.1, 0);
+  \node[left=2pt, font=\footnotesize] at (-2.1, 0) {$g$};
+
+  % Large arc from P (radius 2.45)
+  \draw[lehrgang line] ($(P)+(-140:2.45)$) arc[start angle=-140, end angle=-40, radius=2.45];
+
+  % Small arcs from A and B (radius 1.95, intersection at ~-37.3 deg)
+  \draw[lehrgang line] ($(A)+(-46:1.95)$) arc[start angle=-46, end angle=-27, radius=1.95];
+  \draw[lehrgang line] ($(B)+(-153:1.95)$) arc[start angle=-153, end angle=-134, radius=1.95];
+
+  % Perpendicular line
+  \draw[lehrgang line] (P) -- (0, -1.55);
+
+  % Open point P
+  \node[lehrgang openpt] at (P) {};
+
+  % Labels
+  \node[right=3pt, font=\footnotesize] at (P) {$P$};
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (B) {$B$};
+  \node[right=3pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

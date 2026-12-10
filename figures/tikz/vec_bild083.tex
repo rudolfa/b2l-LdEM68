@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  % Focus P at (0, 2p), directrix g at y = 0, parabola y = x^2/(4p) + p
+  \def\p{0.48}
+  \begin{scope}
+    \clip (-3.1, -0.25) rectangle (3.3, 3.35);
+
+    % Thin circles centered on the parabola, tangent to g and passing through P
+    \foreach \x in {0, 0.72, -0.72, 1.15, -1.15, 1.48, -1.48, 1.78, -1.78} {
+      \pgfmathsetmacro{\y}{\x*\x/(4*\p) + \p}
+      \draw[lehrgang line] (\x, \y) circle (\y);
+    }
+
+    % Thick parabola
+    \draw[line width=1.15pt, smooth, domain=-1.95:1.95, samples=60]
+      plot (\x, {\x*\x/(4*\p) + \p});
+
+    % Open dots at centers on the parabola
+    \foreach \x in {0, 0.72, -0.72, 1.15, -1.15, 1.48, -1.48, 1.78, -1.78} {
+      \pgfmathsetmacro{\y}{\x*\x/(4*\p) + \p}
+      \node[lehrgang openpt, inner sep=1.1pt] at (\x, \y) {};
+    }
+
+    % Directrix g
+    \draw[line width=1.1pt] (-2.85, 0) -- (2.85, 0);
+    \node[font=\footnotesize, right=2pt] at (2.85, 0) {$g$};
+
+    % Focus P
+    \node[lehrgang openpt, inner sep=1.3pt] at (0, {2*\p}) {};
+    \node[font=\footnotesize, above right=0pt and 2pt] at (0, {2*\p}) {$P$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

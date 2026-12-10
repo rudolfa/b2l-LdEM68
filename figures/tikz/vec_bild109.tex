@@ -1,0 +1,36 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Strecke AB (Laenge 4.2) und Hilfsstrahl AC unter 32 Grad
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (4.2, 0);
+  \coordinate (C) at (32:3.85);
+
+  % Grundstrecke AB mit Endstrichen
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang line] ($(A)+(0,-0.08)$) -- ($(A)+(0,0.08)$);
+  \draw[lehrgang line] ($(B)+(0,-0.08)$) -- ($(B)+(0,0.08)$);
+
+  % Hilfsstrahl von A ueber C hinaus
+  \draw[lehrgang thick] (A) -- (32:4.65);
+
+  % 5 gleiche Teilungen auf AC und Parallelen zu CB
+  \foreach \k in {1,...,5} {
+    \coordinate (P\k) at ($(A)!{\k/5}!(C)$);
+    \coordinate (Q\k) at ($(A)!{\k/5}!(B)$);
+    % Parallele leicht ueber P\k und Q\k hinaus verlaengert
+    \draw[lehrgang line] ($(P\k)!-0.08!(Q\k)$) -- ($(Q\k)!-0.12!(P\k)$);
+  }
+
+  % Beschriftungen
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[above=3pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

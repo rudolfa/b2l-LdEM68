@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.8}
+  \coordinate (O) at (0,0);
+
+  % Hatched fundamental triangle (270 deg to 300 deg)
+  \fill[lehrgang hatch] (O) -- (270:\R) -- (300:\R) -- cycle;
+
+  % Circumcircle
+  \draw[lehrgang line] (O) circle (\R);
+
+  % Regular 12-gon and radii
+  \foreach \k in {0,30,...,330} {
+    \draw[lehrgang thick] (\k:\R) -- ({\k+30}:\R);
+    \draw[lehrgang line] (O) -- (\k:\R);
+  }
+
+  % Center dot
+  \fill (O) circle (1.4pt);
+
+  % Interior angle omega at vertex 210 deg
+  \coordinate (V) at (210:\R);
+  \draw[lehrgang dim] ($(V)+(-45:0.42)$) arc (-45:105:0.42);
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at ($(V)+(30:0.28)$) {$\omega$};
+
+  % Labels inside hatched triangle and adjacent side
+  \node[font=\scriptsize, fill=white, inner sep=0.6pt] at (285:0.48) {$\gamma$};
+  \node[font=\scriptsize, fill=white, inner sep=0.6pt] at (276:1.52) {$\alpha$};
+  \node[font=\footnotesize] at (255:1.52) {$s_n$};
+  \node[font=\footnotesize] at (1.55,-1.65) {$n = 12$};
+\end{tikzpicture}
+\end{document}

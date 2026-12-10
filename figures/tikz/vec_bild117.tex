@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.0,0);
+  \coordinate (C) at (1.8,2.4);
+  \coordinate (D) at (1.8,0);
+
+  % Dreieck und Hoehe
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang line] (C) -- (D);
+  \draw[lehrgang aux] (D) -- (1.8,-0.55);
+
+  % Rechter Winkel bei C
+  \pic[draw, angle radius=0.32cm, lehrgang line] {angle=A--C--B};
+  \fill ($(C)+(-90:0.17cm)$) circle (0.7pt);
+
+  % Winkelboegen
+  \pic[draw, angle radius=0.68cm, lehrgang line, "$\alpha$" {font=\scriptsize, shift={(1pt,-1pt)}}] {angle=B--A--C};
+  \pic[draw, angle radius=0.78cm, lehrgang line, "$\beta$" {font=\scriptsize, shift={(-1pt,-1pt)}}] {angle=C--B--A};
+  \pic[draw, angle radius=0.72cm, lehrgang line, "$\beta$" {font=\scriptsize, shift={(1pt,-2pt)}}] {angle=A--C--D};
+  \pic[draw, angle radius=0.68cm, lehrgang line, "$\alpha$" {font=\scriptsize, shift={(-1pt,-2pt)}}] {angle=D--C--B};
+
+  % Eckpunkte
+  \node[left] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[above] at (C) {$C$};
+  \node[below right=1pt and 1pt] at (D) {$D$};
+
+  % Seitenbezeichnungen
+  \node[above left=1pt] at ($(A)!0.5!(C)$) {$b$};
+  \node[above right=1pt] at ($(B)!0.5!(C)$) {$a$};
+  \node[right=1pt] at ($(C)!0.55!(D)$) {$h$};
+  \node[below=2pt] at ($(A)!0.5!(D)$) {$q$};
+  \node[below=2pt] at ($(D)!0.5!(B)$) {$p$};
+
+  % Masslinie fuer c
+  \draw[lehrgang line] (0,-0.68) -- (0,-0.98);
+  \draw[lehrgang line] (5.0,-0.68) -- (5.0,-0.98);
+  \draw[lehrgang dim] (0,-0.83) -- node[fill=white, inner sep=2pt] {$c$} (5.0,-0.83);
+\end{tikzpicture}
+\end{document}

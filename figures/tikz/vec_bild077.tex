@@ -1,0 +1,26 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (M) at (0, 0);
+
+  % Circle
+  \draw[lehrgang thick] (M) circle[radius=1.65];
+
+  % Four radius arrows
+  \draw[lehrgang axis] (M) -- (48:1.65);
+  \draw[lehrgang axis] (M) -- (25:1.65);
+  \draw[lehrgang axis] (M) -- (6:1.65);
+  \draw[lehrgang axis] (M) -- (-12:1.65);
+
+  % Center M
+  \node[lehrgang openpt] at (M) {};
+  \node[below=2pt, font=\footnotesize] at (M) {$M$};
+  \node[above left=1pt, font=\footnotesize] at (48:0.85) {$r$};
+\end{tikzpicture}
+\end{document}

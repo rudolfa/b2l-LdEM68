@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.2}
+  % Circle
+  \draw[lehrgang line] (0,0) circle (\R);
+
+  % Fall a (secant)
+  \def\ya{0.55}
+  \pgfmathsetmacro{\xa}{sqrt(\R*\R - \ya*\ya)}
+  \draw[lehrgang thick] (-1.65,\ya) -- (1.75,\ya);
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (-\xa,\ya) {$P_1$};
+  \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (\xa,\ya) {$P_2$};
+  \node[font=\footnotesize\itshape, anchor=west] at (1.8,\ya) {Fall a};
+
+  % Fall b (tangent)
+  \draw[lehrgang thick] (-1.65,\R) -- (1.75,\R);
+  \node[font=\footnotesize, anchor=south, inner sep=2pt] at (0,\R) {$P$};
+  \node[font=\footnotesize\itshape, anchor=west] at (1.8,\R) {Fall b};
+
+  % Fall c (exterior line, dashed)
+  \def\yc{1.85}
+  \draw[lehrgang thick, dash pattern=on 8pt off 2.5pt] (-1.65,\yc) -- (1.75,\yc);
+  \node[font=\footnotesize\itshape, anchor=west] at (1.8,\yc) {Fall c};
+
+  % Curved arrows inside circle toward P
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, lehrgang line]
+    (140:0.95) arc (140:98:0.95);
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, lehrgang line]
+    (40:0.95) arc (40:82:0.95);
+
+  % Upward arrows between lines
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.45,\ya+0.1) -- (1.45,\R-0.1);
+  \draw[-{Stealth[length=2.0mm, width=1.1mm]}, lehrgang line] (1.45,\R+0.1) -- (1.45,\yc-0.1);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Strahlenzentrum S
+  \coordinate (S) at (0, 0);
+
+  % Drei Parallelen: oben y = 0.75, mitte y = -1.35, unten y = -2.30
+  % Strahl 1 (A - S - A1 - A2): Richtung (0.95, -1)
+  % Strahl 2 (B - S - B1 - B2): Richtung (-0.12, -1)
+  % Strahl 3 (C - S - C1 - C2): Richtung (-0.78, -1)
+  \coordinate (A)  at (-0.7125,  0.75);
+  \coordinate (B)  at ( 0.0900,  0.75);
+  \coordinate (C)  at ( 0.5850,  0.75);
+
+  \coordinate (A1) at ( 1.2825, -1.35);
+  \coordinate (B1) at (-0.1620, -1.35);
+  \coordinate (C1) at (-1.0530, -1.35);
+
+  \coordinate (A2) at ( 2.1850, -2.30);
+  \coordinate (B2) at (-0.2760, -2.30);
+  \coordinate (C2) at (-1.7940, -2.30);
+
+  % Parallele Geraden
+  \draw[lehrgang thick] (-0.95,  0.75) -- (0.90,  0.75);
+  \draw[lehrgang thick] (-1.30, -1.35) -- (1.60, -1.35);
+  \draw[lehrgang thick] (-2.10, -2.30) -- (2.55, -2.30);
+
+  % Drei Strahlen durch S
+  \draw[lehrgang thick] ($(A)+(-0.28, 0.295)$) -- ($(A2)+(0.24, -0.25)$);
+  \draw[lehrgang thick] ($(B)+(0.036, 0.30)$) -- ($(B2)+(-0.036, -0.30)$);
+  \draw[lehrgang thick] ($(C)+(0.23, 0.295)$) -- ($(C2)+(-0.20, -0.255)$);
+
+  % Punkt S
+  \fill (S) circle (1.3pt);
+
+  % Beschriftungen
+  \node[below left=1pt, font=\footnotesize] at (A) {$A$};
+  \node[below left=1pt, font=\footnotesize] at (B) {$B$};
+  \node[below right=1pt, font=\footnotesize] at (C) {$C$};
+  \node[right=3pt, font=\footnotesize] at (S) {$S$};
+
+  \node[above left=1pt, font=\footnotesize] at (C1) {$C_1$};
+  \node[above right=1pt, font=\footnotesize] at (B1) {$B_1$};
+  \node[above right=1pt, font=\footnotesize] at (A1) {$A_1$};
+
+  \node[above left=1pt, font=\footnotesize] at (C2) {$C_2$};
+  \node[above right=1pt, font=\footnotesize] at (B2) {$B_2$};
+  \node[above right=1pt, font=\footnotesize] at (A2) {$A_2$};
+\end{tikzpicture}
+\end{document}

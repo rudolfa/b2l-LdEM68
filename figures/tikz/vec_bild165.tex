@@ -1,0 +1,61 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\s{1.15}
+  \pgfmathsetmacro{\r}{0.5*\s}
+  \coordinate (S) at (0,0);
+  \coordinate (T) at (\s,0);
+  \coordinate (O) at (\s,\r);
+
+  % Given text
+  \node[font=\footnotesize\itshape, anchor=west, align=left] at (-0.85,1.5)
+    {geg.:\\ $\overline{ST} = s$};
+
+  % Small circle centered at O with radius s/2
+  \draw[lehrgang line, name path=smallc] (O) circle (\r);
+  \draw[lehrgang line] (S) -- (T);
+  \draw[lehrgang line] (T) -- (\s,\s);
+
+  % Line from S through O to B on far side of small circle
+  \path[name path=so] (S) -- ($(S)!2.0!(O)$);
+  \path[name intersections={of=smallc and so, by={A,B}}];
+  \draw[lehrgang line] (S) -- ($(S)!1.15!(B)$);
+  \node[lehrgang closedpt] at (B) {};
+
+  % Circumcircle centered at B with radius R = SB
+  \pgfmathsetmacro{\R}{\s*(sqrt(5)+1)/2}
+  % Angle of S from B is 180 + atan(0.5) = 206.565 deg
+  \pgfmathsetmacro{\angS}{180 + atan(0.5)}
+  \draw[lehrgang line] ($(B)+(\angS-52:\R)$) arc (\angS-52:\angS+88:\R);
+
+  % Decagon vertices along the arc
+  \coordinate (V2) at ($(B)+(\angS-50:\R)$);
+  \coordinate (V1) at ($(B)+(\angS-36:\R)$);
+  \coordinate (Vm1) at ($(B)+(\angS+36:\R)$);
+  \coordinate (Vm2) at ($(B)+(\angS+72:\R)$);
+  \coordinate (Vm3) at ($(B)+(\angS+84:\R)$);
+
+  % Thick decagon sides
+  \draw[lehrgang thick] (V2) -- (V1) -- (S) -- (Vm1) -- (Vm2) -- (Vm3);
+
+  % Compass arc centered at S of radius s from T down through Vm1
+  \draw[-{Stealth[length=2.2mm, width=1.1mm]}, lehrgang line]
+    (-12:\s) arc (-12:-64:\s);
+
+  % Small tick/arrow marks at V1 and Vm2
+  \draw[-{Stealth[length=2.0mm, width=1.0mm]}, lehrgang line]
+    ($(V1)+(0.15,0)$) -- ($(V1)+(-0.32,-0.06)$);
+  \draw[lehrgang line] ($(Vm2)+(0,-0.14)$) -- ($(Vm2)+(0,0.12)$);
+
+  % Labels
+  \node[font=\footnotesize, anchor=east, inner sep=3pt] at (S) {$S$};
+  \node[font=\footnotesize, anchor=north, inner sep=3pt] at (T) {$T$};
+  \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

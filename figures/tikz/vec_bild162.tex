@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Lengths: b = 1.85, a = 2.95 => a - b = 1.10, 2b - a = 0.75
+  \def\xb{1.85}
+  \def\xend{4.80}
+
+  % Row a)
+  \draw[lehrgang thick] (0,2.4) -- (\xend,2.4);
+  \foreach \x in {0,\xb,\xend} {
+    \draw[lehrgang line] (\x,2.30) -- (\x,2.50);
+  }
+  \node[above=2pt, font=\footnotesize] at (0.925,2.4) {$b$};
+  \node[above=2pt, font=\footnotesize] at (3.325,2.4) {$a$};
+  \node[right=6pt, font=\footnotesize] at (\xend,2.4) {a)};
+
+  % Row b)
+  \draw[lehrgang aux, line width=0.7pt] (0,1.1) -- (\xb,1.1);
+  \draw[lehrgang thick] (\xb,1.1) -- (\xend,1.1);
+  \foreach \x in {\xb,\xend} {
+    \draw[lehrgang line] (\x,1.00) -- (\x,1.20);
+  }
+  \draw[lehrgang line] (3.70,1.02) -- (3.70,1.18);
+  \node[above=2pt, font=\footnotesize] at (2.775,1.1) {$b$};
+  \node[above=2pt, font=\footnotesize] at (4.25,1.1) {$a - b$};
+  \node[right=6pt, font=\footnotesize] at (\xend,1.1) {b)};
+
+  % Arc transferring b onto a (from left to 3.70)
+  \draw[lehrgang line] (0,1.1) arc (180:132:1.85);
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, line width=0.65pt]
+    (2.90,2.15) .. controls (3.35,1.95) and (3.62,1.55) .. (3.70,1.14);
+
+  % Row c)
+  \draw[lehrgang thick] (\xb,0) -- (3.70,0);
+  \draw[lehrgang aux, line width=0.7pt] (3.70,0) -- (\xend,0);
+  \foreach \x in {\xb,3.70,\xend} {
+    \draw[lehrgang line] (\x,-0.10) -- (\x,0.10);
+  }
+  \draw[lehrgang line] (2.60,-0.08) -- (2.60,0.08);
+  % Labels cleanly separated above their segments
+  \node[above=2pt, font=\scriptsize] at (2.18,0.0) {$2b\!-\!a$};
+  \node[above=2pt, font=\scriptsize] at (3.22,0.0) {$a\!-\!b$};
+  \node[right=6pt, font=\footnotesize] at (\xend,0) {c)};
+
+  % Arc transferring (a-b) from right onto b
+  \draw[lehrgang line] (\xend,0) arc (0:55:1.10);
+  \draw[-{Stealth[length=2.2mm, width=1.2mm]}, line width=0.65pt]
+    (3.55,0.88) .. controls (3.00,0.88) and (2.68,0.52) .. (2.60,0.04);
+\end{tikzpicture}
+\end{document}

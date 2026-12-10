@@ -1,0 +1,46 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.1,0);
+  \coordinate (C) at (1.15,2.0);
+  \coordinate (BextR) at (3.75,0);
+  \coordinate (BextD) at ($(C)!1.22!(B)$);
+
+  % Parallel line g through C
+  \draw[lehrgang thick] (0.2, 2.0) -- (2.95, 2.0);
+  \node[font=\footnotesize, right=2pt] at (2.95, 2.0) {$g$};
+
+  % Triangle and extensions at B
+  \draw[lehrgang thick] (A) -- (BextR);
+  \draw[lehrgang thick] (A) -- (C) -- (BextD);
+
+  % Vertices
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below=3pt] at (3.55, 0) {$B$};
+  \node[font=\footnotesize, above=1.5pt] at (C) {$C$};
+
+  % Interior angles
+  \node[font=\footnotesize] at (0.45, 0.22) {$\alpha$};
+  \node[font=\footnotesize] at (2.6, 0.22) {$\beta$};
+  \node[font=\footnotesize] at (1.18, 1.65) {$\gamma$};
+
+  % Alternate interior angles at C
+  \node[font=\footnotesize] at (0.78, 1.78) {$\alpha'$};
+  \node[font=\footnotesize] at (1.68, 1.8) {$\beta'$};
+
+  % Exterior angle delta_1 (between BC and extension of AB)
+  \draw[lehrgang dim] ($(B)+(0.48,0)$) arc (0:134:0.48);
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at ($(B)+(58:0.55)$) {$\delta_1$};
+
+  % Exterior angle delta_2 (between BA and extension of CB)
+  \draw[lehrgang dim] ($(B)+(-46:0.48)$) arc (-46:-180:0.48);
+  \node[font=\footnotesize, fill=white, inner sep=1pt] at ($(B)+(-115:0.54)$) {$\delta_2$};
+\end{tikzpicture}
+\end{document}

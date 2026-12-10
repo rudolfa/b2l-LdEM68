@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (O) at (0, 0);
+
+  % Upper polygon ABCD
+  \coordinate (A) at (-1.15, 1.55);
+  \coordinate (D) at (0.0, 1.90);
+  \coordinate (C) at (0.90, 1.15);
+  \coordinate (B) at (0.90, 0.45);
+
+  % Lower polygon A'B'C'D' (point reflection across O)
+  \coordinate (Ap) at (1.15, -1.55);
+  \coordinate (Dp) at (0.0, -1.90);
+  \coordinate (Cp) at (-0.90, -1.15);
+  \coordinate (Bp) at (-0.90, -0.45);
+
+  % Dashed lines through O
+  \draw[lehrgang aux] (A) -- (Ap);
+  \draw[lehrgang aux] (B) -- (Bp);
+  \draw[lehrgang aux] (C) -- (Cp);
+  \draw[lehrgang aux] (D) -- (Dp);
+
+  % Polygons
+  \draw[lehrgang thick] (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw[lehrgang thick] (Ap) -- (Dp) -- (Cp) -- (Bp) -- cycle;
+
+  % Center of symmetry
+  \node[lehrgang openpt, inner sep=1.8pt] at (O) {};
+
+  % Labels
+  \node[left=2pt, font=\footnotesize] at (A) {$A$};
+  \node[right=2pt, font=\footnotesize] at (B) {$B$};
+  \node[above right=1pt, font=\footnotesize] at (C) {$C$};
+  \node[above=2pt, font=\footnotesize] at (D) {$D$};
+
+  \node[right=2pt, font=\footnotesize] at (Ap) {$A'$};
+  \node[left=2pt, font=\footnotesize] at (Bp) {$B'$};
+  \node[below left=1pt, font=\footnotesize] at (Cp) {$C'$};
+  \node[below=2pt, font=\footnotesize] at (Dp) {$D'$};
+\end{tikzpicture}
+\end{document}

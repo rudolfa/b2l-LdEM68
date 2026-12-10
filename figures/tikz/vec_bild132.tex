@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Linker Leiterholm (Aussen- und Innenholm)
+  \coordinate (L1b) at (0,0);
+  \coordinate (L2b) at (0.32,-0.14);
+  \coordinate (L1t) at (1.28,3.05);
+  \coordinate (L2t) at (1.60,2.91);
+
+  % Rechter Leiterholm
+  \coordinate (R1b) at (2.55,0.68);
+  \coordinate (R2b) at (2.87,0.54);
+
+  % Holme zeichnen
+  \draw[lehrgang thick] (L1b) -- (L1t);
+  \draw[lehrgang thick] (L2b) -- (L2t);
+  \draw[lehrgang thick] (L1t) -- (L2t);
+  \draw[lehrgang thick] (L1t) -- (R1b);
+  \draw[lehrgang thick] (L2t) -- (R2b);
+
+  % Sprossen links
+  \foreach \t in {0.06,0.12,...,0.94} {
+    \draw[lehrgang line] ($(L1b)!\t!(L1t)$) -- ($(L2b)!\t!(L2t)$);
+  }
+  % Sprossen rechts
+  \foreach \t in {0.08,0.16,...,0.92} {
+    \draw[lehrgang line] ($(R1b)!\t!(L1t)$) -- ($(R2b)!\t!(L2t)$);
+  }
+
+  % Grundlinie und Hoehe
+  \coordinate (M) at ($(L2b)!0.5!(R2b)$);
+  \draw[lehrgang line] (L2b) -- (R2b);
+  \draw[lehrgang line] (L2t) -- (M);
+  \node[lehrgang openpt] at (M) {};
+
+  % Masslinie l (links parallel zum linken Holm)
+  \draw[lehrgang line] (L1b) -- ++(-0.55,0.23);
+  \draw[lehrgang line] (L1t) -- ++(-0.55,0.23);
+  \draw[lehrgang dim] ($(L1b)+(-0.42,0.18)$) -- node[fill=white, inner sep=1.5pt, rotate=67] {$l$} ($(L1t)+(-0.42,0.18)$);
+
+  % Masslinie s (unten parallel zur Grundlinie)
+  \draw[lehrgang line] (L2b) -- ++(0,-0.62);
+  \draw[lehrgang line] (R2b) -- ++(0,-0.62);
+  \draw[lehrgang dim] ($(L2b)+(0,-0.48)$) -- node[fill=white, inner sep=2pt] {$s$} ($(R2b)+(0,-0.48)$);
+
+  % Masslinie h (vertikal rechts neben der Hoehe)
+  \coordinate (Hbot) at ($(M)+(0.60,-0.32)$);
+  \coordinate (Htop) at ($(L2t)+(0.60,-0.32)$);
+  \draw[lehrgang line] (M) -- ($(Hbot)+(0.12,-0.06)$);
+  \draw[lehrgang line] (L2t) -- ($(Htop)+(0.12,-0.06)$);
+  \draw[lehrgang dim] (Hbot) -- node[fill=white, inner sep=1.5pt, rotate=90] {$h$} (Htop);
+\end{tikzpicture}
+\end{document}

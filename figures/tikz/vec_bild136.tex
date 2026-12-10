@@ -1,0 +1,82 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Knoten des Kranauslegers
+  \coordinate (O) at (0,0);
+  \coordinate (L) at (-1.5,0);
+  \coordinate (T) at (0,1.8);
+  \coordinate (M) at (1.8,1.8);
+  \coordinate (R) at (3.8,1.8);
+  \coordinate (P) at (1.8,0.8526);
+
+  % Fahrgestell
+  \draw[lehrgang thick] (-1.55,-0.22) rectangle (1.55,-0.50);
+  \draw[lehrgang thick] (0,0) -- (0,-0.22);
+  \draw[lehrgang thick] (-1.22,-0.50) circle (0.20);
+  \draw[lehrgang line] (-1.22,-0.50) circle (0.10);
+  \draw[lehrgang thick] (1.22,-0.50) circle (0.20);
+  \draw[lehrgang line] (1.22,-0.50) circle (0.10);
+
+  % Gegengewicht (Strichpunkt)
+  \draw[lehrgang dashdot] (-1.5,0) rectangle (-0.65,1.8);
+
+  % Fachwerk
+  \draw[lehrgang thick] (L) -- (O) -- (T) -- cycle;
+  \draw[lehrgang thick] (O) -- (R) -- (T);
+  \draw[lehrgang thick] (T) -- (P) -- (M);
+
+  % Rechte Winkel
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=T--O--L};
+  \fill ($(O)+(135:0.15cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=O--T--M};
+  \fill ($(T)+(-45:0.15cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=T--M--P};
+  \fill ($(M)+(225:0.15cm)$) circle (0.7pt);
+
+  % Gelenkpunkte
+  \node[lehrgang openpt] at (O) {};
+  \node[lehrgang openpt] at (T) {};
+  \node[lehrgang openpt] at (R) {};
+
+  % Masslinie a
+  \draw[lehrgang line] (L) -- ++(-0.42,0.35);
+  \draw[lehrgang line] (T) -- ++(-0.42,0.35);
+  \draw[lehrgang dim] ($(L)+(-0.32,0.27)$) -- node[fill=white, inner sep=1.5pt] {$a$} ($(T)+(-0.32,0.27)$);
+
+  % Masslinie b
+  \draw[lehrgang dim] (-1.5,0.62) -- node[fill=white, inner sep=1.5pt] {$b$} (0,0.62);
+
+  % Masslinie c
+  \draw[lehrgang line] (O) -- (0.55,0);
+  \draw[lehrgang dim] (0.42,0) -- node[fill=white, inner sep=1.5pt, rotate=90] {$c$} (0.42,1.8);
+
+  % Masslinien g und h (oben)
+  \draw[lehrgang line] (T) -- (0,2.42);
+  \draw[lehrgang line] (M) -- (1.8,2.42);
+  \draw[lehrgang line] (R) -- (3.8,2.42);
+  \draw[lehrgang dim] (0,2.28) -- node[fill=white, inner sep=2pt] {$g$} (1.8,2.28);
+  \draw[lehrgang dim] (1.8,2.28) -- node[fill=white, inner sep=2pt] {$h$} (3.8,2.28);
+
+  % Masslinie e
+  \draw[lehrgang line] (T) -- ++(0.16,0.30);
+  \draw[lehrgang line] (P) -- ++(0.16,0.30);
+  \draw[lehrgang dim] ($(T)+(0.12,0.23)$) -- node[fill=white, inner sep=1pt] {$e$} ($(P)+(0.12,0.23)$);
+
+  % Masslinie f
+  \draw[lehrgang line] (P) -- (2.32,0.8526);
+  \draw[lehrgang dim] (2.18,0.8526) -- node[fill=white, inner sep=1pt, rotate=90] {$f$} (2.18,1.8);
+
+  % Masslinien d und i (unten parallel zu O--R)
+  \draw[lehrgang line] (O) -- ++(0.26,-0.55);
+  \draw[lehrgang line] (P) -- ++(0.26,-0.55);
+  \draw[lehrgang line] (R) -- ++(0.26,-0.55);
+  \draw[lehrgang dim] ($(O)+(0.20,-0.42)$) -- node[fill=white, inner sep=1.5pt] {$d$} ($(P)+(0.20,-0.42)$);
+  \draw[lehrgang dim] ($(P)+(0.20,-0.42)$) -- node[fill=white, inner sep=1.5pt] {$i$} ($(R)+(0.20,-0.42)$);
+\end{tikzpicture}
+\end{document}

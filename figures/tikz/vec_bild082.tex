@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \def\R{1.55}
+  \coordinate (P) at (0,0);
+
+  % 5 thin circles passing through P, centered on the thick circle
+  \foreach \ang in {48, 16, -12, -42, -76} {
+    \draw[lehrgang line] (\ang:\R) circle (\R);
+  }
+
+  % Thick locus circle centered at P
+  \draw[line width=1.15pt] (P) circle (\R);
+
+  % Open dots at the centers on the locus circle
+  \foreach \ang in {48, 16, -12, -42, -76} {
+    \node[lehrgang openpt, inner sep=1.1pt] at (\ang:\R) {};
+  }
+
+  % Center point P
+  \node[lehrgang openpt, inner sep=1.4pt] at (P) {};
+  \node[font=\footnotesize, left=2.5pt] at (P) {$P$};
+\end{tikzpicture}
+\end{document}

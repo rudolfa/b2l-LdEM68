@@ -1,0 +1,51 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Bodenlinie
+  \draw[lehrgang thick] (-0.3, 0) -- (5.2, 0);
+
+  % Turm (Mittelachse bei x = 4.15, Gesamthoehe h = 2.45)
+  \coordinate (Tbase) at (4.15, 0);
+  \coordinate (Ttop) at (4.15, 2.45);
+  \draw[lehrgang thick] (3.95, 0) -- (3.95, 1.95) -- (4.35, 1.95) -- (4.35, 0);
+  \draw[lehrgang thick] (3.87, 1.90) -- (Ttop) -- (4.43, 1.90);
+  \draw[lehrgang aux] (4.15, -0.35) -- (Ttop);
+
+  % Schattenstrahl des Turms (von Ttop zu (0.1, 0))
+  \coordinate (S1) at (0.1, 0);
+  \draw[lehrgang line] (S1) -- (Ttop);
+
+  % Stab der Hoehe h' = 0.80 bei x = 3.05, paralleler Schattenstrahl
+  % Steigung = 2.45 / 4.05 = 0.6049 => Schattenlaenge l' = 0.80 / 0.6049 = 1.322
+  \coordinate (Pbase) at (3.05, 0);
+  \coordinate (Ptop) at (3.05, 0.80);
+  \coordinate (S2) at (1.728, 0);
+  \draw[lehrgang thick] (Pbase) -- (Ptop);
+  \draw[lehrgang line] (S2) -- (Ptop);
+  \node[right=2pt, font=\footnotesize] at ($(Pbase)!0.5!(Ptop)$) {$h'$};
+
+  % Masslinie h rechts vom Turm
+  \draw[lehrgang line] (4.85, 0) -- (5.15, 0);
+  \draw[lehrgang line] (4.85, 2.45) -- (5.15, 2.45);
+  \draw[lehrgang dim] (5.0, 0) -- (5.0, 2.45)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$h$};
+
+  % Masslinie l' unter dem Stab
+  \draw[lehrgang line] (1.728, -0.22) -- (1.728, -0.52);
+  \draw[lehrgang line] (3.05, -0.22) -- (3.05, -0.52);
+  \draw[lehrgang dim] (1.728, -0.37) -- (3.05, -0.37)
+    node[midway, fill=white, inner sep=1.5pt, font=\footnotesize] {$l'$};
+
+  % Masslinie l darunter
+  \draw[lehrgang line] (0.1, -0.55) -- (0.1, -0.95);
+  \draw[lehrgang line] (4.15, -0.55) -- (4.15, -0.95);
+  \draw[lehrgang dim] (0.1, -0.75) -- (4.15, -0.75)
+    node[midway, fill=white, inner sep=2pt, font=\footnotesize] {$l$};
+\end{tikzpicture}
+\end{document}

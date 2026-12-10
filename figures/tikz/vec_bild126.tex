@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Rechtwinkliges Dreieck mit b=2.4, a=4.0, c=4.6648, x=1.5
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.6648,0);
+  \coordinate (C) at (1.2348,2.0580);
+  \coordinate (H) at (1.2348,0);
+
+  \coordinate (Pb) at ($(C)!1.5cm!(A)$);
+  \coordinate (Pa) at ($(C)!1.5cm!(B)$);
+  \coordinate (Pc) at ($(Pb)+(Pa)-(C)$);
+
+  % Dreieck, Hoehe und eingeschriebenes Quadrat
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang line] (C) -- (H);
+  \draw[lehrgang line] (Pb) -- (Pc) -- (Pa);
+
+  % Rechte Winkel
+  \pic[draw, angle radius=0.32cm, lehrgang line] {angle=A--C--B};
+  \fill ($(C)+(-75:0.17cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=C--H--A};
+  \fill ($(H)+(135:0.15cm)$) circle (0.7pt);
+
+  % Offene Kreise an den Quadrat-Ecken
+  \node[lehrgang openpt] at (Pb) {};
+  \node[lehrgang openpt] at (Pa) {};
+  \node[lehrgang openpt] at (Pc) {};
+
+  % Beschriftungen
+  \node[above left=1pt] at ($(A)!0.58!(C)$) {$b$};
+  \node[above right=1pt] at ($(C)!0.42!(B)$) {$a$};
+  \node[above left=0pt] at ($(Pc)!0.5!(Pa)$) {$x$};
+
+  % Masslinien v und u
+  \draw[lehrgang line] (A) -- (0,-0.55);
+  \draw[lehrgang line] (Pc) -- ($(Pc)+(0,-0.55)$);
+  \draw[lehrgang line] (B) -- (4.6648,-0.55);
+  \draw[lehrgang dim] (0,-0.42) -- node[fill=white, inner sep=2pt] {$v$} ($(Pc)+(0,-0.42)$);
+  \draw[lehrgang dim] ($(Pc)+(0,-0.42)$) -- node[fill=white, inner sep=2pt] {$u$} (4.6648,-0.42);
+\end{tikzpicture}
+\end{document}

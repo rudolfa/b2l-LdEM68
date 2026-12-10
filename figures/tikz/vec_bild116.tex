@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Flussufer (zwei geschwungene Linien)
+  \draw[lehrgang thick]
+    (-0.2, 1.95) .. controls (0.6, 1.65) and (1.1, 2.05) .. (1.8, 1.75)
+                 .. controls (2.5, 1.45) and (3.2, 1.95) .. (4.4, 1.85);
+  \draw[lehrgang thick]
+    (-0.35, 1.40) .. controls (0.45, 1.10) and (1.0, 1.50) .. (1.75, 1.20)
+                  .. controls (2.45, 0.90) and (3.15, 1.40) .. (4.4, 1.30);
+
+  % Stroemungslinien im Fluss
+  \draw[lehrgang line] (-0.15, 1.80) .. controls (0.35, 1.62) .. (0.85, 1.72);
+  \draw[lehrgang line] (0.15, 1.58)  .. controls (0.75, 1.50) .. (1.35, 1.62);
+  \draw[lehrgang line] (1.15, 1.72)  .. controls (1.65, 1.60) .. (2.15, 1.48);
+  \draw[lehrgang line] (1.65, 1.42)  .. controls (2.15, 1.25) .. (2.75, 1.38);
+  \draw[lehrgang line] (2.45, 1.58)  .. controls (3.05, 1.52) .. (3.75, 1.68);
+  \draw[lehrgang line] (3.15, 1.45)  .. controls (3.65, 1.48) .. (4.25, 1.52);
+  \draw[lehrgang line] (0.55, 1.35)  .. controls (1.05, 1.32) .. (1.55, 1.25);
+
+  % Grosses Dreieck ABC ueber den Fluss
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.6, 0);
+  \coordinate (C) at (1.05, 2.35);
+
+  % Kleines aehnliches Dreieck AB1C1 am nahen Ufer (k = 0.22)
+  \coordinate (B1) at ($(A)!0.22!(B)$);
+  \coordinate (C1) at ($(A)!0.22!(C)$);
+
+  % Dreiecksseiten
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (B1) -- (C1);
+
+  % Offene Kreise an den Eckpunkten
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (B) {};
+  \node[lehrgang openpt] at (C) {};
+  \node[lehrgang openpt] at (B1) {};
+  \node[lehrgang openpt] at (C1) {};
+
+  % Beschriftungen
+  \node[below left=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B1) {$B_1$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[left=3pt, font=\footnotesize] at (C1) {$C_1$};
+  \node[above=2pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

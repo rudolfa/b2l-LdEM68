@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.0,0);
+  \coordinate (D) at (1.6,0);
+  \coordinate (C) at (1.6,2.2);
+
+  % Triangle and altitude
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang line] (C) -- (D);
+
+  % Vertex labels
+  \node[left=2pt, font=\footnotesize] at (A) {$A$};
+  \node[right=2pt, font=\footnotesize] at (B) {$B$};
+  \node[above=2pt, font=\footnotesize] at (C) {$C$};
+  \node[above right=1pt and 2pt, font=\footnotesize] at (D) {$D$};
+
+  % Side and altitude labels
+  \node[above left=1pt and 1pt, font=\footnotesize] at ($(A)!0.5!(C)$) {$b$};
+  \node[above right=1pt and 1pt, font=\footnotesize] at ($(B)!0.5!(C)$) {$a$};
+  \node[right=2pt, font=\footnotesize] at ($(C)!0.5!(D)$) {$h$};
+
+  % Dimension q (A to D)
+  \draw[lehrgang tick] (0,-0.25) -- (0,-0.55);
+  \draw[lehrgang tick] (1.6,-0.25) -- (1.6,-0.55);
+  \draw[lehrgang dim] (0,-0.4) -- (1.6,-0.4) node[midway, below=1pt, font=\footnotesize] {$q$};
+
+  % Dimension c (A to B)
+  \draw[lehrgang tick] (0,-0.75) -- (0,-1.05);
+  \draw[lehrgang tick] (4.0,-0.75) -- (4.0,-1.05);
+  \draw[lehrgang dim] (0,-0.9) -- (4.0,-0.9) node[midway, below=1pt, font=\footnotesize] {$c$};
+\end{tikzpicture}
+\end{document}

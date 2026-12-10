@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.6}
+  \def\h{0.42}
+  \pgfmathsetmacro{\ang}{90 + acos(\R/(\R+\h))}
+  \coordinate (M) at (0,0);
+  \coordinate (Top) at (0,\R);
+  \coordinate (S) at (0,\R+\h);
+  \coordinate (T) at (\ang:\R);
+
+  % Semicircle
+  \draw[lehrgang line] (0:\R) arc (0:180:\R);
+
+  % Vertical dashed radius and thick height h
+  \draw[lehrgang aux] (M) -- (Top);
+  \draw[lehrgang thick] (Top) -- (S);
+
+  % Tangent ST
+  \draw[lehrgang thick] (S) -- (T);
+
+  % Radius dimension arrow
+  \draw[lehrgang dim] (M) -- (54:\R);
+  \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (54:0.55*\R) {$r$};
+
+  % Points and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang closedpt] at (T) {};
+  \node[lehrgang closedpt] at (Top) {};
+  \node[font=\footnotesize, anchor=west, inner sep=3pt] at (M) {$M$};
+  \node[font=\footnotesize, anchor=south west, inner sep=2pt] at (S) {$S$};
+  \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (T) {$T$};
+  \node[font=\footnotesize, anchor=west, inner sep=2pt] at (0,\R+0.5*\h) {$h$};
+  \node[font=\footnotesize, anchor=south east, inner sep=1pt] at ($(S)!0.48!(T)$) {$x$};
+\end{tikzpicture}
+\end{document}

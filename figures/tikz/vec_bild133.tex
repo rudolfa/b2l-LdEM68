@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  \coordinate (A) at (-2.6,0);
+  \coordinate (B) at (2.6,0);
+  \coordinate (C) at (0,1.4);
+  \coordinate (ML) at (-1.3,0.7);
+  \coordinate (MR) at (1.3,0.7);
+  \coordinate (FL) at (-0.9231,0);
+  \coordinate (FR) at (0.9231,0);
+
+  % Dachbinder
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang thick] (C) -- (FL) -- (ML);
+  \draw[lehrgang thick] (C) -- (FR) -- (MR);
+
+  % Rechte Winkel bei ML und MR
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=FL--ML--C};
+  \fill ($(ML)+(-18:0.15cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=C--MR--FR};
+  \fill ($(MR)+(198:0.15cm)$) circle (0.7pt);
+
+  % Beschriftungen c und d
+  \node[right=1pt] at ($(C)!0.52!(FL)$) {$c$};
+  \node[right=1pt] at ($(MR)!0.55!(FR)$) {$d$};
+
+  % Masslinie a (unten)
+  \draw[lehrgang line] (A) -- (-2.6,-0.58);
+  \draw[lehrgang line] (B) -- (2.6,-0.58);
+  \draw[lehrgang dim] (-2.6,-0.44) -- node[fill=white, inner sep=2pt] {$a$} (2.6,-0.44);
+
+  % Masslinie b (links oben)
+  \draw[lehrgang line] (A) -- ++(-0.24,0.44);
+  \draw[lehrgang line] (C) -- ++(-0.24,0.44);
+  \draw[lehrgang dim] ($(A)+(-0.18,0.34)$) -- node[fill=white, inner sep=1.5pt] {$b$} ($(C)+(-0.18,0.34)$);
+
+  % Masslinie b/2 (rechts oben)
+  \draw[lehrgang line] (C) -- ++(0.24,0.44);
+  \draw[lehrgang line] (MR) -- ++(0.24,0.44);
+  \draw[lehrgang dim] ($(C)+(0.18,0.34)$) -- node[fill=white, inner sep=1pt, font=\scriptsize] {$\dfrac{b}{2}$} ($(MR)+(0.18,0.34)$);
+
+  % Masslinie h (rechts)
+  \draw[lehrgang line] (0.55,1.4) -- (3.15,1.4);
+  \draw[lehrgang line] (2.68,0) -- (3.15,0);
+  \draw[lehrgang dim] (3.00,0) -- node[fill=white, inner sep=1.5pt, rotate=90] {$h$} (3.00,1.4);
+\end{tikzpicture}
+\end{document}

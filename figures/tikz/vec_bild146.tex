@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.65}
+  \coordinate (M) at (0,0);
+
+  % Circular arc
+  \draw[lehrgang line] (-175:\R) arc (-175:28:\R);
+
+  % Two chords
+  \coordinate (A1) at (-165:\R);
+  \coordinate (B1) at (-78:\R);
+  \coordinate (A2) at (-124:\R);
+  \coordinate (B2) at (20:\R);
+
+  \draw[lehrgang thick, name path=c1] (A1) -- (B1);
+  \draw[lehrgang thick, name path=c2] (A2) -- (B2);
+
+  % Midpoints
+  \coordinate (P1) at ($(A1)!0.5!(B1)$);
+  \coordinate (P2) at ($(A2)!0.5!(B2)$);
+
+  % Perpendicular bisectors (rays through M)
+  \draw[lehrgang ray] ($(P1)!-0.35!(M)$) -- ($(P1)!1.55!(M)$);
+  \draw[lehrgang ray] ($(P2)!-0.85!(M)$) -- ($(P2)!1.85!(M)$);
+
+  % Intersection of chords
+  \path[name intersections={of=c1 and c2, by=X}];
+
+  % Dots and label
+  \node[lehrgang closedpt] at (M) {};
+  \node[lehrgang closedpt] at (P1) {};
+  \node[lehrgang closedpt] at (P2) {};
+  \node[lehrgang closedpt] at (X) {};
+  \node[font=\footnotesize, anchor=west, inner sep=3pt] at (M) {$M$};
+\end{tikzpicture}
+\end{document}

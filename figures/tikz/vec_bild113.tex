@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Pantograph (Storchschnabel)
+  % S = fester Pol, Z = Zeichenstift, F = Fahrstift (k = SZ/SF = 0.78)
+  \coordinate (S) at (0, 0);
+  \coordinate (B) at (1.55, 3.0);
+  \coordinate (F) at (3.65, 0);
+  \coordinate (C) at ($(S)!0.78!(B)$);
+  \coordinate (Z) at ($(S)!0.78!(F)$);
+  \coordinate (A) at ($(B)!0.78!(F)$);
+
+  % Schraffierte aehnliche Figuren bei Z und F
+  \filldraw[lehrgang hatch, draw=black, line width=0.65pt]
+    (Z) .. controls ++(0.25, 0.25) and ++(-0.15, 0.28) .. ($(Z)+(0.58, 0.05)$)
+        .. controls ++(0.12, -0.22) and ++(0.15, -0.05) .. ($(Z)+(0.42, -0.35)$)
+        .. controls ++(-0.12, 0.12) and ++(0.10, -0.18) .. ($(Z)+(0.08, -0.32)$)
+        .. controls ++(-0.12, 0.05) and ++(-0.08, -0.15) .. cycle;
+
+  \filldraw[lehrgang hatch, draw=black, line width=0.65pt]
+    (F) .. controls ++(0.32, 0.32) and ++(-0.20, 0.36) .. ($(F)+(0.75, 0.06)$)
+        .. controls ++(0.15, -0.28) and ++(0.20, -0.06) .. ($(F)+(0.54, -0.45)$)
+        .. controls ++(-0.15, 0.15) and ++(0.12, -0.24) .. ($(F)+(0.10, -0.42)$)
+        .. controls ++(-0.15, 0.06) and ++(-0.10, -0.20) .. cycle;
+
+  % Gestaenge
+  \draw[lehrgang thick] (S) -- (B) -- (F);
+  \draw[lehrgang thick] (C) -- (Z) -- (A);
+
+  % Gestrichelte Verbindungslinie S - Z und Z - F
+  \draw[lehrgang aux, line width=0.75pt] (S) -- (Z);
+  \draw[lehrgang line] (Z) -- (F);
+
+  % Gelenke (offene und geschlossene Punkte)
+  \node[lehrgang openpt] at (S) {};
+  \node[lehrgang openpt] at (B) {};
+  \node[lehrgang openpt] at (F) {};
+  \node[lehrgang closedpt] at (C) {};
+  \node[lehrgang closedpt] at (A) {};
+  \node[lehrgang closedpt] at (Z) {};
+
+  % Beschriftungen
+  \node[above left=2pt, font=\footnotesize] at (S) {$S$};
+  \node[right=3pt, font=\footnotesize] at (B) {$B$};
+  \node[left=3pt, font=\footnotesize] at (C) {$C$};
+  \node[above right=2pt, font=\footnotesize] at (A) {$A$};
+  \node[above=3pt, font=\footnotesize] at (Z) {$Z$};
+  \node[above right=3pt, font=\footnotesize] at (F) {$F$};
+\end{tikzpicture}
+\end{document}

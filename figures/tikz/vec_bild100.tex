@@ -1,0 +1,63 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Gegebene Stuecke
+  \node[anchor=west, font=\footnotesize\itshape] at (-0.2, 3.35) {geg.:};
+
+  % Winkel gamma
+  \coordinate (G0) at (0.3, 2.55);
+  \draw[lehrgang thick] (G0) -- ++(1.45, 0);
+  \draw[lehrgang thick] (G0) -- ++(58:1.25);
+  \draw[lehrgang dim] (G0) ++(0:0.48) arc (0:58:0.48);
+  \node[font=\footnotesize] at ($(G0)+(29:0.72)$) {$\gamma$};
+
+  % Strecke a
+  \coordinate (A1) at (2.4, 3.05);
+  \coordinate (A2) at (4.0, 3.05);
+  \draw[lehrgang thick] (A1) -- (A2);
+  \draw[lehrgang thick] ($(A1)+(0,-0.12)$) -- ($(A1)+(0,0.12)$);
+  \draw[lehrgang thick] ($(A2)+(0,-0.12)$) -- ($(A2)+(0,0.12)$);
+  \node[above=1pt, font=\footnotesize] at ($(A1)!0.5!(A2)$) {$a$};
+
+  % Strecke b
+  \coordinate (B1) at (2.1, 2.4);
+  \coordinate (B2) at (4.1, 2.4);
+  \draw[lehrgang thick] (B1) -- (B2);
+  \draw[lehrgang thick] ($(B1)+(0,-0.12)$) -- ($(B1)+(0,0.12)$);
+  \draw[lehrgang thick] ($(B2)+(0,-0.12)$) -- ($(B2)+(0,0.12)$);
+  \node[above=1pt, font=\footnotesize] at ($(B1)!0.5!(B2)$) {$b$};
+
+  % Konstruktion des Dreiecks CAB
+  \coordinate (C) at (0.8, 0);
+  \coordinate (A) at (2.8, 0);
+  \coordinate (B) at ($(C)+(58:1.6)$);
+
+  % Schraffur
+  \fill[pattern=horizontal lines, pattern color=black!85] (C) -- (A) -- (B) -- cycle;
+
+  % Strahlen und Dreiecksseiten
+  \draw[lehrgang thick] (C) -- (4.1, 0);
+  \draw[lehrgang thick] (C) -- ($(C)+(58:2.0)$);
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Zirkelschlaege / Markierungen bei A und B
+  \draw[lehrgang line] ($(A)+(0,-0.12)$) -- ($(A)+(0,0.12)$);
+  \draw[lehrgang line] ($(C)+(52:1.6)$) arc (52:64:1.6);
+
+  % Winkel gamma im Dreieck
+  \node[fill=white, inner sep=1pt, font=\footnotesize] at ($(C)+(28:0.42)$) {$\gamma$};
+
+  % Beschriftungen
+  \node[below=2pt, font=\footnotesize] at (C) {$C$};
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[right=3pt, font=\footnotesize] at (B) {$B$};
+  \node[below=2pt, font=\footnotesize] at ($(C)!0.5!(A)$) {$b$};
+  \node[above left=1pt, font=\footnotesize] at ($(C)!0.55!(B)$) {$a$};
+\end{tikzpicture}
+\end{document}

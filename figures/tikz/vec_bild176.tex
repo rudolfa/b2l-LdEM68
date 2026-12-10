@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.9,0.65);
+  \coordinate (C) at (4.1,0);
+  \coordinate (D) at (3.6,2.4);
+  \coordinate (E) at (0.45,2.45);
+
+  % Foot of perpendiculars
+  \coordinate (H1) at ($(A)!(E)!(D)$);
+  \coordinate (H2) at ($(A)!(B)!(D)$);
+  \coordinate (H3) at ($(B)!(C)!(D)$);
+
+  % Outer pentagon
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+
+  % Dashed diagonals and altitudes
+  \draw[lehrgang aux] (A) -- (D);
+  \draw[lehrgang aux] (B) -- (D);
+  \draw[lehrgang aux] (E) -- (H1);
+  \draw[lehrgang aux] (B) -- (H2);
+  \draw[lehrgang aux] (C) -- (H3);
+
+  % Right-angle marks (German style: arc + dot)
+  \pic[draw, line width=0.45pt, angle radius=7pt, angle eccentricity=0.55, "$\cdot$"] {angle=E--H1--A};
+  \pic[draw, line width=0.45pt, angle radius=7pt, angle eccentricity=0.55, "$\cdot$"] {angle=B--H2--D};
+  \pic[draw, line width=0.45pt, angle radius=7pt, angle eccentricity=0.55, "$\cdot$"] {angle=C--H3--D};
+
+  % Vertex labels
+  \node[below left=1pt and 1pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[below right=1pt and 1pt, font=\footnotesize] at (C) {$C$};
+  \node[above right=1pt and 1pt, font=\footnotesize] at (D) {$D$};
+  \node[above left=1pt and 1pt, font=\footnotesize] at (E) {$E$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Intersecting lines g and h at +/- 27 deg
+  \draw[lehrgang thick] (-2.0, -1.02) -- (2.3, 1.17);
+  \draw[lehrgang thick] (-2.0, 1.02) -- (2.3, -1.17);
+
+  \node[right=2pt, font=\footnotesize] at (2.3, 1.17) {$g$};
+  \node[right=2pt, font=\footnotesize] at (2.3, -1.17) {$h$};
+
+  % Angle bisectors (horizontal and vertical)
+  \draw[lehrgang line] (-2.1, 0) -- (2.4, 0);
+  \draw[lehrgang line] (0, -1.25) -- (0, 1.25);
+
+  % Perpendicular distance arrows on right side
+  \foreach \x in {0.85, 1.48, 2.10} {
+    \pgfmathsetmacro{\d}{\x * sin(27)}
+    \draw[lehrgang dim] (\x, 0) -- ++(117:\d);
+    \draw[lehrgang dim] (\x, 0) -- ++(-117:\d);
+  }
+
+  % Perpendicular distance arrows on left side
+  \foreach \x in {0.85, 1.32} {
+    \pgfmathsetmacro{\d}{\x * sin(27)}
+    \draw[lehrgang dim] (-\x, 0) -- ++(63:\d);
+    \draw[lehrgang dim] (-\x, 0) -- ++(-63:\d);
+  }
+\end{tikzpicture}
+\end{document}

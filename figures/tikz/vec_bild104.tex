@@ -1,0 +1,41 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Basis AB (Laenge c = 2.3) und Strahl unter alpha = 48 Grad
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (2.3, 0);
+
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang ray] (A) -- ++(48:4.0);
+
+  % Konzentrische Kreisboegen um B
+  % 1. a > c (r = 2.95)
+  \draw[lehrgang line] (B) ++(82:2.95) arc (82:180:2.95);
+  \node[right=2pt, font=\footnotesize] at ($(B)+(82:2.95)$) {$a > c$};
+
+  % 2. a = c (r = 2.3)
+  \draw[lehrgang line] (B) ++(82:2.3) arc (82:180:2.3);
+  \node[right=2pt, font=\footnotesize] at ($(B)+(82:2.3)$) {$a = c$};
+
+  % 3. a < c: zwei Schnittpunkte (r = 1.98), Tangente (r = 2.3*sin(48) = 1.709), kein Schnittpunkt (r = 1.25)
+  \draw[lehrgang line] (B) ++(82:1.98) arc (82:180:1.98);
+  \draw[lehrgang line] (B) ++(82:1.709) arc (82:180:1.709);
+  \draw[lehrgang line] (B) ++(82:1.25) arc (82:180:1.25);
+
+  % Geschweifte Klammer fuer a < c
+  \draw[decorate, decoration={brace, amplitude=4pt}, lehrgang line]
+    ($(B)+(82:2.03)+(0.12,0)$) -- ($(B)+(82:1.20)+(0.12,0)$)
+    node[midway, right=5pt, font=\footnotesize] {$a < c$};
+
+  % Winkelbeschriftung alpha und Eckpunkte
+  \node[font=\footnotesize] at ($(A)+(22:0.52)$) {$\alpha$};
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

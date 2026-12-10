@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (P) at (1.2, 1.5);
+
+  % Base line f
+  \draw[lehrgang thick] (-0.2, 0) -- (4.8, 0);
+  \node[below=2pt, font=\footnotesize] at (-0.1, 0) {$f$};
+
+  % Dashed parallel line through P
+  \draw[lehrgang aux] (0.0, 1.5) -- (4.5, 1.5);
+
+  % Pencil of lines through P
+  % Line g (steepest)
+  \draw[lehrgang line] ($(P)+(-0.35,0.95)$) -- ($(P)+(0.65,-1.76)$);
+  \node[above right=1pt, font=\footnotesize] at ($(P)+(-0.35,0.95)$) {$g$};
+
+  % Subsequent rotated lines
+  \draw[lehrgang line] ($(P)+(-0.30,0.38)$) -- ($(P)+(1.35,-1.70)$);
+  \draw[lehrgang line] ($(P)+(-0.35,0.28)$) -- ($(P)+(2.05,-1.65)$);
+  \draw[lehrgang line] ($(P)+(-0.38,0.20)$) -- ($(P)+(2.85,-1.52)$);
+  \draw[lehrgang line] ($(P)+(-0.40,0.12)$) -- ($(P)+(3.60,-1.12)$);
+  \draw[lehrgang line] ($(P)+(-0.40,0.06)$) -- ($(P)+(3.10,-0.45)$);
+
+  % Rotation arc on the left from g toward dashed parallel
+  \draw[lehrgang line, -{Stealth[length=2.2mm, width=1.2mm]}]
+    ($(P)+(110:0.85)$) arc[start angle=110, end angle=180, radius=0.85];
+
+  % Open point P
+  \node[lehrgang openpt] at (P) {};
+  \node[above right=2pt, font=\footnotesize] at (P) {$P$};
+
+  % Bottom movement arrow S ->
+  \draw[lehrgang line, densely dashed] (1.6, -0.45) -- (3.2, -0.45);
+  \node[font=\footnotesize] at (3.45, -0.45) {$S$};
+  \draw[lehrgang axis] (3.7, -0.45) -- (5.0, -0.45);
+\end{tikzpicture}
+\end{document}

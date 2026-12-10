@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (2.7,2.15);
+  \coordinate (Mc) at ($(A)!0.5!(B)$);
+
+  % Horizontal strips clipped to triangle (bottom band and top band)
+  \begin{scope}
+    \clip (A) -- (B) -- (C) -- cycle;
+    % Bottom band: y from 0.1 to 0.4
+    \foreach \y in {0.10, 0.20, 0.30, 0.40} {
+      \draw[lehrgang line] (-0.2, \y) -- (3.8, \y);
+    }
+    % Top band: y from 0.95 to 2.05
+    \foreach \y in {0.95, 1.07, 1.19, 1.31, 1.43, 1.55, 1.67, 1.79, 1.91, 2.03} {
+      \draw[lehrgang line] (-0.2, \y) -- (3.8, \y);
+    }
+    % Median bisecting the bottom and top striped regions
+    \draw[lehrgang thick] (Mc) -- ($(Mc)!0.186!(C)$);
+    \draw[lehrgang thick] ($(Mc)!0.442!(C)$) -- (C);
+  \end{scope}
+
+  % Triangle outline
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+
+  % Labels
+  \node[font=\footnotesize, below left=1pt] at (A) {$A$};
+  \node[font=\footnotesize, below right=1pt] at (B) {$B$};
+  \node[font=\footnotesize, above=1.5pt] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Transversalmassstab: 11 horizontale Linien (y = 0 .. 10, Schritt 0.26)
+  % Linker Teil x = -1.9 bis 0; rechter Teil 10 Teilungen x = 0 .. 2.8 (Schritt 0.28)
+  \def\dy{0.26}
+  \def\dx{0.28}
+
+  % 11 horizontale Linien
+  \foreach \j in {0,...,10} {
+    \draw[lehrgang line] (-1.9, \j*\dy) -- (10*\dx, \j*\dy);
+  }
+
+  % 11 vertikale Linien rechts (x = 0 .. 10*dx)
+  \foreach \i in {0,...,10} {
+    \draw[lehrgang line] (\i*\dx, 0) -- (\i*\dx, 10*\dy);
+  }
+
+  % 10 Transversalen (von oben links nach unten rechts jeder Spalte)
+  \foreach \i in {0,...,9} {
+    \draw[lehrgang thick] (\i*\dx, 10*\dy) -- ({(\i+1)*\dx}, 0);
+  }
+
+  % Punkte A, B, C
+  \node[above=2pt, font=\footnotesize] at (0, 10*\dy) {$A$};
+  \node[below=2pt, font=\footnotesize] at (0, 0) {$B$};
+  \node[below=2pt, font=\footnotesize] at (\dx, 0) {$C$};
+
+  % Offene Kreise D und E auf der 4. Linie von unten (j = 3)
+  % Auf der Transversalen AC ist x_E = (10 - 3)/10 * dx = 0.7 * dx
+  \coordinate (Dpt) at (0, 3*\dy);
+  \coordinate (Ept) at (0.7*\dx, 3*\dy);
+  \node[lehrgang openpt] (Dnode) at (Dpt) {};
+  \node[lehrgang openpt] (Enode) at (Ept) {};
+
+  % Pfeile zu D und E
+  \draw[lehrgang axis] (-0.65, -0.35) to[bend left=12] ($(Dnode)+(-0.08,-0.08)$);
+  \node[left=1pt, font=\footnotesize] at (-0.65, -0.30) {$D$};
+
+  \draw[lehrgang axis] (0.95, -0.35) to[bend right=12] ($(Enode)+(0.08,-0.08)$);
+  \node[right=1pt, font=\footnotesize] at (0.95, -0.30) {$E$};
+\end{tikzpicture}
+\end{document}

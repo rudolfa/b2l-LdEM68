@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Circle centered at (0,0), radius R = 1.25
+  \def\R{1.25}
+  \draw[lehrgang thick] (0,0) circle (\R);
+
+  % Horizontal tangent at bottom point T = (0, -1.25)
+  \coordinate (T) at (0,-\R);
+  \coordinate (S) at (2.55,-\R);
+  \draw[lehrgang thick] (-0.85,-\R) -- (2.90,-\R);
+  \fill (T) circle (1.2pt);
+  \node[below=2pt, font=\footnotesize] at (T) {$T$};
+  \node[above right=1pt, font=\footnotesize] at (S) {$S$};
+
+  % Secant from S through circle at A and B
+  % Line from S=(2.55,-1.25) with angle 148 deg passes through circle
+  \path[name path=circ] (0,0) circle (\R);
+  \path[name path=sec] (2.85,-1.44) -- (-1.35,1.18);
+  \draw[lehrgang thick] (2.85,-1.44) -- (-1.20,1.09);
+  \path[name intersections={of=circ and sec, by={B,A}}];
+  \fill (A) circle (1.2pt);
+  \fill (B) circle (1.2pt);
+  \node[above right=1pt, font=\footnotesize] at (A) {$A$};
+  \node[above=2pt, font=\footnotesize] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

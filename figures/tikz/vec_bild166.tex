@@ -1,0 +1,52 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.45}
+  % Regular pentagon vertices (C at top = 90 deg)
+  \coordinate (C) at (90:\R);
+  \coordinate (D) at (162:\R);
+  \coordinate (E) at (234:\R);
+  \coordinate (A) at (306:\R);
+  \coordinate (B) at (18:\R);
+
+  % Point F on DB such that DF = DC
+  \pgfmathsetmacro{\s}{2*\R*sin(36)}
+  \coordinate (F) at ($(D)+(\s,0)$);
+
+  % Pentagon and diagonal DB
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+  \draw[lehrgang thick] (D) -- (B);
+
+  % Segment CF and compass arc from C around D through F with arrow
+  \draw[lehrgang line] (C) -- (F);
+  \draw[-{Stealth[length=2.2mm, width=1.1mm]}, lehrgang line]
+    (C) arc (36:-14:\s);
+
+  % Angle marks
+  \pic[draw, line width=0.5pt, angle radius=3.4mm] {angle = B--D--C};
+  \pic[draw, line width=0.5pt, angle radius=3.0mm] {angle = D--C--F};
+  \pic[draw, line width=0.5pt, angle radius=3.0mm] {angle = C--F--D};
+  \pic[draw, {Stealth[length=1.6mm, width=0.9mm]}-{Stealth[length=1.6mm, width=0.9mm]},
+       line width=0.45pt, angle radius=3.8mm] {angle = A--E--D};
+
+  % Angle labels
+  \node[font=\scriptsize] at ($(D)+(0.68,0.20)$) {$36^\circ$};
+  \node[font=\scriptsize] at ($(C)+(-0.18,-0.46)$) {$72^\circ$};
+  \node[font=\scriptsize] at ($(F)+(-0.42,0.24)$) {$72^\circ$};
+  \node[font=\scriptsize] at ($(E)+(0.44,0.44)$) {$108^\circ$};
+
+  % Vertex labels
+  \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (A) {$A$};
+  \node[font=\footnotesize, anchor=west, inner sep=2pt] at (B) {$B$};
+  \node[font=\footnotesize, anchor=south, inner sep=2pt] at (C) {$C$};
+  \node[font=\footnotesize, anchor=east, inner sep=2pt] at (D) {$D$};
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (E) {$E$};
+  \node[font=\footnotesize, anchor=north west, inner sep=2pt] at ($(F)+(0.04,-0.08)$) {$F$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.65}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (O) at (0,0.5*\R);
+
+  % Given text
+  \node[font=\footnotesize\itshape, anchor=west] at (-\R-0.15,\R+0.1) {geg.: $\overline{AM}$};
+
+  % Main circle (broken at bottom with wavy line)
+  \draw[lehrgang line] (-36:\R) arc (-36:216:\R);
+  \draw[lehrgang line, decorate, decoration={snake, amplitude=0.5pt, segment length=6pt}]
+    (-144:\R) -- (-36:\R);
+
+  % Horizontal diameter and vertical radius
+  \draw[lehrgang line] (-\R-0.2,0) -- (\R+0.2,0);
+  \draw[lehrgang line] (M) -- (0,\R+0.2);
+
+  % Inner circle centered at O with radius R/2
+  \draw[lehrgang line, name path=inner] (O) circle (0.5*\R);
+
+  % Line from A through O
+  \path[name path=ao] (A) -- ($(A)!1.15!(O)$);
+  \path[name intersections={of=inner and ao, by=P}];
+  \draw[lehrgang line] (A) -- ($(A)!1.15!(O)$);
+  \node[lehrgang openpt] at (P) {};
+
+  % Arc centered at A of radius AP = s10
+  \pgfmathsetmacro{\sten}{\R*(sqrt(5)-1)/2}
+  \draw[{Stealth[length=2.2mm, width=1.1mm]}-{Stealth[length=2.2mm, width=1.1mm]}, lehrgang line]
+    ($(A)+(85:\sten)$) arc (85:-85:\sten);
+
+  % Regular decagon sides on upper part
+  \draw[lehrgang thick]
+    (-144:\R) -- (180:\R) -- (144:\R) -- (108:\R) -- (72:\R) -- (36:\R) -- (0:\R) -- (-36:\R);
+
+  % Small compass ticks at vertices
+  \foreach \ang in {108,72,36,-36} {
+    \draw[lehrgang line] (\ang:\R-0.1) -- (\ang:\R+0.1);
+  }
+
+  % Labels
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (A) {$A$};
+  \node[font=\footnotesize, anchor=north, inner sep=2pt] at (M) {$M$};
+\end{tikzpicture}
+\end{document}

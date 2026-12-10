@@ -1,0 +1,65 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  % Keil (oben 25 -> 2.0, unten 17 -> 1.36, Hoehe 25 -> 2.0)
+  \coordinate (TL) at (-1.0,2.0);
+  \coordinate (TR) at (1.0,2.0);
+  \coordinate (BL) at (-0.68,0);
+  \coordinate (BR) at (0.68,0);
+
+  % Schraffierter Keil
+  \fill[lehrgang hatch] (TL) -- (TR) -- (BR) -- (BL) -- cycle;
+  \draw[lehrgang thick] (TL) -- (TR) -- (BR) -- (BL) -- cycle;
+  % Untere Kante der Keilspitze
+  \draw[lehrgang line] (-0.64,-0.22) -- (0.64,-0.22);
+  \draw[lehrgang line] (BL) -- (-0.64,-0.22);
+  \draw[lehrgang line] (BR) -- (0.64,-0.22);
+
+  % Fuehrungswaende links und rechts
+  \draw[lehrgang line] (-1.85,1.72) -- (-1.0,1.72) -- (-1.0,-1.05);
+  \draw[lehrgang line] (1.85,1.72) -- (1.0,1.72) -- (1.0,-1.05);
+
+  % Kraefteparallelogramm (F = 3 kp nach unten, F1 senkrecht zu den Flanken)
+  \coordinate (O) at (0,1.15);
+  \coordinate (Fend) at (0,0.55);
+  \coordinate (FL) at (-1.95,0.85);
+  \coordinate (FR) at (1.95,0.85);
+
+  \draw[-{Stealth[length=2.4mm, width=1.4mm]}, line width=1.1pt] (O) -- (Fend);
+  \draw[-{Stealth[length=2.4mm, width=1.4mm]}, line width=1.0pt] (O) -- (FL);
+  \draw[-{Stealth[length=2.4mm, width=1.4mm]}, line width=1.0pt] (O) -- (FR);
+  \draw[lehrgang line] (FL) -- (Fend) -- (FR);
+  \node[lehrgang openpt] at (O) {};
+
+  \node[above=1pt] at (-1.85,0.90) {$F_1$};
+  \node[above=1pt] at (1.85,0.90) {$F_1$};
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (0,0.28) {$F = 3\,\mathrm{kp}$};
+
+  % Rechte Winkel an den Keilflanken
+  \coordinate (IL) at (-0.86,1.02);
+  \coordinate (IR) at (0.86,1.02);
+  \pic[draw, angle radius=0.20cm, lehrgang line] {angle=O--IL--TL};
+  \pic[draw, angle radius=0.20cm, lehrgang line] {angle=TR--IR--O};
+
+  % Masslinie 25 (oben)
+  \draw[lehrgang line] (TL) -- (-1.0,2.52);
+  \draw[lehrgang line] (TR) -- (1.0,2.52);
+  \draw[lehrgang dim] (-1.0,2.38) -- node[above=1pt] {$25$} (1.0,2.38);
+
+  % Masslinie 25 (rechts)
+  \draw[lehrgang line] (TR) -- (2.42,2.0);
+  \draw[lehrgang line] (BR) -- (2.42,0);
+  \draw[lehrgang dim] (2.28,0) -- node[fill=white, inner sep=1.5pt, rotate=90] {$25$} (2.28,2.0);
+
+  % Masslinie 17 (unten)
+  \draw[lehrgang line] (-0.64,-0.22) -- (-0.64,-1.05);
+  \draw[lehrgang line] (0.64,-0.22) -- (0.64,-1.05);
+  \draw[lehrgang dim] (-0.64,-0.82) -- node[above=1pt] {$17$} (0.64,-0.82);
+\end{tikzpicture}
+\end{document}

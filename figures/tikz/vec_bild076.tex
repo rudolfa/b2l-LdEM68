@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+  % Left: given angle alpha
+  \coordinate (S) at (0, 0);
+  \coordinate (T) at (2.2, 0);
+  \coordinate (P) at (32:2.2);
+
+  \draw[lehrgang thick] (S) -- (2.35, 0);
+  \draw[lehrgang thick] (S) -- (32:2.45);
+
+  % Small angle arc for alpha
+  \draw[lehrgang line] (0.65, 0) arc[start angle=0, end angle=32, radius=0.65];
+  \node[font=\footnotesize] at (16:0.45) {$\alpha$};
+
+  % Large compass arc centered at S
+  \draw[lehrgang line] ($(S)+(-7:2.2)$) arc[start angle=-7, end angle=39, radius=2.2];
+
+  \node[below left=1pt, font=\footnotesize] at (S) {$S$};
+  \node[below right=1pt, font=\footnotesize] at (T) {$T$};
+  \node[above=2pt, font=\footnotesize] at (P) {$P$};
+
+  % Right: copied angle on line g
+  \coordinate (A) at (3.3, 0);
+  \coordinate (B) at (5.5, 0);
+  \coordinate (C) at ($(A)+(32:2.2)$);
+
+  % Line g
+  \draw[lehrgang thick] (2.8, 0) -- (5.9, 0);
+  \node[right=2pt, font=\footnotesize] at (5.9, 0) {$g$};
+
+  % First arc centered at A (radius 2.2)
+  \draw[lehrgang line] ($(A)+(-8:2.2)$) arc[start angle=-8, end angle=48, radius=2.2];
+
+  % Second arc centered at B (radius |TP| = 2*2.2*sin(16) = 1.213)
+  % Angle from B to C is 106 deg
+  \draw[lehrgang line] ($(B)+(78:1.213)$) arc[start angle=78, end angle=142, radius=1.213];
+
+  % Ray AC
+  \draw[lehrgang thick] (A) -- ($(A)+(32:3.0)$);
+
+  % Open points A and C
+  \node[lehrgang openpt] at (A) {};
+  \node[lehrgang openpt] at (C) {};
+
+  \node[below=2pt, font=\footnotesize] at (A) {$A$};
+  \node[below right=1pt, font=\footnotesize] at (B) {$B$};
+  \node[above=3pt, font=\footnotesize] at (C) {$C$};
+\end{tikzpicture}
+\end{document}

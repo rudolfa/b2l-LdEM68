@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  % Two intersecting circles meeting at B and P
+  \coordinate (M1) at (0,0);
+  \def\Rone{1.05}
+  \coordinate (M2) at (1.55,0.95);
+  \def\Rtwo{1.5}
+
+  \draw[lehrgang line, name path=c1] (M1) circle (\Rone);
+  \draw[lehrgang line, name path=c2] (M2) circle (\Rtwo);
+
+  \path[name intersections={of=c1 and c2, by={P,B}}];
+
+  % Point A on c1 at same y as B
+  \coordinate (A) at (-162:\Rone);
+  % Point C on c2 upper right
+  \coordinate (C) at ($(M2)+(18:\Rtwo)$);
+
+  % Thick segments AB and BC
+  \draw[lehrgang thick] (A) -- (B) -- (C);
+
+  % Dashed lines PA, PB, PC
+  \draw[lehrgang aux] (P) -- (A);
+  \draw[lehrgang aux] (P) -- (B);
+  \draw[lehrgang aux] (P) -- (C);
+
+  % Labels
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (A) {$A$};
+  \node[font=\footnotesize, anchor=north, inner sep=2pt] at (B) {$B$};
+  \node[font=\footnotesize, anchor=west, inner sep=2pt] at (C) {$C$};
+  \node[font=\footnotesize, anchor=south east, inner sep=2pt] at (P) {$P$};
+  \node[font=\scriptsize] at ($(P)+(-0.12,-0.42)$) {$\alpha$};
+  \node[font=\scriptsize] at ($(P)+(0.34,-0.28)$) {$\beta$};
+\end{tikzpicture}
+\end{document}

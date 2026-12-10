@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.6}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-\R,0);
+  \coordinate (B) at (\R,0);
+  \coordinate (P) at (58:\R);
+
+  % Semicircle and diameter
+  \draw[lehrgang thick] (A) -- (B);
+  \draw[lehrgang thick] (B) arc (0:180:\R);
+
+  % Chords PA and PB
+  \draw[lehrgang thick] (A) -- (P) -- (B);
+
+  % Right-angle mark at P
+  \pic[draw, line width=0.5pt, angle radius=3.0mm] {angle = A--P--B};
+  \fill ($(P)!0.15!(M)+(-0.02,-0.02)$) circle (0.6pt);
+
+  % 180-degree arc at M
+  \draw[lehrgang line] (0.34,0) arc (0:180:0.34);
+  \node[font=\footnotesize] at (0.18,0.58) {$2^{\llcorner} = 180^\circ$};
+
+  % Center and vertex labels
+  \node[lehrgang openpt] at (M) {};
+  \node[font=\footnotesize, anchor=north, inner sep=3pt] at (M) {$M$};
+  \node[font=\footnotesize, anchor=north, inner sep=2pt] at (A) {$A$};
+  \node[font=\footnotesize, anchor=north, inner sep=2pt] at (B) {$B$};
+  \node[font=\footnotesize, anchor=south west, inner sep=2pt] at (P) {$P$};
+\end{tikzpicture}
+\end{document}

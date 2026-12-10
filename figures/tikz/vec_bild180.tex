@@ -1,0 +1,40 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.8}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-135:\R);
+  \coordinate (B) at (-90:\R);
+  \coordinate (C) at (-45:\R);
+  \coordinate (D) at (0,{-\R*sin(45)});
+
+  % Circumcircle
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Inscribed regular octagon
+  \draw[lehrgang thick]
+    (0:\R) \foreach \a in {45,90,...,315} { -- (\a:\R) } -- cycle;
+
+  % Radii MA, MB, MC
+  \draw[lehrgang thick] (M) -- (A);
+  \draw[lehrgang thick] (M) -- (B);
+  \draw[lehrgang thick] (M) -- (C);
+
+  % Dashed chord AC
+  \draw[lehrgang aux] (A) -- (C);
+
+  % Labels
+  \node[above=2pt, font=\footnotesize] at (M) {$M$};
+  \node[below left=1pt and 1pt, font=\footnotesize] at (A) {$A$};
+  \node[below=2pt, font=\footnotesize] at (B) {$B$};
+  \node[below right=1pt and 1pt, font=\footnotesize] at (C) {$C$};
+  \node[above right=1pt and 1pt, font=\footnotesize] at (D) {$D$};
+  \node[above left=1pt and 1pt, font=\footnotesize] at ($(M)!0.5!(A)$) {$r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  \coordinate (A) at (-2.1,0);
+  \coordinate (B) at (2.1,0);
+  \coordinate (C) at (0,1.8);
+  \coordinate (L) at (-1.0,0);
+  \coordinate (R) at (1.0,0);
+
+  \draw[lehrgang thick] (A) -- (B) -- (C) -- cycle;
+  \draw[lehrgang line] (C) -- (L);
+  \draw[lehrgang line] (C) -- (R);
+
+  \node[above left=1pt] at ($(A)!0.5!(C)$) {$a$};
+  \node[right=2pt] at ($(L)!0.52!(C)$) {$b$};
+\end{tikzpicture}
+\end{document}

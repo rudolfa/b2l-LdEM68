@@ -1,0 +1,63 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+  \coordinate (M) at (0,0);
+  \coordinate (C) at (1.6,-0.95);
+  \coordinate (H) at (1.6,0);
+  \coordinate (Q) at (2.1641,0);
+  \coordinate (P) at (0,-3.6447);
+
+  % Achsen durch M (Strichpunkt)
+  \draw[lehrgang dashdot] (-1.0,0) -- (2.35,0);
+  \draw[lehrgang dashdot] (0,1.05) -- (0,-3.95);
+
+  % Linie M--C (Strichpunkt)
+  \draw[lehrgang dashdot] ($(M)!-0.3!(C)$) -- ($(M)!1.15!(C)$);
+
+  % Winkelschiene / Rahmen
+  \draw[lehrgang thick] (-1.85,-0.95) -- (C) -- (1.6,0.85);
+  \draw[lehrgang thick] (-1.45,-0.75) -- (1.4,-0.75) -- (1.4,0.75);
+  \draw[lehrgang thick] (-1.85,-0.95) -- (1.75,0.92);
+
+  % Senkrechte durch C (P--C--Q)
+  \draw[lehrgang thick] (P) -- (Q);
+
+  % Rechte Winkel
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=P--M--H};
+  \fill ($(M)+(-45:0.15cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.28cm, lehrgang line] {angle=M--H--C};
+  \fill ($(H)+(225:0.15cm)$) circle (0.7pt);
+  \pic[draw, angle radius=0.26cm, lehrgang line] {angle=M--C--P};
+  \fill ($(C)+(195:0.14cm)$) circle (0.7pt);
+
+  % Offene Kreise
+  \node[lehrgang openpt] at (M) {};
+  \node[lehrgang openpt] at (C) {};
+  \node[lehrgang openpt] at (P) {};
+
+  % Beschriftungen M und C
+  \node[above right=0pt and 1pt] at (M) {$M$};
+  \node[above left=1pt and -1pt] at (C) {$C$};
+
+  % Masslinie r1
+  \draw[lehrgang line] (C) -- (1.6,-1.65);
+  \draw[lehrgang dim] (0,-1.52) -- node[fill=white, inner sep=1.5pt] {$r_1$} (1.6,-1.52);
+
+  % Masslinie r2
+  \draw[lehrgang line] (C) -- (2.10,-0.95);
+  \draw[lehrgang dim] (1.98,-0.95) -- node[fill=white, inner sep=1pt] {$r_2$} (1.98,0);
+
+  % Masslinien e1 und e2 (parallel zu P--Q)
+  \draw[lehrgang line] (P) -- ++(0.45,-0.27);
+  \draw[lehrgang line] (C) -- ++(0.45,-0.27);
+  \draw[lehrgang line] (Q) -- ++(0.45,-0.27);
+  \draw[lehrgang dim] ($(P)+(0.35,-0.21)$) -- node[fill=white, inner sep=1.5pt, rotate=59] {$e_1$} ($(C)+(0.35,-0.21)$);
+  \draw[lehrgang dim] ($(C)+(0.35,-0.21)$) -- node[fill=white, inner sep=1.5pt, rotate=59] {$e_2$} ($(Q)+(0.35,-0.21)$);
+\end{tikzpicture}
+\end{document}

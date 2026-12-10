@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Schola}[Scale=0.94]
+\setmathfont{TeX Gyre Schola Math}[Scale=0.94]
+\usepackage{icomma}
+\usepackage{style/lehrgang-tikz}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+  \def\R{1.25}
+  \coordinate (M) at (0,0);
+  \coordinate (A) at (-145:\R);
+  \coordinate (B) at (-35:\R);
+
+  % Circle
+  \draw[lehrgang line] (M) circle (\R);
+
+  % Vertical dashed axis
+  \draw[lehrgang aux] (0,-\R-0.35) -- (0,\R+0.35);
+
+  % Radii and chord
+  \draw[lehrgang line] (M) -- (A);
+  \draw[lehrgang line] (M) -- (B);
+  \draw[lehrgang thick] (A) -- (B);
+
+  % Center and labels
+  \node[lehrgang openpt] at (M) {};
+  \node[font=\footnotesize, anchor=south west, inner sep=2pt] at (M) {$M$};
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (A) {$A$};
+  \node[font=\footnotesize, anchor=north west, inner sep=2pt] at (B) {$B$};
+\end{tikzpicture}
+\end{document}
